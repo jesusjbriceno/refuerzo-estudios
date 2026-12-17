@@ -1,12 +1,14 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cambio de Clase · Física</title>
-<link rel="canonical" href="https://cambiodeclase.es/4-eso/fisica/primer-trimestre/">
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Camino de Clase · Física</title>
+<link rel="icon" href="../../../favicon.svg">
+<link rel="stylesheet" href="../../../movil.css">
+<link rel="canonical" href="https://caminodeclase.es/4-eso/fisica/primer-trimestre/">
 <meta name="description" content="Experimenta con siete simulaciones de Física de 4.º de ESO. Resuelve retos y repasa los errores a tu ritmo.">
-<meta property="og:site_name" content="Cambio de Clase">
-<meta property="og:title" content="Cambio de Clase · Física">
+<meta property="og:site_name" content="Camino de Clase">
+<meta property="og:title" content="Camino de Clase · Física">
 <meta property="og:description" content="Experimenta con siete simulaciones de Física de 4.º de ESO. Resuelve retos y repasa los errores a tu ritmo.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://cambiodeclase.es/4-eso/fisica/primer-trimestre/">
-<meta property="og:image" content="https://cambiodeclase.es/aula-anime.jpg">
+<meta property="og:url" content="https://caminodeclase.es/4-eso/fisica/primer-trimestre/">
+<meta property="og:image" content="https://caminodeclase.es/aula-anime.jpg">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#17233a;font:16px/1.5 system-ui}main,header{width:min(1200px,93%);margin:auto}header,section,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding:21px 0;border-bottom:1px solid #ccd1d2}strong{font-size:23px;letter-spacing:-1px}small,label{font-weight:650}h1{font-size:clamp(35px,5vw,68px);letter-spacing:-.06em;line-height:1;margin:29px 0 12px}h2{font-size:28px;line-height:1.15;letter-spacing:-1px;margin:10px 0}p{margin:10px 0 18px}button,input{font:inherit;cursor:pointer;accent-color:#5142d6}button{border:1px solid #cbd0d5;background:transparent;color:inherit;padding:9px 15px;border-radius:30px;font-weight:600;font-size:14px}button:hover{border-color:#6053ed}button[aria-pressed=true],.go{background:#4637c9;color:white;border-color:transparent}nav{justify-content:start;flex-wrap:wrap;gap:7px;margin:20px 0}section{align-items:stretch;background:white;border-radius:25px;overflow:hidden;box-shadow:0 6px 25px #2026440c;gap:0}article{width:64%;background:radial-gradient(ellipse at 38% 45%,#203967,#0a122d 75%);color:white;display:flex;flex-direction:column;justify-content:space-between;padding:18px}aside{width:36%;padding:26px}svg{width:100%;display:block}input{width:100%;margin:12px 0 19px}output,b{color:#493cc8}article small,.tag{font: bold 12px monospace;letter-spacing:1.5px;color:#88f5db}.tag{color:#5142d6}article .row{flex-wrap:wrap}#stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#stats div{padding:10px;background:#ffffff0e;border-radius:12px;color:#b9c9e7;font-size:13px}#stats span{display:block;color:white;font-size:clamp(14px,1.5vw,21px);font-weight:650}#math{background:#efefff;padding:14px;border-radius:14px;font:600 15px/1.8 monospace}details{margin-top:14px;font-size:15px}summary{cursor:pointer;font-weight:bold}footer{padding:26px 0;color:#586377;font-size:13px}#quiz{padding:23px 28px;background:#def6e9;border-radius:22px;margin-top:18px}#quiz button{margin:4px;background:white}#quiz button[aria-pressed=true]{background:#143c39}#answer{font-weight:600;margin-top:9px}
 @media(max-width:800px){section{display:block}aside,article{width:100%;padding:16px}header{font-size:13px}nav button{padding:7px 10px}#stats div{padding:6px}#quiz{padding:18px}strong{font-size:19px}}
@@ -25,17 +27,20 @@ section,#quiz,#lesson{color:#162e38}nav button{background:#fffaf0;color:#142734;
 #next{margin-top:12px;background:#ffbf40;color:#142734}
 [hidden]{display:none!important}
 </style><link rel="stylesheet" href="manga.css">
-<header><a class="volver" href="../../../index.html#fisica" aria-label="Volver al aula de Cambio de Clase"><span aria-hidden="true">←</span><img src="../../../logo.webp" alt="Cambio de Clase" width="960" height="320"></a><small>4.º ESO　/　Física　/　1.er trimestre</small></header>
+<aside class="giro"><div><strong>Gira el móvil</strong><p>Para explorar Camino de Clase, coloca la pantalla en horizontal.</p></div></aside>
+<header><a class="volver" href="../../../index.html#fisica" ><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg>Volver a la estantería</span><img src="../../../logo.webp" alt="Camino de Clase" width="960" height="320"></a><small>4.º ESO　/　Física　/　1.er trimestre</small></header>
 <main><h1>Física<span style="color:#ffb723">.</span></h1>Elige un tema para explorar la teoría y ponerla a prueba.
 <div id="progress"><strong id="score" role="status"></strong>
 <progress id="meter" aria-label="Retos superados"></progress>
 <button id="review" hidden>Repasar fallos</button>
-<small id="storage">Progreso en este navegador</small><button id="erase">Borrar progreso</button></div>
+<button id="save">Guardar en este navegador</button><button id="resume">Recuperar progreso</button>
+<small><span id="storage" role="status">Sin guardar. Si guardas, la sala y los aciertos o fallos quedan en este navegador hasta que los borres.</span> <a style="color:inherit" href="../../../privacidad/index.html" target="_blank" rel="noopener noreferrer" aria-label="Privacidad (se abre en otra pestaña)">Privacidad ↗</a></small><button id="erase">Borrar progreso</button></div>
 <nav aria-label="Salas"></nav><div id="lesson"></div><section id="lab"><article><div class="row"><small id="room"></small><div><button id="slow" aria-pressed="false">Cámara lenta</button> <button id="step">Paso</button> <button id="pause">Pausa</button> <button id="reset">Reiniciar</button></div></div>
 <svg viewBox="0 0 640 360" role="img" id="scene"><g id="sky"></g><g id="motion"></g></svg><div id="reading" hidden></div><div id="stats"></div></article>
 <aside><span class="tag">EXPERIMENTA</span><h2 id="title"></h2><p id="desc"></p><div id="controls"></div><div id="math"></div><details><summary>Cómo se calcula</summary><p id="steps"></p></details></aside></section>
 <div id="quiz"><span class="tag">RETO DE SALA</span><h2 id="question" tabindex="-1"></h2><div id="choices"></div><div id="answer" aria-live="polite"></div><button id="next" hidden></button></div>
-<footer>Comunidad de Madrid · Curso 2026–2027 · Contenidos según la guía de clase · Modelos ideales y tiempos de animación adaptados.<small class="credits">© 2026 Jesús Briceño · <a href="https://github.com/jesusjbriceno/refuerzo-estudios">GitHub</a> · <a href="../../../LICENSE">Apache 2.0</a> · <a href="../../../LICENSE-CONTENT.md">CC BY 4.0</a> · <a href="../../../privacidad/">Privacidad</a></small></footer></main>
+<footer>Comunidad de Madrid · Curso 2026–2027 · Contenidos según la guía de clase · Modelos ideales y tiempos de animación adaptados.<small class="credits"><a href="../../../privacidad/index.html" target="_blank" rel="noopener noreferrer" aria-label="Privacidad y cookies (se abre en otra pestaña)">Privacidad y cookies ↗</a> · © 2026 Jesús Briceño · <a href="https://github.com/jesusjbriceno/refuerzo-estudios">GitHub</a> · <a href="../../../LICENSE">Apache 2.0</a> · <a href="../../../LICENSE-CONTENT.md">CC BY 4.0</a></small></footer><p><a class="experiment" href="../../../index.html#fisica">Volver a la estantería</a></p>
+</main>
 <script src="arte.js"></script><script src="lecciones.js"></script><script>
 const $=id=>document.getElementById(id),fmt=x=>x.toLocaleString('es-ES',{maximumFractionDigits:3}),pi=Math.PI,g=9.8
 const mint='#7cf4d5',gold='#ffd07c',violet='#a199ff'
@@ -92,15 +97,27 @@ $('stats').innerHTML=[0,3,6].map(i=>'<div>'+s[i]+'<span>'+fmt(s[i+1])+' '+s[i+2]
 $('math').innerHTML=m;$('steps').textContent=d;draw=render;time=paused&&index===5 ? .85:0;label();paint()
 }
 function paint(){$('motion').innerHTML=draw(time)}
-const key='cambiodeclase:4-eso:fisica:fisica-t1:v1'
-let results={},start=0,reviewing=false
-try{
-  const saved=JSON.parse(localStorage.getItem(key) ?? localStorage.getItem('entreclases:4-eso:fisica:fisica-t1:v1'))
-  if(Number.isInteger(saved?.last)&&rooms[saved.last])start=saved.last
-  rooms.forEach((_,i)=>{
-    if(typeof saved?.results?.[i]==='boolean')results[i]=saved.results[i]
-  })
-}catch{}
+const key='caminodeclase:4-eso:fisica:fisica-t1:v1'
+let results={},start=0,reviewing=false,saving=false
+const keys=[key,key.replace('camino','cambio'),key.replace('caminodeclase','entreclases')]
+$('save').onclick=()=>{
+  saving=true
+  progress()
+}
+$('resume').onclick=()=>{
+  try{
+    const saved=JSON.parse(keys.map(k=>localStorage.getItem(k)).find(Boolean)||'null')
+    if(!saved){$('storage').textContent='No hay progreso guardado en este navegador.';return}
+    if(Object.keys(results).length&&!confirm('¿Sustituir los resultados actuales por los guardados?'))return
+    results={}
+    rooms.forEach((_,i)=>{
+      if(typeof saved.results?.[i]==='boolean')results[i]=saved.results[i]
+    })
+    reviewing=false
+    saving=true
+    select(Number.isInteger(saved.last)&&rooms[saved.last]?saved.last:0)
+  }catch{$('storage').textContent='No se ha podido recuperar el progreso.'}
+}
 function progress(){
   const passed=Object.values(results).filter(Boolean).length
   const missed=Object.values(results).filter(v=>!v).length
@@ -112,7 +129,11 @@ function progress(){
   document.querySelectorAll('nav button').forEach((b,j)=>{
     b.textContent=rooms[j][0]+(results[j]===true?' ✓':results[j]===false?' · Repasar':'')
   })
-  try{localStorage.setItem(key,JSON.stringify({results,last:index}))}
+  if(!saving)return
+  try{
+    localStorage.setItem(key,JSON.stringify({results,last:index}))
+    $('storage').textContent='Guardado automático activo en esta página. Al volver, pulsa Recuperar progreso.'
+  }
   catch{$('storage').textContent='Sin guardado permanente'}
 }
 function visit(i,review=false){
@@ -126,6 +147,9 @@ function visit(i,review=false){
 $('review').onclick=()=>visit(rooms.findIndex((_,j)=>results[j]===false),true)
 $('erase').onclick=()=>{
   if(confirm('¿Borrar el progreso de Física del primer trimestre en este navegador?')){
+    saving=false
+    try{keys.forEach(k=>localStorage.removeItem(k));$('storage').textContent='Progreso borrado. Guardado desactivado.'}
+    catch{$('storage').textContent='No se pudo borrar el almacenamiento del navegador.'}
     results={}
     reviewing=false
     select(0)

@@ -1,4 +1,4 @@
-name: Cambio de Clase
+name: Camino de Clase
 on:
   pull_request:
   push:
@@ -14,12 +14,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     env:
-      # Datos de la política de privacidad. En el repositorio se guardan como
-      # secretos; si no existen (forks, PRs externos) se usan valores de ejemplo.
-      PRIVACIDAD_RESPONSABLE: ${{ secrets.PRIVACIDAD_RESPONSABLE || 'Datos de ejemplo (CI)' }}
-      PRIVACIDAD_NIF: ${{ secrets.PRIVACIDAD_NIF || '00000000A' }}
-      PRIVACIDAD_DOMICILIO: ${{ secrets.PRIVACIDAD_DOMICILIO || 'Dirección de ejemplo (CI)' }}
-      PRIVACIDAD_EMAIL: ${{ secrets.PRIVACIDAD_EMAIL || 'ejemplo@example.org' }}
+      # El artefacto descargable siempre utiliza datos ficticios.
+      PRIVACIDAD_RESPONSABLE: 'Demostración sin datos de producción'
+      PRIVACIDAD_NIF: 'Ejemplo'
+      PRIVACIDAD_DOMICILIO: 'Ejemplo'
+      PRIVACIDAD_EMAIL: 'ejemplo@example.org'
     steps:
       - uses: actions/checkout@v4
         with:
@@ -37,13 +36,13 @@ jobs:
           node tests/navegador.cjs --dist
       - name: Validar el sitio servido
         run: |
-          docker build -t cambiodeclase:prueba \
+          docker build -t caminodeclase:prueba \
             --build-arg PRIVACIDAD_RESPONSABLE="$PRIVACIDAD_RESPONSABLE" \
             --build-arg PRIVACIDAD_NIF="$PRIVACIDAD_NIF" \
             --build-arg PRIVACIDAD_DOMICILIO="$PRIVACIDAD_DOMICILIO" \
             --build-arg PRIVACIDAD_EMAIL="$PRIVACIDAD_EMAIL" \
             .
-          docker run -d --rm -p 127.0.0.1:8080:80 cambiodeclase:prueba
+          docker run -d --rm -p 127.0.0.1:8080:80 caminodeclase:prueba
           base=http://127.0.0.1:8080
           curl -fsS --retry 8 --retry-all-errors --retry-delay 1 --retry-max-time 30 "$base/salud" | grep -qx ok
           for ruta in / /4-eso/fisica/primer-trimestre/ /privacidad/ /LICENSE /NOTICE /LICENSE-CONTENT.md /4-eso/fisica/primer-trimestre/coche.webp; do
@@ -56,11 +55,11 @@ jobs:
       - name: Preparar la distribución estática
         run: |
           cd dist
-          zip -qr ../cambiodeclase.zip .
+          zip -qr ../caminodeclase.zip .
       - uses: actions/upload-artifact@v4
         with:
           name: sitio
-          path: cambiodeclase.zip
+          path: caminodeclase.zip
 
   borrador:
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
@@ -76,4 +75,21 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" cambiodeclase.zip --repo "$GITHUB_REPOSITORY" --verify-tag --draft --generate-notes
+          gh release create "$GITHUB_REF_NAME" caminodeclase.zip --repo "$GITHUB_REPOSITORY" --verify-tag --draft --generate-notes
+
+  publicar-020:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Publicar Camino de Clase 0.2.0 e integrar la privacidad de producción'
+    needs: comprobar
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: sitio
+      - name: Publicar la versión revisada 0.2.0
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(unzip -p caminodeclase.zip VERSION)" = "0.2.0"
+          gh release create v0.2.0 caminodeclase.zip --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Camino de Clase 0.2.0" --notes "Recorre el instituto desde el patio y entra en Física de 4.º de ESO. Incluye 24 vistas ilustradas, cuaderno de accesos, controles para móvil y guardado opcional. El ZIP de demostración utiliza datos ficticios. Para desplegar tu propia instalación, consulta DESPLIEGUE.md."

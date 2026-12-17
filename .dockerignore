@@ -16,3 +16,7 @@ docs
 tests
 **/*.privado.*
 **/*.local.*
+
+*.blend
+
+referencias-blender

@@ -1,8 +1,8 @@
-<p align="center"><a href="https://cambiodeclase.es/"><img src="logo.webp" width="480" alt="Cambio de Clase"></a></p>
+<p align="center"><a href="https://caminodeclase.es/"><img src="logo.webp" width="480" alt="Camino de Clase"></a></p>
 
-# Cambio de Clase
+# Camino de Clase
 
-[**cambiodeclase.es**](https://cambiodeclase.es/)
+[**caminodeclase.es**](https://caminodeclase.es/)
 
 [Español](README.md) · [Classroom walkthrough](docs/demo.md) · [Contributing](CONTRIBUTING.md) · [Roadmap](ROADMAP.md)
 
@@ -19,20 +19,22 @@ Download the repository ZIP and extract it, or use Git.
 ```sh
 git clone https://github.com/jesusjbriceno/refuerzo-estudios.git
 cd refuerzo-estudios
-python -m http.server 8000 --bind 127.0.0.1
+# Copy .env.example to .env.prod and fill in the privacy details.
+node scripts/distribuir.mjs
+python -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
 
-Open [the hallway](http://127.0.0.1:8000/) or [the physics lab](http://127.0.0.1:8000/4-eso/fisica/primer-trimestre/). Python 3 is optional. Opening index.html directly also works, although local file storage varies by browser. No build step is required. For Docker, run `docker compose up --build -d`, visit [localhost:3014](http://localhost:3014/) and stop with `docker compose down`. The default port binding may be reachable from other devices.
+Open [the hallway](http://127.0.0.1:8000/) or [the physics lab](http://127.0.0.1:8000/4-eso/fisica/primer-trimestre/). Python 3 is optional. Opening index.html directly also works, although local file storage varies by browser. The privacy page is generated at build time. Build with Node 24 to include the local notice and serve only dist. For Docker, run `docker compose --env-file .env.prod up --build -d`, visit [localhost:3014](http://localhost:3014/) and stop with `docker compose down`. The default port binding may be reachable from other devices.
 
 ## Try a lesson
 
-Use the up and down arrows or the on-screen controls. **Ir a Física** skips the hallway. Select **Movimiento**, then **Experimentar**. A car travelling at 72 km/h brakes at −4 m/s². Predict when it stops, then use **Cámara lenta** for quarter speed or **Paso** to step through the animation. The triangular area under the velocity graph gives 50 m in 5 s.
+Move with ↑ and ↓ and turn with ← and →. Start at the courtyard entrance. Press ↑ to enter the hallway and ← to face the fourth-year classroom. **Accesos → 4.º de ESO → Física → Primer trimestre** skips the hallway. Rotate phones to landscape. Use **Volver a la estantería** to return to the shelf. Select **Movimiento**, then **Experimentar**. A car travelling at 72 km/h brakes at −4 m/s². Predict when it stops, then use **Cámara lenta** for quarter speed or **Paso** to step through the animation. The triangular area under the velocity graph gives 50 m in 5 s.
 
 ![Orbit simulation showing altitude, speed and orbital period](docs/img/orbita.jpg)
 
 The seven labs cover orbits, motion, free fall, forces, pulleys, springs and circular motion. Each includes a worked example and a question with feedback. **Repasar fallos** revisits mistakes. **Borrar progreso** resets this term’s results.
 
-The last room and answers are stored in localStorage for this browser profile and origin. They are shared on a shared profile and do not sync across devices. The app does not submit answers. Solutions are public. Use the activities for practice.
+Only after selecting **Guardar en este navegador** or **Recuperar progreso**, the last room and results are stored in localStorage for this browser profile and origin. They are shared on a shared profile and do not sync across devices. The app does not submit answers. Solutions are public. Use the activities for practice.
 
 ## Help build the next lesson
 
@@ -42,4 +44,4 @@ Run `node --test catalogo.test.mjs tests/proyecto.test.mjs` with Node 24. The op
 
 ## Attribution
 
-[Cambio de Clase — Refuerzo Estudios](https://github.com/jesusjbriceno/refuerzo-estudios) © 2026 Jesús Briceño. Code is licensed under [Apache 2.0](LICENSE). Keep applicable [NOTICE](NOTICE) credits and mark changed files when redistributing. Educational material and illustrations are covered by [CC BY 4.0](LICENSE-CONTENT.md) to the extent rights are held. Credit the author, link to the source where reasonably practicable, include the licence and indicate changes. Some artwork was created with AI assistance.
+[Camino de Clase — Refuerzo Estudios](https://github.com/jesusjbriceno/refuerzo-estudios) © 2026 Jesús Briceño. Code is licensed under [Apache 2.0](LICENSE). Keep applicable [NOTICE](NOTICE) credits and mark changed files when redistributing. Educational material and illustrations are covered by [CC BY 4.0](LICENSE-CONTENT.md) to the extent rights are held. Credit the author, link to the source where reasonably practicable, include the licence and indicate changes. Some artwork was created with AI assistance.

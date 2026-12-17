@@ -1,8 +1,16 @@
-# Historial de Cambio de Clase
+# Historial de Camino de Clase
 
 ## [Sin publicar]
 
 Cambios en desarrollo, todavía sin publicar.
+
+## [0.2.0] - 2026-12-17
+
+- Camino de Clase estrena identidad y dominio caminodeclase.es.
+- Recorrido desde el patio con giros, 24 vistas ilustradas, cruceta y ayuda de teclado.
+- Cuaderno por curso, materia y periodo, regreso a la estantería y navegación móvil horizontal.
+- Guardado opcional, recuperación y borrado del progreso de Física.
+- Política de privacidad en pestaña independiente, generada con los datos de cada instalación.
 
 ## [0.1.0] - 2026-12-17
 
@@ -10,7 +18,7 @@ Primera versión pública.
 
 ### Aula y aprendizaje
 
-- Nuevo [logotipo de Cambio de Clase](docs/marca/cambio-de-clase.png) y dominio [cambiodeclase.es](https://cambiodeclase.es/).
+- Nuevo [logotipo de Camino de Clase](docs/marca/camino-de-clase.png) y dominio [caminodeclase.es](https://caminodeclase.es/).
 - Recorrido ilustrado desde el pasillo hasta la carpeta de Física de 4.º de ESO.
 - Siete salas con ejemplos, simulación y reto. Cámara lenta, avance por pasos y repaso de errores en el navegador.
 - Créditos del proyecto y licencias diferenciadas para código y materiales.

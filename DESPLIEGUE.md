@@ -1,6 +1,6 @@
-# Despliegue de Cambio de Clase
+# Despliegue de Camino de Clase
 
-Dominio del proyecto · [cambiodeclase.es](https://cambiodeclase.es/)
+Dominio del proyecto · [caminodeclase.es](https://caminodeclase.es/)
 
 Cómo se construye y se ejecuta el sitio. La infraestructura concreta (servidor, panel, DNS) se gestiona
 aparte y no se documenta en este repositorio.

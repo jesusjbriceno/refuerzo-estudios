@@ -58,6 +58,6 @@ test('la política de privacidad se rellena en la compilación desde .env.prod',
   assert.match(read('.gitignore'),/^\.env\.\*$/m)
   assert.match(read('.gitignore'),/^!\.env\.example$/m)
   assert.match(read('.dockerignore'),/\*\*\/\.env\.\*/)
-  assert.match(read('index.html'),/href="privacidad\/"/)
-  assert.match(read('4-eso/fisica/primer-trimestre/index.html'),/href="\.\.\/\.\.\/\.\.\/privacidad\/"/)
+  assert.match(read('index.html'),/href="privacidad\/index\.html"/)
+  assert.match(read('4-eso/fisica/primer-trimestre/index.html'),/href="\.\.\/\.\.\/\.\.\/privacidad\/index\.html"/)
 })

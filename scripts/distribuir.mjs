@@ -42,10 +42,12 @@ mkdirSync('dist',{recursive:true})
 if(readdirSync('dist').length) throw Error('Usa un directorio dist vacío para evitar archivos residuales')
 const labs='4-eso/fisica/primer-trimestre'
 mkdirSync(join('dist',labs),{recursive:true})
-const files=['index.html','instituto.css','logo.webp','motor.js','pasillo-anime.jpg','aula-anime.jpg','LICENSE','LICENSE-CONTENT.md','NOTICE','VERSION',
+mkdirSync('dist/vistas',{recursive:true})
+const views=['0','uno','dos','1','salida','patio'].flatMap(id=>[0,90,180,270].map(h=>'vistas/Vista-'+id+'-'+h+'.webp'))
+const files=[...views,'recorrido.js','index.html','instituto.css','logo.webp','favicon.svg','movil.css','motor.js','pasillo-anime.jpg','aula-anime.jpg','LICENSE','LICENSE-CONTENT.md','NOTICE','VERSION',
   ...['index.html','manga.css','arte.js','lecciones.js','coche.webp','tierra.webp','satelite.webp',
     ...Array.from({length:7},(_,i)=>'escena-'+i+'.webp')].map(name=>join(labs,name))]
 for(const f of files) copyFileSync(f,join('dist',f))
 mkdirSync(join('dist','privacidad'),{recursive:true})
 writeFileSync(join('dist','privacidad','index.html'),privacidad)
-console.log('Cambio de Clase',version,files.length+1,'archivos')
+console.log('Camino de Clase',version,files.length+1,'archivos')

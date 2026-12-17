@@ -1,8 +1,8 @@
-<p align="center"><a href="https://cambiodeclase.es/"><img src="logo.webp" width="480" alt="Cambio de Clase"></a></p>
+<p align="center"><a href="https://caminodeclase.es/"><img src="logo.webp" width="480" alt="Camino de Clase"></a></p>
 
-# Cambio de Clase
+# Camino de Clase
 
-[**cambiodeclase.es**](https://cambiodeclase.es/)
+[**caminodeclase.es**](https://caminodeclase.es/)
 
 [English](README.en.md) · [Demostración paso a paso](docs/demo.md) · [Hoja de ruta](ROADMAP.md) · [Historial](CHANGELOG.md)
 
@@ -10,7 +10,7 @@
 
 **Refuerzo de Física para 4.º de ESO en un instituto ilustrado.** Recorre el pasillo, entra en el aula y abre la carpeta del primer trimestre. En cada sala encontrarás una pregunta, una explicación, un ejemplo resuelto y un laboratorio interactivo para poner a prueba tu respuesta.
 
-![Pasillo de Cambio de Clase con la puerta amarilla de 4.º de ESO al fondo](docs/img/pasillo.jpg)
+![Pasillo de Camino de Clase con la puerta amarilla de 4.º de ESO al fondo](docs/img/pasillo.jpg)
 
 La primera versión incluye **siete simulaciones y siete retos**. Funciona en el navegador con HTML, CSS, JavaScript y SVG. Puedes usarla sin cuenta y sin instalar dependencias.
 
@@ -25,17 +25,21 @@ git clone https://github.com/jesusjbriceno/refuerzo-estudios.git
 cd refuerzo-estudios
 ```
 
-Abre `index.html` en un navegador moderno. Conserva la estructura de carpetas para que se carguen los recursos. Puedes pulsar **Ir a Física** para saltarte el recorrido.
+Usa ↑ y ↓ para desplazarte y ← y → para girar 90°. Empiezas en la puerta del patio. Pulsa ↑ para entrar en Secundaria y ← para mirar hacia 4.º. [Modelo de Blender](instituto.blend) · [Guía del recorrido](docs/demo.md) · [Privacidad del despliegue](docs/privacidad.md)
 
-Para probar la navegación y el guardado con un origen estable, sirve la carpeta por HTTP. Con Python 3, ejecuta desde la raíz del proyecto:
+Abre `index.html` en un navegador moderno. Conserva la estructura de carpetas para que se carguen los recursos. Puedes pulsar **Accesos → 4.º de ESO → Física → Primer trimestre** para saltarte el recorrido. En móvil, gira el dispositivo en horizontal. Desde la lección, **Volver a la estantería** recupera la carpeta de Física.
+
+Para probar el guardado con un origen estable y ver el aviso local, genera la distribución con Node 24 y sirve únicamente `dist` con Python 3. Ejecuta desde la raíz con `dist` vacío o inexistente:
 
 ```sh
-python -m http.server 8000 --bind 127.0.0.1
+# Copia .env.example a .env.prod y completa los datos de privacidad.
+node scripts/distribuir.mjs
+python -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
 
-En Windows también puedes usar `py -m http.server 8000 --bind 127.0.0.1`. Abre el [instituto](http://127.0.0.1:8000/) o entra directamente en [Física del primer trimestre](http://127.0.0.1:8000/4-eso/fisica/primer-trimestre/). Detén el servidor con `Ctrl+C`.
+En Windows también puedes usar `py -m http.server 8000 --bind 127.0.0.1 --directory dist`. Abre el [instituto](http://127.0.0.1:8000/) o entra directamente en [Física del primer trimestre](http://127.0.0.1:8000/4-eso/fisica/primer-trimestre/). Detén el servidor con `Ctrl+C`.
 
-El servidor de desarrollo permite leer los archivos de la carpeta de trabajo. Resérvalo para pruebas locales.
+El servidor de desarrollo debe exponer únicamente los archivos de dist. Resérvalo para pruebas locales.
 
 ### Cómo estudiar
 
@@ -62,12 +66,11 @@ Las simulaciones usan modelos ideales. Algunas escalas de espacio y tiempo se ad
 
 ### Progreso y privacidad
 
-El navegador guarda la última sala y el último resultado de cada reto en `localStorage`, con la clave `cambiodeclase:4-eso:fisica:fisica-t1:v1`. **Borrar progreso** restablece los resultados del trimestre tras pedir confirmación.
+Al pulsar **Guardar en este navegador**, se guarda la última sala y el último resultado de cada reto en `localStorage`, con la clave `caminodeclase:4-eso:fisica:fisica-t1:v1`. **Borrar progreso** restablece los resultados del trimestre tras pedir confirmación.
 
 - Quienes compartan perfil de navegador y origen compartirán el progreso. Cambiar de dominio, protocolo o puerto crea un espacio de almacenamiento distinto.
 - El avance no se sincroniza entre dispositivos. Con archivos locales o almacenamiento bloqueado, la persistencia puede variar según el navegador.
 - La aplicación no solicita datos personales ni envía las respuestas a un servidor. El servidor de alojamiento puede registrar las peticiones HTTP.
-- La [política de privacidad](https://cambiodeclase.es/privacidad/) explica el tratamiento; sus datos de contacto se rellenan en la compilación y no están en el repositorio.
 - Las soluciones están en el código que recibe el navegador. Los retos sirven para practicar y autoevaluarse.
 
 ## Desarrollo
@@ -84,7 +87,7 @@ El sitio actual es estático y se puede editar sin compilar. [ESQUEMA.md](ESQUEM
 | [lecciones.js](4-eso/fisica/primer-trimestre/lecciones.js) | Explicaciones, ejemplos resueltos y propuestas de experimentación. |
 | [arte.js](4-eso/fisica/primer-trimestre/arte.js) y [manga.css](4-eso/fisica/primer-trimestre/manga.css) | Fondos WebP, objetos SVG y presentación del cuaderno y el laboratorio. |
 | [catalogo.mjs](catalogo.mjs) y [plan.ejemplo.json](plan.ejemplo.json) | Prototipo de agrupación de temas por periodos y entregas. |
-| [instituto.py](instituto.py) | Generador experimental de escenas para Blender. El recorrido actual usa ilustraciones JPG ya incluidas. |
+| [mapa.py](mapa.py) | Genera el modelo de Blender y sus cámaras de referencia. El recorrido usa las ilustraciones WebP de `vistas/` y el aula ilustrada en JPG. |
 
 ### Editar una lección o añadir una sala
 
@@ -112,7 +115,7 @@ Antes de enviar cambios:
 - [ ] Comprueba las siete salas en escritorio y móvil. Mueve los controles a ambos extremos y revisa que no aparezcan valores inválidos.
 - [ ] Verifica la frenada del ejemplo anterior. El coche debe detenerse a los **5 s** tras recorrer **50 m**.
 - [ ] Prueba pausa, paso, cámara lenta y reinicio. Comprueba el foco con el teclado y el inicio en pausa con movimiento reducido.
-- [ ] Falla un reto, recarga, repásalo, acierta y borra el progreso. Usa un perfil de prueba para conservar tus resultados habituales.
+- [ ] Falla un reto, guarda, recarga, recupera el progreso, repásalo, acierta y borra el progreso. Usa un perfil de prueba para conservar tus resultados habituales.
 
 ## Docker
 
@@ -120,16 +123,12 @@ Consulta la [guía de despliegue](DESPLIEGUE.md) para conocer el proceso de cons
 
 Con Docker y Compose v2, ejecuta desde la raíz:
 
-Copia `.env.example` a `.env.prod` (ignorado por Git y Docker) y rellena los datos de la política de privacidad. Después ejecuta desde la raíz:
-
 ```sh
 docker compose --env-file .env.prod up --build -d
 docker compose ps
 ```
 
-Si faltan datos, la compilación se detiene con un mensaje que indica qué claves faltan. Los valores viajan como argumentos de construcción (`PRIVACIDAD_*`) y no quedan en el repositorio; el resultado sí es público en `https://cambiodeclase.es/privacidad/`.
-
-Abre [Cambio de Clase en el puerto 3014](http://localhost:3014/) y comprueba que [la ruta de salud](http://localhost:3014/salud) devuelve `ok`. Para detener el servicio, ejecuta `docker compose down`.
+Abre [Camino de Clase en el puerto 3014](http://localhost:3014/) y comprueba que [la ruta de salud](http://localhost:3014/salud) devuelve `ok`. Para detener el servicio, ejecuta `docker compose down`.
 
 El [archivo Compose](docker-compose.yml) publica el puerto 80 de Nginx en el 3014 del host. El mapeo predeterminado puede admitir conexiones desde otras máquinas. Para limitarlo al equipo local, usa `127.0.0.1:3014:80` en `ports`.
 
@@ -156,6 +155,6 @@ Puedes crear un fork, modificar el proyecto y distribuir tu versión, incluso co
 
 **Crédito sugerido**
 
-> [Cambio de Clase — Refuerzo Estudios](https://github.com/jesusjbriceno/refuerzo-estudios) · © 2026 Jesús Briceño. Código bajo [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) y contenidos bajo [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+> [Camino de Clase — Refuerzo Estudios](https://github.com/jesusjbriceno/refuerzo-estudios) · © 2026 Jesús Briceño. Código bajo [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) y contenidos bajo [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 En archivos que combinan código y material didáctico, cada licencia se aplica a su parte. Consulta el [alcance y ejemplo de atribución](LICENSE-CONTENT.md) antes de adaptar una lección.

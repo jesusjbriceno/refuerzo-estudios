@@ -1,4 +1,4 @@
-# Colaborar en Cambio de Clase
+# Colaborar en Camino de Clase
 
 [English quick start](README.en.md) · [Roadmap](ROADMAP.md) · [Código de conducta](CODE_OF_CONDUCT.md)
 

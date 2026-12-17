@@ -1,0 +1,8 @@
+
+.giro{display:none}
+@media (orientation:portrait) and (max-width:767px), (orientation:portrait) and (pointer:coarse){
+ body> :not(.giro){display:none!important}
+ body>.giro{position:fixed;inset:0;display:grid;place-items:center;text-align:center;background:#091435;color:#fff8e4;font:18px system-ui;padding:10vw}
+ .giro strong{font:bold italic 32px system-ui;color:#ffda00}
+ .giro div:before{content:'';display:block;margin:0 auto 32px;width:78px;height:40px;border:4px solid;border-radius:9px;transform:rotate(-12deg);background:center/32px no-repeat url(favicon.svg)}
+}

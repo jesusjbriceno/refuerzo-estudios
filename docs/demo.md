@@ -6,9 +6,9 @@ Estas imágenes proceden de Chrome con movimiento reducido y datos de prueba. Pu
 
 ## 1. Encuentra Física
 
-![Pasillo con el acceso a 4.º y el botón Acercarme](img/pasillo.jpg)
+![Entrada a Secundaria desde el patio con la ayuda de los cursores](img/entrada.jpg)
 
-Pulsa **Acercarme** y **Entrar en clase**. En el aula, selecciona **Buscar Física** y después **Abrir 1.er trimestre**. Lengua y Matemáticas sirven de referencia visual y aún no incluyen lecciones.
+Desde la puerta del patio pulsa ↑, gira a la izquierda y avanza dos veces para llegar al fondo y pulsa **Entrar en 4.º de ESO**. Para explorar el patio desde la posición inicial, pulsa ↓. En el aula, selecciona **Ir a la estantería** y después **Repaso de Física**. Lengua y Matemáticas sirven de referencia visual y aún no incluyen lecciones.
 
 ![Aula con Física en la estantería central](img/aula.jpg)
 
@@ -25,3 +25,19 @@ En Órbitas, pulsa **Experimentar**. A 400 km, una vuelta dura unos 92,4 minutos
 En Movimiento, selecciona 72 km/h y −4 m/s². Usa **Reproducir** si aparece en pausa. Observa cómo crece el área coloreada. En la captura, a los 2 s el coche aún lleva 12 m/s y ha recorrido 32 m. El resumen inferior muestra los valores al final de la prueba. Al detenerse, la base del triángulo son 5 s y su altura inicial 20 m/s. La distancia es 50 m.
 
 **Para debatir en clase.** Si la desaceleración baja a 2 m/s², ¿se detendrá durante la simulación? La prueba termina a los 6 s. Al final aún lleva 8 m/s y ha recorrido 84 m. El tiempo teórico de parada sería 10 s. Esta diferencia permite discutir los límites del modelo.
+
+## Accesos directos
+
+![Cuaderno de accesos con separadores de colores](img/accesos.jpg)
+
+Elige curso, materia y periodo pulsando el texto o su marcador. Atrás vuelve una hoja. Pasillo vuelve al inicio del recorrido. Aula y Estantería abren las escenas correspondientes. Cierra el cuaderno con Escape o con la cruz.
+
+## Del cruce al patio
+
+![Vista desde el patio](img/patio.jpg)
+
+Las flechas laterales giran 90°. En el cruce al sur, Bachillerato queda al este y Primaria al sur. Para volver desde la canasta, gira dos veces y avanza dos veces. Gira a la izquierda para seguir hacia 4.º.
+
+El [modelo editable](../instituto.blend) incluye 24 cámaras. Para regenerarlo desde la raíz ejecuta `blender -b --factory-startup --python-exit-code 1 -P mapa.py`. Añade `-- Vista-0-180` para renderizar solo esa cámara. El script sobrescribe el modelo, así que guarda las ediciones manuales en otra copia. Los renders de referencia se guardan en `referencias-blender/`, fuera del sitio. Las 24 ilustraciones finales se mantienen aparte en `vistas/`. Así se puede revisar la geometría sin sustituir el arte publicado.
+
+Cada archivo `Vista-{posición}-{rumbo}.webp` corresponde a una cámara del mismo nombre. Los rumbos son 0° norte, 90° este, 180° sur y 270° oeste. Para actualizar una vista, conserva el encuadre 16:9, la posición de las salidas y la rotulación de los cursos. Revisa los pasos en ambos sentidos, especialmente la salida al patio y las ventanas.

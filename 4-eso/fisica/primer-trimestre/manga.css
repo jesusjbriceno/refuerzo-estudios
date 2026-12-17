@@ -48,6 +48,14 @@ article button[aria-pressed=true]{background:var(--sun);color:var(--ink)}
 
 header .volver{display:flex;align-items:center;gap:7px;transform:none;padding:0;background:transparent;border:0;box-shadow:none}
 .volver img{width:min(37vw,255px);height:auto}
-.volver span{background:var(--sun);color:var(--ink);border:2px solid;border-radius:50%;font:900 20px/32px system-ui;width:36px;text-align:center}
+.volver span{display:flex;align-items:center;gap:8px;background:var(--sun);color:var(--ink);border:2px solid;border-radius:6px;font:900 italic 15px system-ui;padding:10px;white-space:nowrap;box-shadow:3px 3px var(--ink)}
+.volver svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+@media(max-height:520px){
+ header .volver img{width:140px}
+ header small{font-size:12px}
+ header{padding:6px 2vw}
+ .volver span{font-size:13px}
+}
+@media(max-width:680px){header .volver img{display:none}}
 .volver:hover span{background:var(--mint)}
 @media(max-width:480px){header small{max-width:42%;line-height:1.2}}
