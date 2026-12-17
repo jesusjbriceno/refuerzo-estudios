@@ -61,3 +61,11 @@ test('la política de privacidad se rellena en la compilación desde .env.prod',
   assert.match(read('index.html'),/href="privacidad\/index\.html"/)
   assert.match(read('4-eso/fisica/primer-trimestre/index.html'),/href="\.\.\/\.\.\/\.\.\/privacidad\/index\.html"/)
 })
+
+test('las dos entradas versionan el logo con su identificador de contenido',async()=>{
+  const {createHash}=await import('node:crypto')
+  const bytes=readFileSync('logo.webp')
+  const id=createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex').slice(0,8)
+  for(const file of ['index.html','4-eso/fisica/primer-trimestre/index.html'])
+    assert.ok(read(file).includes('logo.webp?v='+id+'"'),file)
+})
