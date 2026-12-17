@@ -2,7 +2,7 @@
 
 [SemVer](https://semver.org/lang/es/) · [Historial](../CHANGELOG.md) · [Flujo de GitHub](../.github/workflows/ci.yml)
 
-La primera versión prevista es 0.1.0. VERSION indica el objetivo de desarrollo. Consulta las [releases publicadas](https://github.com/jesusjbriceno/refuerzo-estudios/releases) para saber qué se ha distribuido.
+La última versión publicada es [0.1.0](https://github.com/jesusjbriceno/refuerzo-estudios/releases/tag/v0.1.0). VERSION indica el objetivo de desarrollo. Consulta las [releases publicadas](https://github.com/jesusjbriceno/refuerzo-estudios/releases) para saber qué se ha distribuido.
 
 El contrato público incluye las rutas de acceso a los materiales y el significado de los datos guardados. Durante 0.x, aumenta el segundo número para añadir salas o cambiar esos contratos y el tercero para correcciones compatibles. Documenta cualquier ruptura y su migración. Desde 1.0.0, sube el mayor para incompatibilidades, el menor para funciones compatibles y el parche para correcciones.
 

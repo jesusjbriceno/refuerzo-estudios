@@ -24,4 +24,4 @@ Cada tema propone una pregunta inicial, explicación breve, ejemplo resuelto, pr
 
 ## Publicación
 
-Astro compila los contenidos a dist en una etapa Node de Docker. Nginx sirve los archivos estáticos en OCI mediante Dokploy. Sin cuentas ni base de datos. El material y las soluciones son públicos. Evitar datos personales. Primera entrega prevista para validar el diseño con una asignatura real y un tema completo.
+Astro compila los contenidos a dist en una etapa Node de Docker. Nginx sirve los archivos estáticos en un contenedor. Sin cuentas ni base de datos. El material y las soluciones son públicos. Evitar datos personales. Primera entrega prevista para validar el diseño con una asignatura real y un tema completo.

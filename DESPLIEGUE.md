@@ -24,4 +24,5 @@ curl -I http://localhost:3014/Dockerfile  # 404
 ## Publicación
 
 Sitio estático servido por nginx en un contenedor; sin cuentas ni base de datos. El material y las
-soluciones son públicos (ver ESQUEMA.md). Se publica como servicio de compose en un servidor OCI con Dokploy.
+soluciones son públicos (ver ESQUEMA.md). Se publica como servicio de compose en un servidor propio; los
+detalles de ese servidor no se documentan aquí.
