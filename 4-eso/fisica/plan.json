@@ -1,0 +1,12 @@
+{
+  "curso": "4-eso",
+  "asignatura": "fisica",
+  "cursoAcademico": "2026-2027",
+  "curriculo": {"territorio":"Comunidad de Madrid","normativa":null,"fuenteOficial":null,"verificado":false},
+  "periodos": [
+    {"id":"primer-trimestre","nombre":"Primer trimestre","entregas":[
+      {"fecha":"2026-12-17","publicada":true,"temas":["fisica-t1"]}
+    ]}
+  ],
+  "recursos":{"fisica-t1":"primer-trimestre/index.html"}
+}

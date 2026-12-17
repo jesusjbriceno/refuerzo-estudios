@@ -1,0 +1,12 @@
+.git
+.gitignore
+**/*.md
+!LICENSE-CONTENT.md
+**/.env
+**/.env.*
+**/*.pem
+**/*.key
+**/*.b64
+**/node_modules
+**/.astro
+**/dist

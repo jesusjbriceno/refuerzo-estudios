@@ -1,0 +1,12 @@
+{
+  "periodos": [
+    {"id":"octubre","nombre":"Octubre","entregas":[
+      {"fecha":"2026-10-03","publicada":true,"temas":["base"]},
+      {"fecha":"2026-10-18","publicada":true,"temas":["ampliacion"]}
+    ]},
+    {"id":"repaso","nombre":"Repaso semestral","entregas":[
+      {"fecha":"2027-01-08","publicada":true,"temas":["base"]},
+      {"fecha":"2027-01-15","publicada":false,"temas":["pendiente"]}
+    ]}
+  ]
+}

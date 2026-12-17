@@ -1,0 +1,22 @@
+# Entreclases · Licencia de los contenidos
+
+© 2026 Jesús Briceño · [Repositorio original de Entreclases](https://github.com/jesusjbriceno/refuerzo-estudios)
+
+Jesús Briceño ofrece los materiales educativos y las ilustraciones originales de Entreclases bajo la licencia [Creative Commons Atribución 4.0 Internacional (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.es). Se aplica el [texto legal completo](https://creativecommons.org/licenses/by/4.0/legalcode.es), incluidas sus exclusiones de garantías y limitaciones de responsabilidad.
+
+## Alcance
+
+- Incluye explicaciones, enunciados, ejemplos, soluciones, pistas y textos de los retos, incluso cuando estén integrados en archivos HTML, JavaScript o JSON.
+- Incluye las imágenes del proyecto, los fondos, los objetos ilustrados y la expresión gráfica de las ilustraciones SVG. Algunas imágenes se crearon con ayuda de IA. La licencia alcanza únicamente los derechos que el titular pueda conceder.
+- El código que presenta el material, calcula los resultados, dibuja y anima los objetos se distribuye bajo [Apache 2.0](LICENSE). Si reutilizas ambos tipos de material, aplica a cada parte su licencia.
+- Se respetan los avisos propios de terceros. Las condiciones de atribución no se aplican a elementos de dominio público ni a usos permitidos por una excepción legal.
+
+## Cómo dar crédito
+
+Puedes compartir y adaptar los contenidos, también con fines comerciales. Al compartirlos, conserva los avisos aplicables, identifica al autor, incluye la licencia y enlaza al repositorio original siempre que sea razonablemente posible. Indica los cambios realizados y conserva las indicaciones de cambios anteriores. Puedes colocar los créditos donde resulte razonable para el medio.
+
+Ejemplo para una adaptación:
+
+> Material adaptado de [Entreclases — Refuerzo Estudios](https://github.com/jesusjbriceno/refuerzo-estudios), de Jesús Briceño, bajo [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Se han modificado los ejemplos y las preguntas.
+
+Ajusta la última frase a los cambios reales. Evita sugerir que el autor respalda tu versión. No impongas condiciones ni medidas tecnológicas que restrinjan los usos permitidos por la licencia.

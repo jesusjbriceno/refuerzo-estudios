@@ -1,1 +1,140 @@
-# refuerzo-estudios
+# Entreclases
+
+**Refuerzo de Física para 4.º de ESO en un instituto ilustrado.** Recorre el pasillo, entra en el aula y abre la carpeta del primer trimestre. En cada sala encontrarás una pregunta, una explicación, un ejemplo resuelto y un laboratorio interactivo para poner a prueba tu respuesta.
+
+![Pasillo de Entreclases con la puerta amarilla de 4.º de ESO al fondo](pasillo-anime.jpg)
+
+La primera versión incluye **siete simulaciones y siete retos**. Funciona en el navegador con HTML, CSS, JavaScript y SVG. Puedes usarla sin cuenta y sin instalar dependencias.
+
+[Empezar](#empezar) · [Laboratorios](#laboratorios) · [Desarrollo](#desarrollo) · [Pruebas](#pruebas) · [Docker](#docker) · [Contribuir](#contribuir)
+
+## Empezar
+
+Descarga y descomprime el repositorio o clónalo con Git.
+
+```sh
+git clone https://github.com/jesusjbriceno/refuerzo-estudios.git
+cd refuerzo-estudios
+```
+
+Abre `index.html` en un navegador moderno. Conserva la estructura de carpetas para que se carguen los recursos. Puedes pulsar **Ir a Física** para saltarte el recorrido.
+
+Para probar la navegación y el guardado con un origen estable, sirve la carpeta por HTTP. Con Python 3, ejecuta desde la raíz del proyecto:
+
+```sh
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+En Windows también puedes usar `py -m http.server 8000 --bind 127.0.0.1`. Abre el [instituto](http://127.0.0.1:8000/) o entra directamente en [Física del primer trimestre](http://127.0.0.1:8000/4-eso/fisica/primer-trimestre/). Detén el servidor con `Ctrl+C`.
+
+El servidor de desarrollo permite leer los archivos de la carpeta de trabajo. Resérvalo para pruebas locales.
+
+### Cómo estudiar
+
+1. Pulsa los puntos del escenario o usa **↑** para avanzar y **↓** para retroceder. En el aula, elige la estantería de Física y abre la carpeta amarilla.
+2. Selecciona un tema, lee el ejemplo y pulsa **Experimentar**. Antes de mover un control, intenta predecir el resultado.
+3. Cambia una variable cada vez. **Cámara lenta** reduce la velocidad a un cuarto. **Paso** pausa la reproducción y avanza 1/30 de segundo de animación. **Reiniciar** recupera los valores iniciales de la sala.
+4. Responde al reto y lee la explicación. **Repasar fallos** aparece cuando hay respuestas incorrectas pendientes.
+
+## Laboratorios
+
+| Tema | Experimento que puedes hacer |
+| --- | --- |
+| Órbitas | Sube el satélite de 400 a 6000 km y compara la rapidez y el periodo. |
+| Movimiento | Frena desde 72 km/h con una aceleración de −4 m/s². ¿Por qué el área bajo la gráfica equivale a 50 m? |
+| Caída libre | Suelta la esfera desde 45 m y compara los tiempos con la gravedad terrestre y lunar. |
+| Fuerzas | Ajusta el empuje hasta compensar el rozamiento. Observa qué ocurre con la rapidez. |
+| Polea | Iguala las masas y comprueba qué sucede con la tensión cuando la aceleración es cero. |
+| Muelle | Mantén la elongación en 8 cm y averigua qué rigidez exige una fuerza de 20 N. |
+| Giro | Compara el borde y el punto medio del radio al duplicar las revoluciones por minuto. |
+
+Las simulaciones usan modelos ideales. Algunas escalas de espacio y tiempo se adaptan a la pantalla. Para los cálculos, utiliza las magnitudes y unidades indicadas en el laboratorio. El [plan de Física](4-eso/fisica/plan.json) recoge como referencia la Comunidad de Madrid y el curso 2026–2027. La correspondencia con el currículo oficial está pendiente de verificación.
+
+### Progreso y privacidad
+
+El navegador guarda la última sala y el último resultado de cada reto en `localStorage`, con la clave `entreclases:4-eso:fisica:fisica-t1:v1`. **Borrar progreso** restablece los resultados del trimestre tras pedir confirmación.
+
+- Quienes compartan perfil de navegador y origen compartirán el progreso. Cambiar de dominio, protocolo o puerto crea un espacio de almacenamiento distinto.
+- El avance no se sincroniza entre dispositivos. Con archivos locales o almacenamiento bloqueado, la persistencia puede variar según el navegador.
+- La aplicación no solicita datos personales ni envía las respuestas a un servidor. El servidor de alojamiento puede registrar las peticiones HTTP.
+- Las soluciones están en el código que recibe el navegador. Los retos sirven para practicar y autoevaluarse.
+
+## Desarrollo
+
+El sitio actual es estático y se puede editar sin compilar. [ESQUEMA.md](ESQUEMA.md) describe una propuesta futura con Astro y MDX. Las rutas dinámicas y la generación automática de páginas de esa propuesta todavía no están implementadas.
+
+| Archivo | Responsabilidad |
+| --- | --- |
+| [index.html](index.html) e [instituto.css](instituto.css) | Escenarios, puntos interactivos, transiciones y acceso al aula. |
+| [motor.js](motor.js) | Valida el escenario con `preparar`, resuelve movimientos con `resolver` y elige las vistas con `seleccionar`. |
+| [Física · index.html](4-eso/fisica/primer-trimestre/index.html) | Define las salas en `rooms`, los cálculos, la animación, los controles, los retos y el progreso. |
+| [lecciones.js](4-eso/fisica/primer-trimestre/lecciones.js) | Explicaciones, ejemplos resueltos y propuestas de experimentación. |
+| [arte.js](4-eso/fisica/primer-trimestre/arte.js) y [manga.css](4-eso/fisica/primer-trimestre/manga.css) | Fondos WebP, objetos SVG y presentación del cuaderno y el laboratorio. |
+| [catalogo.mjs](catalogo.mjs) y [plan.ejemplo.json](plan.ejemplo.json) | Prototipo de agrupación de temas por periodos y entregas. |
+| [instituto.py](instituto.py) | Generador experimental de escenas para Blender. El recorrido actual usa ilustraciones JPG ya incluidas. |
+
+### Editar una lección o añadir una sala
+
+1. En `lecciones.js`, localiza la entrada de `lessons`. Cada ejemplo separa sus pasos con `|`.
+2. En `rooms`, mantén el mismo orden que en `lessons`. Cada entrada contiene nombre, pregunta inicial, descripción, controles, función de cálculo, reto, opciones, índice de la respuesta correcta desde cero y explicación.
+3. Define cada control como `[nombre, unidad, mínimo, máximo, valorInicial, paso]`. La función de cálculo recibe los valores en ese orden y devuelve las magnitudes, la fórmula, la explicación y una función que dibuja el instante pedido.
+4. Si añades una sala, incluye `escena-N.webp` junto a la página y completa `escenario(i)` en `arte.js`. Los índices empiezan en cero. Revisa los contadores de siete salas y el tratamiento especial del muelle en el índice 5.
+5. Si reordenas salas o cambias el significado de un reto, migra el progreso guardado o cambia la versión de la clave. Los resultados se identifican por posición.
+
+El catálogo reúne las entregas con `publicada: true`, elimina repeticiones y comprueba que los temas estén disponibles. **Cambiar el plan JSON no modifica el menú ni restringe el acceso a los archivos.** La página actual enlaza los contenidos directamente. Deja los borradores privados fuera del repositorio y de la imagen publicada.
+
+## Pruebas
+
+Con Node.js 22.12 o posterior, ejecuta desde la raíz:
+
+```sh
+node --test catalogo.test.mjs
+```
+
+La prueba comprueba la lista de temas, la agrupación por periodo, el repaso y el error ante un recurso ausente. La interfaz y las fórmulas requieren comprobaciones adicionales.
+
+Antes de enviar cambios:
+
+- [ ] Recorre el instituto en ambos sentidos y prueba el acceso directo a Física.
+- [ ] Comprueba las siete salas en escritorio y móvil. Mueve los controles a ambos extremos y revisa que no aparezcan valores inválidos.
+- [ ] Verifica la frenada del ejemplo anterior. El coche debe detenerse a los **5 s** tras recorrer **50 m**.
+- [ ] Prueba pausa, paso, cámara lenta y reinicio. Comprueba el foco con el teclado y el inicio en pausa con movimiento reducido.
+- [ ] Falla un reto, recarga, repásalo, acierta y borra el progreso. Usa un perfil de prueba para conservar tus resultados habituales.
+
+## Docker
+
+Consulta la [guía de despliegue](DESPLIEGUE.md) para conocer el proceso de construcción y las comprobaciones del servicio.
+
+Con Docker y Compose v2, ejecuta desde la raíz:
+
+```sh
+docker compose up --build -d
+docker compose ps
+```
+
+Abre [Entreclases en el puerto 3014](http://localhost:3014/) y comprueba que [la ruta de salud](http://localhost:3014/salud) devuelve `ok`. Para detener el servicio, ejecuta `docker compose down`.
+
+El [archivo Compose](docker-compose.yml) publica el puerto 80 de Nginx en el 3014 del host. El mapeo predeterminado puede admitir conexiones desde otras máquinas. Para limitarlo al equipo local, usa `127.0.0.1:3014:80` en `ports`.
+
+El [Dockerfile](Dockerfile) prepara los archivos estáticos y [Nginx](deploy/nginx.conf) los sirve. Si en el futuro se incorpora un `package.json`, la construcción ejecutará `npm run build` y esperará el resultado en `dist/`. Revisa el contenido de la imagen antes de publicarla. En el modo estático se copian también los archivos auxiliares que no estén excluidos.
+
+## Contribuir
+
+Para informar de un error, indica la sala, los valores de los controles, el resultado esperado y el observado. Si afecta a la presentación, añade navegador, tamaño de pantalla y una captura sin datos personales.
+
+Para proponer cambios, explica el objetivo didáctico, incluye un ejemplo verificable y detalla las pruebas realizadas. En recursos visuales, documenta su procedencia y los permisos de uso. Evita incluir datos de estudiantes, credenciales o información interna de infraestructura.
+
+## Licencias y atribución
+
+Puedes crear un fork, modificar el proyecto y distribuir tu versión, incluso con fines comerciales. Al compartirla, conserva la referencia al proyecto original según la licencia de cada parte.
+
+| Material | Licencia | Al redistribuir |
+| --- | --- | --- |
+| Código de la web, simuladores, herramientas y configuración | [Apache 2.0](LICENSE) | Incluye la licencia, marca los archivos modificados y conserva los avisos aplicables de [NOTICE](NOTICE) según la sección 4. |
+| Lecciones, ejercicios, soluciones e ilustraciones | [CC BY 4.0](LICENSE-CONTENT.md) | Reconoce la autoría, enlaza a la fuente cuando sea razonablemente posible, indica la licencia y señala los cambios. |
+
+**Crédito sugerido**
+
+> [Entreclases — Refuerzo Estudios](https://github.com/jesusjbriceno/refuerzo-estudios) · © 2026 Jesús Briceño. Código bajo [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) y contenidos bajo [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+En archivos que combinan código y material didáctico, cada licencia se aplica a su parte. Consulta el [alcance y ejemplo de atribución](LICENSE-CONTENT.md) antes de adaptar una lección.

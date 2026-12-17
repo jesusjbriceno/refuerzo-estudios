@@ -1,0 +1,16 @@
+# Sitio estático público: nginx sirviendo el build en el puerto 3014 del host.
+# Sin redes internas: no hay servicios que enlazar.
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3014:80"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/salud"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s

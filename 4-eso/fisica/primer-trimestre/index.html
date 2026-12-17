@@ -1,0 +1,169 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Entreclases · Física</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#17233a;font:16px/1.5 system-ui}main,header{width:min(1200px,93%);margin:auto}header,section,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding:21px 0;border-bottom:1px solid #ccd1d2}strong{font-size:23px;letter-spacing:-1px}small,label{font-weight:650}h1{font-size:clamp(35px,5vw,68px);letter-spacing:-.06em;line-height:1;margin:29px 0 12px}h2{font-size:28px;line-height:1.15;letter-spacing:-1px;margin:10px 0}p{margin:10px 0 18px}button,input{font:inherit;cursor:pointer;accent-color:#5142d6}button{border:1px solid #cbd0d5;background:transparent;color:inherit;padding:9px 15px;border-radius:30px;font-weight:600;font-size:14px}button:hover{border-color:#6053ed}button[aria-pressed=true],.go{background:#4637c9;color:white;border-color:transparent}nav{justify-content:start;flex-wrap:wrap;gap:7px;margin:20px 0}section{align-items:stretch;background:white;border-radius:25px;overflow:hidden;box-shadow:0 6px 25px #2026440c;gap:0}article{width:64%;background:radial-gradient(ellipse at 38% 45%,#203967,#0a122d 75%);color:white;display:flex;flex-direction:column;justify-content:space-between;padding:18px}aside{width:36%;padding:26px}svg{width:100%;display:block}input{width:100%;margin:12px 0 19px}output,b{color:#493cc8}article small,.tag{font: bold 12px monospace;letter-spacing:1.5px;color:#88f5db}.tag{color:#5142d6}article .row{flex-wrap:wrap}#stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#stats div{padding:10px;background:#ffffff0e;border-radius:12px;color:#b9c9e7;font-size:13px}#stats span{display:block;color:white;font-size:clamp(14px,1.5vw,21px);font-weight:650}#math{background:#efefff;padding:14px;border-radius:14px;font:600 15px/1.8 monospace}details{margin-top:14px;font-size:15px}summary{cursor:pointer;font-weight:bold}footer{padding:26px 0;color:#586377;font-size:13px}#quiz{padding:23px 28px;background:#def6e9;border-radius:22px;margin-top:18px}#quiz button{margin:4px;background:white}#quiz button[aria-pressed=true]{background:#143c39}#answer{font-weight:600;margin-top:9px}
+@media(max-width:800px){section{display:block}aside,article{width:100%;padding:16px}header{font-size:13px}nav button{padding:7px 10px}#stats div{padding:6px}#quiz{padding:18px}strong{font-size:19px}}
+
+body{background:linear-gradient(#142734 0 310px,transparent 310px),repeating-linear-gradient(#f7f4e9 0 29px,#e6e5db 29px 30px)}
+header,main{color:#fff8e6}header a{color:#ffc457;font-size:19px;font-weight:800;text-decoration:none}
+section,#quiz,#lesson{color:#162e38}nav button{background:#fffaf0;color:#142734;border:none}nav button[aria-pressed=true]{background:#ffbf40;color:#152733}
+#lesson{display:grid;grid-template-columns:1fr 1fr;gap:25px;padding:clamp(18px,3vw,40px);background:#fffdfa;border-radius:4px 24px 24px 4px;box-shadow:inset 7px 0 #f1ab27,0 5px 25px #0e292c17;margin:25px 0}
+#lesson h2{font-size:clamp(23px,2.4vw,36px)}#lesson p,#lesson li{line-height:1.65}#lesson li{margin:11px 0}#lesson li::marker{font-weight:bold;color:#187368}
+.paper{background:repeating-linear-gradient(#eaf6ef 0 29px,#d8ede4 29px 30px);padding:22px;border-radius:15px}.paper ol{padding-left:22px}.try{grid-column:1/-1;background:#fff0c8;padding:15px;border-radius:10px}
+.tag,b,output{color:#11685d}input{accent-color:#147d72}#math{background:#e5f6ef}article{background:radial-gradient(ellipse at 38% 45%,#254859,#101f29 75%)}#quiz{background:#ffedbb}
+@media(max-width:800px){#lesson{grid-template-columns:1fr;gap:14px}header small{max-width:48%}nav{background:#142734;padding:10px;border-radius:18px}header a{font-size:16px}.paper{padding:14px}}
+#progress{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px;padding:14px;background:#193946;color:white;border-radius:14px}
+#progress progress{accent-color:#ffc34e;max-width:100%}
+#erase{margin-left:auto;background:transparent;color:white;text-decoration:underline}
+#next{margin-top:12px;background:#ffbf40;color:#142734}
+[hidden]{display:none!important}
+</style><link rel="stylesheet" href="manga.css">
+<header><a href="../../../index.html#fisica">← Entreclases</a><small>4.º ESO　/　Física　/　1.er trimestre</small></header>
+<main><h1>Física<span style="color:#ffb723">.</span></h1>Elige un tema para explorar la teoría y ponerla a prueba.
+<div id="progress"><strong id="score" role="status"></strong>
+<progress id="meter" aria-label="Retos superados"></progress>
+<button id="review" hidden>Repasar fallos</button>
+<small id="storage">Progreso en este navegador</small><button id="erase">Borrar progreso</button></div>
+<nav aria-label="Salas"></nav><div id="lesson"></div><section id="lab"><article><div class="row"><small id="room"></small><div><button id="slow" aria-pressed="false">Cámara lenta</button> <button id="step">Paso</button> <button id="pause">Pausa</button> <button id="reset">Reiniciar</button></div></div>
+<svg viewBox="0 0 640 360" role="img" id="scene"><g id="sky"></g><g id="motion"></g></svg><div id="stats"></div></article>
+<aside><span class="tag">EXPERIMENTA</span><h2 id="title"></h2><p id="desc"></p><div id="controls"></div><div id="math"></div><details><summary>Cómo se calcula</summary><p id="steps"></p></details></aside></section>
+<div id="quiz"><span class="tag">RETO DE SALA</span><h2 id="question" tabindex="-1"></h2><div id="choices"></div><div id="answer" aria-live="polite"></div><button id="next" hidden></button></div>
+<footer>Comunidad de Madrid · Curso 2026–2027 · Contenidos según la guía de clase · Modelos ideales y tiempos de animación adaptados.<small class="credits">© 2026 Jesús Briceño · <a href="https://github.com/jesusjbriceno/refuerzo-estudios">GitHub</a> · <a href="../../../LICENSE">Apache 2.0</a> · <a href="../../../LICENSE-CONTENT.md">CC BY 4.0</a></small></footer></main>
+<script src="arte.js"></script><script src="lecciones.js"></script><script>
+const $=id=>document.getElementById(id),fmt=x=>x.toLocaleString('es-ES',{maximumFractionDigits:3}),pi=Math.PI,g=9.8
+const mint='#7cf4d5',gold='#ffd07c',violet='#a199ff'
+const line=(x,y,X,Y,c=mint,w=3)=>`<path d="M${x} ${y}L${X} ${Y}" stroke="${c}" stroke-width="${w}"/>`,
+dot=(x,y,r,c=mint)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`,
+txt=(x,y,s,c='white')=>`<text x="${x}" y="${y}" text-anchor="middle" fill="${c}" font-size="19">${s}</text>`,
+box=(x,y,w,h,c=violet)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="${c}"/>`,
+ring=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" stroke="#98c5fe" fill="none" stroke-dasharray="5 6" stroke-width="2"/>`,
+group=(x,y,a,s)=>`<g transform="translate(${x} ${y}) rotate(${a})">${s}</g>`,
+arrow=(x,y,X,Y,c)=>line(x,y,X,Y,c,4)+group(X,Y,Math.atan2(Y-y,X-x)*180/pi,'<path d="M0 0L-13 -6V6Z" fill="'+c+'"/>')
+const rooms=[
+['Órbitas','¿Más alto, más rápido?','Eleva un satélite sobre la Tierra. Compara su velocidad y el tiempo que tarda en completar una órbita circular.',[['Altura','km',200,6000,400,100],['Masa del astronauta','kg',40,100,60,1]],(h,m)=>{
+let r=6371+h,v=Math.sqrt(398600/r),T=2*pi*r/v,a=398600000/r**2,R=80*r/6371
+return [['Velocidad',v,'km/s','Periodo',T/60,'min','Peso gravitatorio',a*m,'N'],'r = R + h = '+r+' km<br>v = √(GM/r) · T = 2πr/v','El radio terrestre es la mitad del diámetro de 12 742 km. Con GM ≈ 398 600 km³/s², g = GM/r². En superficie g ≈ 9,82 m/s². Aquí g = '+fmt(a)+' m/s². El peso es mg, aunque en caída libre la báscula marque cero.',t=>{
+let u=t*900/T-1,x=320+R*Math.cos(u),y=180+R*Math.sin(u)
+return ring(320,180,R)+line(320,180,x,y,gold)+dot(320,180,4,gold)+txt(85,36,'R = 6371 km')+txt(85,62,'h = '+h+' km',gold)+satelite(u,x,y,R)+arrow(x,y,x-67*Math.sin(u),y+67*Math.cos(u),mint)
+}]},'Si duplicas la distancia al centro, ¿qué ocurre con g?',['Se reduce a la mitad','Se divide entre cuatro','Se duplica'],1,'El radio aparece al cuadrado en el denominador. Al duplicarlo, el divisor se multiplica por cuatro.'],
+['Movimiento','¿Llegas a frenar?','Prueba el MRU con aceleración cero o el MRUA con aceleración constante. La prueba dura 6 s o hasta detenerse.',[['Velocidad inicial','km/h',18,108,72,9],['Aceleración','m/s²',-5,4,-4,1]],(k,a)=>{
+let v=k/3.6,T=a<0?Math.min(6,-v/a):6,d=v*T+a*T*T/2,V=v+a*T
+return [['Tiempo',T,'s','Distancia',d,'m','Velocidad final',V,'m/s'],'v₀ = '+k+' ÷ 3,6 = '+v+' m/s<br>v = v₀ + at · x = v₀t + ½at²','El área bajo la gráfica velocidad-tiempo da el desplazamiento. Si frena, t de parada = −v₀/a. Sustituye x = '+v+' × '+fmt(T)+' + ½ × ('+a+') × '+fmt(T)+'². En MRU por tramos suma las distancias y los tiempos por separado.',t=>{
+let s=Math.min(t%(T+1),T),x=78+1.92*(v*s+a*s*s/2)
+return coche(x,v+a*s)+txt(315,337,fmt(s)+' s · '+fmt(v+a*s)+' m/s')+line(100,28,100,193)+line(100,193,545,193)+txt(55,40,'m/s')+txt(568,200,'s')+'<path fill="#84fbea33" d="M100 193V'+(193-v*2.7)+'L'+(100+70*s)+' '+(193-(v+a*s)*2.7)+'V193Z"/>'+line(100,193-v*2.7,100+70*T,193-V*2.7,gold)+dot(100+70*s,193-(v+a*s)*2.7,6)
+}]},'Un coche circula a 90 km/h. ¿Cuánto recorre en 4 s a velocidad constante?',['25 m','100 m','360 m'],1,'90 ÷ 3,6 = 25 m/s. Multiplica por 4 s para obtener 100 m. Para volver a km/h, multiplica por 3,6.'],
+['Caída libre','¿Qué cambia en la Luna?','Suelta una esfera desde el reposo. El modelo ignora el aire y toma hacia abajo como sentido positivo.',[['Altura','m',5,100,45,5],['Gravedad','m/s²',1.6,15,9.8,.1]],(h,a)=>{
+let T=Math.sqrt(2*h/a)
+return [['Tiempo',T,'s','Rapidez de impacto',a*T,'m/s','Altura',h,'m'],'h = ½gt² · t = √(2h/g)<br>v = gt','Se deja caer significa v₀ = 0. Sustituye t = √('+2*h+' / '+fmt(a)+'). Prueba g ≈ 1,6 en la Luna y 9,8 en la Tierra. Si se lanza hacia arriba, v₀ es negativa en este eje y hay que incluir v₀t.',t=>{
+let s=Math.min(t%(T+1),T),y=292-2.5*h+1.25*a*s*s
+return line(120,310,520,310)+line(230,292-2.5*h,230,292,gold)+line(220,292,240,292,gold)+line(220,292-2.5*h,240,292-2.5*h,gold)+txt(160,292-1.25*h,h+' m',gold)+txt(457,y+5,fmt(s)+' s')+Array.from({length:10},(_,i)=>dot(320,292-2.5*h+1.25*a*(s*i/10)**2,3,'#fff')).join('')+caida(y,s,T)
+}]},'Si la altura se multiplica por cuatro, ¿cuánto tarda en caer desde el reposo?',['El doble','Cuatro veces más','Lo mismo'],0,'El tiempo depende de la raíz cuadrada de la altura. √4 = 2.'],
+['Fuerzas','¿Cuánto frena el suelo?','Un bloque ya desliza hacia la derecha. Cambia la fuerza horizontal y el rozamiento cinético. La cámara sigue la caja durante el primer segundo, con velocidad inicial de 10 m/s. Observa cómo cambia su rapidez.',[['Masa','kg',2,10,5,1],['Empuje','N',0,80,30,1],['Coeficiente μ','',0,.8,.3,.05]],(m,F,u)=>{
+let N=m*g,f=N*u,a=(F-f)/m
+return [['Normal',N,'N','Rozamiento',f,'N','Aceleración',a,'m/s²'],'N = mg · Fᵣ = μN<br>ΣF = F − Fᵣ = ma','a = ('+F+' − '+fmt(f)+') / '+m+'. Si a es negativa, el bloque pierde rapidez. N = mg solo aquí, sin otras fuerzas verticales ni aceleración vertical. En una rampa simple, N = mg cos α. En un ascensor que acelera hacia arriba, N = m(g + a).',t=>fuerza(t,a)+arrow(320,179,320,179-N*1.35,mint)+arrow(320,179,320,179+N*1.35,gold)+(F?arrow(320,179,320+F*2.5,179,mint):'')+(f?arrow(320,179,320-f*2.5,179,gold):'')+txt(320,30,'N = '+fmt(N)+' N',mint)+txt(320,340,'P = '+fmt(N)+' N',gold)+txt(515,150,'F = '+F+' N',mint)+txt(114,150,'Fᵣ = '+fmt(f)+' N',gold)+txt(320,90,'',mint)]},'Tiras hacia arriba con 10 N de una caja de 5 kg que sigue en el suelo. ¿Cuál es la normal?',['49 N','59 N','39 N'],2,'El suelo aporta la fuerza que falta para equilibrar el peso. N = 5 × 9,8 − 10 = 39 N.'],
+['Polea','Dos masas, una cuerda','Suelta las masas desde el reposo. La cuerda es inextensible y sin masa. La polea ideal gira sin rozamiento.',[['Masa izquierda','kg',1,10,3,1],['Masa derecha','kg',1,10,5,1]],(m,n)=>{
+let a=g*(n-m)/(n+m),T=m*(g+a)
+return [['Aceleración derecha',a,'m/s²','Tensión',T,'N','Diferencia de peso',Math.abs(n-m)*g,'N'],'a = (m₂ − m₁)g / (m₁ + m₂)<br>T = m₁(g + a) = m₂(g − a)','Tomamos positivo hacia abajo a la derecha. Al sumar m₂g − T = m₂a y T − m₁g = m₁a, la tensión se cancela. Divide la diferencia de pesos por la masa total.',t=>{
+let d=Math.sign(a)*Math.min(76,15*Math.abs(a)*(t%(Math.sqrt(76/(15*Math.abs(a)))+.8))**2)
+return group(320,88,0,rueda(67,d*180/(67*pi)))+line(253,88,253,218-d,ink,8)+line(387,88,387,218+d,ink,8)+line(253,88,253,218-d)+line(387,88,387,218+d)+txt(115,90,a===0?"Equilibrio":a>0?"Sube ↑":"Baja ↓",mint)+txt(520,90,a===0?"Equilibrio":a<0?"Sube ↑":"Baja ↓",gold)+[m,n].map((v,i)=>group(253+i*134,218+(i?d:-d),0,caja(-42,0,84,55,i?'#963a31':'#24457b')+txt(0,34,v+' kg'))).join('')
+}]},'Si las dos masas son iguales y parten del reposo…',['Caen las dos','Quedan quietas','La tensión es cero'],1,'Los pesos se equilibran. La aceleración es cero y la tensión iguala a cada peso.'],
+['Muelle','¿Cuánto cuesta estirarlo?','El muelle se estira hasta el valor elegido. Los resultados indican el estado final. Compara dos rigideces para la misma elongación.',[['Elongación','cm',0,30,8,1],['Rigidez','N/m',10,300,150,10]],(cm,k)=>{
+let x=cm/100,F=k*x
+return [['Elongación',x,'m','Fuerza aplicada',F,'N','Rigidez',k,'N/m'],'F = kx = '+k+' × '+fmt(x)+' N','Divide los centímetros entre 100. Mientras no se supere el límite elástico, la fuerza recuperadora es −kx. El signo indica que apunta hacia el equilibrio.',t=>{const fraction=Math.min(1,t/.85),L=150+cm*7*fraction;return caja(70,80,20,190,violet)+line(240,70,240,290,violet,1)+Array.from({length:24},(_,i)=>line(90+i*L/24,175+(i?i%2?25:-25:0),90+(i+1)*L/24,175+(i===23?0:i%2?-25:25),mint,5)).join('')+caja(90+L,140,54,70,sun)+(F*fraction?arrow(144+L,175,144+L+F*fraction,175,gold):'')+txt(240,50,'Equilibrio')+txt(480,90,fmt(F*fraction)+' N',gold)+line(240,260,90+L,260,gold)+txt(320,312,'Δx = '+fmt(cm*fraction)+' cm',gold)}]},'Un muelle se alarga 8 cm con 12 N. ¿Cuánto vale k?',['1,5 N/m','150 N/m','96 N/m'],1,'8 cm son 0,08 m. Divide 12 N entre 0,08 m.'],
+['Giro','¿Qué punto va más deprisa?','Compara el borde y el punto intermedio de una rueda en movimiento circular uniforme. La flecha verde indica la velocidad tangencial.',[['Giro','rpm',5,90,30,5],['Radio','cm',10,60,45,5]],(rpm,cm)=>{
+let r=cm/100,f=rpm/60,w=2*pi*f,v=w*r,R=2.3*cm
+return [['Periodo',1/f,'s','Rapidez del borde',v,'m/s','Acel. centrípeta',v*v/r,'m/s²'],'f = '+fmt(f)+' Hz · ω = '+fmt(w)+' rad/s<br>v = ωr · a꜀ = v²/r','Divide las rpm entre 60. Cada vuelta son 2π radianes. ω = 2πf y T = 1/f. En 10 s da '+fmt(10*f)+' vueltas. El punto intermedio se mueve a '+fmt(v/2)+' m/s.',t=>giro(R,t,f,v)
+]},'Al duplicar el radio con las mismas rpm, ¿qué pasa con la rapidez del borde?',['Se duplica','No cambia','Se cuadruplica'],0,'La velocidad angular es la misma y v = ωr. La rapidez aumenta en la misma proporción que el radio.']
+]
+let index=0,draw,time=0,last=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches
+function update(){
+let values=[...document.querySelectorAll('input')].map((e,i)=>{let v=+e.value;$('o'+i).textContent=fmt(v)+' '+rooms[index][3][i][1];return v})
+let [s,m,d,render]=rooms[index][4](...values)
+$('stats').innerHTML=[0,3,6].map(i=>'<div>'+s[i]+'<span>'+fmt(s[i+1])+' '+s[i+2]+'</span></div>').join('')
+$('math').innerHTML=m;$('steps').textContent=d;draw=render;time=paused&&index===5 ? .85:0;label();paint()
+}
+function paint(){$('motion').innerHTML=draw(time)}
+const key='entreclases:4-eso:fisica:fisica-t1:v1'
+let results={},start=0,reviewing=false
+try{
+  const saved=JSON.parse(localStorage.getItem(key))
+  if(Number.isInteger(saved?.last)&&rooms[saved.last])start=saved.last
+  rooms.forEach((_,i)=>{
+    if(typeof saved?.results?.[i]==='boolean')results[i]=saved.results[i]
+  })
+}catch{}
+function progress(){
+  const passed=Object.values(results).filter(Boolean).length
+  const missed=Object.values(results).filter(v=>!v).length
+  $('meter').max=rooms.length
+  $('meter').value=passed
+  $('score').textContent=passed+' de '+rooms.length+' retos superados'
+  $('review').hidden=!missed
+  $('review').textContent='Repasar fallos ('+missed+')'
+  document.querySelectorAll('nav button').forEach((b,j)=>{
+    b.textContent=rooms[j][0]+(results[j]===true?' ✓':results[j]===false?' · Repasar':'')
+  })
+  try{localStorage.setItem(key,JSON.stringify({results,last:index}))}
+  catch{$('storage').textContent='Sin guardado permanente'}
+}
+function visit(i,review=false){
+  reviewing=review
+  select(i)
+  const target=review?$('question'):$('lesson')
+  target.tabIndex=-1
+  target.focus({preventScroll:true})
+  target.scrollIntoView({block:'start'})
+}
+$('review').onclick=()=>visit(rooms.findIndex((_,j)=>results[j]===false),true)
+$('erase').onclick=()=>{
+  if(confirm('¿Borrar el progreso de Física del primer trimestre en este navegador?')){
+    results={}
+    reviewing=false
+    select(0)
+  }
+}
+function record(i,ok){
+  results[i]=ok
+  progress()
+  const order=rooms.map((_,j)=>(i+j+1)%rooms.length)
+  const next=order.find(j=>reviewing?results[j]===false:!results[j])
+  $('next').hidden=next===undefined
+  if(next===undefined){
+    $('answer').textContent+=reviewing?' Repaso completado.':' ¡Has superado los siete retos!'
+    reviewing=false
+    return
+  }
+  $('next').textContent=next===i?'Volver a intentarlo':'Continuar con '+rooms[next][0]
+  $('next').onclick=()=>visit(next,reviewing)
+}
+function select(i){
+if(i<0)return
+$('next').hidden=true
+index=i;$('sky').innerHTML=escenario(i);explain(i);let [name,title,desc,c,fn,q,options,correct,why]=rooms[i]
+$('lesson').insertAdjacentHTML('beforeend','<a class="experiment" href="#lab">Experimentar →</a>');document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+$('title').textContent=title;$('desc').textContent=desc;$('scene').setAttribute('aria-label',name+'. '+desc)
+$('room').textContent='SALA 0'+(i+1)+' / '+name.toUpperCase()
+$('controls').innerHTML=c.map(([n,u,min,max,v,step],j)=>`<label><span class="row">${n}<output id="o${j}"></output></span><input aria-label="${n} ${u}" type="range" min="${min}" max="${max}" step="${step}" value="${v}"></label>`).join('')
+$('controls').oninput=update;$('question').textContent=q;$('answer').textContent='';$('choices').replaceChildren()
+options.forEach((v,j)=>{let b=document.createElement('button');b.textContent=v;b.onclick=()=>{for(let a of $('choices').children)a.setAttribute('aria-pressed',a===b);$('answer').textContent=(j===correct?'¡Correcto! ':'Revisa tu respuesta. ')+why;record(i,j===correct)};$('choices').append(b)})
+progress()
+$('pause').hidden=false;document.querySelector('details').open=false;update()
+}
+rooms.forEach(([n],i)=>{let b=document.createElement('button');b.textContent=n;b.onclick=()=>{reviewing=false;select(i)};document.querySelector('nav').append(b)})
+$('reset').onclick=()=>select(index)
+function label(){$('pause').textContent=paused?'Reproducir':'Pausa'}
+$('pause').onclick=()=>{if(index===5&&time>=.85){time=0;paused=false}else paused=!paused;label()}
+let rate=1
+$('slow').onclick=()=>{
+  rate=rate===1 ? .25 : 1
+  $('slow').setAttribute('aria-pressed',rate!==1)
+}
+$('step').onclick=()=>{
+  paused=true
+  label()
+  if(index===5&&time>=.85)time=0
+  time+=1/30
+  paint()
+}
+function frame(now){if(now-last>=33){if(!paused&&!$('pause').hidden){if(index!==5||time<.85){time+=rate*Math.min(.08,(now-last)/1000);paint()}else if($('pause').textContent!=='Repetir')$('pause').textContent='Repetir'}last=now}requestAnimationFrame(frame)}
+label();select(start);requestAnimationFrame(frame)
+</script></html>

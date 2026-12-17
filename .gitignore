@@ -1,0 +1,17 @@
+# Notas operativas locales y configuración privada
+*.local.md
+*.privado.md
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Dependencias, compilación y archivos temporales
+node_modules/
+dist/
+.astro/
+*.b64
+*.blend1
+.DS_Store
+Thumbs.db
