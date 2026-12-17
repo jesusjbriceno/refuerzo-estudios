@@ -12,11 +12,27 @@ aparte y no se documenta en este repositorio.
 - `deploy/nginx.conf` — estática con `/salud`, sin caché para HTML, caché larga para `/_astro/` e imágenes.
 - `docker-compose.yml` — servicio `web` (nginx), puerto 3014 del host y healthcheck contra `/salud`.
 
+## Datos personales y política de privacidad
+
+La política de privacidad es una plantilla (`privacidad/index.template.html`) y se rellena en la compilación: [la lista de distribución](scripts/distribuir.mjs) sustituye los marcadores `{{CLAVE}}` con los datos de `.env.prod` (excluido por `.gitignore` y `.dockerignore`) o del entorno. En ausencia de datos la compilación falla; nunca se publican marcadores sin sustituir.
+
+Variables requeridas: `PRIVACIDAD_RESPONSABLE`, `PRIVACIDAD_NIF`, `PRIVACIDAD_DOMICILIO` y `PRIVACIDAD_EMAIL`. Opcional: `PRIVACIDAD_CONSERVACION`.
+
+En Docker se pasan como argumentos de construcción desde Compose:
+
+```bash
+cp .env.example .env.prod          # rellena los valores; .env.prod no se versiona
+docker compose --env-file .env.prod up --build -d
+```
+
+La integración continua (`.github/workflows/ci.yml`) usa secretos del repositorio con esos nombres; si no existen, emplea valores de ejemplo solo para comprobar que el sitio construye y sirve.
+
 ## Uso local
 
 ```bash
-docker compose up --build
+docker compose --env-file .env.prod up --build
 curl -I http://localhost:3014/            # 200
+curl -I http://localhost:3014/privacidad/ # 200
 curl    http://localhost:3014/salud       # ok
 curl -I http://localhost:3014/Dockerfile  # 404
 ```

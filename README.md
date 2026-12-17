@@ -67,6 +67,7 @@ El navegador guarda la última sala y el último resultado de cada reto en `loca
 - Quienes compartan perfil de navegador y origen compartirán el progreso. Cambiar de dominio, protocolo o puerto crea un espacio de almacenamiento distinto.
 - El avance no se sincroniza entre dispositivos. Con archivos locales o almacenamiento bloqueado, la persistencia puede variar según el navegador.
 - La aplicación no solicita datos personales ni envía las respuestas a un servidor. El servidor de alojamiento puede registrar las peticiones HTTP.
+- La [política de privacidad](https://cambiodeclase.es/privacidad/) explica el tratamiento; sus datos de contacto se rellenan en la compilación y no están en el repositorio.
 - Las soluciones están en el código que recibe el navegador. Los retos sirven para practicar y autoevaluarse.
 
 ## Desarrollo
@@ -119,10 +120,14 @@ Consulta la [guía de despliegue](DESPLIEGUE.md) para conocer el proceso de cons
 
 Con Docker y Compose v2, ejecuta desde la raíz:
 
+Copia `.env.example` a `.env.prod` (ignorado por Git y Docker) y rellena los datos de la política de privacidad. Después ejecuta desde la raíz:
+
 ```sh
-docker compose up --build -d
+docker compose --env-file .env.prod up --build -d
 docker compose ps
 ```
+
+Si faltan datos, la compilación se detiene con un mensaje que indica qué claves faltan. Los valores viajan como argumentos de construcción (`PRIVACIDAD_*`) y no quedan en el repositorio; el resultado sí es público en `https://cambiodeclase.es/privacidad/`.
 
 Abre [Cambio de Clase en el puerto 3014](http://localhost:3014/) y comprueba que [la ruta de salud](http://localhost:3014/salud) devuelve `ok`. Para detener el servicio, ejecuta `docker compose down`.
 

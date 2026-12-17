@@ -6,6 +6,13 @@
 #   script `build` que genere dist/, esta misma imagen lo detecta y lo compila.
 
 FROM node:22-alpine AS build
+# Datos de la política de privacidad: llegan como argumentos de construcción
+# desde .env.prod o las variables del entorno; nunca están en el repositorio.
+ARG PRIVACIDAD_RESPONSABLE
+ARG PRIVACIDAD_NIF
+ARG PRIVACIDAD_DOMICILIO
+ARG PRIVACIDAD_EMAIL
+ARG PRIVACIDAD_CONSERVACION
 WORKDIR /app
 COPY . .
 RUN set -e; \

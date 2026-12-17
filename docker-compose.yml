@@ -5,6 +5,14 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      # Datos personales para la política de privacidad: se toman de .env.prod
+      # (excluido de Git) con «docker compose --env-file .env.prod …».
+      args:
+        PRIVACIDAD_RESPONSABLE: ${PRIVACIDAD_RESPONSABLE:-}
+        PRIVACIDAD_NIF: ${PRIVACIDAD_NIF:-}
+        PRIVACIDAD_DOMICILIO: ${PRIVACIDAD_DOMICILIO:-}
+        PRIVACIDAD_EMAIL: ${PRIVACIDAD_EMAIL:-}
+        PRIVACIDAD_CONSERVACION: ${PRIVACIDAD_CONSERVACION:-}
     ports:
       - "3014:80"
     restart: unless-stopped

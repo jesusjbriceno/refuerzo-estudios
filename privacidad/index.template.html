@@ -1,0 +1,45 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Privacidad · Cambio de Clase</title>
+<!-- Plantilla: scripts/distribuir.mjs la rellena en la compilación con los datos de .env.prod (excluido de Git) y escribe dist/privacidad/index.html. -->
+<meta name="description" content="Política de privacidad de Cambio de Clase: sitio educativo sin cuentas, sin cookies de seguimiento y con el progreso guardado solo en el navegador.">
+<link rel="canonical" href="https://cambiodeclase.es/privacidad/">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101f29;color:#fff8e6;font:16px/1.65 system-ui;padding:24px 4vw 56px}
+header,main{max-width:760px;margin:auto}header{padding-bottom:14px;border-bottom:1px solid #ffffff26}
+header a{font-weight:650;color:inherit;text-decoration:none}header a:hover{color:#ffcb54}
+h1{font-size:clamp(26px,4vw,36px);letter-spacing:-1px;line-height:1.15;margin:24px 0 6px}
+h2{font-size:19px;color:#ffcb54;margin:30px 0 8px}p,li{color:#dfe9ee}ul{padding-left:22px;margin:8px 0}
+a{color:#ffcb54}small{display:block;color:#a6c1cc;margin-top:32px;padding-top:14px;border-top:1px solid #ffffff26}
+</style>
+<header><a href="../">← Cambio de Clase</a></header>
+<main>
+<h1>Privacidad y protección de datos</h1>
+<p>Última actualización: {{FECHA_ACTUALIZACION}}.</p>
+
+<h2>Responsable del tratamiento</h2>
+<p>{{PRIVACIDAD_RESPONSABLE}}, con NIF {{PRIVACIDAD_NIF}} y domicilio en {{PRIVACIDAD_DOMICILIO}}. Para cualquier cuestión sobre esta política puedes escribir a <a href="mailto:{{PRIVACIDAD_EMAIL}}">{{PRIVACIDAD_EMAIL}}</a>.</p>
+
+<h2>Qué datos se tratan y para qué</h2>
+<p>Cambio de Clase es un sitio educativo estático e informativo. No tiene formularios, cuentas de usuario, comentarios ni publicidad, y no utiliza cookies propias ni de terceros para analítica o seguimiento.</p>
+<ul>
+<li><strong>Progreso de las actividades.</strong> Los aciertos y fallos se guardan únicamente en el almacenamiento local de tu navegador (<code>localStorage</code>). No se envían al servidor ni se asocian a ninguna identidad. Puedes borrarlos con el botón «Borrar progreso» del propio sitio o desde la configuración del navegador.</li>
+<li><strong>Registros del servidor.</strong> Al visitar el sitio, el servidor de alojamiento registra datos técnicos (dirección IP, fecha y hora, dirección solicitada y agente de usuario) con la finalidad de mantener la seguridad, prevenir abusos y diagnosticar errores. La base jurídica es el interés legítimo de garantizar el funcionamiento del sitio (art. 6.1.f RGPD).</li>
+</ul>
+
+<h2>Cuánto tiempo se conservan</h2>
+<p>El progreso guardado en el navegador permanece hasta que lo borras. Los registros del servidor se conservan {{PRIVACIDAD_CONSERVACION}}.</p>
+
+<h2>Destinatarios</h2>
+<p>El sitio se aloja en un proveedor de servicios de alojamiento que actúa como encargado del tratamiento por cuenta del responsable. No se ceden datos a otros terceros salvo obligación legal.</p>
+
+<h2>Tus derechos</h2>
+<p>Puedes ejercer los derechos de acceso, rectificación, supresión, limitación del tratamiento, portabilidad y oposición escribiendo a <a href="mailto:{{PRIVACIDAD_EMAIL}}">{{PRIVACIDAD_EMAIL}}</a>. Si consideras que no se ha atendido correctamente tu solicitud, puedes presentar una reclamación ante la Agencia Española de Protección de Datos en <a href="https://www.aepd.es" rel="noopener">www.aepd.es</a>.</p>
+
+<h2>Uso educativo con menores</h2>
+<p>El material está pensado para estudiar sin crear cuentas ni aportar datos personales. Docentes y familias pueden utilizarlo sin necesidad de facilitar información del alumnado.</p>
+
+<h2>Cambios en esta política</h2>
+<p>Si el funcionamiento del sitio cambia, esta página se actualizará y se modificará la fecha del encabezado.</p>
+
+<small>© Cambio de Clase · <a href="../LICENSE-CONTENT.md">CC BY 4.0</a> · <a href="../LICENSE">Apache 2.0</a></small>
+</main>
+</html>

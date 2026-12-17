@@ -1,4 +1,4 @@
-import {copyFileSync, mkdirSync, readdirSync, readFileSync} from 'node:fs'
+import {copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync} from 'node:fs'
 import {join} from 'node:path'
 import {fileURLToPath} from 'node:url'
 
@@ -7,6 +7,37 @@ const version=readFileSync('VERSION','utf8').trim()
 if(!/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(version)) throw Error('VERSION inválida')
 if(process.env.GITHUB_REF_TYPE==='tag' && process.env.GITHUB_REF_NAME!=='v'+version) throw Error('Etiqueta distinta de VERSION')
 if(process.env.GITHUB_REF_TYPE==='tag' && !readFileSync('CHANGELOG.md','utf8').includes('## ['+version+']')) throw Error('Falta la entrada de la versión')
+
+// Política de privacidad: los datos personales se rellenan en la compilación
+// desde .env.prod (excluido de Git) o desde variables del entorno, y nunca se
+// guardan en el repositorio. Se valida antes de escribir nada en dist.
+function leerEnv(ruta){
+  const datos={}
+  if(!existsSync(ruta)) return datos
+  for(const linea of readFileSync(ruta,'utf8').split(/\r?\n/)){
+    if(linea.trim().startsWith('#')) continue
+    const m=linea.match(/^\s*([A-Z][A-Z0-9_]*)\s*=\s*(.*?)\s*$/)
+    if(m) datos[m[1]]=m[2].replace(/^(['"])([\s\S]*)\1$/,'$2')
+  }
+  return datos
+}
+const REQUERIDAS=['PRIVACIDAD_RESPONSABLE','PRIVACIDAD_NIF','PRIVACIDAD_DOMICILIO','PRIVACIDAD_EMAIL']
+const datos=leerEnv('.env.prod')
+for(const k of [...REQUERIDAS,'PRIVACIDAD_CONSERVACION']){
+  const v=process.env[k]?.trim()
+  if(v) datos[k]=v
+}
+if(!datos.PRIVACIDAD_CONSERVACION) datos.PRIVACIDAD_CONSERVACION='un máximo de 30 días, salvo que deban conservarse para acreditar una incidencia de seguridad'
+const faltan=REQUERIDAS.filter(k=>!datos[k])
+if(faltan.length) throw Error('Faltan datos de privacidad ('+faltan.join(', ')+'). Copia .env.example a .env.prod y rellénalo, o pásalos como variables de entorno')
+const escapar=v=>v.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+datos.FECHA_ACTUALIZACION=new Date().toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Madrid'})
+const privacidad=readFileSync('privacidad/index.template.html','utf8').replace(/\{\{([A-Z_]+)\}\}/g,(_,k)=>{
+  if(!datos[k]) throw Error('Falta el valor de '+k+' para la política de privacidad')
+  return escapar(datos[k])
+})
+if(privacidad.includes('{{')) throw Error('Quedan marcadores sin sustituir en la política de privacidad')
+
 mkdirSync('dist',{recursive:true})
 if(readdirSync('dist').length) throw Error('Usa un directorio dist vacío para evitar archivos residuales')
 const labs='4-eso/fisica/primer-trimestre'
@@ -15,4 +46,6 @@ const files=['index.html','instituto.css','logo.webp','motor.js','pasillo-anime.
   ...['index.html','manga.css','arte.js','lecciones.js','coche.webp','tierra.webp','satelite.webp',
     ...Array.from({length:7},(_,i)=>'escena-'+i+'.webp')].map(name=>join(labs,name))]
 for(const f of files) copyFileSync(f,join('dist',f))
-console.log('Cambio de Clase',version,files.length,'archivos')
+mkdirSync(join('dist','privacidad'),{recursive:true})
+writeFileSync(join('dist','privacidad','index.html'),privacidad)
+console.log('Cambio de Clase',version,files.length+1,'archivos')
