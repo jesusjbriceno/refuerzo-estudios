@@ -43,3 +43,11 @@ article button[aria-pressed=true]{background:var(--sun);color:var(--ink)}
  #progress{gap:6px}
  #erase{margin:0}
 }
+
+#reading{color:#8ef7df;font-weight:700;font-size:14px;margin:0 0 10px}
+
+header .volver{display:flex;align-items:center;gap:7px;transform:none;padding:0;background:transparent;border:0;box-shadow:none}
+.volver img{width:min(37vw,255px);height:auto}
+.volver span{background:var(--sun);color:var(--ink);border:2px solid;border-radius:50%;font:900 20px/32px system-ui;width:36px;text-align:center}
+.volver:hover span{background:var(--mint)}
+@media(max-width:480px){header small{max-width:42%;line-height:1.2}}

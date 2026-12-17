@@ -10,3 +10,9 @@
 **/node_modules
 **/.astro
 **/dist
+
+.github
+docs
+tests
+**/*.privado.*
+**/*.local.*

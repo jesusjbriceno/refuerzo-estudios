@@ -1,6 +1,4 @@
 # Notas operativas locales y configuración privada
-*.local.md
-*.privado.md
 .env
 .env.*
 !.env.example
@@ -15,3 +13,6 @@ dist/
 *.blend1
 .DS_Store
 Thumbs.db
+
+*.privado.*
+*.local.*

@@ -1,8 +1,16 @@
-# Entreclases
+<p align="center"><a href="https://cambiodeclase.es/"><img src="logo.webp" width="480" alt="Cambio de Clase"></a></p>
+
+# Cambio de Clase
+
+[**cambiodeclase.es**](https://cambiodeclase.es/)
+
+[English](README.en.md) · [Demostración paso a paso](docs/demo.md) · [Hoja de ruta](ROADMAP.md) · [Historial](CHANGELOG.md)
+
+**Software libre y gratuito para aprender experimentando.** Un docente puede proyectar una simulación y pedir una predicción antes de mover el primer control. Un estudiante puede llevarse una copia y repetir la actividad en casa sin conexión. Queremos que la falta de equipamiento o de una cuenta en una plataforma educativa sea una barrera menos para practicar.
 
 **Refuerzo de Física para 4.º de ESO en un instituto ilustrado.** Recorre el pasillo, entra en el aula y abre la carpeta del primer trimestre. En cada sala encontrarás una pregunta, una explicación, un ejemplo resuelto y un laboratorio interactivo para poner a prueba tu respuesta.
 
-![Pasillo de Entreclases con la puerta amarilla de 4.º de ESO al fondo](pasillo-anime.jpg)
+![Pasillo de Cambio de Clase con la puerta amarilla de 4.º de ESO al fondo](docs/img/pasillo.jpg)
 
 La primera versión incluye **siete simulaciones y siete retos**. Funciona en el navegador con HTML, CSS, JavaScript y SVG. Puedes usarla sin cuenta y sin instalar dependencias.
 
@@ -38,6 +46,8 @@ El servidor de desarrollo permite leer los archivos de la carpeta de trabajo. Re
 
 ## Laboratorios
 
+![Simulación orbital en el navegador con los controles de altura y masa](docs/img/orbita.jpg)
+
 | Tema | Experimento que puedes hacer |
 | --- | --- |
 | Órbitas | Sube el satélite de 400 a 6000 km y compara la rapidez y el periodo. |
@@ -52,7 +62,7 @@ Las simulaciones usan modelos ideales. Algunas escalas de espacio y tiempo se ad
 
 ### Progreso y privacidad
 
-El navegador guarda la última sala y el último resultado de cada reto en `localStorage`, con la clave `entreclases:4-eso:fisica:fisica-t1:v1`. **Borrar progreso** restablece los resultados del trimestre tras pedir confirmación.
+El navegador guarda la última sala y el último resultado de cada reto en `localStorage`, con la clave `cambiodeclase:4-eso:fisica:fisica-t1:v1`. **Borrar progreso** restablece los resultados del trimestre tras pedir confirmación.
 
 - Quienes compartan perfil de navegador y origen compartirán el progreso. Cambiar de dominio, protocolo o puerto crea un espacio de almacenamiento distinto.
 - El avance no se sincroniza entre dispositivos. Con archivos locales o almacenamiento bloqueado, la persistencia puede variar según el navegador.
@@ -60,6 +70,8 @@ El navegador guarda la última sala y el último resultado de cada reto en `loca
 - Las soluciones están en el código que recibe el navegador. Los retos sirven para practicar y autoevaluarse.
 
 ## Desarrollo
+
+[Arquitectura y extensibilidad](docs/arquitectura.md) · [Versionado y releases](docs/releases.md) · [Seguridad](SECURITY.md)
 
 El sitio actual es estático y se puede editar sin compilar. [ESQUEMA.md](ESQUEMA.md) describe una propuesta futura con Astro y MDX. Las rutas dinámicas y la generación automática de páginas de esa propuesta todavía no están implementadas.
 
@@ -88,10 +100,10 @@ El catálogo reúne las entregas con `publicada: true`, elimina repeticiones y c
 Con Node.js 22.12 o posterior, ejecuta desde la raíz:
 
 ```sh
-node --test catalogo.test.mjs
+node --test catalogo.test.mjs tests/proyecto.test.mjs
 ```
 
-La prueba comprueba la lista de temas, la agrupación por periodo, el repaso y el error ante un recurso ausente. La interfaz y las fórmulas requieren comprobaciones adicionales.
+La suite comprueba catálogo, navegación, enlaces y créditos. La [prueba en Chrome](tests/navegador.cjs) recorre las siete salas, comprueba los resultados iniciales y los extremos de los controles y verifica el repaso y el borrado. Consulta [cómo ejecutarla y actualizar las capturas](CONTRIBUTING.md). El [flujo de integración](.github/workflows/ci.yml) añade la comprobación de la imagen Docker y prepara un ZIP del sitio.
 
 Antes de enviar cambios:
 
@@ -112,13 +124,17 @@ docker compose up --build -d
 docker compose ps
 ```
 
-Abre [Entreclases en el puerto 3014](http://localhost:3014/) y comprueba que [la ruta de salud](http://localhost:3014/salud) devuelve `ok`. Para detener el servicio, ejecuta `docker compose down`.
+Abre [Cambio de Clase en el puerto 3014](http://localhost:3014/) y comprueba que [la ruta de salud](http://localhost:3014/salud) devuelve `ok`. Para detener el servicio, ejecuta `docker compose down`.
 
 El [archivo Compose](docker-compose.yml) publica el puerto 80 de Nginx en el 3014 del host. El mapeo predeterminado puede admitir conexiones desde otras máquinas. Para limitarlo al equipo local, usa `127.0.0.1:3014:80` en `ports`.
 
-El [Dockerfile](Dockerfile) prepara los archivos estáticos y [Nginx](deploy/nginx.conf) los sirve. Si en el futuro se incorpora un `package.json`, la construcción ejecutará `npm run build` y esperará el resultado en `dist/`. Revisa el contenido de la imagen antes de publicarla. En el modo estático se copian también los archivos auxiliares que no estén excluidos.
+El [Dockerfile](Dockerfile) prepara los archivos estáticos y [Nginx](deploy/nginx.conf) los sirve. Si en el futuro se incorpora un `package.json`, la construcción ejecutará `npm run build` y esperará el resultado en `dist/`. Revisa el contenido de la imagen antes de publicarla. La distribución estática incluye los archivos declarados en [el script de empaquetado](scripts/distribuir.mjs).
 
 ## Contribuir
+
+**¿Das clase?** [Propón una actividad](https://github.com/jesusjbriceno/refuerzo-estudios/issues/new?template=contenido.md) aunque no programes. Nos interesa la pregunta que plantearías, el error que suele aparecer y cómo comprobar el resultado. También puedes adaptar una experiencia a otra asignatura o curso.
+
+**¿Desarrollas o diseñas?** Elige una [prioridad abierta](ROADMAP.md), consulta la [guía de colaboración](CONTRIBUTING.md) y revisa el [código de conducta](CODE_OF_CONDUCT.md).
 
 Para informar de un error, indica la sala, los valores de los controles, el resultado esperado y el observado. Si afecta a la presentación, añade navegador, tamaño de pantalla y una captura sin datos personales.
 
@@ -135,6 +151,6 @@ Puedes crear un fork, modificar el proyecto y distribuir tu versión, incluso co
 
 **Crédito sugerido**
 
-> [Entreclases — Refuerzo Estudios](https://github.com/jesusjbriceno/refuerzo-estudios) · © 2026 Jesús Briceño. Código bajo [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) y contenidos bajo [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+> [Cambio de Clase — Refuerzo Estudios](https://github.com/jesusjbriceno/refuerzo-estudios) · © 2026 Jesús Briceño. Código bajo [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) y contenidos bajo [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 En archivos que combinan código y material didáctico, cada licencia se aplica a su parte. Consulta el [alcance y ejemplo de atribución](LICENSE-CONTENT.md) antes de adaptar una lección.

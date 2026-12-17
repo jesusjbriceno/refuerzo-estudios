@@ -1,4 +1,4 @@
-# Refuerzo Estudios · Diseño inicial
+# Cambio de Clase · Diseño inicial
 
 Astro en modo estático. Cada carpeta de curso contiene curso.json y una carpeta por asignatura. Cada asignatura contiene plan.json y temas/<id>/index.mdx con sus imágenes al lado. El plan de ejemplo es una prueba y queda fuera del catálogo.
 

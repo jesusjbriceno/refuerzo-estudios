@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 #
-# Sitio de refuerzo de estudios («Entreclases»).
-# - Mientras el sitio sea HTML/JS plano (sin package.json) se sirve tal cual.
+# Sitio de refuerzo de estudios («Cambio de Clase»).
+# - Sin package.json, empaqueta únicamente los recursos declarados en scripts/distribuir.mjs.
 # - Cuando se monte Astro (ver ESQUEMA.md), teniendo package.json con un
 #   script `build` que genere dist/, esta misma imagen lo detecta y lo compila.
 
@@ -16,12 +16,7 @@ RUN set -e; \
       npm run build; \
       cp -r dist/. /sitio/; \
     else \
-      for f in *; do \
-        case "$f" in \
-          Dockerfile|docker-compose.yml|deploy|*.md|*.test.*|instituto.py) ;; \
-          *) cp -r "$f" /sitio/ ;; \
-        esac; \
-      done; \
+      node scripts/distribuir.mjs && cp -r dist/. /sitio/; \
     fi; \
     cp LICENSE NOTICE LICENSE-CONTENT.md /sitio/; \
     test -f /sitio/index.html

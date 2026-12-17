@@ -1,8 +1,8 @@
 :root{--ink:#091435;--sun:#ffda00}
 body{background:radial-gradient(#253255 1px,transparent 1px) 0 0/6px 6px,var(--ink);min-height:100svh;display:grid;align-content:center}
 header,footer{width:100%;padding:14px 4vw}
-strong{font:italic 1000 clamp(23px,4vw,54px)/1 Arial,sans-serif;letter-spacing:-.07em;text-shadow:3px 4px var(--ink);transform:rotate(-4deg);border-bottom:6px solid var(--sun)}
-em{display:none}
+.marca{position:static;display:block;width:min(34vw,460px);height:auto;transform:rotate(-3deg);filter:drop-shadow(0 3px 1px #05092166)}
+@media(max-width:750px){.marca{width:min(53vw,285px)}header a{white-space:nowrap}}
 #view{border-radius:0;box-shadow:0 0 0 3px var(--ink);width:min(100%,calc((100svh - 190px)*16/9))}
 #photo{transition:scale .55s cubic-bezier(.2,.8,.2,1)}
 #info,#go,header a,.pin:not(.muted){border:3px solid var(--ink);background:#fff8e4;color:var(--ink);font-weight:950;font-style:italic;box-shadow:4px 4px var(--ink)}

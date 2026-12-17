@@ -1,4 +1,12 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Entreclases · Física</title>
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cambio de Clase · Física</title>
+<link rel="canonical" href="https://cambiodeclase.es/4-eso/fisica/primer-trimestre/">
+<meta name="description" content="Experimenta con siete simulaciones de Física de 4.º de ESO. Resuelve retos y repasa los errores a tu ritmo.">
+<meta property="og:site_name" content="Cambio de Clase">
+<meta property="og:title" content="Cambio de Clase · Física">
+<meta property="og:description" content="Experimenta con siete simulaciones de Física de 4.º de ESO. Resuelve retos y repasa los errores a tu ritmo.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cambiodeclase.es/4-eso/fisica/primer-trimestre/">
+<meta property="og:image" content="https://cambiodeclase.es/aula-anime.jpg">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#17233a;font:16px/1.5 system-ui}main,header{width:min(1200px,93%);margin:auto}header,section,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding:21px 0;border-bottom:1px solid #ccd1d2}strong{font-size:23px;letter-spacing:-1px}small,label{font-weight:650}h1{font-size:clamp(35px,5vw,68px);letter-spacing:-.06em;line-height:1;margin:29px 0 12px}h2{font-size:28px;line-height:1.15;letter-spacing:-1px;margin:10px 0}p{margin:10px 0 18px}button,input{font:inherit;cursor:pointer;accent-color:#5142d6}button{border:1px solid #cbd0d5;background:transparent;color:inherit;padding:9px 15px;border-radius:30px;font-weight:600;font-size:14px}button:hover{border-color:#6053ed}button[aria-pressed=true],.go{background:#4637c9;color:white;border-color:transparent}nav{justify-content:start;flex-wrap:wrap;gap:7px;margin:20px 0}section{align-items:stretch;background:white;border-radius:25px;overflow:hidden;box-shadow:0 6px 25px #2026440c;gap:0}article{width:64%;background:radial-gradient(ellipse at 38% 45%,#203967,#0a122d 75%);color:white;display:flex;flex-direction:column;justify-content:space-between;padding:18px}aside{width:36%;padding:26px}svg{width:100%;display:block}input{width:100%;margin:12px 0 19px}output,b{color:#493cc8}article small,.tag{font: bold 12px monospace;letter-spacing:1.5px;color:#88f5db}.tag{color:#5142d6}article .row{flex-wrap:wrap}#stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#stats div{padding:10px;background:#ffffff0e;border-radius:12px;color:#b9c9e7;font-size:13px}#stats span{display:block;color:white;font-size:clamp(14px,1.5vw,21px);font-weight:650}#math{background:#efefff;padding:14px;border-radius:14px;font:600 15px/1.8 monospace}details{margin-top:14px;font-size:15px}summary{cursor:pointer;font-weight:bold}footer{padding:26px 0;color:#586377;font-size:13px}#quiz{padding:23px 28px;background:#def6e9;border-radius:22px;margin-top:18px}#quiz button{margin:4px;background:white}#quiz button[aria-pressed=true]{background:#143c39}#answer{font-weight:600;margin-top:9px}
 @media(max-width:800px){section{display:block}aside,article{width:100%;padding:16px}header{font-size:13px}nav button{padding:7px 10px}#stats div{padding:6px}#quiz{padding:18px}strong{font-size:19px}}
@@ -17,14 +25,14 @@ section,#quiz,#lesson{color:#162e38}nav button{background:#fffaf0;color:#142734;
 #next{margin-top:12px;background:#ffbf40;color:#142734}
 [hidden]{display:none!important}
 </style><link rel="stylesheet" href="manga.css">
-<header><a href="../../../index.html#fisica">← Entreclases</a><small>4.º ESO　/　Física　/　1.er trimestre</small></header>
+<header><a class="volver" href="../../../index.html#fisica" aria-label="Volver al aula de Cambio de Clase"><span aria-hidden="true">←</span><img src="../../../logo.webp" alt="Cambio de Clase" width="960" height="320"></a><small>4.º ESO　/　Física　/　1.er trimestre</small></header>
 <main><h1>Física<span style="color:#ffb723">.</span></h1>Elige un tema para explorar la teoría y ponerla a prueba.
 <div id="progress"><strong id="score" role="status"></strong>
 <progress id="meter" aria-label="Retos superados"></progress>
 <button id="review" hidden>Repasar fallos</button>
 <small id="storage">Progreso en este navegador</small><button id="erase">Borrar progreso</button></div>
 <nav aria-label="Salas"></nav><div id="lesson"></div><section id="lab"><article><div class="row"><small id="room"></small><div><button id="slow" aria-pressed="false">Cámara lenta</button> <button id="step">Paso</button> <button id="pause">Pausa</button> <button id="reset">Reiniciar</button></div></div>
-<svg viewBox="0 0 640 360" role="img" id="scene"><g id="sky"></g><g id="motion"></g></svg><div id="stats"></div></article>
+<svg viewBox="0 0 640 360" role="img" id="scene"><g id="sky"></g><g id="motion"></g></svg><div id="reading" hidden></div><div id="stats"></div></article>
 <aside><span class="tag">EXPERIMENTA</span><h2 id="title"></h2><p id="desc"></p><div id="controls"></div><div id="math"></div><details><summary>Cómo se calcula</summary><p id="steps"></p></details></aside></section>
 <div id="quiz"><span class="tag">RETO DE SALA</span><h2 id="question" tabindex="-1"></h2><div id="choices"></div><div id="answer" aria-live="polite"></div><button id="next" hidden></button></div>
 <footer>Comunidad de Madrid · Curso 2026–2027 · Contenidos según la guía de clase · Modelos ideales y tiempos de animación adaptados.<small class="credits">© 2026 Jesús Briceño · <a href="https://github.com/jesusjbriceno/refuerzo-estudios">GitHub</a> · <a href="../../../LICENSE">Apache 2.0</a> · <a href="../../../LICENSE-CONTENT.md">CC BY 4.0</a></small></footer></main>
@@ -45,11 +53,13 @@ return [['Velocidad',v,'km/s','Periodo',T/60,'min','Peso gravitatorio',a*m,'N'],
 let u=t*900/T-1,x=320+R*Math.cos(u),y=180+R*Math.sin(u)
 return ring(320,180,R)+line(320,180,x,y,gold)+dot(320,180,4,gold)+txt(85,36,'R = 6371 km')+txt(85,62,'h = '+h+' km',gold)+satelite(u,x,y,R)+arrow(x,y,x-67*Math.sin(u),y+67*Math.cos(u),mint)
 }]},'Si duplicas la distancia al centro, ¿qué ocurre con g?',['Se reduce a la mitad','Se divide entre cuatro','Se duplica'],1,'El radio aparece al cuadrado en el denominador. Al duplicarlo, el divisor se multiplica por cuatro.'],
-['Movimiento','¿Llegas a frenar?','Prueba el MRU con aceleración cero o el MRUA con aceleración constante. La prueba dura 6 s o hasta detenerse.',[['Velocidad inicial','km/h',18,108,72,9],['Aceleración','m/s²',-5,4,-4,1]],(k,a)=>{
+['Movimiento','¿Llegas a frenar?','Prueba el MRU con aceleración cero o el MRUA con aceleración constante. El área coloreada indica la distancia recorrida. El resumen muestra el resultado final a los 6 s o al detenerse.',[['Velocidad inicial','km/h',18,108,72,9],['Aceleración','m/s²',-5,4,-4,1]],(k,a)=>{
 let v=k/3.6,T=a<0?Math.min(6,-v/a):6,d=v*T+a*T*T/2,V=v+a*T
 return [['Tiempo',T,'s','Distancia',d,'m','Velocidad final',V,'m/s'],'v₀ = '+k+' ÷ 3,6 = '+v+' m/s<br>v = v₀ + at · x = v₀t + ½at²','El área bajo la gráfica velocidad-tiempo da el desplazamiento. Si frena, t de parada = −v₀/a. Sustituye x = '+v+' × '+fmt(T)+' + ½ × ('+a+') × '+fmt(T)+'². En MRU por tramos suma las distancias y los tiempos por separado.',t=>{
 let s=Math.min(t%(T+1),T),x=78+1.92*(v*s+a*s*s/2)
-return coche(x,v+a*s)+txt(315,337,fmt(s)+' s · '+fmt(v+a*s)+' m/s')+line(100,28,100,193)+line(100,193,545,193)+txt(55,40,'m/s')+txt(568,200,'s')+'<path fill="#84fbea33" d="M100 193V'+(193-v*2.7)+'L'+(100+70*s)+' '+(193-(v+a*s)*2.7)+'V193Z"/>'+line(100,193-v*2.7,100+70*T,193-V*2.7,gold)+dot(100+70*s,193-(v+a*s)*2.7,6)
+const reading=fmt(s)+' s · '+fmt(v+a*s)+' m/s · '+fmt(v*s+a*s*s/2)+' m'
+$('reading').textContent='En este instante · '+reading
+return coche(x,v+a*s)+txt(315,337,s===T?(V<.001?'Vehículo detenido':'Fin de la prueba'):(a<0?'Frenando':a>0?'Acelerando':'Velocidad constante'))+line(100,28,100,193)+line(100,193,545,193)+txt(55,40,'m/s')+txt(568,200,'s')+'<path fill="#84fbea33" d="M100 193V'+(193-v*2.7)+'L'+(100+70*s)+' '+(193-(v+a*s)*2.7)+'V193Z"/>'+line(100,193-v*2.7,100+70*T,193-V*2.7,gold)+dot(100+70*s,193-(v+a*s)*2.7,6)
 }]},'Un coche circula a 90 km/h. ¿Cuánto recorre en 4 s a velocidad constante?',['25 m','100 m','360 m'],1,'90 ÷ 3,6 = 25 m/s. Multiplica por 4 s para obtener 100 m. Para volver a km/h, multiplica por 3,6.'],
 ['Caída libre','¿Qué cambia en la Luna?','Suelta una esfera desde el reposo. El modelo ignora el aire y toma hacia abajo como sentido positivo.',[['Altura','m',5,100,45,5],['Gravedad','m/s²',1.6,15,9.8,.1]],(h,a)=>{
 let T=Math.sqrt(2*h/a)
@@ -82,10 +92,10 @@ $('stats').innerHTML=[0,3,6].map(i=>'<div>'+s[i]+'<span>'+fmt(s[i+1])+' '+s[i+2]
 $('math').innerHTML=m;$('steps').textContent=d;draw=render;time=paused&&index===5 ? .85:0;label();paint()
 }
 function paint(){$('motion').innerHTML=draw(time)}
-const key='entreclases:4-eso:fisica:fisica-t1:v1'
+const key='cambiodeclase:4-eso:fisica:fisica-t1:v1'
 let results={},start=0,reviewing=false
 try{
-  const saved=JSON.parse(localStorage.getItem(key))
+  const saved=JSON.parse(localStorage.getItem(key) ?? localStorage.getItem('entreclases:4-eso:fisica:fisica-t1:v1'))
   if(Number.isInteger(saved?.last)&&rooms[saved.last])start=saved.last
   rooms.forEach((_,i)=>{
     if(typeof saved?.results?.[i]==='boolean')results[i]=saved.results[i]
@@ -138,7 +148,7 @@ function record(i,ok){
 function select(i){
 if(i<0)return
 $('next').hidden=true
-index=i;$('sky').innerHTML=escenario(i);explain(i);let [name,title,desc,c,fn,q,options,correct,why]=rooms[i]
+index=i;$('reading').hidden=i!==1;$('sky').innerHTML=escenario(i);explain(i);let [name,title,desc,c,fn,q,options,correct,why]=rooms[i]
 $('lesson').insertAdjacentHTML('beforeend','<a class="experiment" href="#lab">Experimentar →</a>');document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
 $('title').textContent=title;$('desc').textContent=desc;$('scene').setAttribute('aria-label',name+'. '+desc)
 $('room').textContent='SALA 0'+(i+1)+' / '+name.toUpperCase()

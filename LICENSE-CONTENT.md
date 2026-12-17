@@ -1,8 +1,8 @@
-# Entreclases · Licencia de los contenidos
+# Cambio de Clase · Licencia de los contenidos
 
-© 2026 Jesús Briceño · [Repositorio original de Entreclases](https://github.com/jesusjbriceno/refuerzo-estudios)
+© 2026 Jesús Briceño · [Repositorio original de Cambio de Clase](https://github.com/jesusjbriceno/refuerzo-estudios)
 
-Jesús Briceño ofrece los materiales educativos y las ilustraciones originales de Entreclases bajo la licencia [Creative Commons Atribución 4.0 Internacional (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.es). Se aplica el [texto legal completo](https://creativecommons.org/licenses/by/4.0/legalcode.es), incluidas sus exclusiones de garantías y limitaciones de responsabilidad.
+Jesús Briceño ofrece los materiales educativos y las ilustraciones originales de Cambio de Clase bajo la licencia [Creative Commons Atribución 4.0 Internacional (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.es). Se aplica el [texto legal completo](https://creativecommons.org/licenses/by/4.0/legalcode.es), incluidas sus exclusiones de garantías y limitaciones de responsabilidad.
 
 ## Alcance
 
@@ -17,6 +17,6 @@ Puedes compartir y adaptar los contenidos, también con fines comerciales. Al co
 
 Ejemplo para una adaptación:
 
-> Material adaptado de [Entreclases — Refuerzo Estudios](https://github.com/jesusjbriceno/refuerzo-estudios), de Jesús Briceño, bajo [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Se han modificado los ejemplos y las preguntas.
+> Material adaptado de [Cambio de Clase — Refuerzo Estudios](https://github.com/jesusjbriceno/refuerzo-estudios), de Jesús Briceño, bajo [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Se han modificado los ejemplos y las preguntas.
 
 Ajusta la última frase a los cambios reales. Evita sugerir que el autor respalda tu versión. No impongas condiciones ni medidas tecnológicas que restrinjan los usos permitidos por la licencia.
