@@ -19,6 +19,20 @@ async function run(){
     await p.goto(pathToFileURL(process.argv.includes('--dist')?'dist/index.html':'index.html').href)
     await p.locator('#photo').evaluate(img=>img.decode())
     await p.locator('header img').evaluate(img=>img.decode())
+    async function comprobarVersiones(){
+      if(!process.argv.includes('--dist'))return
+      const urls=await p.locator('link[rel="stylesheet"],script[src]').evaluateAll(els=>els.map(e=>e.href||e.src))
+      assert.ok(urls.length>0)
+      for(const url of urls)assert.match(url,/\.[a-f0-9]{12}\.(?:css|js)$/)
+    }
+    await comprobarVersiones()
+    for(const viewport of [{width:1825,height:911},{width:844,height:390},{width:1366,height:768}]){
+      await p.setViewportSize(viewport)
+      const icon=await p.locator('#menu summary svg').boundingBox()
+      assert.ok(icon && icon.width<=32 && icon.height<=32)
+      assert.equal(await p.locator('.pad').evaluate(e=>getComputedStyle(e).display),'grid')
+      assert.equal(await p.locator('#view').evaluate(e=>getComputedStyle(e).position),'relative')
+    }
     async function comprobarPrivacidad(){
       const links=p.locator('a[href$="privacidad/index.html"]')
       assert.equal(await links.count(),p.url().includes('primer-trimestre')?2:1)
@@ -76,6 +90,7 @@ async function run(){
     await p.click('#go')
     await p.waitForURL('**/primer-trimestre/index.html')
     await p.locator('header img').evaluate(img=>img.decode())
+    await comprobarVersiones()
     const tabs=p.locator('nav button')
     assert.equal(await tabs.count(),7)
     for(let i=0;i<7;i++){
