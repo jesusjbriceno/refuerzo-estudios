@@ -1,5 +1,6 @@
+import {createHash} from 'node:crypto'
 import {copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync} from 'node:fs'
-import {join} from 'node:path'
+import {join, dirname, basename, normalize} from 'node:path'
 import {fileURLToPath} from 'node:url'
 
 process.chdir(fileURLToPath(new URL('../',import.meta.url)))
@@ -47,7 +48,26 @@ const views=['0','uno','dos','1','salida','patio'].flatMap(id=>[0,90,180,270].ma
 const files=[...views,'recorrido.js','index.html','instituto.css','logo.webp','favicon.svg','movil.css','motor.js','pasillo-anime.jpg','aula-anime.jpg','LICENSE','LICENSE-CONTENT.md','NOTICE','VERSION',
   ...['index.html','manga.css','arte.js','lecciones.js','coche.webp','tierra.webp','satelite.webp',
     ...Array.from({length:7},(_,i)=>'escena-'+i+'.webp')].map(name=>join(labs,name))]
-for(const f of files) copyFileSync(f,join('dist',f))
+// Cada cambio de CSS o JS recibe una URL nueva incluso si el proxy ignora la query.
+const assets=new Map()
+for(const file of files){
+  if(file.endsWith('.html'))continue
+  let output=file
+  if(/\.(css|js)$/.test(file)){
+    const hash=createHash('sha256').update(readFileSync(file)).digest('hex').slice(0,12)
+    output=file.replace(/\.(css|js)$/,'.'+hash+'.$1')
+    assets.set(normalize(file),basename(output))
+  }
+  copyFileSync(file,join('dist',output))
+}
+for(const file of files.filter(f=>f.endsWith('.html'))){
+  const html=readFileSync(file,'utf8').replace(/(href|src)="([^"]+\.(?:css|js))"/g,(_,attr,url)=>{
+    const name=assets.get(join(dirname(file),url))
+    if(!name)throw Error('Recurso sin empaquetar: '+url)
+    return attr+'="'+url.slice(0,url.lastIndexOf('/')+1)+name+'"'
+  })
+  writeFileSync(join('dist',file),html)
+}
 mkdirSync(join('dist','privacidad'),{recursive:true})
 writeFileSync(join('dist','privacidad','index.html'),privacidad)
 console.log('Camino de Clase',version,files.length+1,'archivos')
