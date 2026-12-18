@@ -155,3 +155,6 @@ body[data-vista="0-0"] .marca{margin-top:9svh}
 body[data-vista="uno-90"] .pin span{display:block;bottom:120%}
 @media(any-hover:none),(max-width:999px),(max-height:600px){#teclas:not([hidden]){display:none}}
 @media(max-width:999px){body[data-vista="uno-90"] .pin span{font-size:12px;padding:4px 8px}}
+
+.pin[data-action="mates"]{background:#17dfdc}
+.pin[data-action="mates"] span,body[data-vista="3-0"] .pin span{display:block;font-size:clamp(11px,1.3vw,16px);padding:5px 8px}

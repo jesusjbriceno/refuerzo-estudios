@@ -45,7 +45,7 @@ jobs:
           docker run -d --rm -p 127.0.0.1:8080:80 caminodeclase:prueba
           base=http://127.0.0.1:8080
           curl -fsS --retry 8 --retry-all-errors --retry-delay 1 --retry-max-time 30 "$base/salud" | grep -qx ok
-          for ruta in / /4-eso/fisica/primer-trimestre/ /privacidad/ /LICENSE /NOTICE /LICENSE-CONTENT.md /4-eso/fisica/primer-trimestre/coche.webp; do
+          for ruta in / /4-eso/fisica/primer-trimestre/ /4-eso/matematicas-b/primer-trimestre/ /privacidad/ /LICENSE /NOTICE /LICENSE-CONTENT.md /4-eso/fisica/primer-trimestre/coche.webp; do
             curl -fsS "$base$ruta" -o /dev/null
           done
           ! curl -fsS "$base/privacidad/" | grep -q '{{'
@@ -77,8 +77,8 @@ jobs:
         run: |
           gh release create "$GITHUB_REF_NAME" caminodeclase.zip --repo "$GITHUB_REPOSITORY" --verify-tag --draft --generate-notes
 
-  publicar-020:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Publicar Camino de Clase 0.2.0 e integrar la privacidad de producción'
+  publicar-030:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'Publicar Camino de Clase 0.3.0')
     needs: comprobar
     runs-on: ubuntu-latest
     permissions:
@@ -87,9 +87,11 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: sitio
-      - name: Publicar la versión revisada 0.2.0
+      - name: Publicar la versión revisada 0.3.0
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          test "$(unzip -p caminodeclase.zip VERSION)" = "0.2.0"
-          gh release create v0.2.0 caminodeclase.zip --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Camino de Clase 0.2.0" --notes "Recorre el instituto desde el patio y entra en Física de 4.º de ESO. Incluye 24 vistas ilustradas, cuaderno de accesos, controles para móvil y guardado opcional. El ZIP de demostración utiliza datos ficticios. Para desplegar tu propia instalación, consulta DESPLIEGUE.md."
+          test "$(unzip -p caminodeclase.zip VERSION)" = "0.3.0"
+          unzip -tq caminodeclase.zip
+          unzip -p caminodeclase.zip 4-eso/matematicas-b/primer-trimestre/index.html | grep -q 'teoria[.].*[.]js'
+          gh release create v0.3.0 caminodeclase.zip --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Camino de Clase 0.3.0" --notes "Estrenamos Matemáticas B de 4.º de ESO. Entra desde el cuaderno o la estantería y practica en seis talleres con teoría, ejemplos resueltos, pistas y un desafío final. El ZIP de demostración utiliza datos ficticios. Consulta DESPLIEGUE.md para instalarlo."

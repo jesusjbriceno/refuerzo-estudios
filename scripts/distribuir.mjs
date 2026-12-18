@@ -45,7 +45,9 @@ const labs='4-eso/fisica/primer-trimestre'
 mkdirSync(join('dist',labs),{recursive:true})
 mkdirSync('dist/vistas',{recursive:true})
 const views=['0','uno','dos','1','salida','patio'].flatMap(id=>[0,90,180,270].map(h=>'vistas/Vista-'+id+'-'+h+'.webp'))
-const files=[...views,'recorrido.js','index.html','instituto.css','logo.webp','favicon.svg','movil.css','motor.js','pasillo-anime.jpg','aula-anime.jpg','LICENSE','LICENSE-CONTENT.md','NOTICE','VERSION',
+const mates='4-eso/matematicas-b/primer-trimestre'
+mkdirSync(join('dist',mates),{recursive:true})
+const files=[...['index.html','teoria.js','retos.js','practica.js','taller.css'].map(name=>join(mates,name)),...views,'recorrido.js','index.html','instituto.css','logo.webp','favicon.svg','movil.css','motor.js','pasillo-anime.jpg','aula-anime.jpg','LICENSE','LICENSE-CONTENT.md','NOTICE','VERSION',
   ...['index.html','manga.css','arte.js','lecciones.js','coche.webp','tierra.webp','satelite.webp',
     ...Array.from({length:7},(_,i)=>'escena-'+i+'.webp')].map(name=>join(labs,name))]
 // Cada cambio de CSS o JS recibe una URL nueva incluso si el proxy ignora la query.

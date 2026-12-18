@@ -11,7 +11,7 @@ const nodos={
   salida:punto('Entrada al patio',-1,1,{90:'uno',270:'patio'}),
   patio:punto('Patio',-2,1,{90:'salida'}),
   2:punto('Dentro de 4.º ESO',0,4,{0:'3',180:'1'}),
-  3:punto('Física',0,5,{180:'2'})
+  3:punto('Estantería · Física y Matemáticas B',0,5,{180:'2'})
 }
 const interior=id=>id==='2'||id==='3'
 for(const [id,n] of Object.entries(nodos)){
@@ -19,7 +19,7 @@ for(const [id,n] of Object.entries(nodos)){
 }
 const e=preparar({version:1,titulo:'Camino de Clase',inicio:{nodo:'salida',rumbo:90},nodos},location.href)
 function start(){
-  const nodo=({'#pasillo':'0','#aula':'2','#fisica':'3'})[location.hash]
+  const nodo=({'#pasillo':'0','#aula':'2','#fisica':'3','#mates':'3'})[location.hash]
   return nodo?{nodo,rumbo:0}:{...e.inicio}
 }
 let pose=start(),busy=false,timer
@@ -59,7 +59,7 @@ function show(p){
   el('info').textContent=zona
   document.body.dataset.vista=id+'-'+h
   const next=n.salidas[h],prev=n.salidas[(h+180)%360]
-  const label=id==='3'?'Repaso de Física':next?etiqueta(id,next):n.bloqueos[h]||'Sin paso'
+  const label=id==='3'?(location.hash==='#mates'?'Repaso de Matemáticas B':'Repaso de Física'):next?etiqueta(id,next):n.bloqueos[h]||'Sin paso'
   el('photo').alt=zona+'. '+label
   el('go').innerHTML=arrow+'<span>'+label+'</span>'
   el('go').disabled=!next&&id!=='3'
@@ -69,13 +69,15 @@ function show(p){
   el('left').disabled=el('right').disabled=interior(id)
   el('msg').textContent=''
   el('pins').replaceChildren()
-  if(!el('go').disabled)pin(id==='3'?44:50,id==='3'?44:id==='2'?56:68,label,'avanzar')
+  if(id==='3')pin(44,44,'Física','fisica')
+  else if(!el('go').disabled)pin(50,id==='2'?56:68,label,'avanzar')
   if(id==='uno'&&h===90)pin(15,48,'Hacia 4.º ESO','girarIzq')
   if(id==='uno'&&h%180===0)pin(h===0?12:82,48,'Girar al patio',h===0?'girarIzq':'girarDer')
   if(id==='2'){
     pin(24,51,'Lengua · Próximamente')
-    pin(76,51,'Matemáticas · Próximamente')
+    pin(76,51,'Matemáticas B','mates')
   }
+  if(id==='3')pin(72,44,'Matemáticas B','mates')
   for(const a of ['girarIzq','girarDer','avanzar']){
     const r=resolver(e,p,a)
     if(r.destino)new Image().src=seleccionar(e,p,r.destino).destino
@@ -83,7 +85,9 @@ function show(p){
 }
 async function move(action){
   if(busy)return
-  if(action==='avanzar'&&pose.nodo==='3'){location.href=primerTrimestre.href;return}
+  if(action==='mates'){location.href=trimestreMates.href;return}
+  if(action==='fisica'){location.href=primerTrimestre.href;return}
+  if(action==='avanzar'&&pose.nodo==='3'){location.href=location.hash==='#mates'?trimestreMates.href:primerTrimestre.href;return}
   const r=resolver(e,pose,action)
   if(!r.destino)return
   busy=true
@@ -107,9 +111,11 @@ for(const [id,action] of Object.entries({left:'girarIzq',right:'girarDer',go:'av
 
 const menu=el('menu')
 const primerTrimestre={nombre:'Primer trimestre',marca:'1.er T',href:'4-eso/fisica/primer-trimestre/index.html'}
+const trimestreMates={...primerTrimestre,href:'4-eso/matematicas-b/primer-trimestre/index.html'}
 const cursos=[
   {nombre:'4.º de ESO',marca:'4.º',escena:'#aula',hijos:[
-    {nombre:'Física',marca:'Fís.',escena:'#fisica',hijos:[primerTrimestre]}
+    {nombre:'Física',marca:'Fís.',escena:'#fisica',hijos:[primerTrimestre]},
+    {nombre:'Matemáticas B',marca:'Mat.',escena:'#mates',hijos:[trimestreMates]}
   ]}
 ]
 const ruta=[]
