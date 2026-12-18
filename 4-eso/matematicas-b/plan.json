@@ -1,0 +1,29 @@
+{
+  "curso": "4-eso",
+  "asignatura": "matematicas-b",
+  "cursoAcademico": "2026-2027",
+  "curriculo": {
+    "territorio": "Comunidad de Madrid",
+    "normativa": "Decreto 65/2022, anexo II, Matemáticas B, bloques A y D. Secuencia orientativa del centro.",
+    "fuenteOficial": "https://www.bocm.es/boletin/CM_Orden_BOCM/2022/07/26/BOCM-20220726-2.PDF",
+    "verificado": true
+  },
+  "periodos": [
+    {
+      "id": "primer-trimestre",
+      "nombre": "Primer trimestre",
+      "entregas": [
+        {
+          "fecha": "2026-12-18",
+          "publicada": true,
+          "temas": [
+            "mates-b-t1"
+          ]
+        }
+      ]
+    }
+  ],
+  "recursos": {
+    "mates-b-t1": "primer-trimestre/index.html"
+  }
+}
