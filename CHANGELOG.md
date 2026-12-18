@@ -4,6 +4,13 @@
 
 Cambios en desarrollo, todavía sin publicar.
 
+## [0.3.0] - 2026-12-18
+
+- Matemáticas B de 4.º de ESO, primer trimestre, accesible desde el aula, la estantería y el cuaderno.
+- Seis talleres con teoría breve, ejemplos resueltos, ejercicios por niveles, pistas y desafío final.
+- Práctica de Ruffini, potencias y radicales, fracciones algebraicas, ecuaciones, logaritmos e interés compuesto.
+- Pruebas de navegación, consulta de teoría sin perder la respuesta y recorrido del desafío en móvil.
+
 ## [0.2.0] - 2026-12-17
 
 - Camino de Clase estrena identidad y dominio caminodeclase.es.

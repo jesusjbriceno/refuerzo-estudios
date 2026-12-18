@@ -8,7 +8,9 @@
 
 **Software libre y gratuito para aprender experimentando.** Un docente puede proyectar una simulación y pedir una predicción antes de mover el primer control. Un estudiante puede llevarse una copia y repetir la actividad en casa sin conexión. Queremos que la falta de equipamiento o de una cuenta en una plataforma educativa sea una barrera menos para practicar.
 
-**Refuerzo de Física para 4.º de ESO en un instituto ilustrado.** Recorre el pasillo, entra en el aula y abre la carpeta del primer trimestre. En cada sala encontrarás una pregunta, una explicación, un ejemplo resuelto y un laboratorio interactivo para poner a prueba tu respuesta.
+[Matemáticas B · Primer trimestre](4-eso/matematicas-b/primer-trimestre/index.html) incluye seis talleres con ejemplos resueltos, práctica por niveles y un desafío final. El progreso de Matemáticas dura hasta que cierres o recargues la página.
+
+**Refuerzo de Física y Matemáticas B para 4.º de ESO en un instituto ilustrado.** Recorre el pasillo, entra en el aula y abre la carpeta del primer trimestre. En cada sala encontrarás una pregunta, una explicación, un ejemplo resuelto y un laboratorio interactivo para poner a prueba tu respuesta.
 
 ![Pasillo de Camino de Clase con la puerta amarilla de 4.º de ESO al fondo](docs/img/pasillo.jpg)
 
