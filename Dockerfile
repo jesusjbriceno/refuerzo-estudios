@@ -1,11 +1,11 @@
 # syntax=docker/dockerfile:1
 #
-# Sitio de refuerzo de estudios («Cambio de Clase»).
+# Sitio de refuerzo de estudios («Camino de Clase»).
 # - Sin package.json, empaqueta únicamente los recursos declarados en scripts/distribuir.mjs.
 # - Cuando se monte Astro (ver ESQUEMA.md), teniendo package.json con un
 #   script `build` que genere dist/, esta misma imagen lo detecta y lo compila.
 
-FROM node:22-alpine AS build
+FROM node:24-alpine AS build
 # Datos de la política de privacidad: llegan como argumentos de construcción
 # desde .env.prod o las variables del entorno; nunca están en el repositorio.
 ARG PRIVACIDAD_RESPONSABLE

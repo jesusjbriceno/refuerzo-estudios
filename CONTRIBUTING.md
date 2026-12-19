@@ -1,4 +1,4 @@
-# Colaborar en Cambio de Clase
+# Colaborar en Camino de Clase
 
 [English quick start](README.en.md) · [Roadmap](ROADMAP.md) · [Código de conducta](CODE_OF_CONDUCT.md)
 
@@ -16,16 +16,18 @@ Para otra asignatura, indica qué cambiará el estudiante y qué observará. Una
 
 1. Crea un fork y una rama corta, por ejemplo `git switch -c mejora/pista-frenada`. Reproduce el caso de partida siguiendo el [README](README.md).
 2. Cambia una unidad didáctica o comportamiento por PR. Consulta la [arquitectura](docs/arquitectura.md). Documenta fuentes, supuestos, unidades, licencias y cambios de progreso cuando proceda.
-3. Ejecuta las pruebas desde la raíz con Node 24. Para la prueba visual puedes usar el Chromium que instala Playwright. La instalación opcional se mantiene en un subdirectorio ignorado para evitar activar la rama de compilación del Dockerfile.
+3. Ejecuta las pruebas desde la raíz con Node 24. Prepara los valores de demostración de [privacidad](docs/privacidad.md) y parte de un directorio dist vacío. Para la prueba visual puedes usar el Chromium que instala Playwright. La instalación opcional se mantiene en un subdirectorio ignorado para evitar activar la rama de compilación del Dockerfile.
 
 ```sh
-node --test catalogo.test.mjs tests/proyecto.test.mjs
+node --test catalogo.test.mjs "tests/*.test.mjs"
 npm install --prefix tests --no-save --package-lock=false playwright@1.56.1
 npx --prefix tests playwright install chromium
-node tests/navegador.cjs
+node scripts/distribuir.mjs
+node tests/navegador.cjs --dist
+node tests/biologia.cjs --dist
 ```
 
-Si usas Chrome instalado, define `CHROME_PATH` con la ruta del ejecutable en lugar de instalar Chromium. Para actualizar las capturas ejecuta `node tests/navegador.cjs --capturas` y revisa las diferencias en [la demo](docs/demo.md). Usa un perfil de prueba.
+Si usas Chrome instalado, define `CHROME_PATH` con la ruta del ejecutable en lugar de instalar Chromium. Para actualizar las capturas ejecuta `node tests/navegador.cjs --dist --capturas` y revisa las diferencias en [la demo](docs/demo.md). Usa un perfil de prueba.
 
 4. Revisa teclado, móvil, movimiento reducido y los valores límite de los controles afectados. Para corregir una fórmula, incluye el cálculo independiente y una prueba que detecte el error anterior.
 5. Abre la solicitud de cambios con las comprobaciones realizadas y las pendientes. Mantén fuera de Git las notas operativas, credenciales y datos personales. Comunica riesgos por la [vía privada](SECURITY.md).

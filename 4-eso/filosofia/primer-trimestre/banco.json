@@ -1,0 +1,756 @@
+{
+  "pairs": [
+    [
+      "Mito",
+      "Relato simbólico tradicional que da sentido a la realidad"
+    ],
+    [
+      "Logos",
+      "Explicación basada en razones que pueden discutirse"
+    ],
+    [
+      "Arjé",
+      "Principio originario de lo real"
+    ],
+    [
+      "Ápeiron",
+      "Lo indefinido que propone Anaximandro"
+    ],
+    [
+      "Hipótesis",
+      "Explicación provisional que se somete a prueba"
+    ],
+    [
+      "Verdad",
+      "Adecuación de una afirmación a la realidad"
+    ],
+    [
+      "Pseudociencia",
+      "Discurso con apariencia científica que evita la contrastación"
+    ],
+    [
+      "Tesis",
+      "Posición que se intenta defender"
+    ],
+    [
+      "Objeción",
+      "Dificultad que cuestiona una tesis o sus razones"
+    ],
+    [
+      "Ad hominem",
+      "Ataque al interlocutor en lugar de a sus razones"
+    ],
+    [
+      "Ad populum",
+      "Usar la popularidad como garantía de verdad"
+    ],
+    [
+      "Falso dilema",
+      "Reducir las posibilidades a dos cuando hay más"
+    ],
+    [
+      "Generalización apresurada",
+      "Extender una conclusión a partir de casos insuficientes"
+    ],
+    [
+      "Sesgo de confirmación",
+      "Preferencia por evidencias que refuerzan nuestras creencias"
+    ],
+    [
+      "Cámara de eco",
+      "Entorno en el que circulan sobre todo opiniones afines"
+    ],
+    [
+      "Razón teórica",
+      "Uso de la razón para conocer y explicar hechos"
+    ],
+    [
+      "Razón práctica",
+      "Uso de la razón para orientar decisiones"
+    ],
+    [
+      "Moral",
+      "Normas y valores que guían de hecho la conducta"
+    ],
+    [
+      "Ética",
+      "Reflexión crítica sobre los valores y las normas morales"
+    ],
+    [
+      "Filosofía política",
+      "Examen del poder y de la organización social"
+    ],
+    [
+      "Iusnaturalismo",
+      "Reconoce derechos previos a su formulación legal"
+    ],
+    [
+      "Iuspositivismo",
+      "Vincula la validez jurídica al derecho establecido"
+    ],
+    [
+      "Etnocentrismo",
+      "Juzgar otras culturas considerando superior la propia"
+    ],
+    [
+      "Relativismo cultural",
+      "Interpretar una práctica desde su contexto cultural"
+    ],
+    [
+      "Estadio positivo",
+      "Búsqueda de leyes observables en el modelo de Comte"
+    ],
+    [
+      "Racionalización",
+      "Organización mediante cálculo, especialización y normas"
+    ],
+    [
+      "Alienación",
+      "Pérdida de control y sentido sobre el propio trabajo"
+    ],
+    [
+      "Ello",
+      "Instancia que busca satisfacer impulsos en el modelo de Freud"
+    ],
+    [
+      "Yo",
+      "Instancia que media entre impulsos, normas y realidad"
+    ],
+    [
+      "Superyó",
+      "Instancia que recoge exigencias morales interiorizadas"
+    ]
+  ],
+  "cases": [
+    [
+      "Un vídeo suma tres millones de visitas, así que cuenta la verdad.",
+      "Ad populum. Las visitas miden difusión. Comprueba los datos con fuentes independientes."
+    ],
+    [
+      "No escuches su propuesta sobre el comedor, repitió curso.",
+      "Ad hominem. Su historial no refuta el plan. Examina el coste y la calidad de la propuesta."
+    ],
+    [
+      "O aceptas todos los cambios o quieres que el instituto fracase.",
+      "Falso dilema. Se pueden aceptar algunos cambios y revisar otros."
+    ],
+    [
+      "Dos jugadores insultaron al árbitro. Todos los deportistas son violentos.",
+      "Generalización apresurada. Faltan datos representativos de muchos equipos."
+    ],
+    [
+      "Un actor asegura que su método de estudio funciona para todos.",
+      "Autoridad indebida. La fama no demuestra eficacia. Compara resultados bajo condiciones similares."
+    ],
+    [
+      "Si el amuleto falla es porque dudaste de él.",
+      "Pseudociencia. La excusa impide refutar la promesa. Acordad de antemano qué resultado contaría como fallo."
+    ],
+    [
+      "Solo sigo a quienes opinan como yo. Nadie discrepa en mi muro, luego hay consenso.",
+      "Cámara de eco. La selección filtra el desacuerdo. Consulta una muestra diversa."
+    ],
+    [
+      "Guardo los estudios favorables a mi idea y descarto los demás sin leerlos.",
+      "Sesgo de confirmación. Evalúa todos con el mismo criterio de calidad."
+    ],
+    [
+      "Esta aplicación me ayudó una tarde. Está demostrado que mejora cualquier nota.",
+      "Generalización apresurada. Un testimonio no permite aislar causas. Haría falta una comparación controlada."
+    ],
+    [
+      "Nuestro horario es el único civilizado porque es el de nuestro país.",
+      "Etnocentrismo. Se toma la costumbre propia como medida universal. Compara necesidades y efectos."
+    ],
+    [
+      "Tu explicación del eclipse es falsa porque vistes fatal.",
+      "Ad hominem. La ropa es irrelevante. Contrasta las predicciones con observaciones."
+    ],
+    [
+      "O instalamos cámaras en cada rincón o aceptamos el acoso.",
+      "Falso dilema. Hay medidas alternativas como mediación, acompañamiento y canales de aviso."
+    ],
+    [
+      "La mayoría de la clase votó que el examen era el jueves. Seguro que lo es.",
+      "Ad populum. Una votación no cambia la fecha fijada. Revisa el calendario oficial."
+    ],
+    [
+      "El test de personalidad acierta siempre. Si no te reconoces es porque aún no te conoces.",
+      "Afirmación inmune a la crítica. Exige predicciones precisas que puedan resultar falsas."
+    ],
+    [
+      "La misma noticia aparece en diez cuentas que copian el mismo mensaje. Son diez pruebas.",
+      "Repetición sin corroboración independiente. Rastrea la fuente original y busca pruebas externas."
+    ]
+  ],
+  "dilemmas": [
+    [
+      "Cámaras con IA para detectar peleas",
+      "¿Qué proporción de avisos es falsa? ¿Cuántas agresiones se evitan?",
+      "La seguridad puede mejorar, pero grabar a todos afecta a la intimidad.",
+      "Solo probaría el sistema con revisión humana y suspensión si no mejora la convivencia."
+    ],
+    [
+      "Clasificación pública de notas",
+      "¿Aumenta el rendimiento? ¿Cómo cambia la participación?",
+      "El reconocimiento puede motivar, pero exponer dificultades afecta a la dignidad.",
+      "Optaría por informes privados con objetivos individuales para motivar sin exponer."
+    ],
+    [
+      "Reconocimiento facial para entrar en la biblioteca",
+      "¿Cuánto tiempo ahorra? ¿A quién rechaza por error?",
+      "La rapidez beneficia al grupo, pero los fallos pueden impedir el acceso en igualdad.",
+      "Mantendría el carné como alternativa para evitar exclusiones."
+    ],
+    [
+      "Aplicación que recomienda itinerarios académicos",
+      "¿Qué datos usa? ¿Difieren los errores entre grupos?",
+      "La orientación puede ser útil, pero condicionar la elección reduce autonomía.",
+      "Admitiría recomendaciones voluntarias y revisables con un tutor."
+    ],
+    [
+      "Localización de alumnos durante una excursión",
+      "¿Qué precisión tiene? ¿Durante cuánto tiempo conserva las rutas?",
+      "Ayuda a localizar a quien se pierde, pero permite seguir movimientos privados.",
+      "Limitaría la localización a emergencias y borraría los datos al regresar."
+    ],
+    [
+      "Corrección automática de redacciones",
+      "¿Coincide con los docentes? ¿Cómo trata estilos diferentes?",
+      "Agiliza la revisión, pero un sesgo puede perjudicar la igualdad.",
+      "Usaría comentarios automáticos con calificación final humana y posibilidad de revisión."
+    ],
+    [
+      "Filtro de páginas web en el aula",
+      "¿Qué riesgos bloquea? ¿Cuántos recursos útiles impide consultar?",
+      "Protege al alumnado, pero puede restringir el acceso al conocimiento.",
+      "Aplicaría un filtro revisable con solicitudes de desbloqueo en clase."
+    ],
+    [
+      "Préstamo de tabletas solo a quienes tienen mejores notas",
+      "¿Quién carece de equipo? ¿Qué resultados tiene el préstamo?",
+      "Premiar el esfuerzo puede motivar, pero excluir a quien carece de medios agrava la desigualdad.",
+      "Daría prioridad a necesidades acreditadas y sortearía los empates."
+    ]
+  ],
+  "essays": [
+    [
+      "¿El progreso científico nos hace necesariamente más justos?",
+      "Un tratamiento puede salvar vidas. ¿Quién tiene acceso a él?"
+    ],
+    [
+      "¿Puede la mayoría equivocarse?",
+      "Distingue consenso, votación y prueba."
+    ],
+    [
+      "¿Toda norma legal es justa?",
+      "Piensa en una ley que excluya a un grupo."
+    ],
+    [
+      "¿Debemos aceptar cualquier costumbre por respeto cultural?",
+      "Distingue comprender una práctica de justificarla."
+    ],
+    [
+      "¿Somos conscientes de todo lo que nos motiva?",
+      "Contrasta una decisión deliberada con un posible deseo inconsciente."
+    ],
+    [
+      "¿Crear valores propios exige rechazar toda tradición?",
+      "Considera una norma heredada que decidirías conservar."
+    ],
+    [
+      "¿Una organización más eficaz es siempre mejor?",
+      "Una fábrica puede producir más y aumentar la alienación."
+    ],
+    [
+      "¿Puede la ciencia decidir cómo debemos vivir?",
+      "Distingue conocer los efectos de una acción de elegir sus fines."
+    ]
+  ],
+  "test": [
+    [
+      "Un pueblo transmite un relato sagrado para explicar las cosechas. ¿Qué forma de explicación usa?",
+      [
+        "Mito",
+        "Logos",
+        "Arjé"
+      ],
+      0,
+      "Mito · Relato simbólico tradicional que da sentido a la realidad"
+    ],
+    [
+      "¿Qué forma de explicación permite pedir razones y corregirlas?",
+      [
+        "Logos",
+        "Mito",
+        "Pseudociencia"
+      ],
+      0,
+      "Logos · Explicación basada en razones que pueden discutirse"
+    ],
+    [
+      "¿Qué buscaban en común Tales y Anaxímenes?",
+      [
+        "Arjé",
+        "Ápeiron",
+        "Hipótesis"
+      ],
+      0,
+      "Arjé · Principio originario de lo real"
+    ],
+    [
+      "¿Qué palabra usaría Anaximandro para designar un origen sin límites definidos?",
+      [
+        "Ápeiron",
+        "Arjé",
+        "Verdad"
+      ],
+      0,
+      "Ápeiron · Lo indefinido que propone Anaximandro"
+    ],
+    [
+      "Una clase propone que más luz acelera el crecimiento y se dispone a comprobarlo. ¿Qué acaba de formular?",
+      [
+        "Hipótesis",
+        "Verdad",
+        "Objeción"
+      ],
+      0,
+      "Hipótesis · Explicación provisional que se somete a prueba"
+    ],
+    [
+      "Si digo que llueve y efectivamente llueve, ¿qué propiedad tiene mi afirmación?",
+      [
+        "Verdad",
+        "Hipótesis",
+        "Tesis"
+      ],
+      0,
+      "Verdad · Adecuación de una afirmación a la realidad"
+    ],
+    [
+      "¿Qué categoría describe un supuesto tratamiento científico que justifica todos sus fracasos con excusas?",
+      [
+        "Pseudociencia",
+        "Mito",
+        "Hipótesis"
+      ],
+      0,
+      "Pseudociencia · Discurso con apariencia científica que evita la contrastación"
+    ],
+    [
+      "En un debate defiendes que el recreo debe durar más. ¿Qué papel cumple esa afirmación?",
+      [
+        "Tesis",
+        "Objeción",
+        "Verdad"
+      ],
+      0,
+      "Tesis · Posición que se intenta defender"
+    ],
+    [
+      "Alguien señala que ampliar el recreo retrasaría la salida. ¿Qué plantea frente a tu tesis?",
+      [
+        "Objeción",
+        "Tesis",
+        "Hipótesis"
+      ],
+      0,
+      "Objeción · Dificultad que cuestiona una tesis o sus razones"
+    ],
+    [
+      "«No vale tu argumento porque eres nuevo». ¿Qué falacia es?",
+      [
+        "Ad hominem",
+        "Ad populum",
+        "Falso dilema"
+      ],
+      0,
+      "Ad hominem · Ataque al interlocutor en lugar de a sus razones"
+    ],
+    [
+      "«Es cierto porque todos lo creen». ¿Qué falacia es?",
+      [
+        "Ad populum",
+        "Ad hominem",
+        "Generalización apresurada"
+      ],
+      0,
+      "Ad populum · Usar la popularidad como garantía de verdad"
+    ],
+    [
+      "«O vienes a mi fiesta o no somos amigos». ¿Qué error hay?",
+      [
+        "Falso dilema",
+        "Generalización apresurada",
+        "Ad populum"
+      ],
+      0,
+      "Falso dilema · Reducir las posibilidades a dos cuando hay más"
+    ],
+    [
+      "Pruebo dos platos de un país y afirmo que toda su cocina es mala. ¿Qué error cometo?",
+      [
+        "Generalización apresurada",
+        "Falso dilema",
+        "Ad hominem"
+      ],
+      0,
+      "Generalización apresurada · Extender una conclusión a partir de casos insuficientes"
+    ],
+    [
+      "¿Qué sesgo explica que solo atienda a datos que me dan la razón?",
+      [
+        "Sesgo de confirmación",
+        "Cámara de eco",
+        "Relativismo cultural"
+      ],
+      0,
+      "Sesgo de confirmación · Preferencia por evidencias que refuerzan nuestras creencias"
+    ],
+    [
+      "¿Qué entorno se crea si el algoritmo apenas muestra opiniones contrarias?",
+      [
+        "Cámara de eco",
+        "Sesgo de confirmación",
+        "Ad populum"
+      ],
+      0,
+      "Cámara de eco · Entorno en el que circulan sobre todo opiniones afines"
+    ],
+    [
+      "¿Con qué uso de la razón estudias cómo funciona un sensor?",
+      [
+        "Razón teórica",
+        "Razón práctica",
+        "Ética"
+      ],
+      0,
+      "Razón teórica · Uso de la razón para conocer y explicar hechos"
+    ],
+    [
+      "¿Con qué uso de la razón decides si debes instalar el sensor?",
+      [
+        "Razón práctica",
+        "Razón teórica",
+        "Verdad"
+      ],
+      0,
+      "Razón práctica · Uso de la razón para orientar decisiones"
+    ],
+    [
+      "¿Qué término recoge los valores y hábitos que practica una comunidad?",
+      [
+        "Moral",
+        "Ética",
+        "Filosofía política"
+      ],
+      0,
+      "Moral · Normas y valores que guían de hecho la conducta"
+    ],
+    [
+      "¿Qué disciplina examina si es justo castigar a todo el grupo?",
+      [
+        "Ética",
+        "Moral",
+        "Razón teórica"
+      ],
+      0,
+      "Ética · Reflexión crítica sobre los valores y las normas morales"
+    ],
+    [
+      "¿Qué disciplina discute los límites del poder del Estado?",
+      [
+        "Filosofía política",
+        "Moral",
+        "Relativismo cultural"
+      ],
+      0,
+      "Filosofía política · Examen del poder y de la organización social"
+    ],
+    [
+      "¿Qué postura defendería derechos universales anteriores a las leyes escritas?",
+      [
+        "Iusnaturalismo",
+        "Iuspositivismo",
+        "Relativismo cultural"
+      ],
+      0,
+      "Iusnaturalismo · Reconoce derechos previos a su formulación legal"
+    ],
+    [
+      "¿Qué corriente distingue que una norma sea jurídicamente válida de que parezca moralmente buena, basándose en el derecho establecido?",
+      [
+        "Iuspositivismo",
+        "Iusnaturalismo",
+        "Etnocentrismo"
+      ],
+      0,
+      "Iuspositivismo · Vincula la validez jurídica al derecho establecido"
+    ],
+    [
+      "Juzgo inferior toda forma de saludo distinta a la mía. ¿Qué actitud muestro?",
+      [
+        "Etnocentrismo",
+        "Relativismo cultural",
+        "Cámara de eco"
+      ],
+      0,
+      "Etnocentrismo · Juzgar otras culturas considerando superior la propia"
+    ],
+    [
+      "¿Qué enfoque me invita a interpretar una tradición desde las categorías de su propia cultura?",
+      [
+        "Relativismo cultural",
+        "Etnocentrismo",
+        "Iusnaturalismo"
+      ],
+      0,
+      "Relativismo cultural · Interpretar una práctica desde su contexto cultural"
+    ],
+    [
+      "En el esquema de Comte, ¿qué etapa relaciona hechos mediante leyes contrastables?",
+      [
+        "Estadio positivo",
+        "Racionalización",
+        "Ápeiron"
+      ],
+      0,
+      "Estadio positivo · Búsqueda de leyes observables en el modelo de Comte"
+    ],
+    [
+      "Una biblioteca divide tareas, calcula tiempos y normaliza procesos. ¿Qué fenómeno ilustra?",
+      [
+        "Racionalización",
+        "Estadio positivo",
+        "Alienación"
+      ],
+      0,
+      "Racionalización · Organización mediante cálculo, especialización y normas"
+    ],
+    [
+      "Marx observa que un trabajador ya no reconoce como suyo el producto que fabrica. ¿Qué concepto aplica?",
+      [
+        "Alienación",
+        "Racionalización",
+        "Ello"
+      ],
+      0,
+      "Alienación · Pérdida de control y sentido sobre el propio trabajo"
+    ],
+    [
+      "Según Freud, ¿qué instancia reclama satisfacción inmediata?",
+      [
+        "Ello",
+        "Yo",
+        "Superyó"
+      ],
+      0,
+      "Ello · Instancia que busca satisfacer impulsos en el modelo de Freud"
+    ],
+    [
+      "En el modelo de Freud, ¿qué instancia negocia un plan viable ante deseos y obligaciones?",
+      [
+        "Yo",
+        "Ello",
+        "Superyó"
+      ],
+      0,
+      "Yo · Instancia que media entre impulsos, normas y realidad"
+    ],
+    [
+      "En el modelo de Freud, ¿de dónde procede la voz que exige obedecer las normas aprendidas?",
+      [
+        "Superyó",
+        "Ello",
+        "Yo"
+      ],
+      0,
+      "Superyó · Instancia que recoge exigencias morales interiorizadas"
+    ],
+    [
+      "Deméter está triste cuando Perséfone se marcha al inframundo. Así explica el mito el invierno. ¿Qué pregunta cambia la forma de investigar?",
+      [
+        "¿Qué ofrenda alegrará a Deméter?",
+        "¿Cómo cambia la luz solar a lo largo del año?"
+      ],
+      1,
+      "Medir la luz permite contrastar una explicación. El mito conserva su valor cultural aunque no lo utilicemos para predecir las estaciones."
+    ],
+    [
+      "Tales observa que una semilla seca germina al humedecerla. ¿Qué principio propondría para todas las cosas?",
+      [
+        "El agua",
+        "El aire",
+        "Lo indefinido"
+      ],
+      0,
+      "El agua es su arjé. Que una semilla necesite agua inspira la hipótesis, pero no demuestra que todo proceda de ella."
+    ],
+    [
+      "Anaximandro objeta que ningún elemento concreto explica bien el origen de los contrarios. ¿Qué propone?",
+      [
+        "Un océano sin orillas",
+        "El fuego",
+        "El ápeiron"
+      ],
+      2,
+      "Ápeiron significa aquí lo indefinido o ilimitado. Incluso un océano infinito seguiría siendo un elemento concreto."
+    ],
+    [
+      "Anaxímenes propone el aire. Si hoy descartamos su respuesta, ¿sigue siendo un ejemplo de logos?",
+      [
+        "Sí, ofrece una causa natural discutible",
+        "No, el logos siempre acierta"
+      ],
+      0,
+      "La clave está en la justificación. Una explicación racional puede resultar falsa."
+    ],
+    [
+      "Cae un rayo. Comte escucha «Un dios ha querido castigarnos». ¿En qué estadio sitúa esta explicación?",
+      [
+        "Positivo",
+        "Teológico",
+        "Metafísico"
+      ],
+      1,
+      "Se atribuye el fenómeno a la voluntad de un ser sobrenatural."
+    ],
+    [
+      "Otra voz afirma que «la esencia tormentosa del cielo exige descargarse». ¿Qué ha cambiado?",
+      [
+        "Ya conocemos una ley comprobable",
+        "Se invoca una fuerza abstracta"
+      ],
+      1,
+      "Es el estadio metafísico. La esencia sustituye al dios, pero la frase no permite anticipar cuándo caerá un rayo."
+    ],
+    [
+      "¿Qué investigación representa el estadio positivo o científico?",
+      [
+        "Comparar mediciones del campo eléctrico antes de muchas descargas",
+        "Preguntar qué propósito último persigue el cielo"
+      ],
+      0,
+      "El estadio positivo busca regularidades mediante la observación. Las conclusiones pueden revisarse."
+    ],
+    [
+      "Una ciudad instala excelentes pararrayos solo en los barrios ricos. ¿Qué demuestra el caso?",
+      [
+        "La innovación garantiza igualdad",
+        "Una mejora técnica puede mantener desigualdades"
+      ],
+      1,
+      "Medir la eficacia de los pararrayos no resuelve cómo repartir la protección. Esa decisión exige valorar la justicia."
+    ],
+    [
+      "Una pulsera promete mejorar tus notas. «Si falla, es que no creías lo suficiente». ¿Qué señal detectas?",
+      [
+        "Se protege la promesa frente a cualquier resultado",
+        "Es falsa porque la anuncia una tienda"
+      ],
+      0,
+      "La excusa impide refutar la promesa. Compara dos grupos similares con pulseras indistinguibles y publica los resultados para que otros repitan la prueba."
+    ],
+    [
+      "«Dos millones de personas han compartido la noticia. Tiene que ser verdad».",
+      [
+        "Ad hominem",
+        "Ad populum",
+        "Falso dilema"
+      ],
+      1,
+      "La popularidad no comprueba el contenido. Busca la fuente original y contrasta sus datos."
+    ],
+    [
+      "«Tu argumento sobre el uso de móviles no vale porque suspendiste mates».",
+      [
+        "Ad hominem",
+        "Generalización apresurada"
+      ],
+      0,
+      "Se ataca a la persona sin responder a sus razones. Pide que señale el error del argumento."
+    ],
+    [
+      "«O prohibimos todos los móviles o nadie estudiará».",
+      [
+        "Apelación a la autoridad",
+        "Falso dilema"
+      ],
+      1,
+      "Se excluyen alternativas como permitirlos solo para determinadas actividades."
+    ],
+    [
+      "«Dos alumnos copiaron con el móvil. Todo el curso hace trampas».",
+      [
+        "Generalización apresurada",
+        "Ad populum"
+      ],
+      0,
+      "Dos ejemplos no representan a todo el curso. Harían falta datos suficientes y representativos."
+    ],
+    [
+      "«Mi cantante favorito asegura que esta pulsera funciona. Con eso me basta».",
+      [
+        "Falso dilema",
+        "Apelación indebida a la autoridad"
+      ],
+      1,
+      "La fama musical no acredita conocimientos sobre el aprendizaje. Incluso un experto debe poder mostrar evidencias."
+    ],
+    [
+      "Tras darle “me gusta” a diez vídeos contra los deberes, tu muro solo muestra esa opinión. ¿Cómo averiguarías qué piensa la clase?",
+      [
+        "Contaría los vídeos que me recomienda la aplicación",
+        "Haría una encuesta anónima con preguntas neutrales a toda la clase"
+      ],
+      1,
+      "La cámara de eco reduce las opiniones distintas que recibes. El sesgo de confirmación te lleva a dar más crédito a lo que encaja con tus ideas."
+    ],
+    [
+      "Una empresa promete que sus cámaras con IA reducirán las peleas. ¿Qué dos preguntas de razón teórica le harías?",
+      [
+        "¿Cuántas falsas alarmas hay? ¿Qué datos muestran una reducción de peleas?",
+        "¿Debemos aceptar la vigilancia? ¿Es justo grabar a todos?"
+      ],
+      0,
+      "Las primeras piden hechos comprobables. Las otras son preguntas prácticas igualmente necesarias para decidir."
+    ],
+    [
+      "El sistema confunde un abrazo con una agresión. ¿Qué intervención explica dos valores en tensión?",
+      [
+        "«Seguridad e intimidad».",
+        "«Detectar peleas ayuda a protegernos, pero grabar a todos registra también momentos privados»."
+      ],
+      1,
+      "Explicar cómo afecta la medida a cada valor permite evaluar el coste de proteger uno a expensas del otro."
+    ],
+    [
+      "El reglamento permite grabar. ¿Qué pregunta pertenece a la ética?",
+      [
+        "¿Qué artículo lo permite?",
+        "¿Está justificado grabar a quienes nunca participaron en peleas?"
+      ],
+      1,
+      "Conocer la norma es distinto de justificarla. Preguntar quién puede imponerla y qué límites tiene su poder introduce la filosofía política."
+    ],
+    [
+      "Una alumna sostiene que existen derechos que el Estado debe respetar aunque no los reconozca. ¿Qué postura expresa?",
+      [
+        "Iusnaturalismo",
+        "Iuspositivismo"
+      ],
+      0,
+      "El iusnaturalismo reconoce derechos previos a la ley. El positivismo jurídico identifica la validez jurídica atendiendo al derecho establecido, que también puede criticarse moralmente."
+    ],
+    [
+      "Otro centro acepta las cámaras por costumbre. ¿Cómo evitas tanto el etnocentrismo como aceptar cualquier práctica sin crítica?",
+      [
+        "Nuestra costumbre es superior por ser nuestra",
+        "Comprendo su contexto y examino si se vulneran derechos"
+      ],
+      1,
+      "El relativismo cultural invita a entender cada contexto. El racionalismo busca criterios compartidos con los que discutir, por ejemplo, si el trato es justo."
+    ]
+  ]
+}

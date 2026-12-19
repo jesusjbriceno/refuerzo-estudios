@@ -1,0 +1,369 @@
+{
+  "version": 1,
+  "personajes": [
+    "Karl Marx",
+    "Friedrich Nietzsche",
+    "Sigmund Freud"
+  ],
+  "mesas": [
+    {
+      "inicio": "m",
+      "titulo": "¿Quién manda en la fábrica?",
+      "nota": "Alienación · El trabajador pierde control sobre su actividad y lo que produce. La ideología puede presentar los intereses de quienes dominan como si fueran los de todos. La lucha de clases nace del conflicto de intereses entre grupos sociales."
+    },
+    {
+      "inicio": "n",
+      "titulo": "¿De quién es esa meta?",
+      "nota": "Crítica de la moral · Nietzsche cuestiona los valores heredados que se presentan como universales y pueden reprimir la vida. Crear valores exige examinar qué queremos afirmar, incluso si coincidimos con los demás."
+    },
+    {
+      "inicio": "f",
+      "titulo": "¿Quién decide por ti?",
+      "nota": "Inconsciente · Según el modelo psicoanalítico de Freud, hay motivos que escapan a la conciencia. El ello busca satisfacción, el superyó recoge normas interiorizadas y el yo media entre ambos y la realidad."
+    },
+    {
+      "inicio": "d",
+      "titulo": "¿Necesito otro móvil?",
+      "nota": "Los maestros de la sospecha cuestionan que conozcamos por completo las razones de nuestros actos. Marx investiga intereses económicos, Nietzsche el origen y valor de la moral y Freud los motivos inconscientes."
+    }
+  ],
+  "nodos": {
+    "m": {
+      "personaje": 0,
+      "expresion": 0,
+      "texto": "Fabricas guitarras. Antes elegías la madera y escuchabas la primera nota. Ahora aprietas el mismo tornillo mil veces al día y nunca ves la guitarra terminada. Cobras más. ¿Has perdido algo?",
+      "opciones": [
+        {
+          "texto": "No, si gano más.",
+          "destino": "ms"
+        },
+        {
+          "texto": "Sí, ya no siento que la guitarra sea mía.",
+          "destino": "ma"
+        }
+      ]
+    },
+    "ms": {
+      "personaje": 0,
+      "expresion": 1,
+      "texto": "El sueldo importa. Pero si mañana lo duplican, ¿recuperas la posibilidad de decidir cómo suena el instrumento?",
+      "opciones": [
+        {
+          "texto": "No. Sigo sin controlar mi trabajo.",
+          "destino": "ma"
+        },
+        {
+          "texto": "¿Sería distinto si decidiéramos en equipo?",
+          "destino": "mq"
+        }
+      ]
+    },
+    "ma": {
+      "personaje": 0,
+      "expresion": 2,
+      "texto": "A esa separación entre quien trabaja, su actividad y su producto la llamo alienación. El dueño dice que acelerar la cadena nos beneficia a todos. ¿Qué preguntarías?",
+      "opciones": [
+        {
+          "texto": "¿Cómo se reparten las ganancias y el esfuerzo?",
+          "destino": "mq"
+        },
+        {
+          "texto": "¿Es buena persona el dueño?",
+          "destino": "mp"
+        }
+      ]
+    },
+    "mp": {
+      "personaje": 0,
+      "expresion": 1,
+      "texto": "Incluso un dueño amable puede obtener más beneficios mientras la plantilla se agota. ¿Qué intereses chocan aquí?",
+      "opciones": [
+        {
+          "texto": "El beneficio y las condiciones de trabajo.",
+          "destino": "mq"
+        }
+      ]
+    },
+    "mq": {
+      "personaje": 0,
+      "expresion": 0,
+      "texto": "La plantilla quiere decidir el ritmo y la empresa quiere producir más. Hay un conflicto de intereses. Si se presenta el interés del dueño como el de todos, ¿qué puede estar actuando?",
+      "opciones": [
+        {
+          "texto": "La ideología.",
+          "destino": "me"
+        },
+        {
+          "texto": "El superyó.",
+          "destino": "mh"
+        }
+      ]
+    },
+    "mh": {
+      "personaje": 0,
+      "expresion": 1,
+      "texto": "El superyó pertenece al modelo de Freud. Busca el concepto que explica cómo se disfraza un interés particular de beneficio común.",
+      "opciones": [
+        {
+          "texto": "Volver a pensarlo.",
+          "destino": "mq"
+        }
+      ]
+    },
+    "me": {
+      "personaje": 0,
+      "expresion": 2,
+      "texto": "Exacto. Una idea puede ocultar quién gana y quién pierde. La próxima vez que oigas «nos conviene a todos», pregunta quién ha participado en la decisión.",
+      "opciones": []
+    },
+    "n": {
+      "personaje": 1,
+      "expresion": 0,
+      "texto": "Te ofrecen un diez en música con una condición. Tendrás que dejar de tocar tus propias canciones para interpretar solo las que elige el jurado. ¿Aceptas?",
+      "opciones": [
+        {
+          "texto": "Sí, quiero que valoren mi esfuerzo.",
+          "destino": "ns"
+        },
+        {
+          "texto": "No, quiero componer.",
+          "destino": "na"
+        }
+      ]
+    },
+    "ns": {
+      "personaje": 1,
+      "expresion": 1,
+      "texto": "Imagina que nadie verá tu nota. ¿Seguirías eligiendo esas piezas?",
+      "opciones": [
+        {
+          "texto": "Sí, me permiten aprender técnicas nuevas.",
+          "destino": "na"
+        },
+        {
+          "texto": "Sin el aplauso, preferiría componer.",
+          "destino": "na"
+        }
+      ]
+    },
+    "na": {
+      "personaje": 1,
+      "expresion": 2,
+      "texto": "Ya estás preguntando qué hace valiosa la música para ti. ¿Crear tus propios valores exige llevar siempre la contraria?",
+      "opciones": [
+        {
+          "texto": "Sí, así soy libre.",
+          "destino": "nh"
+        },
+        {
+          "texto": "No. Puedo hacer mía una regla tras examinarla.",
+          "destino": "ne"
+        }
+      ]
+    },
+    "nh": {
+      "personaje": 1,
+      "expresion": 1,
+      "texto": "Si haces siempre lo contrario de lo que ordena el jurado, ¿quién sigue marcando tus decisiones?",
+      "opciones": [
+        {
+          "texto": "El jurado. Quiero elegir con un criterio propio.",
+          "destino": "ne"
+        }
+      ]
+    },
+    "ne": {
+      "personaje": 1,
+      "expresion": 2,
+      "texto": "Eso es. Si eliges practicar porque te permite crear sonidos nuevos, has dado una razón para afirmar ese valor. Ahora puedes preguntar qué formas de vida favorece cada norma.",
+      "opciones": []
+    },
+    "f": {
+      "personaje": 2,
+      "expresion": 0,
+      "texto": "Mañana tienes examen. Te llega una invitación para jugar. Una voz dice «¡Una partida ya!» y otra «Si descansas eres un desastre». En mi modelo, ¿qué expresa la primera?",
+      "opciones": [
+        {
+          "texto": "El ello busca placer inmediato.",
+          "destino": "fa"
+        },
+        {
+          "texto": "El yo, porque soy yo quien quiere jugar.",
+          "destino": "fh"
+        }
+      ]
+    },
+    "fh": {
+      "personaje": 2,
+      "expresion": 1,
+      "texto": "En el lenguaje cotidiano dirías «yo quiero». En mi teoría, el yo negocia con la realidad. ¿Qué parte exige satisfacción inmediata?",
+      "opciones": [
+        {
+          "texto": "El ello.",
+          "destino": "fa"
+        }
+      ]
+    },
+    "fa": {
+      "personaje": 2,
+      "expresion": 2,
+      "texto": "Y esa voz tan severa puede ser el superyó, que recoge las normas que has interiorizado. ¿Qué haría el yo para mediar?",
+      "opciones": [
+        {
+          "texto": "Jugar hasta que amanezca.",
+          "destino": "fi"
+        },
+        {
+          "texto": "Repasar lo pendiente, descansar y quedar para mañana.",
+          "destino": "fe"
+        }
+      ]
+    },
+    "fi": {
+      "personaje": 2,
+      "expresion": 1,
+      "texto": "Eso satisface el impulso, pero olvida el cansancio y el examen. ¿Qué alternativa tiene en cuenta ambos?",
+      "opciones": [
+        {
+          "texto": "Descansar ahora y jugar después del examen.",
+          "destino": "fe"
+        }
+      ]
+    },
+    "fe": {
+      "personaje": 2,
+      "expresion": 2,
+      "texto": "Ahí interviene el yo. Y quizá ni siquiera querías jugar tanto como evitar el miedo a suspender. Es una hipótesis sobre un motivo inconsciente, no una certeza.",
+      "opciones": []
+    },
+    "d": {
+      "personaje": 0,
+      "expresion": 0,
+      "texto": "Tu móvil funciona. Tras una semana de anuncios, sientes que necesitas el nuevo. La marca paga a diez creadores para que lo lleven. ¿Qué investigarías primero?",
+      "opciones": [
+        {
+          "texto": "Quién gana con cada venta.",
+          "destino": "de"
+        },
+        {
+          "texto": "Por qué me preocupa quedarme atrás.",
+          "destino": "dv"
+        }
+      ]
+    },
+    "de": {
+      "personaje": 0,
+      "expresion": 2,
+      "texto": "Seguir el dinero aclara por qué se repite el mensaje. Pero el beneficio de la marca no explica por sí solo que tú lo aceptes.",
+      "opciones": [
+        {
+          "texto": "Nietzsche, ¿qué valor estoy aceptando?",
+          "destino": "dn"
+        }
+      ]
+    },
+    "dv": {
+      "personaje": 2,
+      "expresion": 0,
+      "texto": "Tal vez buscas reconocimiento sin darte cuenta. También podrías querer una cámara mejor. ¿Qué pasaría si nadie pudiera ver tu móvil?",
+      "opciones": [
+        {
+          "texto": "Seguiría queriendo hacer buenas fotos.",
+          "destino": "dn"
+        },
+        {
+          "texto": "Creo que perdería el interés.",
+          "destino": "dn"
+        }
+      ]
+    },
+    "dn": {
+      "personaje": 1,
+      "expresion": 1,
+      "texto": "¿Desde cuándo «tener lo último» equivale a «valer más»? Elige un criterio que puedas defender aunque tus amigos no estén de acuerdo.",
+      "opciones": [
+        {
+          "texto": "Me importa crear vídeos. Compararía las cámaras.",
+          "destino": "df"
+        },
+        {
+          "texto": "Esperaría porque prefiero gastar en otras cosas.",
+          "destino": "df"
+        }
+      ]
+    },
+    "df": {
+      "personaje": 2,
+      "expresion": 0,
+      "texto": "Las dos decisiones pueden ocultar motivos que ignoras. Hagamos una prueba. ¿Quién preguntaría si el deseo de aprobación actúa sin que te des cuenta?",
+      "opciones": [
+        {
+          "texto": "Marx.",
+          "destino": "dm"
+        },
+        {
+          "texto": "Freud.",
+          "destino": "dq"
+        },
+        {
+          "texto": "Nietzsche.",
+          "destino": "dx"
+        }
+      ]
+    },
+    "dm": {
+      "personaje": 0,
+      "expresion": 1,
+      "texto": "Yo investigaría los intereses económicos tras la campaña. Aquí la pista es el inconsciente.",
+      "opciones": [
+        {
+          "texto": "Reconsiderar.",
+          "destino": "df"
+        }
+      ]
+    },
+    "dx": {
+      "personaje": 1,
+      "expresion": 1,
+      "texto": "Yo preguntaría por el valor que das a la novedad. Busca a quien estudia los deseos inconscientes.",
+      "opciones": [
+        {
+          "texto": "Reconsiderar.",
+          "destino": "df"
+        }
+      ]
+    },
+    "dq": {
+      "personaje": 2,
+      "expresion": 2,
+      "texto": "Bien. ¿Y quién cuestionaría el valor que el grupo atribuye a tener siempre lo último?",
+      "opciones": [
+        {
+          "texto": "Nietzsche.",
+          "destino": "end"
+        },
+        {
+          "texto": "Marx.",
+          "destino": "dd"
+        }
+      ]
+    },
+    "dd": {
+      "personaje": 0,
+      "expresion": 1,
+      "texto": "Mi pregunta sería quién se beneficia de que renueves el móvil. ¿Quién te invitaría a crear tu propio criterio de valor?",
+      "opciones": [
+        {
+          "texto": "Nietzsche.",
+          "destino": "end"
+        }
+      ]
+    },
+    "end": {
+      "personaje": 1,
+      "expresion": 2,
+      "texto": "Ya tienes tres preguntas para tu próxima compra. ¿Quién se beneficia? ¿Qué estoy valorando? ¿Qué deseo podría estar pasando por alto? Puedes llegar a conclusiones distintas con buenas razones.",
+      "opciones": []
+    }
+  }
+}
