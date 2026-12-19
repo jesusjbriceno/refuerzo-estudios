@@ -2,6 +2,8 @@
 
 ## [Sin publicar]
 
+## [0.4.0] - 2026-12-19
+
 - Biología y Geología incorpora ocho actividades interactivas de biología.
 - Filosofía estrena línea del tiempo, café, cuaderno y examen con rúbrica. El ZIP incluye los datos para estudiar sin conexión.
 - El aula da acceso a cuatro materias. La integración continua prueba las cuatro sobre la distribución.
