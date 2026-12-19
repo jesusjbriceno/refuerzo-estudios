@@ -10,17 +10,19 @@ const nodos={
   1:punto('3.º y 4.º ESO',0,3,{0:'2',180:'dos'},{90:'3.º ESO · Aula cerrada'}),
   salida:punto('Entrada al patio',-1,1,{90:'uno',270:'patio'}),
   patio:punto('Patio',-2,1,{90:'salida'}),
-  2:punto('Dentro de 4.º ESO',0,4,{0:'3',180:'1'}),
+  2:punto('Dentro de 4.º ESO',0,4,{0:'3',90:'ciencias',180:'1'}),
+  ciencias:punto('Biología y Geología',1,4,{270:'2'}),
   3:punto('Estantería · Física y Matemáticas B',0,5,{180:'2'})
 }
-const interior=id=>id==='2'||id==='3'
+const interior=id=>id==='2'||id==='3'||id==='ciencias'
 for(const [id,n] of Object.entries(nodos)){
-  n.vistas=Object.fromEntries(rumbos.map(h=>[h,interior(id)?'aula-anime.jpg':'vistas/Vista-'+id+'-'+h+'.webp?v=2']))
+  n.vistas=Object.fromEntries(rumbos.map(h=>[h,interior(id)?(h===270?'aula-filosofia.jpg':h===90?'aula-ciencias.webp':'aula-anime.jpg'):'vistas/Vista-'+id+'-'+h+'.webp?v=2']))
 }
 const e=preparar({version:1,titulo:'Camino de Clase',inicio:{nodo:'salida',rumbo:90},nodos},location.href)
 function start(){
-  const nodo=({'#pasillo':'0','#aula':'2','#fisica':'3','#mates':'3'})[location.hash]
-  return nodo?{nodo,rumbo:0}:{...e.inicio}
+  if(location.hash==='#filosofia')return {nodo:'2',rumbo:270}
+  const nodo=({'#pasillo':'0','#aula':'2','#fisica':'3','#mates':'3','#bio':'ciencias'})[location.hash]
+  return nodo?{nodo,rumbo:nodo==='ciencias'?90:0}:{...e.inicio}
 }
 let pose=start(),busy=false,timer
 const arrow='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V3M4 11l8-8 8 8"/></svg>'
@@ -31,7 +33,8 @@ function notice(label){
 }
 function etiqueta(id,destino){
   if(id==='2'&&destino==='1')return 'Salir del aula'
-  if(destino==='2')return id==='3'?'Volver al aula':'Entrar en 4.º de ESO'
+  if(destino==='ciencias')return 'Acercarse a Biología'
+  if(destino==='2')return interior(id)?'Volver al aula':'Entrar en 4.º de ESO'
   if(destino==='3')return 'Ir a la estantería'
   if(destino==='salida')return id==='patio'?'Volver al instituto':'Salir al patio'
   if(destino==='patio')return 'Avanzar por el patio'
@@ -53,27 +56,41 @@ function show(p){
   const {nodo:id,rumbo:h}=p,n=nodos[id]
   el('photo').src=seleccionar(e,pose,p).destino
   pose=p
-  el('photo').style.scale=id==='3'?2.5:1
+  el('photo').style.scale=id==='3'?2.5:id==='ciencias'?1.65:1
   if(id!=='salida'||h!==90)el('teclas').hidden=true
-  const zona=(id==='salida'?'Puerta del patio':n.nombre)+(interior(id)?'':' · '+['Norte','Este','Sur','Oeste'][h/90])
+  const lateral=interior(id)&&h===90
+  const filosofia=interior(id)&&h===270
+  const zona=filosofia?'4.º ESO · Filosofía':lateral?'4.º ESO · Biología y Geología':(id==='salida'?'Puerta del patio':n.nombre)+(interior(id)?'':' · '+['Norte','Este','Sur','Oeste'][h/90])
   el('info').textContent=zona
   document.body.dataset.vista=id+'-'+h
   const next=n.salidas[h],prev=n.salidas[(h+180)%360]
-  const label=id==='3'?(location.hash==='#mates'?'Repaso de Matemáticas B':'Repaso de Física'):next?etiqueta(id,next):n.bloqueos[h]||'Sin paso'
+  const label=filosofia?'El café de la sospecha':id==='ciencias'?'Repaso de Biología':id==='3'?(location.hash==='#mates'?'Repaso de Matemáticas B':'Repaso de Física'):next?etiqueta(id,next):n.bloqueos[h]||'Sin paso'
   el('photo').alt=zona+'. '+label
   el('go').innerHTML=arrow+'<span>'+label+'</span>'
-  el('go').disabled=!next&&id!=='3'
+  el('go').disabled=!filosofia&&!next&&id!=='3'&&id!=='ciencias'
   el('back').disabled=!prev||prev==='2'&&id==='1'
   const back=id==='salida'&&h===90?'Volver al patio':interior(id)||prev==='salida'||prev==='patio'||id==='salida'?etiqueta(id,prev):'Retroceder'
   el('back').innerHTML=arrow+'<span>'+back+'</span>'
-  el('left').disabled=el('right').disabled=interior(id)
+  el('left').disabled=filosofia
+  el('right').disabled=lateral
   el('msg').textContent=''
   el('pins').replaceChildren()
-  if(id==='3')pin(44,44,'Física','fisica')
+  if(interior(id)){
+    if(lateral)pin(8,50,'Volver','girarIzq')
+    else if(filosofia)pin(92,50,'Volver','girarDer')
+    else {
+      pin(8,50,'Filosofía','girarIzq')
+      pin(92,50,'Biología','girarDer')
+    }
+  }
+  if(filosofia)pin(50,56,'Filosofía','filo')
+  else if(id==='ciencias')pin(50,56,'Biología y Geología','bio')
+  else if(id==='3')pin(44,44,'Física','fisica')
   else if(!el('go').disabled)pin(50,id==='2'?56:68,label,'avanzar')
   if(id==='uno'&&h===90)pin(15,48,'Hacia 4.º ESO','girarIzq')
   if(id==='uno'&&h%180===0)pin(h===0?12:82,48,'Girar al patio',h===0?'girarIzq':'girarDer')
-  if(id==='2'){
+  if(id==='2'&&h===0){
+
     pin(24,51,'Lengua · Próximamente')
     pin(76,51,'Matemáticas B','mates')
   }
@@ -85,23 +102,30 @@ function show(p){
 }
 async function move(action){
   if(busy)return
+  if(action==='filo'||action==='avanzar'&&pose.nodo==='2'&&pose.rumbo===270){location.href=trimestreFilo.href;return}
+  if(action==='bio'||action==='avanzar'&&pose.nodo==='ciencias'){location.href=trimestreBio.href;return}
   if(action==='mates'){location.href=trimestreMates.href;return}
   if(action==='fisica'){location.href=primerTrimestre.href;return}
   if(action==='avanzar'&&pose.nodo==='3'){location.href=location.hash==='#mates'?trimestreMates.href:primerTrimestre.href;return}
+  const turn=action.startsWith('girar')
+  const classroomTurn=turn&&interior(pose.nodo)
+  if(classroomTurn&&pose.rumbo===(action==='girarDer'?90:270))return
   const r=resolver(e,pose,action)
+  // Al cambiar de pared desde un primer plano, recuperar la vista general.
+  if(classroomTurn)r.destino.nodo='2'
   if(!r.destino)return
   busy=true
   try{
     const img=new Image()
     img.src=seleccionar(e,pose,r.destino).destino
     await img.decode()
-    const turn=action.startsWith('girar')
+
     const dx=action==='girarIzq'?'8%':'-8%'
-    const ms=matchMedia('(prefers-reduced-motion: reduce)').matches?0:115
+    const ms=matchMedia('(prefers-reduced-motion: reduce)').matches?0:classroomTurn?190:115
     const frame={opacity:.38,transform:turn?'translateX('+dx+') scale(1.17)':action==='retroceder'?'scale(.97)':'scale(1.12)'}
     if(ms)await el('photo').animate([{},frame],ms).finished
     show(r.destino)
-    if(ms)await el('photo').animate([{opacity:.55}, {opacity:1}],ms).finished
+    if(ms)await el('photo').animate([classroomTurn?{opacity:.55,transform:'translateX('+(action==='girarIzq'?'-8%':'8%')+') scale(1.17)'}:{opacity:.55}, {opacity:1}],ms).finished
   }catch{notice('No se ha podido abrir la escena.')}
   finally{busy=false}
 }
@@ -111,11 +135,15 @@ for(const [id,action] of Object.entries({left:'girarIzq',right:'girarDer',go:'av
 
 const menu=el('menu')
 const primerTrimestre={nombre:'Primer trimestre',marca:'1.er T',href:'4-eso/fisica/primer-trimestre/index.html'}
+const trimestreFilo={...primerTrimestre,href:'4-eso/filosofia/primer-trimestre/index.html'}
+const trimestreBio={...primerTrimestre,href:'4-eso/biologia/primer-trimestre/index.html'}
 const trimestreMates={...primerTrimestre,href:'4-eso/matematicas-b/primer-trimestre/index.html'}
 const cursos=[
   {nombre:'4.º de ESO',marca:'4.º',escena:'#aula',hijos:[
     {nombre:'Física',marca:'Fís.',escena:'#fisica',hijos:[primerTrimestre]},
-    {nombre:'Matemáticas B',marca:'Mat.',escena:'#mates',hijos:[trimestreMates]}
+    {nombre:'Matemáticas B',marca:'Mat.',escena:'#mates',hijos:[trimestreMates]},
+    {nombre:'Biología y Geología',marca:'Bio.',escena:'#bio',hijos:[trimestreBio]},
+    {nombre:'Filosofía',marca:'Fil.',escena:'#filosofia',hijos:[trimestreFilo]}
   ]}
 ]
 const ruta=[]
@@ -176,3 +204,4 @@ onkeydown=ev=>{
   if(id){ev.preventDefault();if(!ev.repeat)el(id).click()}
 }
 show(pose)
+window.addEventListener('hashchange',()=>show(start()))

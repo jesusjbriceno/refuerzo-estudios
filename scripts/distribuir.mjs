@@ -2,6 +2,7 @@ import {createHash} from 'node:crypto'
 import {copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync} from 'node:fs'
 import {join, dirname, basename, normalize} from 'node:path'
 import {fileURLToPath} from 'node:url'
+import {generarErrores} from './errores.mjs'
 
 process.chdir(fileURLToPath(new URL('../',import.meta.url)))
 const version=readFileSync('VERSION','utf8').trim()
@@ -47,7 +48,11 @@ mkdirSync('dist/vistas',{recursive:true})
 const views=['0','uno','dos','1','salida','patio'].flatMap(id=>[0,90,180,270].map(h=>'vistas/Vista-'+id+'-'+h+'.webp'))
 const mates='4-eso/matematicas-b/primer-trimestre'
 mkdirSync(join('dist',mates),{recursive:true})
-const files=[...['index.html','teoria.js','retos.js','practica.js','taller.css'].map(name=>join(mates,name)),...views,'recorrido.js','index.html','instituto.css','logo.webp','favicon.svg','movil.css','motor.js','pasillo-anime.jpg','aula-anime.jpg','LICENSE','LICENSE-CONTENT.md','NOTICE','VERSION',
+const bio='4-eso/biologia/primer-trimestre'
+mkdirSync(join('dist',bio),{recursive:true})
+const filo='4-eso/filosofia/primer-trimestre'
+mkdirSync(join('dist',filo),{recursive:true})
+const files=[...['index.html','cafe.js','cafe.css','cafe.json','0.jpg','1.jpg'].map(name=>join(filo,name)),...['index.html','laboratorio.js','bio.css'].map(name=>join(bio,name)),...['index.html','teoria.js','retos.js','practica.js','taller.css'].map(name=>join(mates,name)),...views,'recorrido.js','index.html','instituto.css','logo.webp','favicon.svg','movil.css','motor.js','pasillo-anime.jpg','aula-anime.jpg','aula-ciencias.webp','aula-filosofia.jpg','LICENSE','LICENSE-CONTENT.md','NOTICE','VERSION',
   ...['index.html','manga.css','arte.js','lecciones.js','coche.webp','tierra.webp','satelite.webp',
     ...Array.from({length:7},(_,i)=>'escena-'+i+'.webp')].map(name=>join(labs,name))]
 // Cada cambio de CSS o JS recibe una URL nueva incluso si el proxy ignora la query.
@@ -72,4 +77,4 @@ for(const file of files.filter(f=>f.endsWith('.html'))){
 }
 mkdirSync(join('dist','privacidad'),{recursive:true})
 writeFileSync(join('dist','privacidad','index.html'),privacidad)
-console.log('Camino de Clase',version,files.length+1,'archivos')
+console.log('Camino de Clase',version,files.length+1+generarErrores('dist'),'archivos')
