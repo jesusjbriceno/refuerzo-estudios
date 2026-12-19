@@ -8,7 +8,7 @@ Camino de Clase tiene cuatro materias y una página de privacidad y comparte rec
 2. [El motor](../motor.js) valida el escenario y normaliza las rutas en `preparar`. `resolver` aplica una acción a la posición y el rumbo. Si está bloqueada, el controlador conserva la pose. En un movimiento permitido, `seleccionar` da las vistas y el controlador decodifica la imagen antes de mostrar el destino.
 3. [El laboratorio](../4-eso/fisica/primer-trimestre/index.html) crea la navegación a partir de `rooms`. `select` monta la lección, los controles y el reto. `update` recalcula las cifras para los valores seleccionados y obtiene la función de dibujo. `frame` avanza el reloj y `paint` actualiza el grupo SVG de movimiento.
 4. [arte.js](../4-eso/fisica/primer-trimestre/arte.js) compone el fondo y los objetos. El fondo se prepara al seleccionar sala. Las magnitudes del panel pueden describir el resultado final mientras que el dibujo señala el instante actual.
-5. `record` guarda la última respuesta por índice. `progress` actualiza el contador y, tras solicitar el guardado o recuperar resultados, persiste `{last, results}`. El repaso selecciona entradas con valor falso. Un navegador sin almacenamiento persistente conserva la interacción durante la sesión de página.
+5. El motor de retos registra cada respuesta por identificador. Física usa el último resultado, Matemáticas y Biología conservan los aciertos y Filosofía registra actividades terminadas.
 
 ## Ejemplo de cambio con alcance pequeño
 
@@ -18,7 +18,7 @@ Para cambiar la pista de frenada, edita la segunda fila de [lecciones.js](../4-e
 
 ```js
 // Esquema del formato actual, no una API publicada.
-const sala = [nombre, pregunta, descripcion, controles, calcular,
+const sala = [id, escena, nombre, pregunta, descripcion, controles, calcular,
               reto, opciones, respuestaDesdeCero, explicacion]
 const control = [etiqueta, unidad, minimo, maximo, inicial, paso]
 const resultado = [tresMagnitudes, formulaHTML, explicacionTexto, dibujarSVG]
@@ -28,17 +28,21 @@ const resultado = [tresMagnitudes, formulaHTML, explicacionTexto, dibujarSVG]
 
 Distingue las unidades del control de las de cálculo. Movimiento convierte km/h a m/s antes de integrar. Comprueba dimensiones, signo y límites. No insertes entradas externas en el HTML o SVG de confianza.
 
-## Ampliar sin romper el progreso
+## Añadir una materia al primer trimestre
 
-- **Nueva sala.** Añade al final de `rooms` y `lessons`. Crea el fondo numerado y amplía las tablas de `escenario`. Ajusta el total del cuaderno, el mensaje final, la distribución y los valores esperados de las pruebas. El muelle tiene lógica específica en el índice 5.
-- **Nueva materia.** Añade una página y un plan junto a Física. Conecta los puntos del escenario, la acción, el fragmento de regreso y el cuaderno de accesos en recorrido.js.
-- **Nuevo curso.** Amplía el recorrido y su representación, revisa los índices fijos de transición y salida en la entrada, y prueba que los caminos de vuelta siguen disponibles.
-- **En todos los casos.** Actualiza [la lista de archivos](../scripts/distribuir.mjs), las pruebas y los créditos. Si cambian las posiciones de retos existentes, migra los índices o versiona la clave y documenta el efecto sobre los resultados guardados.
+1. Crea la carpeta de la asignatura bajo 4-eso y su página primer-trimestre/index.html. Conserva los bloques de comentarios meta, volver y creditos. Cada materia controla el resto del encabezado, sus estilos y su actividad.
+2. En [materias.js](../comun/materias.js) declara un id, un fragmento hash, una acción, el nodo y rumbo de regreso, la posición del botón en porcentajes y los recursos públicos. El primer destino de cada vista es el predeterminado. El fragmento permite seleccionar otro en la misma estantería.
+3. Ejecuta `node scripts/plantilla.mjs --actualizar`. La [plantilla](../scripts/plantilla.mjs) actualiza las fuentes para poder abrirlas localmente y también se aplica al compilar. Las listas de recursos son explícitas para evitar incluir archivos de trabajo.
+4. Prueba la actividad y el regreso desde su estantería. El cuaderno de accesos, la distribución y las rutas de CI se obtienen del registro. Añade pruebas específicas del contenido si procede.
 
-[El catálogo](../catalogo.mjs) agrupa entregas publicadas y valida referencias. No controla el acceso en ejecución. [ESQUEMA.md](../ESQUEMA.md) recoge una propuesta de generación futura. El sitio actual no requiere Astro.
+El [catálogo](../catalogo.mjs) valida los planes didácticos. El registro describe las experiencias navegables. No se necesita Astro.
 
-## Datos de las otras materias
+## Progreso y compatibilidad
 
-Matemáticas B separa teoría, retos y práctica en teoria.js, retos.js y practica.js. Biología reúne temas y controles en laboratorio.js. Ambas mantienen los resultados en memoria.
+[Retos y Progreso](../comun/progreso.js) funcionan sin DOM. El primero corrige, cuenta y busca el siguiente reto pendiente o fallado. El segundo lee y escribe una clave local por materia, `caminodeclase:4-eso:<id>:primer-trimestre:v2`. El objeto tiene last, results y practica. Los resultados son booleanos por id. En Matemáticas, practica contiene nivel y final por taller.
 
-Filosofía utiliza epocas.js y dos archivos JSON. La compilación incrusta los diálogos y el banco de examen en la página para poder abrirla desde el ZIP. En las fuentes se leen por HTTP. El cuaderno recupera automáticamente las actividades completadas si se activó el guardado con la clave camino.filosofia.cafe.v1.
+[Cuaderno](../comun/cuaderno.js) enlaza Guardar, Recuperar y Borrar con Física, Matemáticas y Biología. Al recuperar Física se traducen los índices antiguos según salasV1. Ese orden histórico es fijo. Cada sala referencia su escena numérica y su lección por id. El muelle y la lectura de movimiento se reconocen por id.
+
+Filosofía mantiene su interruptor y su recuperación automática. Lee también la lista antigua de camino.filosofia.cafe.v1 y usa los identificadores de mesas y épocas. El marcador de una ronda es temporal. La compilación incrusta los JSON del café y del examen para el ZIP.
+
+Las escrituras nuevas usan v2. La copia anterior queda intacta hasta el borrado de la materia. No cambies un id al mover un reto. Si pasa a evaluar otro concepto, asigna uno nuevo.

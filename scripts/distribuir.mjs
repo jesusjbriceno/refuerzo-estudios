@@ -1,3 +1,5 @@
+import materias from '../comun/materias.js'
+import {plantilla} from './plantilla.mjs'
 import {createHash} from 'node:crypto'
 import {copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync} from 'node:fs'
 import {join, dirname, basename, normalize} from 'node:path'
@@ -42,19 +44,17 @@ if(privacidad.includes('{{')) throw Error('Quedan marcadores sin sustituir en la
 
 mkdirSync('dist',{recursive:true})
 if(readdirSync('dist').length) throw Error('Usa un directorio dist vacío para evitar archivos residuales')
-const labs='4-eso/fisica/primer-trimestre'
-mkdirSync(join('dist',labs),{recursive:true})
 mkdirSync('dist/vistas',{recursive:true})
 const views=['0','uno','dos','1','salida','patio'].flatMap(id=>[0,90,180,270].map(h=>'vistas/Vista-'+id+'-'+h+'.webp'))
-const mates='4-eso/matematicas-b/primer-trimestre'
-mkdirSync(join('dist',mates),{recursive:true})
-const bio='4-eso/biologia/primer-trimestre'
-mkdirSync(join('dist',bio),{recursive:true})
-const filo='4-eso/filosofia/primer-trimestre'
-mkdirSync(join('dist',filo),{recursive:true})
-const files=[...['index.html','cafe.js','cafe.css','cafe.json','epocas.jpg','epocas.js','examen.js','banco.json','ruta.js','Kalam-Regular.ttf','OFL.txt','dibujos.jpg','0.jpg','1.jpg'].map(name=>join(filo,name)),...['index.html','laboratorio.js','bio.css'].map(name=>join(bio,name)),...['index.html','teoria.js','retos.js','practica.js','taller.css'].map(name=>join(mates,name)),...views,'recorrido.js','index.html','instituto.css','logo.webp','favicon.svg','movil.css','motor.js','pasillo-anime.jpg','aula-anime.jpg','aula-ciencias.webp','aula-filosofia.jpg','LICENSE','LICENSE-CONTENT.md','NOTICE','VERSION',
-  ...['index.html','manga.css','arte.js','lecciones.js','coche.webp','tierra.webp','satelite.webp',
-    ...Array.from({length:7},(_,i)=>'escena-'+i+'.webp')].map(name=>join(labs,name))]
+const paginas=new Map(materias.map(m=>[normalize(m.href),m]))
+const files=[
+  ...materias.flatMap(m=>[normalize(m.href),...m.recursos.map(name=>join(dirname(m.href),name))]),
+  'comun/materias.js','comun/progreso.js','comun/cuaderno.js',
+  ...views,'recorrido.js','index.html','instituto.css','logo.webp','favicon.svg','movil.css','motor.js',
+  'pasillo-anime.jpg','aula-anime.jpg','aula-ciencias.webp','aula-filosofia.jpg',
+  'LICENSE','LICENSE-CONTENT.md','NOTICE','VERSION'
+]
+for(const file of files)mkdirSync(join('dist',dirname(file)),{recursive:true})
 // Cada cambio de CSS o JS recibe una URL nueva incluso si el proxy ignora la query.
 const assets=new Map()
 for(const file of files){
@@ -68,19 +68,21 @@ for(const file of files){
   copyFileSync(file,join('dist',output))
 }
 for(const file of files.filter(f=>f.endsWith('.html'))){
-  const html=readFileSync(file,'utf8').replace(/(href|src)="([^"]+\.(?:css|js))"/g,(_,attr,url)=>{
+  const materia=paginas.get(file)
+  const fuente=readFileSync(file,'utf8')
+  const html=(materia?plantilla(materia,fuente):fuente).replace(/(href|src)="([^"]+\.(?:css|js))"/g,(_,attr,url)=>{
     const name=assets.get(join(dirname(file),url))
     if(!name)throw Error('Recurso sin empaquetar: '+url)
     return attr+'="'+url.slice(0,url.lastIndexOf('/')+1)+name+'"'
   })
   let salida=html
-  if(file===join(filo,'index.html')){
+  if(materia?.datos){
     // Al abrir el ZIP con file:// el navegador puede bloquear fetch de JSON.
-    const bloques=['cafe','banco'].map(id=>{
-      const contenido=JSON.parse(readFileSync(join(filo,id+'.json'),'utf8'))
+    const bloques=materia.datos.map(id=>{
+      const contenido=JSON.parse(readFileSync(join(dirname(file),id+'.json'),'utf8'))
       return '<script type="application/json" id="datos-'+id+'">'+JSON.stringify(contenido).replaceAll('<','\\u003c')+'</script>'
     })
-    salida=html.replace('<!-- datos-filosofia -->',()=>bloques.join('\n'))
+    salida=html.replace('<!-- datos-'+materia.id+' -->',()=>bloques.join('\n'))
   }
   writeFileSync(join('dist',file),salida)
 }

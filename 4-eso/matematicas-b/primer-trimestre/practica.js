@@ -1,5 +1,5 @@
-// Cada taller conserva su nivel durante la visita. El desafío tiene su propia ronda.
-const levels = Array(6).fill(0)
+// Cada taller conserva su nivel por identificador. El desafío tiene su propia ronda.
+const levels = Array(lessons.length).fill(0)
 let topic=0, round=0, mode='explore', lastKey='', solved=false
 const rand=(lo,hi)=>lo+Math.floor(Math.random()*(hi-lo+1))
 const signed=n=>n<0?' − '+Math.abs(n):' + '+n
@@ -36,7 +36,7 @@ function ask(text,answer,tip,success){
   }
 }
 function track(){
-  const final=mode==='final', count=final?6:3, current=final?round:levels[topic]
+  const final=mode==='final', count=final?lessons.length:3, current=final?round:levels[topic]
   $('badge').textContent=final?'Desafío final':'Entrenamiento'
   $('progress').textContent=current+' de '+count+(final?' talleres superados':' niveles superados')
   $('trail').replaceChildren()
@@ -56,15 +56,22 @@ function finish(text){
   $('hint').textContent=''
   game.querySelectorAll('button').forEach(b=>b.disabled=true)
   const final=mode==='final'
-  if(final)round++
+  if(final){
+    const id=lessons[round].id
+    progreso.practica[id]={...progreso.practica[id],final:true}
+    round=pendienteFinal()
+  }
   else levels[topic]=Math.min(3,levels[topic]+1)
+  const id=lessons[topic].id
+  progreso.practica[id]={...progreso.practica[id],nivel:levels[topic]}
+  persistir(topic)
   track()
-  const end=final&&round===6
+  const end=final&&round===lessons.length
   message((end?'¡Trimestre superado! ':'¡Resuelto! ')+text)
   $('advance').hidden=false
   $('advance').textContent=end?'Nueva ronda ↻':final?'Siguiente taller →':levels[topic]===3?'Repetir nivel 3':'Subir de nivel →'
   $('advance').onclick=()=>{
-    if(end)round=0
+    if(end)nuevaRonda()
     start()
     $('work').scrollIntoView()
   }
@@ -198,21 +205,22 @@ function interest(n,d){
 function start(){
   const final=mode==='final'
   const i=final?round:topic, d=final?2:Math.min(levels[i],2)
+  persistir(topic)
   showNotes(i,true)
   Array.from(nav.children).forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
   let n=rand(2,5)
   if(lastKey===i+'-'+n)n=n===5?2:n+1
   lastKey=i+'-'+n
   solved=false
-  $('level').textContent=lessons[i].name+' · '+(final?'Reto '+(i+1)+'/6':'Nivel '+(d+1))
+  $('level').textContent=lessons[i].name+' · '+(final?'Reto '+(i+1)+'/'+lessons.length:'Nivel '+(d+1))
   $('solve').hidden=$('advance').hidden=true
   $('help').hidden=false
   $('another').hidden=final
   $('actions').replaceChildren()
   message('')
   track()
-  const generators=[ruffini,powers,fractions,balance,logs,interest]
-  generators[i](n,d)
+  const generators={ruffini,potencias:powers,fracciones:fractions,ecuaciones:balance,logaritmos:logs,interes:interest}
+  generators[lessons[i].id](n,d)
 }
 function switchMode(next){
   if(mode==='explore')topic=Array.from(nav.children).findIndex(b=>b.getAttribute('aria-pressed')==='true')
@@ -222,7 +230,7 @@ function switchMode(next){
   $('intro').hidden=mode!=='explore'
   $('work').hidden=mode==='explore'
   for(const id of ['explore','train','final'])$(id).setAttribute('aria-pressed',mode===id)
-  if(mode==='final'&&round===6)round=0
+  if(mode==='final'&&round===lessons.length)nuevaRonda()
   if(mode!=='explore')start()
 }
 for(const id of ['explore','train','final'])$(id).onclick=()=>{if(mode!==id)switchMode(id)}
@@ -232,3 +240,23 @@ nav.addEventListener('click',e=>{
   topic=Array.from(nav.children).indexOf(e.target)
   if(mode!=='explore')switchMode('train')
 })
+
+function pendienteFinal(){
+  const i=lessons.findIndex(l=>!progreso.practica[l.id]?.final)
+  return i<0?lessons.length:i
+}
+function nuevaRonda(){
+  for(const datos of Object.values(progreso.practica))datos.final=false
+  round=0
+}
+const persistir=cuaderno(progreso,i=>{
+  lessons.forEach((l,j)=>levels[j]=progreso.practica[l.id]?.nivel??0)
+  round=pendienteFinal()
+  topic=i
+  mode='explore'
+  score()
+  openLesson(i)
+  switchMode('explore')
+})
+score()
+openLesson(0)

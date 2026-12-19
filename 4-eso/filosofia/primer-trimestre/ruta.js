@@ -87,7 +87,7 @@ function ruta({done,complete,home,mesas}) {
       })
     }
   }
-  function challenge(stop,index=0,score=0){
+  function challenge(stop,index=0,ronda=new Retos(stop.retos.map((_,j)=>String(j)))){
     const [question,answers,right,why]=stop.retos[index]
     const panel=page(stop,'RETO '+(index+1)+' / '+stop.retos.length)
     element(panel,'p',question)
@@ -97,12 +97,12 @@ function ruta({done,complete,home,mesas}) {
         if(j===right)btn.className='correct'
         else if(j===i)btn.className='miss'
       })
-      const hit=i===right
-      if(hit)score++
+      const hit=ronda.corregir(String(index),i,right)
+      const score=ronda.aciertos
       const feedback=element(panel,'p',(hit?'¡Bien! ':'Revisa la opción en verde. ')+why)
       feedback.setAttribute('role','status')
       const next=element(panel,'button',index+1<stop.retos.length?'Siguiente reto →':stop.decision?'Votar en el consejo →':'Ver resumen →',()=>{
-        if(index+1<stop.retos.length)challenge(stop,index+1,score)
+        if(index+1<stop.retos.length)challenge(stop,index+1,ronda)
         else if(stop.decision)vote(stop,score)
         else finish(stop,score)
       })

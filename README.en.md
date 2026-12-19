@@ -6,7 +6,7 @@
 
 [Español](README.md) · [Classroom walkthrough](docs/demo.md) · [Contributing](CONTRIBUTING.md) · [Roadmap](ROADMAP.md)
 
-**Free, open-source practice in physics, maths, biology and philosophy in an illustrated school.** Enter the classroom, make a prediction, change a variable and check the result. The current lessons are in Spanish and target the first term of Spain’s fourth year of compulsory secondary education (4.º de ESO). The [Matemáticas B module](4-eso/matematicas-b/primer-trimestre/index.html) offers six workshops, worked examples, guided exercises and a final challenge. Its progress resets when the page reloads.
+**Free, open-source practice in physics, maths, biology and philosophy in an illustrated school.** Enter the classroom, make a prediction, change a variable and check the result. The current lessons are in Spanish and target the first term of Spain’s fourth year of compulsory secondary education (4.º de ESO). The [Matemáticas B module](4-eso/matematicas-b/primer-trimestre/index.html) offers six workshops, worked examples, guided exercises and a final challenge. You can save completed levels and final challenge workshops locally.
 
 ![The school hallway with the yellow classroom door](docs/img/pasillo.jpg)
 
@@ -34,9 +34,9 @@ Move with ↑ and ↓ and turn with ← and →. Start at the courtyard entrance
 
 The seven labs cover orbits, motion, free fall, forces, pulleys, springs and circular motion. Each includes a worked example and a question with feedback. **Repasar fallos** revisits mistakes. **Borrar progreso** resets this term’s results.
 
-Biology has eight activities and resets on reload. Philosophy offers a timeline, dialogues and a timed mock exam. Its notebook can save and restore completed activities locally. Exam answers are temporary.
+Biology has eight activities with optional local progress. Philosophy offers a timeline, dialogues and a timed mock exam. Its notebook can save and restore completed activities locally. Exam answers are temporary.
 
-In physics, only after selecting **Guardar en este navegador** or **Recuperar progreso**, the last room and results are stored in localStorage for this browser profile and origin. They are shared on a shared profile and do not sync across devices. The app does not submit answers. Solutions are public. Use the activities for practice.
+In physics, maths and biology, only after selecting **Guardar en este navegador** or **Recuperar progreso**, the last room and results are stored in localStorage for this browser profile and origin. They are shared on a shared profile and do not sync across devices. The app does not submit answers. Solutions are public. Use the activities for practice.
 
 ## Help build the next lesson
 

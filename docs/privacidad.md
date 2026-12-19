@@ -1,6 +1,6 @@
 # Privacidad en cada instalación
 
-El sitio funciona sin cuentas, analítica, anuncios ni cookies de aplicación. En Física, antes de pulsar Guardar o Recuperar no se consulta ni escribe el progreso. El almacenamiento local sirve exclusivamente para reanudar el repaso solicitado. No se genera un identificador de alumno ni un registro de consentimiento. El borrado también elimina las dos claves antiguas del mismo origen. Filosofía consulta su propia clave al abrir la página para reanudar las actividades si se activó el guardado. Se desactiva y borra desde Mi cuaderno. Matemáticas y Biología mantienen las respuestas en memoria.
+El sitio funciona sin cuentas, analítica, anuncios ni cookies de aplicación. En Física, Matemáticas B y Biología, antes de pulsar Guardar o Recuperar no se consulta ni escribe el progreso. El almacenamiento local sirve exclusivamente para reanudar el repaso solicitado. No se genera un identificador de alumno ni un registro de consentimiento. El borrado elimina también las claves antiguas de la materia en el mismo origen. Filosofía consulta su propia clave al abrir la página para reanudar las actividades si se activó el guardado. Se desactiva y borra desde Mi cuaderno. Matemáticas conserva también los niveles y los talleres superados si se ha activado el guardado. No se almacenan borradores, respuestas escritas ni exámenes.
 
 ## Consulta durante el estudio
 

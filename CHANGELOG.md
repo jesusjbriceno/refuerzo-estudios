@@ -2,6 +2,13 @@
 
 ## [Sin publicar]
 
+### 0.5.0 en desarrollo
+
+- El recorrido, el cuaderno de accesos, la distribución y la CI consultan el mismo registro de materias.
+- Las páginas comparten metadatos, enlace de regreso, créditos y gestión de retos.
+- Matemáticas B y Biología incorporan guardado local opcional y repaso de fallos. Matemáticas conserva además niveles y talleres del desafío.
+- Física y Filosofía recuperan el progreso anterior. Los resultados nuevos usan identificadores estables por materia.
+
 ## [0.4.0] - 2026-12-19
 
 - Biología y Geología incorpora ocho actividades interactivas de biología.

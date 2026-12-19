@@ -123,3 +123,7 @@ textarea{display:block;width:100%;margin-top:12px;min-height:180px;padding:12px;
  .tablet .timeline strong,.status{font-size:13px}
  .dock>*{font-size:14px;padding:9px}
 }
+
+footer .credits{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;letter-spacing:normal}
+footer .credits a{color:inherit;background:transparent;border:0;box-shadow:none;padding:4px;text-decoration:underline}
+dialog small:empty{display:none}

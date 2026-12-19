@@ -1,5 +1,5 @@
-const notes = [
-  {
+const notes = {
+  ruffini:{
     title:'¿Qué te dice el resto?',
     idea:'Factorizar es escribir un polinomio como un producto. Ruffini permite dividirlo entre (x − a). Si el resto vale cero, la división es exacta y ya tienes un factor.',
     rule:'P(a) = 0  ⇒  (x − a) es factor',
@@ -12,7 +12,7 @@ const notes = [
     watch:'Si falta un grado, reserva su sitio con un cero. Por ejemplo, x³ − 4x se escribe 1, 0, −4, 0.',
     tryIt:'En la tabla, empieza por la izquierda. Cada producto va en la columna siguiente y cada suma, debajo de la raya.'
   },
-  {
+  potencias:{
     title:'¿Qué significa un exponente fraccionario?',
     idea:'El denominador indica qué raíz sacar y el numerador, a qué potencia elevar el resultado. Si el exponente es negativo, toma el inverso.',
     rule:'8<sup>2/3</sup> = (∛8)² = 2² = 4',
@@ -25,7 +25,7 @@ const notes = [
     watch:'Un exponente negativo invierte la base. Por ejemplo, (3/5)⁻² = (5/3)² = 25/9.',
     tryIt:'Pasa por el exponente 0. Toda base distinta de cero elevada a 0 vale 1. Desde ahí, compara los exponentes 1 y −1.'
   },
-  {
+  fracciones:{
     title:'¿Cuándo puedes tachar?',
     idea:'Cancelar un factor equivale a dividir el numerador y el denominador por la misma cantidad. Para hacerlo, esa cantidad tiene que multiplicar a todo lo demás y ser distinta de cero.',
     rule:'x² − a² = (x − a)(x + a)',
@@ -38,7 +38,7 @@ const notes = [
     watch:'En (x + 2)/(x + 4) la x está sumando. Tacharla cambiaría el resultado.',
     tryIt:'Prueba el valor prohibido en el control. En la práctica, toca un factor de cada fila o arrastra uno sobre su pareja.'
   },
-  {
+  ecuaciones:{
     title:'¿Por qué hay que comprobar la solución?',
     idea:'Una ecuación es una balanza. Para despejar x, deshaz las operaciones en orden inverso en los dos lados. Por ejemplo, en 3x + 2 = 14, resta 2 y divide entre 3. Sale x = 4.',
     rule:'(−3)² = 3² = 9',
@@ -51,7 +51,7 @@ const notes = [
     watch:'Al cuadrar se pierde el signo. La raíz cuadrada principal siempre es cero o positiva.',
     tryIt:'En Explorar, compara las dos igualdades. En la balanza de práctica, elimina primero el número que suma o resta y luego divide por el coeficiente de x.'
   },
-  {
+  logaritmos:{
     title:'¿Qué pregunta responde un logaritmo?',
     idea:'El logaritmo te dice a qué exponente debes elevar una base para obtener un número. Por ejemplo, log₂ 8 vale 3 porque 2³ = 8.',
     rule:'log<sub>b</sub> A = n  ⇔  b<sup>n</sup> = A',
@@ -64,7 +64,7 @@ const notes = [
     watch:'El argumento debe ser positivo. La base también debe ser positiva y distinta de 1.',
     tryIt:'Mueve el exponente y observa los puntos. Si la potencia pasa por (2, 4), su función inversa pasa por (4, 2).'
   },
-  {
+  interes:{
     title:'¿Por qué cada mes ganas un poco más?',
     idea:'Cada mes se suman los intereses al capital. Al mes siguiente también generan intereses. Si empiezas con C euros y el tipo mensual es i, tras n meses tendrás A euros.',
     rule:'A = C × (1 + i)<sup>n</sup>',
@@ -77,10 +77,10 @@ const notes = [
     watch:'Si solo se abonan intereses al final del mes, redondea hacia arriba para alcanzar la meta.',
     tryIt:'Busca el primer mes que supera o iguala el objetivo. Retrocede un mes para comprobar que aún faltaba dinero.'
   }
-]
+}
 
 function showNotes(i,practice){
-  const item=notes[i]
+  const item=notes[lessons[i].id]
   $('unit').textContent=lessons[i].name
   $('notes').innerHTML=`
     <div>

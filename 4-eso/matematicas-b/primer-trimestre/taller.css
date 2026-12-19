@@ -66,3 +66,7 @@ footer{text-align:center;padding:24px;font-size:14px}
 .bridge{grid-column:1/-1;background:var(--mint);border-top:3px solid var(--ink)}
 #notes .bridge{padding-block:12px}
 @media(max-width:760px){#notes{grid-template-columns:1fr}.paper{border-left:none;border-top:2px dashed #09143555}}
+
+[data-cuaderno]{display:flex;flex-wrap:wrap;gap:12px;margin:32px 0 12px}
+[data-cuaderno] p{width:100%;margin:4px 0;font-size:15px}
+[data-cuaderno] #save{background:var(--mint)}

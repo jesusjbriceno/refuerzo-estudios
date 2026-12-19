@@ -1,6 +1,5 @@
 const main = document.querySelector('main')
 const book = document.querySelector('dialog')
-const key = 'camino.filosofia.cafe.v1'
 function element(parent, tag, text, click) {
   const el = document.createElement(tag)
   el.textContent = text
@@ -12,20 +11,26 @@ function portrait(parent, row, col = 0) {
   element(parent,'i','').style.backgroundPosition = col*50+'% '+row*50+'%'
 }
 function start({personajes, mesas, nodos}) {
-  let done = new Set()
-  try { done = new Set(JSON.parse(localStorage.getItem(key))) } catch {}
-  const save = element(book,'button','',toggle)
-  let enabled = false
-  try { enabled = localStorage.getItem(key) !== null } catch {}
-  function update(){ save.textContent = enabled ? 'Borrar progreso guardado' : 'Guardar progreso en este dispositivo' }
-  function toggle(){
-    try {
-      if(enabled) localStorage.removeItem(key)
-      else localStorage.setItem(key,JSON.stringify([...done]))
-      enabled = !enabled
-      update()
-    } catch { save.textContent = 'Almacenamiento no disponible' }
+  const done=new Retos([...paradas.filter(p=>p.inicio!=='cafe'),...mesas].map(p=>p.inicio))
+  const progreso=new Progreso('filosofia',done)
+  const save=element(book,'button','',toggle)
+  const aviso=element(book,'small','')
+  aviso.setAttribute('role','status')
+  function update(){
+    save.textContent=progreso.activo?'Borrar progreso guardado':'Guardar progreso en este dispositivo'
   }
+  function toggle(){
+    try{
+      if(progreso.activo)progreso.borrar()
+      else progreso.guardar()
+      aviso.textContent=''
+    }catch{aviso.textContent='Almacenamiento no disponible'}
+    update()
+  }
+  try{
+    const dato=progreso.leer()
+    if(dato)progreso.recuperar(dato)
+  }catch{aviso.textContent='No se pudo recuperar el cuaderno.'}
   update()
   document.querySelector('#notes').onclick = () => {
     const page = book.querySelector('section')
@@ -94,8 +99,8 @@ function start({personajes, mesas, nodos}) {
     window.scrollTo(0,0)
   }
   function complete(id){
-    done.add(id)
-    if(enabled) try { localStorage.setItem(key,JSON.stringify([...done])) } catch {}
+    done.responder(id,true)
+    try{progreso.visitar(id)}catch{aviso.textContent='No se pudo guardar el progreso.'}
   }
   ruta({done,complete,home,mesas})
 }

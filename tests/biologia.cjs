@@ -38,6 +38,10 @@ async function run(){
    await page.waitForURL('**/biologia/primer-trimestre/index.html')
    await page.setViewportSize({width,height:800})
    assert.equal(await page.locator('footer a').first().innerText(),'Jesús J. Briceño')
+   await page.locator('#answers button').nth(1).click()
+   await page.locator('nav button').nth(2).click()
+   await page.click('#review')
+   assert.equal(await page.locator('nav button').first().getAttribute('aria-pressed'),'true')
    for(const [i,answer] of [0,1,2,1,2,0,1,2].entries()){
     await page.locator('nav button').nth(i).click()
     for(const b of await page.locator('#controls button').all()){
@@ -49,6 +53,15 @@ async function run(){
     await page.locator('#answers button').nth(answer).click()
    }
    assert.match(await page.locator('#score').innerText(),/8 \/ 8/)
+   await page.click('#save')
+   await page.reload()
+   assert.match(await page.innerText('#score'),/^0 /)
+   await page.click('#resume')
+   assert.match(await page.innerText('#score'),/^8 /)
+   assert.equal(await page.locator('nav button').last().getAttribute('aria-pressed'),'true')
+   page.once('dialog',d=>d.accept())
+   await page.click('#erase')
+   assert.match(await page.innerText('#score'),/^0 /)
    console.log(width,'OK')
   }
  }finally{await browser.close()}

@@ -71,9 +71,11 @@ Las simulaciones usan modelos ideales. Algunas escalas de espacio y tiempo se ad
 
 ### Progreso y privacidad
 
-En Matemáticas y Biología el avance se pierde al recargar. En Filosofía puedes activar o borrar el guardado desde **Mi cuaderno**. Si lo activas, se recuperan las actividades completadas al volver. Las respuestas del simulacro no se guardan.
+En Física, Matemáticas B y Biología y Geología, pulsa **Guardar en este navegador** para activar el guardado en la página. Al volver, pulsa **Recuperar progreso**. Se conservan el último tema y los resultados de los retos. **Repasar fallos** lleva a un reto pendiente de corrección. Matemáticas también guarda los niveles superados y los talleres completados del desafío. Al reanudar, el ejercicio se genera de nuevo.
 
-En Física, al pulsar **Guardar en este navegador**, se guarda la última sala y el último resultado de cada reto en `localStorage`, con la clave `caminodeclase:4-eso:fisica:fisica-t1:v1`. **Borrar progreso** restablece los resultados del trimestre tras pedir confirmación.
+En Filosofía activa el guardado desde **Mi cuaderno**. Las actividades completadas se recuperan automáticamente al volver. Las respuestas del simulacro y los textos libres son temporales.
+
+**Borrar progreso** solo afecta a la materia abierta. La versión 0.5.0 reconoce los datos de Física y Filosofía de la 0.4.0 en el mismo perfil y origen.
 
 - Quienes compartan perfil de navegador y origen compartirán el progreso. Cambiar de dominio, protocolo o puerto crea un espacio de almacenamiento distinto.
 - El avance no se sincroniza entre dispositivos. Con archivos locales o almacenamiento bloqueado, la persistencia puede variar según el navegador.
@@ -99,10 +101,10 @@ El sitio actual es estático y se puede editar sin compilar. [ESQUEMA.md](ESQUEM
 ### Editar una lección o añadir una sala
 
 1. En `lecciones.js`, localiza la entrada de `lessons`. Cada ejemplo separa sus pasos con `|`.
-2. En `rooms`, mantén el mismo orden que en `lessons`. Cada entrada contiene nombre, pregunta inicial, descripción, controles, función de cálculo, reto, opciones, índice de la respuesta correcta desde cero y explicación.
+2. En `rooms`, usa los mismos identificadores que en `lessons`. Cada entrada contiene identificador, número de escena, nombre, pregunta inicial, descripción, controles, función de cálculo, reto, opciones, índice de la respuesta correcta desde cero y explicación.
 3. Define cada control como `[nombre, unidad, mínimo, máximo, valorInicial, paso]`. La función de cálculo recibe los valores en ese orden y devuelve las magnitudes, la fórmula, la explicación y una función que dibuja el instante pedido.
-4. Si añades una sala, incluye `escena-N.webp` junto a la página y completa `escenario(i)` en `arte.js`. Los índices empiezan en cero. Revisa los contadores de siete salas y el tratamiento especial del muelle en el índice 5.
-5. Si reordenas salas o cambias el significado de un reto, migra el progreso guardado o cambia la versión de la clave. Los resultados se identifican por posición.
+4. Si añades una sala, incluye `escena-N.webp` junto a la página y completa `escenario(i)` en `arte.js`. Los índices empiezan en cero. Declara el recurso en [el registro](comun/materias.js).
+5. Conserva el identificador de cada reto al reordenar salas. Si cambia su significado, usa uno nuevo. Consulta [cómo ampliar el catálogo](docs/arquitectura.md).
 
 El catálogo reúne las entregas con `publicada: true`, elimina repeticiones y comprueba que los temas estén disponibles. **Cambiar el plan JSON no modifica el menú ni restringe el acceso a los archivos.** La página actual enlaza los contenidos directamente. Deja los borradores privados fuera del repositorio y de la imagen publicada.
 

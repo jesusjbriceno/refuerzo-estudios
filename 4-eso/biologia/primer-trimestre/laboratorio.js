@@ -1,5 +1,4 @@
 const $=id=>document.getElementById(id)
-const solved=new Set()
 const svg=body=>'<svg viewBox="0 0 480 240" aria-hidden="true">'+body+'</svg>'
 const row=(items,active=-1)=>'<div class="row">'+items.map((t,i)=>'<span class="tile '+(i===active?'active':'')+'">'+t+'</span>').join('')+'</div>'
 function draw(html,caption){
@@ -110,36 +109,41 @@ function karyotype(){
   })
 }
 const topics=[
- ['Célula','Dentro de una célula animal',cell,
+ ['celula','Célula','Dentro de una célula animal',cell,
  'La célula es la unidad básica de los seres vivos. Toda célula procede de otra y realiza nutrición, relación y reproducción.|Las procariotas carecen de núcleo. Las eucariotas lo tienen. El dibujo muestra una célula animal. A diferencia de ella, las células vegetales poseen pared celular y una gran vacuola. En los tejidos fotosintéticos también hay cloroplastos.|Los autótrofos fabrican materia orgánica a partir de materia inorgánica. Los heterótrofos la obtienen de otros seres. Explora las partes en amarillo.',
  'Una bacteria sin núcleo fabrica proteínas. ¿Qué utiliza?',['Ribosomas','Mitocondrias','Cloroplastos'],0,'Los ribosomas existen tanto en procariotas como en eucariotas.'],
- ['Cariotipo','Encuentra la copia extra',karyotype,
+ ['cariotipo','Cariotipo','Encuentra la copia extra',karyotype,
  'En humanos, una célula somática típica tiene 46 cromosomas (2n) y un gameto tiene 23 (n). El cariotipo los ordena por pares.|El centrómero separa los brazos de un cromosoma. Los telómeros protegen los extremos.|Lee primero el total, después los cromosomas sexuales y por último el número tras el signo +. Compara los cuatro casos.',
  '¿Qué fórmula corresponde a Klinefelter?',['45,X','47,XXY','47,XY,+18'],1,'XXY suma 44 autosomas y tres cromosomas sexuales. 45,X corresponde a Turner.'],
- ['División','¿Qué se reparte?',division,
+ ['division','División','¿Qué se reparte?',division,
  'En la interfase la célula crece (G1), copia su ADN (S) y se prepara (G2). Después se divide.|Mitosis para crecer y reparar. En profase se condensan los cromosomas, en metafase se alinean, en anafase se separan las cromátidas y en telofase se forman los núcleos. La citocinesis divide el citoplasma.|La meiosis forma células haploides. El intercambio de fragmentos en profase I y el reparto al azar generan diversidad. Compara las dos rutas desde la fase S.',
  'Si 2n = 8, ¿qué queda al terminar la meiosis?',['2 células de 8','4 células de 8','4 células de 4'],2,'Se copia el ADN una vez y hay dos divisiones. Cada célula final tiene n = 4.'],
- ['Herencia','Cruza los alelos',cross,
+ ['herencia','Herencia','Cruza los alelos',cross,
  'Un gen es un tramo de ADN. Sus versiones son alelos. El genotipo es la combinación heredada y el fenotipo es el rasgo observable.|Con dominancia completa, AA y Aa muestran el rasgo dominante. Solo aa muestra el recesivo. Cada gameto lleva un alelo de cada gen.|Combina fila y columna. Cada casilla es equiprobable en estos cruces. En la herencia ligada al X, el padre transmite su X a las hijas y su Y a los hijos varones.',
  'En XᵈY × XXᵈ, ¿qué porcentaje de los hijos varones estará afectado?',['25 %','50 %','100 %'],1,'Cuenta solo XY y XᵈY. Uno de los dos está afectado. Del total de descendientes, un 25 % son varones afectados y otro 25 % son mujeres afectadas. En conjunto, el 50 % está afectado.'],
- ['ADN y ARN','Cuatro bases, dos reglas',bases,
+ ['adn','ADN y ARN','Cuatro bases, dos reglas',bases,
  'Un nucleótido contiene fosfato, azúcar y base. El ADN tiene desoxirribosa y suele formar una doble hélice. El ARN tiene ribosa, suele ser monocatenario y usa U en vez de T.|En ADN de doble cadena, A se une a T por dos puentes de hidrógeno y G a C por tres. Cuenta cada pareja una sola vez.|Mueve el control para cambiar las adeninas de una molécula con 4000 nucleótidos entre ambas hebras.',
  'Si hay 1000 adeninas en este modelo, ¿cuántos puentes hay?',['2000','4000','5000'],2,'Hay 1000 parejas A–T y 1000 G–C. Suma 2000 y 3000 puentes.'],
- ['Proteínas','Lee el mensaje',protein,
+ ['proteinas','Proteínas','Lee el mensaje',protein,
  'En la replicación cada molécula nueva conserva una hebra original y una recién sintetizada. La helicasa separa las hebras y la ADN polimerasa construye las copias.|En la transcripción, la ARN polimerasa lee la hebra molde. En la traducción, el ribosoma lee tripletes del ARNm y los ARNt aportan aminoácidos.|AUG suele marcar el inicio. UAA, UAG y UGA indican parada. Cambia de hebra y observa qué ocurre al modificar el segundo triplete.',
  'Si la codificante es 5′–ATG CTC–3′, ¿qué ARNm se forma?',['AUG CUC','UAC GAG','ATG CTC'],0,'La codificante coincide con el ARNm salvo por el cambio de T a U. La complementaria es la molde.'],
- ['Mutaciones','Tres preguntas para un cambio',()=>{
+ ['mutaciones','Mutaciones','Tres preguntas para un cambio',()=>{
    choices(['Sustitución','Deleción','Trisomía'],i=>draw(
     'Antes'+row(i===2?['21','21']:['A','B','C','D'])+'↓ Después'+row([['A','B′','C','D'],['A','C','D'],['21','21','21']][i],i===0?1:i===2?2:-1),
     ['Génica. B representa una base sustituida por otra.','Cromosómica. Aquí cada letra es un segmento grande de un cromosoma y se pierde B. Una deleción también puede ser génica si se pierde, por ejemplo, una base dentro de un gen.','Genómica. Aparece una tercera copia del cromosoma 21.'][i]))
  },'¿Cuánto abarca? Distingue cambios en un gen, en la estructura de un cromosoma o en el número de cromosomas.|¿Cómo surgió? Puede ser espontánea, por ejemplo por un error de copia, o inducida por un agente como la radiación UV. ¿Qué efecto tiene? Puede ser neutro, perjudicial o beneficioso.|Una mutación somática queda en la línea celular afectada. Una germinal puede pasar a la descendencia.',
  'La radiación UV cambia una base en una célula de la piel. ¿Cómo la clasificas?',['Genómica espontánea','Génica inducida','Cromosómica inducida'],1,'Cambia una base y conocemos el agente. Es somática y el enunciado no permite deducir su efecto.'],
- ['Biotecnología','Una fábrica microscópica',plasmid,
+ ['biotecnologia','Biotecnología','Una fábrica microscópica',plasmid,
  'Un plásmido es una pequeña molécula de ADN que puede servir de vehículo para introducir un gen en una bacteria.|Para obtener una proteína como la insulina se usa una secuencia apta para expresarse en bacterias. Sigue el fragmento amarillo desde el corte hasta la producción.|Otras aplicaciones del ADN incluyen la identificación mediante regiones variables y la terapia génica para tratar determinadas enfermedades.',
  'El gen y el plásmido ya tienen extremos compatibles. ¿Qué enzima sella la unión?',['Helicasa','Enzima de restricción','ADN ligasa'],2,'La enzima de restricción corta. La ligasa une los fragmentos de ADN.']
 ]
+const retos=new Retos(topics.map(t=>t[0]))
+const progreso=new Progreso('biologia',retos)
+const persistir=cuaderno(progreso,openTopic)
 function openTopic(i){
-  const [,title,experiment,notes,question,answers,correct,why]=topics[i]
+  update()
+  persistir(i)
+  const [id,,title,experiment,notes,question,answers,correct,why]=topics[i]
   tabs.forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
   $('number').textContent='EXPERIMENTO 0'+(i+1)
   $('title').textContent=title
@@ -151,24 +155,25 @@ function openTopic(i){
   $('feedback').textContent=''
   $('next').hidden=true
   answers.forEach((a,j)=>button('answers',a,()=>{
-    const ok=j===correct
+    const ok=retos.corregir(id,j,correct,true)
+    persistir(i)
     $('feedback').textContent=(ok?'¡Correcto! ':'Revisa tu respuesta. ')+why
     if(ok){
-      solved.add(i)
-      tabs[i].textContent='✓ '+topics[i][0]
       update()
       $('next').hidden=false
-      $('next').textContent=solved.size===topics.length?'Volver al inicio': 'Siguiente reto →'
+      $('next').textContent=retos.aciertos===topics.length?'Volver al inicio': 'Siguiente reto →'
     }
   }))
   $('next').onclick=()=>{
-    const pending=topics.map((_,k)=>(i+k+1)%topics.length).find(k=>!solved.has(k))
-    openTopic(pending??0)
-    tabs[pending??0].focus()
+    const pending=retos.ids.indexOf(retos.siguiente(id)??retos.ids[0])
+    openTopic(pending)
+    tabs[pending].focus()
     window.scrollTo(0,0)
   }
 }
-function update(){$('score').textContent=solved.size+' / '+topics.length+' retos superados'}
-const tabs=topics.map(([name],i)=>button('topics',name,()=>openTopic(i)))
-update()
+function update(){
+  tabs.forEach((b,j)=>b.textContent=(retos.has(topics[j][0])?'✓ ':'')+topics[j][1])
+  $('score').textContent=retos.aciertos+' / '+topics.length+' retos superados'
+}
+const tabs=topics.map(([,name],i)=>button('topics',name,()=>openTopic(i)))
 openTopic(0)
