@@ -1,6 +1,6 @@
 # Hoja de ruta pública
 
-La 0.3.0 reúne Física, Matemáticas B, Biología y Geología y Filosofía de 4.º de ESO. El objetivo de la 0.4.0 es compartir navegación, progreso y gestión de retos sin perder la experiencia propia de cada materia.
+La versión en desarrollo reúne Física, Matemáticas B, Biología y Geología y Filosofía de 4.º de ESO. El objetivo de la 0.4.0 es compartir navegación, progreso y gestión de retos sin perder la experiencia propia de cada materia.
 
 | Prioridad | Trabajo | Cómo saber si está terminado |
 | --- | --- | --- |

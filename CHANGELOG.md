@@ -2,14 +2,12 @@
 
 ## [Sin publicar]
 
-Cambios en desarrollo, todavía sin publicar.
-
-## [0.3.0] - 2026-12-19
-
 - Biología y Geología incorpora ocho actividades interactivas de biología.
 - Filosofía estrena línea del tiempo, café, cuaderno y examen con rúbrica. El ZIP incluye los datos para estudiar sin conexión.
 - El aula da acceso a cuatro materias. La integración continua prueba las cuatro sobre la distribución.
 - Se ajustan los experimentos de movimiento y Ruffini y las explicaciones de fermentación, deleciones y herencia ligada al X.
+
+## [0.3.0] - 2026-12-18
 
 - Matemáticas B de 4.º de ESO, primer trimestre, accesible desde el aula, la estantería y el cuaderno.
 - Seis talleres con teoría breve, ejemplos resueltos, ejercicios por niveles, pistas y desafío final.
