@@ -1,6 +1,63 @@
 # Arquitectura y extensibilidad
 
-Camino de Clase tiene cuatro materias y una página de privacidad y comparte recursos por rutas relativas. El navegador ejecuta los cálculos y guarda el progreso. La distribución estática funciona sin un servicio de datos.
+Camino de Clase tiene cuatro materias, una página de ayuda y una de privacidad, y comparte recursos por rutas relativas. El navegador ejecuta los cálculos y guarda el progreso. La distribución estática funciona sin un servicio de datos.
+
+## Núcleo y centro
+
+El proyecto es un centro virtual de refuerzo de estudios. Hoy incluye el primer trimestre de 4.º de ESO y está pensado para crecer con más cursos y materias. Cualquier docente o centro puede hacer un fork y publicar su propio centro virtual.
+
+El **núcleo** es común a todos los centros:
+
+- El recorrido y el motor: [recorrido.js](../recorrido.js), [motor.js](../motor.js), [aula.js](../comun/aula.js) y [cuaderno.js](../comun/cuaderno.js).
+- Las plantillas y el pie: [plantilla.mjs](../scripts/plantilla.mjs). La constante `ORIGEN` guarda el nombre y el repositorio del proyecto original.
+- El progreso y la compatibilidad: [progreso.js](../comun/progreso.js), [cuaderno.js](../comun/cuaderno.js) y [compatibilidad.js](../comun/compatibilidad.js).
+- El empaquetado y las comprobaciones: [distribuir.mjs](../scripts/distribuir.mjs), [Dockerfile](../Dockerfile) y las pruebas.
+
+Cada **centro** personaliza:
+
+- [centro.json](../centro.json): nombre, dirección web, año, autoría y repositorio. `pieSitio` genera el pie de todas las páginas y las metaetiquetas de cada materia a partir de ese archivo.
+- El registro de materias en [comun/materias.js](../comun/materias.js).
+- Los contenidos de `4-eso/…`, las imágenes y las vistas.
+- [src/pages/ayuda/index.astro](../src/pages/ayuda/index.astro), [src/layouts/Documento.astro](../src/layouts/Documento.astro), [comun/documento.css](../comun/documento.css) y los datos de privacidad en `.env.prod`.
+
+Si `centro.repositorio` no coincide con `ORIGEN.repositorio`, el pie añade el enlace «Basado en Camino de Clase» al repositorio original. Es coherente con [NOTICE](../NOTICE) y la licencia CC BY 4.0. El sitio original no lo muestra. El pie enlaza la autoría, la ayuda, la privacidad, el repositorio y las dos licencias.
+
+`node scripts/plantilla.mjs --actualizar` refresca `index.html` con `pagina` y `paginas`; la ayuda se compila con Astro.
+
+[comun/materias.js](../comun/materias.js) todavía mezcla la función núcleo `prepararMaterias` con la lista `registro` de materias del centro. La separación está pendiente, probablemente durante la migración a Astro que describe [ESQUEMA.md](../ESQUEMA.md) como propuesta.
+
+## Compilación con Astro (en transición)
+
+La migración sigue el patrón estrangulador: `node scripts/distribuir.mjs --salida .compilado` genera las páginas y recursos actuales con sus hashes de contenido; Astro lee `.compilado` como `publicDir` y compila `src/` en `dist/`; por último, `node scripts/relativizar.mjs dist` reescribe las URL `/_astro/` a rutas relativas para que la distribución funcione abierta desde `file://`. `npm run build` encadena los tres pasos y [astro.config.mjs](../astro.config.mjs) toma la URL del sitio de `centro.json`.
+
+De momento Astro compila [la ayuda](../src/pages/ayuda/index.astro) con [el layout Documento](../src/layouts/Documento.astro), que enlaza las hojas con hash generadas en `.compilado` y reutiliza `pieSitio('../')`. Las páginas de error se generan con enlaces absolutos porque Nginx las sirve en cualquier ruta; `relativizar` no las toca. El complemento `astro-relative-links` se descartó (el RFC de Astro sigue cerrado): la reescritura propia es pequeña y comprobable.
+
+## Uso sin conexión
+
+`scripts/distribuir.mjs` genera `sw.js` en la raíz de la salida combinando la plantilla `scripts/sw.template.js` con un inventario incrustado: `version`, `nucleo` (el recorrido, las hojas y los recursos del pasillo, además de la ayuda y la privacidad) y `materias` (la página de cada entrega y sus recursos declarados, con los nombres con hash de CSS y JS). La versión resume la plantilla, las listas y una huella del contenido de cada archivo, así que cambia aunque se modifique un recurso sin hash. `sw.js` conserva siempre la URL estable `/sw.js` y Nginx la sirve con `Cache-Control: no-cache`.
+
+El service worker (`scope` en la raíz del sitio) precarga `nucleo` en `caminodeclase-<version>` al instalarse. Las navegaciones y el HTML usan red primero con un límite de 4 segundos: si la red falla o se queda colgada, abre la copia guardada; sin copia devuelve un aviso mínimo que enlaza a la ayuda. Las hojas y scripts con hash, imágenes, fuentes y JSON usan caché primero y luego red, guardando solo respuestas correctas del mismo origen. No intercepta peticiones de otro origen, métodos distintos de GET ni `/salud`.
+
+Lo visitado se guarda en la caché de la versión actual y se renueva al visitar. Lo que el usuario guarda con **Guardar para estudiar sin conexión** vive en `caminodeclase-materias`: esa caché no se borra al activar una versión nueva y conserva también los recursos compartidos de la versión en que se guardó, de modo que la materia sigue disponible sin conexión aunque cambie el sitio; al guardarla de nuevo se actualiza. El mensaje `guardar-materia` descarga la lista completa e informa del progreso, y `estado-materia` responde si todos sus archivos están guardados. La versión nueva no llama a `skipWaiting`: espera a que no queden pestañas abiertas con la anterior para no borrar recursos que esas páginas aún pueden pedir.
+
+El registro (`comun/sinconexion.js`) solo se activa con `serviceWorker` disponible y protocolo HTTP o HTTPS; abierto desde `file://`, el ZIP funciona igual que antes y no muestra el botón. La prueba `tests/sinconexion.cjs --dist` cubre la precarga, el guardado, la red colgada, el modo sin conexión y `file://`.
+
+### Procedimiento de emergencia (kill switch)
+
+Si una versión del service worker diera problemas, publica en la raíz un `sw.js` de retirada y compruébalo con una recarga. No edites `scripts/sw.template.js`: `distribuir.mjs` regenera `sw.js` en cada compilación y exige el marcador del inventario. Sustituye el archivo ya compilado, por ejemplo `dist/sw.js` antes de empaquetar, o monta el archivo de retirada sobre `/usr/share/nginx/html/sw.js` en el contenedor. Puede ser un archivo estático como este:
+
+```js
+self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('activate', event => {
+  event.waitUntil(
+    caches.keys()
+      .then(claves => Promise.all(claves.filter(k => k.startsWith('caminodeclase-')).map(k => caches.delete(k))))
+      .then(() => self.registration.unregister())
+  );
+});
+```
+
+Con `skipWaiting` la retirada se activa en la siguiente navegación sin esperar a que se cierren las pestañas; al terminar borra las cachés del sitio y se desregistra. Si además quieres impedir que vuelva a instalarse, quita `comun/sinconexion.js` de las páginas (en la distribución se publica como `comun/sinconexion.<hash>.js`) en la siguiente compilación. Comprueba después que `/sw.js` devuelve el archivo de retirada y que una recarga normal deja de estar controlada por el service worker.
 
 ## Del pasillo a una respuesta
 
@@ -8,7 +65,7 @@ Camino de Clase tiene cuatro materias y una página de privacidad y comparte rec
 2. [El motor](../motor.js) valida el escenario y normaliza las rutas en `preparar`. `resolver` aplica una acción a la posición y el rumbo. Si está bloqueada, el controlador conserva la pose. En un movimiento permitido, `seleccionar` da las vistas y el controlador decodifica la imagen antes de mostrar el destino.
 3. [El laboratorio](../4-eso/fisica/primer-trimestre/index.html) crea la navegación a partir de `rooms`. `select` monta la lección, los controles y el reto. `update` recalcula las cifras para los valores seleccionados y obtiene la función de dibujo. `frame` avanza el reloj y `paint` actualiza el grupo SVG de movimiento.
 4. [arte.js](../4-eso/fisica/primer-trimestre/arte.js) compone el fondo y los objetos. El fondo se prepara al seleccionar sala. Las magnitudes del panel pueden describir el resultado final mientras que el dibujo señala el instante actual.
-5. `record` guarda la última respuesta por índice. `progress` actualiza el contador y, tras solicitar el guardado o recuperar resultados, persiste `{last, results}`. El repaso selecciona entradas con valor falso. Un navegador sin almacenamiento persistente conserva la interacción durante la sesión de página.
+5. El motor de retos registra cada respuesta por identificador. Física usa el último resultado, Matemáticas y Biología conservan los aciertos y Filosofía registra actividades terminadas.
 
 ## Ejemplo de cambio con alcance pequeño
 
@@ -18,7 +75,7 @@ Para cambiar la pista de frenada, edita la segunda fila de [lecciones.js](../4-e
 
 ```js
 // Esquema del formato actual, no una API publicada.
-const sala = [nombre, pregunta, descripcion, controles, calcular,
+const sala = [id, escena, nombre, pregunta, descripcion, controles, calcular,
               reto, opciones, respuestaDesdeCero, explicacion]
 const control = [etiqueta, unidad, minimo, maximo, inicial, paso]
 const resultado = [tresMagnitudes, formulaHTML, explicacionTexto, dibujarSVG]
@@ -28,17 +85,40 @@ const resultado = [tresMagnitudes, formulaHTML, explicacionTexto, dibujarSVG]
 
 Distingue las unidades del control de las de cálculo. Movimiento convierte km/h a m/s antes de integrar. Comprueba dimensiones, signo y límites. No insertes entradas externas en el HTML o SVG de confianza.
 
-## Ampliar sin romper el progreso
+## Añadir una materia al primer trimestre
 
-- **Nueva sala.** Añade al final de `rooms` y `lessons`. Crea el fondo numerado y amplía las tablas de `escenario`. Ajusta el total del cuaderno, el mensaje final, la distribución y los valores esperados de las pruebas. El muelle tiene lógica específica en el índice 5.
-- **Nueva materia.** Añade una página y un plan junto a Física. Conecta los puntos del escenario, la acción, el fragmento de regreso y el cuaderno de accesos en recorrido.js.
-- **Nuevo curso.** Amplía el recorrido y su representación, revisa los índices fijos de transición y salida en la entrada, y prueba que los caminos de vuelta siguen disponibles.
-- **En todos los casos.** Actualiza [la lista de archivos](../scripts/distribuir.mjs), las pruebas y los créditos. Si cambian las posiciones de retos existentes, migra los índices o versiona la clave y documenta el efecto sobre los resultados guardados.
+1. Crea la carpeta de la asignatura bajo 4-eso y su página primer-trimestre/index.html. Conserva los bloques de comentarios meta, volver y creditos. Cada materia controla el resto del encabezado, sus estilos y su actividad.
+2. En [materias.js](../comun/materias.js) declara curso, trimestre, un id, un fragmento hash, una acción, el nodo y rumbo de regreso, la posición del botón en porcentajes y los recursos públicos. El primer destino de cada vista es el predeterminado. El fragmento permite seleccionar otro en la misma estantería.
+3. Ejecuta `node scripts/plantilla.mjs --actualizar`. La [plantilla](../scripts/plantilla.mjs) actualiza las fuentes para poder abrirlas localmente y también se aplica al compilar. Las listas de recursos son explícitas para evitar incluir archivos de trabajo.
+4. Prueba la actividad y el regreso desde su estantería. El cuaderno de accesos, la distribución y las rutas de CI se obtienen del registro. Añade pruebas específicas del contenido si procede.
 
-[El catálogo](../catalogo.mjs) agrupa entregas publicadas y valida referencias. No controla el acceso en ejecución. [ESQUEMA.md](../ESQUEMA.md) recoge una propuesta de generación futura. El sitio actual no requiere Astro.
+El [catálogo](../catalogo.mjs) valida los planes didácticos. El registro describe las experiencias navegables; la compilación con Astro está en transición (ver arriba).
 
-## Datos de las otras materias
+## Cursos, periodos y plano
 
-Matemáticas B separa teoría, retos y práctica en teoria.js, retos.js y practica.js. Biología reúne temas y controles en laboratorio.js. Ambas mantienen los resultados en memoria.
+El cuaderno agrupa las materias por curso. Para añadir un segundo trimestre a la misma materia, añade una entrada a otrosTrimestres con trimestre, recursos y, si hacen falta, datos y adaptador. La página vive en la carpeta del periodo. El primer trimestre mantiene su fragmento histórico. Los demás añaden el nombre del periodo al fragmento. Los adaptadores antiguos solo se declaran en la entrega original.
 
-Filosofía utiliza epocas.js y dos archivos JSON. La compilación incrusta los diálogos y el banco de examen en la página para poder abrirla desde el ZIP. En las fuentes se leen por HTTP. El cuaderno recupera automáticamente las actividades completadas si se activó el guardado con la clave camino.filosofia.cafe.v1.
+El [plano del aula](../comun/aula.js) contiene las posiciones, imágenes y escalas. El registro valida la separación entre pines de contenido y retira el anuncio de Lengua al ocupar su lugar. Comprueba visualmente los rótulos en móvil. Registrar un curso permite agrupar sus entregas en el cuaderno. Para representar un aula física distinta hay que ampliar también el plano y el pasillo.
+
+## Progreso y compatibilidad
+
+[Retos y Progreso](../comun/progreso.js) funcionan sin DOM. El primero corrige, cuenta y busca el siguiente reto pendiente o fallado. El segundo lee y escribe una clave local por materia, `caminodeclase:<curso>:<id>:<trimestre>:v2`. El objeto tiene last, results y practica. Los resultados son booleanos por id. En Matemáticas, practica contiene nivel y final por taller.
+
+[Cuaderno](../comun/cuaderno.js) enlaza Guardar, Recuperar y Borrar con Física, Matemáticas y Biología. Al recuperar Física se traducen los índices antiguos mediante el [adaptador de compatibilidad](../comun/compatibilidad.js). Ese orden histórico es fijo. Cada sala referencia su escena numérica y su lección por id. El muelle y la lectura de movimiento se reconocen por id.
+
+Filosofía mantiene su interruptor y su recuperación automática. Lee también la lista antigua de camino.filosofia.cafe.v1 y usa los identificadores de mesas y épocas. El marcador de una ronda es temporal. La compilación incrusta los JSON del café y del examen para el ZIP.
+
+Las escrituras nuevas usan v2. La copia anterior queda intacta hasta el borrado de la materia. No cambies un id al mover un reto. Si pasa a evaluar otro concepto, asigna uno nuevo.
+
+
+### Edición simultánea
+
+El navegador serializa las escrituras por clave mediante Web Locks cuando está disponible. Antes de escribir se comparan la copia leída al abrir, los cambios locales y la copia actual. Se conservan los cambios independientes y, ante avances simultáneos, el acierto o el nivel superior. Sin Web Locks solo se puede comparar antes de escribir, sin garantizar atomicidad entre procesos. Borrar desactiva el guardado automático en otras pestañas. El borrado no cierra las actividades abiertas.
+
+Una copia ilegible requiere confirmación para sustituirse. La v2 tiene prioridad sobre la v1 aunque se vuelva a usar un ZIP antiguo. Si la v2 está dañada no se recupera una v1 obsoleta en silencio.
+
+### Corrección
+
+- Física permite rectificar hasta acertar y bloquea las opciones al acertar. Al volver a entrar en la sala comienza otro intento y cuenta su última respuesta.
+- Matemáticas y Biología conservan el acierto en la ronda. El desafío de Matemáticas cuenta talleres completados por identificador.
+- Filosofía puntúa la primera elección de cada pregunta en la ronda y guarda solo la finalización de la actividad. El examen sigue siendo temporal.

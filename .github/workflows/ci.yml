@@ -19,22 +19,26 @@ jobs:
       PRIVACIDAD_NIF: 'Ejemplo'
       PRIVACIDAD_DOMICILIO: 'Ejemplo'
       PRIVACIDAD_EMAIL: 'ejemplo@example.org'
+      ASTRO_TELEMETRY_DISABLED: '1'
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - run: npm ci
       - run: node --test catalogo.test.mjs "tests/*.test.mjs"
       - name: Probar el recorrido y los laboratorios
         run: |
           npm install --prefix "$RUNNER_TEMP/qa" --ignore-scripts --no-audit --no-fund playwright@1.56.1
           export NODE_PATH="$RUNNER_TEMP/qa/node_modules"
           export CHROME_PATH="$(command -v google-chrome)"
-          node scripts/distribuir.mjs
+          npm run build
           node tests/navegador.cjs --dist
           node tests/biologia.cjs --dist
+          node tests/compatibilidad.cjs
       - name: Validar el sitio servido
         run: |
           docker build -t caminodeclase:prueba \
@@ -46,10 +50,12 @@ jobs:
           docker run -d --rm -p 127.0.0.1:8080:80 caminodeclase:prueba
           base=http://127.0.0.1:8080
           curl -fsS --retry 8 --retry-all-errors --retry-delay 1 --retry-max-time 30 "$base/salud" | grep -qx ok
-          for ruta in / /4-eso/fisica/primer-trimestre/ /4-eso/matematicas-b/primer-trimestre/ /4-eso/biologia/primer-trimestre/ /4-eso/filosofia/primer-trimestre/ /privacidad/ /LICENSE /NOTICE /LICENSE-CONTENT.md /4-eso/fisica/primer-trimestre/coche.webp; do
+          materias=$(node -p "require('./comun/materias.js').entregas.map(m=>'/'+require('node:path').posix.dirname(m.href)+'/').join(' ')")
+          for ruta in / $materias /ayuda/ /privacidad/ /LICENSE /NOTICE /LICENSE-CONTENT.md /4-eso/fisica/primer-trimestre/coche.webp; do
             curl -fsS "$base$ruta" -o /dev/null
           done
-          ! curl -fsS "$base/privacidad/" | grep -q '{{'
+          aviso=$(curl -fsS "$base/privacidad/")
+          if grep -q '{{' <<< "$aviso"; then exit 1; fi
           for ruta in Dockerfile DESPLIEGUE.privado.md tests/navegador.cjs docs/img/aula.jpg .git/config privacidad/index.template.html; do
             test "$(curl -sS -o /dev/null -w '%{http_code}' "$base/$ruta")" = 404
           done
@@ -77,25 +83,3 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "$GITHUB_REF_NAME" caminodeclase.zip --repo "$GITHUB_REPOSITORY" --verify-tag --draft --generate-notes
-
-  publicar-040:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'Publicar Camino de Clase 0.4.0')
-    needs: comprobar
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: sitio
-      - name: Publicar la versión revisada 0.4.0
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          test "$(unzip -p caminodeclase.zip VERSION)" = "0.4.0"
-          unzip -tq caminodeclase.zip
-          unzip -p caminodeclase.zip 4-eso/matematicas-b/primer-trimestre/index.html | grep -q 'teoria[.].*[.]js'
-          unzip -p caminodeclase.zip 4-eso/biologia/primer-trimestre/index.html | grep 'laboratorio[.].*[.]js' >/dev/null
-          unzip -p caminodeclase.zip 4-eso/filosofia/primer-trimestre/index.html | grep 'id="datos-banco"' >/dev/null
-          unzip -p caminodeclase.zip 4-eso/filosofia/primer-trimestre/index.html | grep 'id="datos-cafe"' >/dev/null
-          gh release create v0.4.0 caminodeclase.zip --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Camino de Clase 0.4.0" --notes "Biología y Geología y Filosofía se incorporan a Física y Matemáticas B en el primer trimestre de 4.º de ESO. Explora ocho actividades de biología, conversa en el café filosófico y practica con un simulacro de 50 minutos. Para estudiar sin conexión, descomprime el ZIP y abre index.html. El ZIP de demostración utiliza datos ficticios. Consulta DESPLIEGUE.md para instalarlo."

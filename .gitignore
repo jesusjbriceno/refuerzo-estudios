@@ -9,6 +9,7 @@
 node_modules/
 dist/
 .astro/
+.compilado/
 *.b64
 *.blend1
 .DS_Store
@@ -18,3 +19,9 @@ Thumbs.db
 *.local.*
 
 /referencias-blender/
+
+# Carpeta local
+.local/*
+
+# Seguimiento de trabajo (ODD), fuera del repositorio público
+/odd/

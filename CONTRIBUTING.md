@@ -16,16 +16,27 @@ Para otra asignatura, indica qué cambiará el estudiante y qué observará. Una
 
 1. Crea un fork y una rama corta, por ejemplo `git switch -c mejora/pista-frenada`. Reproduce el caso de partida siguiendo el [README](README.md).
 2. Cambia una unidad didáctica o comportamiento por PR. Consulta la [arquitectura](docs/arquitectura.md). Documenta fuentes, supuestos, unidades, licencias y cambios de progreso cuando proceda.
-3. Ejecuta las pruebas desde la raíz con Node 24. Prepara los valores de demostración de [privacidad](docs/privacidad.md) y parte de un directorio dist vacío. Para la prueba visual puedes usar el Chromium que instala Playwright. La instalación opcional se mantiene en un subdirectorio ignorado para evitar activar la rama de compilación del Dockerfile.
+3. Ejecuta las pruebas desde la raíz con Node 24. Prepara los valores de demostración de [privacidad](docs/privacidad.md) y parte de un directorio `.compilado` vacío. Para la prueba visual puedes usar el Chromium que instala Playwright. La instalación opcional se mantiene en un subdirectorio ignorado.
 
 ```sh
-node --test catalogo.test.mjs "tests/*.test.mjs"
+npm ci
+npm test
 npm install --prefix tests --no-save --package-lock=false playwright@1.56.1
 npx --prefix tests playwright install chromium
-node scripts/distribuir.mjs
+PRIVACIDAD_RESPONSABLE=Demo PRIVACIDAD_NIF=X PRIVACIDAD_DOMICILIO=X PRIVACIDAD_EMAIL=a@example.org npm run build
 node tests/navegador.cjs --dist
 node tests/biologia.cjs --dist
+node tests/sinconexion.cjs --dist
+node tests/compatibilidad.cjs
 ```
+
+Para probar el uso sin conexión, sirve `dist` por HTTP (no abras `file://`, que no registra el service worker) y visita el inicio y una materia. El botón **Guardar para estudiar sin conexión** descarga esa materia; después puedes cortar la red o dejar el servidor colgado y recargar: la página debe abrir lo guardado en unos segundos. La prueba `tests/sinconexion.cjs --dist` automatiza ese recorrido con un servidor local que puede fallar o colgar las peticiones, y también comprueba que `file://` sigue funcionando.
+
+`npm run build` ejecuta `scripts/distribuir.mjs --salida .compilado`, compila `src/` con Astro y pasa `scripts/relativizar.mjs dist` para dejar las URL relativas.
+
+Las pruebas de compatibilidad usan las etiquetas locales v0.1.0 y v0.4.0 con perfiles temporales de Chrome. Para comprobar un cambio de plantilla, ejecuta `node scripts/plantilla.mjs --actualizar` y revisa el diff. El comando refresca `index.html` a partir de `centro.json`; la ayuda vive en `src/pages/ayuda/index.astro` con su layout `src/layouts/Documento.astro`. Git normaliza los textos a LF.
+
+La prueba en Chrome incluye la [caracterización del recorrido](tests/recorrido.cjs). Compara el inicio, los enlaces directos y lo que muestra cada una de las 36 poses (zona, botones y pines) con `tests/recorrido.esperado.json`. Si cambias el recorrido a propósito, ejecuta `node tests/recorrido.cjs --dist --actualizar` y revisa el diff de la referencia antes de confirmarlo.
 
 Si usas Chrome instalado, define `CHROME_PATH` con la ruta del ejecutable en lugar de instalar Chromium. Para actualizar las capturas ejecuta `node tests/navegador.cjs --dist --capturas` y revisa las diferencias en [la demo](docs/demo.md). Usa un perfil de prueba.
 

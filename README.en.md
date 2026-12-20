@@ -6,7 +6,7 @@
 
 [Español](README.md) · [Classroom walkthrough](docs/demo.md) · [Contributing](CONTRIBUTING.md) · [Roadmap](ROADMAP.md)
 
-**Free, open-source practice in physics, maths, biology and philosophy in an illustrated school.** Enter the classroom, make a prediction, change a variable and check the result. The current lessons are in Spanish and target the first term of Spain’s fourth year of compulsory secondary education (4.º de ESO). The [Matemáticas B module](4-eso/matematicas-b/primer-trimestre/index.html) offers six workshops, worked examples, guided exercises and a final challenge. Its progress resets when the page reloads.
+**Free, open-source practice in physics, maths, biology and philosophy in an illustrated school.** Enter the classroom, make a prediction, change a variable and check the result. The current lessons are in Spanish and target the first term of Spain’s fourth year of compulsory secondary education (4.º de ESO). The project is a general study-reinforcement virtual school and is meant to grow with more courses and subjects. The [help page](src/pages/ayuda/index.astro) (in Spanish) covers navigation, study tips, contents, progress and how to create your own virtual school. The [Matemáticas B module](4-eso/matematicas-b/primer-trimestre/index.html) offers six workshops, worked examples, guided exercises and a final challenge. You can save completed levels and final challenge workshops locally.
 
 ![The school hallway with the yellow classroom door](docs/img/pasillo.jpg)
 
@@ -20,7 +20,8 @@ Download the repository ZIP and extract it, or use Git.
 git clone https://github.com/jesusjbriceno/refuerzo-estudios.git
 cd refuerzo-estudios
 # Copy .env.example to .env.prod and fill in the privacy details.
-node scripts/distribuir.mjs
+npm ci
+npm run build
 python -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
 
@@ -34,16 +35,18 @@ Move with ↑ and ↓ and turn with ← and →. Start at the courtyard entrance
 
 The seven labs cover orbits, motion, free fall, forces, pulleys, springs and circular motion. Each includes a worked example and a question with feedback. **Repasar fallos** revisits mistakes. **Borrar progreso** resets this term’s results.
 
-Biology has eight activities and resets on reload. Philosophy offers a timeline, dialogues and a timed mock exam. Its notebook can save and restore completed activities locally. Exam answers are temporary.
+Biology has eight activities with optional local progress. Philosophy offers a timeline, dialogues and a timed mock exam. Its notebook can save and restore completed activities locally. Exam answers are temporary.
 
-In physics, only after selecting **Guardar en este navegador** or **Recuperar progreso**, the last room and results are stored in localStorage for this browser profile and origin. They are shared on a shared profile and do not sync across devices. The app does not submit answers. Solutions are public. Use the activities for practice.
+In physics, maths and biology, only after selecting **Guardar en este navegador** or **Recuperar progreso**, the last room and results are stored in localStorage for this browser profile and origin. They are shared on a shared profile and do not sync across devices. Version 0.5.0 reads older saves until a v2 copy exists. Later changes made in 0.4.0 are not imported into v2. The app does not submit answers. Solutions are public. Use the activities for practice.
 
 ## Help build the next lesson
 
 Teachers can [suggest an activity](https://github.com/jesusjbriceno/refuerzo-estudios/issues/new?template=contenido.md) in English or Spanish. Include a common misconception, a worked example and a way to verify the answer. Leave out personal student data. Developers can review [the architecture](docs/arquitectura.md), [testing instructions](CONTRIBUTING.md) and [release process](docs/releases.md). These detailed guides are in Spanish.
 
-Run `node --test catalogo.test.mjs "tests/*.test.mjs"` with Node 24. The optional Playwright suite checks navigation, all four subjects, offline exam loading, saved progress and mobile layout. See [conduct](CODE_OF_CONDUCT.md), [security reporting](SECURITY.md) and [changes](CHANGELOG.md).
+Run `npm ci` and `npm test` with Node 24. The optional Playwright suite checks navigation, all four subjects, offline exam loading, saved progress and mobile layout. See [conduct](CODE_OF_CONDUCT.md), [security reporting](SECURITY.md) and [changes](CHANGELOG.md).
 
 ## Attribution
+
+The site identity lives in [centro.json](centro.json): name, URL, year, author and repository. Edit it in a fork to change the footer and page metadata. Forks also show a “Basado en Camino de Clase” link to the original repository. The original site does not show it. To add a subject, follow [the architecture guide](docs/arquitectura.md) (in Spanish), which separates the shared core from what each centre customises.
 
 [Camino de Clase — Refuerzo Estudios](https://github.com/jesusjbriceno/refuerzo-estudios) © 2026 Jesús Briceño. Code is licensed under [Apache 2.0](LICENSE). Keep applicable [NOTICE](NOTICE) credits and mark changed files when redistributing. Educational material and illustrations are covered by [CC BY 4.0](LICENSE-CONTENT.md) to the extent rights are held. Credit the author, link to the source where reasonably practicable, include the licence and indicate changes. Some artwork was created with AI assistance.

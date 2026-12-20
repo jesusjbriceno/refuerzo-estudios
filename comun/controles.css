@@ -1,0 +1,53 @@
+@font-face{
+  font-family:Kalam;
+  src:url("../4-eso/filosofia/primer-trimestre/Kalam-Regular.ttf") format("truetype");
+  font-display:swap;
+}
+:root{--manuscrita:Kalam,cursive}
+footer .credits a,button:is(#save,#resume,#erase,#review),#menu button,#menu a,#menu summary{
+  min-height:24px;
+  min-width:24px;
+  box-sizing:border-box;
+}
+footer .credits a{display:inline-flex;align-items:center;padding:4px 2px}
+footer .credits a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+
+body.pagina-materia{display:flex;flex-direction:column;min-height:100svh}
+.escena-materia{display:flex;flex-direction:column;flex:1}
+.cierre-materia{
+  width:min(1120px,92%);margin:16px auto 24px;text-align:left;
+  font:14px/1.5 system-ui;color:inherit
+}
+.cierre-materia p{margin:0;font:inherit;color:inherit}
+body > footer.pie-sitio{
+  background:#091435;color:#d9e1ef;padding:6px 12px;
+  font:13px/1.4 system-ui;text-align:center
+}
+.pie-sitio .credits{
+  display:block;background:none;padding:0;margin:0;border:0;color:inherit;
+  font:inherit;letter-spacing:normal;text-wrap:balance
+}
+.pie-sitio .credits a{
+  color:#fff8e6;background:none;border:0;border-radius:0;box-shadow:none;
+  padding:4px;text-decoration:underline;text-underline-offset:3px;font:inherit
+}
+.pie-sitio .credits a:is(:hover,:focus-visible){color:#ffda00}
+.cierre-materia a.regreso{
+  display:inline-block;margin:10px 3px 0;padding:8px 14px;transform:skew(-6deg);
+  border:2px solid #091536;border-radius:4px;box-shadow:3px 3px #091536;
+  background:#ffda00;color:#091536;font:italic 900 17px/1.45 system-ui;text-decoration:none
+}
+.cierre-materia a.regreso:hover{background:#ffe762}
+.cierre-materia a.regreso:focus-visible{outline:3px solid #075662;outline-offset:5px}
+.cierre-materia .guardar-materia{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:32px;min-width:24px;box-sizing:border-box;
+  margin:10px 3px 0;padding:8px 14px;transform:skew(-6deg);
+  border:2px solid #091536;border-radius:4px;box-shadow:3px 3px #091536;
+  background:#fff8e6;color:#091536;font:700 15px/1.35 system-ui;cursor:pointer
+}
+.cierre-materia .guardar-materia[hidden]{display:none}
+.cierre-materia .guardar-materia:hover{background:#ffe762}
+.cierre-materia .guardar-materia:focus-visible{outline:3px solid #075662;outline-offset:5px}
+.cierre-materia .guardar-materia:disabled{opacity:.7;cursor:progress}
+.cierre-materia .estado-guardado{display:block;margin-top:6px;font:14px/1.4 system-ui}

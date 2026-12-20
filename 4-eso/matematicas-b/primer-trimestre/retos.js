@@ -2,7 +2,7 @@ const $ = id => document.getElementById(id)
 const num = n => n.toLocaleString('es-ES',{maximumFractionDigits:2})
 const lessons = [
  {
-  name:'Ruffini', title:'Encuentra un factor', goal:'Prueba los divisores de 6 (±1, ±2, ±3 y ±6). ¿Cuáles dejan resto cero? Comprueba también qué ocurre con a = 0.',
+  id:'ruffini', name:'Ruffini', title:'Encuentra un factor', goal:'Prueba los divisores de 6 (±1, ±2, ±3 y ±6). ¿Cuáles dejan resto cero? Comprueba también qué ocurre con a = 0.',
   range:['Raíz candidata a',-6,6,0],
   draw(a){
     const b=a-2,c=b*a-5,r=c*a+6
@@ -14,7 +14,7 @@ const lessons = [
   ['Al sustituir −2, ese factor vale −4.','El factor es x − (−2). La descomposición completa es (x + 2)(x − 1)(x − 3).','Al sustituir −2 obtienes 6. Busca un factor lineal.']]
  },
  {
-  name:'Potencias',title:'Dale la vuelta a la base',goal:'Busca el exponente que convierte una fracción menor que uno en 9/4.',
+  id:'potencias', name:'Potencias',title:'Dale la vuelta a la base',goal:'Busca el exponente que convierte una fracción menor que uno en 9/4.',
   range:['Exponente n',-3,3,1],
   draw(n){
     const [a,b]=n<0?[3,2]:[2,3], k=Math.abs(n)
@@ -25,7 +25,7 @@ const lessons = [
   ['El signo del exponente indica inversión. La base sigue siendo positiva.','Has calculado la raíz cúbica. Falta invertir.','Como 3³ = 27, la raíz cúbica es 3. Su inverso es 1/3.']]
  },
  {
-  name:'Fracciones',title:'El punto prohibido',goal:'Compara ambas expresiones. Encuentra el valor de x que rompe la igualdad.',
+  id:'fracciones', name:'Fracciones',title:'El punto prohibido',goal:'Compara ambas expresiones. Encuentra el valor de x que rompe la igualdad.',
   range:['Valor de x',-5,5,1],
   draw(x){return ['(x² − 9) / (x + 3)<div>'+ (x===-3?'0 / 0 → sin definir':(x*x-9)+' / '+(x+3)+' = '+(x-3))+'</div>x − 3 = '+(x-3),
   'La diferencia de cuadrados se descompone en (x + 3)(x − 3). Solo puedes cancelar el factor común si es distinto de cero. Conserva la restricción del denominador original.']},
@@ -33,7 +33,7 @@ const lessons = [
   ['(x − 4)(x + 4) dividido por (x − 4) deja x + 4. En 4 la fracción original sigue sin existir.','¿Qué pasa con el denominador cuando x vale 4?','Escribe los dos factores. ¿Cuál se cancela con el denominador?']]
  },
  {
-  name:'Ecuaciones',title:'Caza la solución falsa',goal:'Al elevar al cuadrado aparecen dos candidatas. Busca la que falla en la ecuación original.',
+  id:'ecuaciones', name:'Ecuaciones',title:'Caza la solución falsa',goal:'Al elevar al cuadrado aparecen dos candidatas. Busca la que falla en la ecuación original.',
   range:['Candidata x',0,5,2],
   draw(x){return ['√(x + 1) = x − 1<div>Original · '+num(Math.sqrt(x+1))+(x===3?' = ':' ≠ ')+(x-1)+'</div><div>Al cuadrado · '+(x+1)+(x+1===(x-1)**2?' = ':' ≠ ')+(x-1)**2+'</div>',
   'Al desarrollar x + 1 = x² − 2x + 1 queda x(x − 3) = 0. Prueba 0 y 3. Al cuadrar se pierde el signo, así que hay que volver al principio.']},
@@ -41,7 +41,7 @@ const lessons = [
   ['Comprueba el signo de la raíz en −2.','x² − x − 6 = (x − 3)(x + 2). En −2 queda 2 = −2, mientras que √9 = 3.','La raíz principal nunca es negativa.']]
  },
  {
-  name:'Logaritmos',title:'Dos curvas en el espejo',goal:'Mueve el exponente hasta obtener 8. Sigue los dos puntos al intercambiar sus coordenadas.',
+  id:'logaritmos', name:'Logaritmos',title:'Dos curvas en el espejo',goal:'Mueve el exponente hasta obtener 8. Sigue los dos puntos al intercambiar sus coordenadas.',
   range:['Exponente n',0,3,1],
   draw(n){
     const y=2**n
@@ -60,7 +60,7 @@ const lessons = [
   ['La base se eleva a 4. No se multiplica por 4.','16 es el valor de x − 1. Despeja x.','x − 1 = 2⁴ = 16. Al sumar 1 sale 17 y el argumento es positivo.']]
  },
  {
-  name:'Interés',title:'¿Cuándo llegas a la meta?',goal:'Partes de 1.000 € al 6 % nominal anual con capitalización mensual. Encuentra el primer mes en que alcanzas 1.100 €.',
+  id:'interes', name:'Interés',title:'¿Cuándo llegas a la meta?',goal:'Partes de 1.000 € al 6 % nominal anual con capitalización mensual. Encuentra el primer mes en que alcanzas 1.100 €.',
   range:['Meses',0,36,6],
   draw(n){
     const total=1000*1.005**n
@@ -71,12 +71,15 @@ const lessons = [
   ['En el mes 19 aún faltan unos céntimos. Compruébalo arriba.','El cálculo da unos 19,11 meses. Hay que esperar al siguiente abono mensual.','Has usado la tasa anual. Cada mes se aplica un 0,5 %.']]
  }
 ]
-const done=new Set(), control=$('control'), nav=document.querySelector('nav')
+const retos=new Retos(lessons.map(l=>l.id))
+const progreso=new Progreso(entregaActual,retos)
+const control=$('control'), nav=document.querySelector('nav')
 function score(){
-  $('score').textContent=done.size+' / '+lessons.length+' retos'
-  Array.from(nav.children).forEach((b,i)=>b.textContent=(done.has(i)?'✓ ':i+1+' · ')+lessons[i].name)
+  $('score').textContent=retos.aciertos+' / '+lessons.length+' retos'
+  Array.from(nav.children).forEach((b,i)=>b.textContent=(retos.has(lessons[i].id)?'✓ ':i+1+' · ')+lessons[i].name)
 }
 function openLesson(i){
+  persistir(i)
   showNotes(i,false)
   const lesson=lessons[i], [label,min,max,start]=lesson.range
   Array.from(nav.children).forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
@@ -102,23 +105,22 @@ function openLesson(i){
     const button=document.createElement('button')
     button.textContent=answer
     button.onclick=()=>{
-      const ok=j===right
+      const ok=retos.corregir(lesson.id,j,right,true)
+      persistir(i)
       button.className=ok?'good':'bad'
       $('feedback').textContent=(ok?'¡Bien! ':'Prueba otra vez. ')+hints[j]
       if(ok){
-        done.add(i)
         score()
         for(const b of $('options').children)b.disabled=true
         $('next').hidden=false
-        $('next').textContent=done.size===lessons.length?'Repetir la ronda ↻':'Siguiente reto →'
+        $('next').textContent=retos.aciertos===lessons.length?'Repetir la ronda ↻':'Siguiente reto →'
       }
     }
     $('options').append(button)
   })
   $('next').onclick=()=>{
-    if(done.size===lessons.length){done.clear();score();i=-1}
-    let j=(i+1)%lessons.length
-    while(done.has(j))j=(j+1)%lessons.length
+    if(retos.aciertos===lessons.length){retos.cargar({});score();i=-1}
+    const j=retos.ids.indexOf(retos.siguiente(lessons[i]?.id))
     openLesson(j)
     nav.children[j].focus()
     nav.scrollIntoView()
@@ -126,8 +128,7 @@ function openLesson(i){
 }
 lessons.forEach((_,i)=>{
   const button=document.createElement('button')
+  button.dataset.reto=lessons[i].id
   button.onclick=()=>openLesson(i)
   nav.append(button)
 })
-score()
-openLesson(0)

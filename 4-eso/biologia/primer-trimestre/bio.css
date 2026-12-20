@@ -23,7 +23,7 @@ aside{background:#9df2d1}
 #feedback:empty{display:none}
 #feedback{margin:16px 0 0}
 #next{margin-top:12px}
-footer{text-align:center;padding:15px 0 35px;font-size:14px}
+
 table{width:100%;border-spacing:4px;font-weight:bold}
 td,th,.tile{padding:8px 2px;background:#ffffff18;border-radius:7px}
 th,b,#view strong{color:#ffda69}
@@ -33,3 +33,7 @@ td.hit,.tile.active{color:#10233f;background:#82f5ca}
 input{width:100%;accent-color:#7ff6cb}
 @media(max-width:760px){section{display:block}nav button{flex:auto;padding:8px}body{font-size:16px}table{font-size:14px}header{font-size:13px}#lab{padding:14px}}
 @media(prefers-reduced-motion:no-preference){#view>*{animation:appear .24s ease-out}@keyframes appear{from{opacity:.45;transform:translateY(5px)}}}
+
+[data-cuaderno]{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0;padding-top:18px;border-top:2px solid}
+[data-cuaderno] p{width:100%;font-size:15px}
+[data-cuaderno] #save{background:#72ebc3}

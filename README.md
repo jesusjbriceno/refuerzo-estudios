@@ -8,7 +8,7 @@
 
 **Software libre y gratuito para aprender experimentando.** Un docente puede proyectar una simulación y pedir una predicción antes de mover el primer control. Un estudiante puede llevarse una copia y repetir la actividad en casa sin conexión. Queremos que la falta de equipamiento o de una cuenta en una plataforma educativa sea una barrera menos para practicar.
 
-**Primer trimestre de 4.º de ESO.** Elige una materia desde el aula o desde Accesos.
+**Un centro virtual de refuerzo de estudios.** Hoy incluye el primer trimestre de 4.º de ESO y está pensado para crecer con más cursos y materias. Elige una materia desde el aula o desde Accesos. La [Ayuda](src/pages/ayuda/index.astro) reúne las instrucciones, los contenidos y cómo crear tu propio centro a partir de un fork.
 
 - [Física](4-eso/fisica/primer-trimestre/index.html) propone siete experimentos con predicciones, ejemplos y retos.
 - [Matemáticas B](4-eso/matematicas-b/primer-trimestre/index.html) ofrece seis talleres, práctica por niveles y un desafío final.
@@ -32,15 +32,19 @@ cd refuerzo-estudios
 
 Usa ↑ y ↓ para desplazarte y ← y → para girar 90°. Empiezas en la puerta del patio. Pulsa ↑ para entrar en Secundaria y ← para mirar hacia 4.º. [Modelo de Blender](instituto.blend) · [Guía del recorrido](docs/demo.md) · [Privacidad del despliegue](docs/privacidad.md)
 
+La página de [Ayuda](src/pages/ayuda/index.astro) explica el recorrido, cómo estudiar, el progreso y cómo montar tu propio centro virtual.
+
 Para estudiar sin conexión, descomprime el ZIP de la distribución y abre su index.html. Si abres directamente las fuentes, Filosofía necesita un servidor local y falta el aviso de privacidad. Conserva la estructura de carpetas para que se carguen los recursos. Puedes pulsar **Accesos → 4.º de ESO → Física → Primer trimestre** para saltarte el recorrido. En móvil, gira el dispositivo en horizontal. Desde la lección, **Volver a la estantería** recupera la carpeta de Física.
 
-Para probar el guardado con un origen estable y ver el aviso local, genera la distribución con Node 24 y sirve únicamente `dist` con Python 3. Ejecuta desde la raíz con `dist` vacío o inexistente:
+Para probar el guardado con un origen estable y ver el aviso local, compila con Node 24 y sirve únicamente `dist` con Python 3. Copia `.env.example` a `.env.prod` y completa los datos de privacidad; después ejecuta desde la raíz:
 
 ```sh
-# Copia .env.example a .env.prod y completa los datos de privacidad.
-node scripts/distribuir.mjs
+npm ci
+npm run build
 python -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
+
+La compilación crea `dist` y `.compilado` (ambos ignorados por Git). Si repites la compilación, borra antes `.compilado` para que la distribución parta de un directorio vacío.
 
 En Windows también puedes usar `py -m http.server 8000 --bind 127.0.0.1 --directory dist`. Abre el [instituto](http://127.0.0.1:8000/) o entra directamente en [Física del primer trimestre](http://127.0.0.1:8000/4-eso/fisica/primer-trimestre/). Detén el servidor con `Ctrl+C`.
 
@@ -67,13 +71,19 @@ El servidor de desarrollo debe exponer únicamente los archivos de dist. Resérv
 | Muelle | Mantén la elongación en 8 cm y averigua qué rigidez exige una fuerza de 20 N. |
 | Giro | Compara el borde y el punto medio del radio al duplicar las revoluciones por minuto. |
 
-Las simulaciones usan modelos ideales. Algunas escalas de espacio y tiempo se adaptan a la pantalla. Para los cálculos, utiliza las magnitudes y unidades indicadas en el laboratorio. El [plan de Física](4-eso/fisica/plan.json) recoge como referencia la Comunidad de Madrid y el curso 2026–2027. La correspondencia con el currículo oficial está pendiente de verificación.
+Las simulaciones usan modelos ideales. Algunas escalas de espacio y tiempo se adaptan a la pantalla. Para los cálculos, utiliza las magnitudes y unidades indicadas en el laboratorio. El [plan de Física](4-eso/fisica/plan.json) recoge como referencia la Comunidad de Madrid y el curso 2026–2027. La correspondencia con el currículo oficial está pendiente de verificación. La [Ayuda](src/pages/ayuda/index.astro#contenidos) detalla la referencia curricular de cada materia.
 
 ### Progreso y privacidad
 
-En Matemáticas y Biología el avance se pierde al recargar. En Filosofía puedes activar o borrar el guardado desde **Mi cuaderno**. Si lo activas, se recuperan las actividades completadas al volver. Las respuestas del simulacro no se guardan.
+En Física, Matemáticas B y Biología y Geología, pulsa **Guardar en este navegador** para activar el guardado en la página. Al volver, pulsa **Recuperar progreso**. Se conservan el último tema y los resultados de los retos. **Repasar fallos** lleva a un reto pendiente de corrección. Matemáticas también guarda los niveles superados y los talleres completados del desafío. Al reanudar, el ejercicio se genera de nuevo.
 
-En Física, al pulsar **Guardar en este navegador**, se guarda la última sala y el último resultado de cada reto en `localStorage`, con la clave `caminodeclase:4-eso:fisica:fisica-t1:v1`. **Borrar progreso** restablece los resultados del trimestre tras pedir confirmación.
+En Filosofía activa el guardado desde **Mi cuaderno**. Las actividades completadas se recuperan automáticamente al volver. Las respuestas del simulacro y los textos libres son temporales.
+
+El navegador guarda además una copia de las páginas y archivos que visitas para abrirlos sin conexión. En cada materia, **Guardar para estudiar sin conexión** descarga la materia completa; si la red falla o tarda unos segundos, la web abre lo guardado. Esa copia es local, no se envía a ningún servidor y puedes borrarla desde los datos del sitio en tu navegador.
+
+**Borrar progreso** solo afecta a la materia abierta. La versión 0.5.0 reconoce los datos de Física y Filosofía de la 0.4.0 en el mismo perfil y origen. Si alternas entre versiones, la 0.5.0 da prioridad a su propia copia (v2). Los avances hechos después con la 0.4.0 en la copia antigua (v1) no se incorporan automáticamente.
+
+Si una copia está dañada, **Guardar** te permite sustituirla tras pedir confirmación. Cancelar la conserva. Cuando dos pestañas guardan el mismo tema, se combinan los cambios por actividad. Si borras el progreso, el guardado se detiene en las demás pestañas. Evita abrir varias copias del ZIP desde carpetas distintas si quieres conservar el mismo progreso.
 
 - Quienes compartan perfil de navegador y origen compartirán el progreso. Cambiar de dominio, protocolo o puerto crea un espacio de almacenamiento distinto.
 - El avance no se sincroniza entre dispositivos. Con archivos locales o almacenamiento bloqueado, la persistencia puede variar según el navegador.
@@ -84,7 +94,9 @@ En Física, al pulsar **Guardar en este navegador**, se guarda la última sala y
 
 [Arquitectura y extensibilidad](docs/arquitectura.md) · [Versionado y releases](docs/releases.md) · [Seguridad](SECURITY.md)
 
-El sitio actual es estático y se puede editar sin compilar. [ESQUEMA.md](ESQUEMA.md) describe una propuesta futura con Astro y MDX. Las rutas dinámicas y la generación automática de páginas de esa propuesta todavía no están implementadas.
+La compilación es incremental con Astro. `node scripts/distribuir.mjs --salida .compilado` genera las páginas y recursos actuales con sus identificadores de contenido; Astro usa `.compilado` como `publicDir` y compila `src/` (de momento la página de ayuda) en `dist/`; `node scripts/relativizar.mjs dist` reescribe las URL `/_astro/` de Astro a rutas relativas para que el ZIP funcione desde `file://`. El resto del sitio sigue siendo HTML, CSS y JavaScript editables sin compilar. [ESQUEMA.md](ESQUEMA.md) describe la propuesta completa con Astro y MDX; las rutas dinámicas y la generación automática de páginas todavía no están implementadas.
+
+Para crear tu propio centro virtual, haz un fork y edita [centro.json](centro.json). El recorrido, el motor, las plantillas, el progreso y el empaquetado son el núcleo común; [docs/arquitectura.md](docs/arquitectura.md) separa el núcleo de lo que personaliza cada centro.
 
 | Archivo | Responsabilidad |
 | --- | --- |
@@ -94,15 +106,18 @@ El sitio actual es estático y se puede editar sin compilar. [ESQUEMA.md](ESQUEM
 | [lecciones.js](4-eso/fisica/primer-trimestre/lecciones.js) | Explicaciones, ejemplos resueltos y propuestas de experimentación. |
 | [arte.js](4-eso/fisica/primer-trimestre/arte.js) y [manga.css](4-eso/fisica/primer-trimestre/manga.css) | Fondos WebP, objetos SVG y presentación del cuaderno y el laboratorio. |
 | [catalogo.mjs](catalogo.mjs) y [plan.ejemplo.json](plan.ejemplo.json) | Prototipo de agrupación de temas por periodos y entregas. |
+| [centro.json](centro.json) | Identidad del centro virtual: nombre, dirección web, año, autoría y repositorio. Es lo que cambia un fork. |
+| [scripts/plantilla.mjs](scripts/plantilla.mjs) | Lee `centro.json` y genera el pie y los metadatos de las páginas. En un fork añade el enlace al proyecto original. |
+| [src/pages/ayuda/index.astro](src/pages/ayuda/index.astro) y [src/layouts/Documento.astro](src/layouts/Documento.astro) | Ayuda e información: recorrido, estudio, contenidos y referencia curricular, progreso, creación de tu propio centro y licencias. |
 | [mapa.py](mapa.py) | Genera el modelo de Blender y sus cámaras de referencia. El recorrido usa las ilustraciones WebP de `vistas/` y el aula ilustrada en JPG. |
 
 ### Editar una lección o añadir una sala
 
 1. En `lecciones.js`, localiza la entrada de `lessons`. Cada ejemplo separa sus pasos con `|`.
-2. En `rooms`, mantén el mismo orden que en `lessons`. Cada entrada contiene nombre, pregunta inicial, descripción, controles, función de cálculo, reto, opciones, índice de la respuesta correcta desde cero y explicación.
+2. En `rooms`, usa los mismos identificadores que en `lessons`. Cada entrada contiene identificador, número de escena, nombre, pregunta inicial, descripción, controles, función de cálculo, reto, opciones, índice de la respuesta correcta desde cero y explicación.
 3. Define cada control como `[nombre, unidad, mínimo, máximo, valorInicial, paso]`. La función de cálculo recibe los valores en ese orden y devuelve las magnitudes, la fórmula, la explicación y una función que dibuja el instante pedido.
-4. Si añades una sala, incluye `escena-N.webp` junto a la página y completa `escenario(i)` en `arte.js`. Los índices empiezan en cero. Revisa los contadores de siete salas y el tratamiento especial del muelle en el índice 5.
-5. Si reordenas salas o cambias el significado de un reto, migra el progreso guardado o cambia la versión de la clave. Los resultados se identifican por posición.
+4. Si añades una sala, incluye `escena-N.webp` junto a la página y completa `escenario(i)` en `arte.js`. Los índices empiezan en cero. Declara el recurso en [el registro](comun/materias.js).
+5. Conserva el identificador de cada reto al reordenar salas. Si cambia su significado, usa uno nuevo. Consulta [cómo ampliar el catálogo](docs/arquitectura.md).
 
 El catálogo reúne las entregas con `publicada: true`, elimina repeticiones y comprueba que los temas estén disponibles. **Cambiar el plan JSON no modifica el menú ni restringe el acceso a los archivos.** La página actual enlaza los contenidos directamente. Deja los borradores privados fuera del repositorio y de la imagen publicada.
 
@@ -111,10 +126,13 @@ El catálogo reúne las entregas con `publicada: true`, elimina repeticiones y c
 Con Node.js 24, ejecuta desde la raíz:
 
 ```sh
-node --test catalogo.test.mjs "tests/*.test.mjs"
+npm ci
+npm test
 ```
 
-La suite comprueba catálogo, navegación, enlaces, créditos, diálogos y banco de examen. La [prueba en Chrome](tests/navegador.cjs) recorre las siete salas, comprueba los resultados iniciales y los extremos de los controles y verifica el repaso y el borrado. También abre el café y el examen sin conexión. La [prueba de Biología](tests/biologia.cjs) recorre las ocho actividades en dos tamaños de pantalla. Consulta [cómo ejecutarla y actualizar las capturas](CONTRIBUTING.md). El [flujo de integración](.github/workflows/ci.yml) añade la comprobación de la imagen Docker y prepara un ZIP del sitio.
+`npm test` ejecuta `node --test catalogo.test.mjs "tests/*.test.mjs"`.
+
+La suite comprueba catálogo, navegación, enlaces, créditos, diálogos y banco de examen. La [prueba en Chrome](tests/navegador.cjs) recorre las siete salas, comprueba los resultados iniciales y los extremos de los controles y verifica el repaso y el borrado. También abre el café y el examen sin conexión, y compara el plano, los enlaces directos y lo que muestra cada posición del recorrido con [una referencia](tests/recorrido.esperado.json). La [prueba de Biología](tests/biologia.cjs) recorre las ocho actividades en dos tamaños de pantalla. La [prueba sin conexión](tests/sinconexion.cjs) sirve `dist` en local, guarda Física, simula una red caída o colgada y comprueba que lo visitado y lo guardado siguen abriéndose sin conexión. Consulta [cómo ejecutarla y actualizar las capturas](CONTRIBUTING.md). El [flujo de integración](.github/workflows/ci.yml) instala dependencias, compila con `npm ci && npm run build`, añade la comprobación de la imagen Docker y prepara un ZIP del sitio. La prueba de navegador también abre la ayuda desde `file://` y comprueba sus estilos y enlaces.
 
 Antes de enviar cambios:
 
@@ -139,7 +157,7 @@ Abre [Camino de Clase en el puerto 3014](http://localhost:3014/) y comprueba que
 
 El [archivo Compose](docker-compose.yml) publica el puerto 80 de Nginx en el 3014 del host. El mapeo predeterminado puede admitir conexiones desde otras máquinas. Para limitarlo al equipo local, usa `127.0.0.1:3014:80` en `ports`.
 
-El [Dockerfile](Dockerfile) prepara los archivos estáticos y [Nginx](deploy/nginx.conf) los sirve. Si en el futuro se incorpora un `package.json`, la construcción ejecutará `npm run build` y esperará el resultado en `dist/`. Revisa el contenido de la imagen antes de publicarla. La distribución estática incluye los archivos declarados en [el script de empaquetado](scripts/distribuir.mjs).
+El [Dockerfile](Dockerfile) prepara los archivos estáticos con `npm ci && npm run build` y [Nginx](deploy/nginx.conf) los sirve. Los datos de privacidad llegan como argumentos de construcción. Revisa el contenido de la imagen antes de publicarla. La distribución estática incluye los archivos declarados en [el script de empaquetado](scripts/distribuir.mjs) y la página compilada por Astro.
 
 ## Contribuir
 

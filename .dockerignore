@@ -9,6 +9,7 @@
 **/*.b64
 **/node_modules
 **/.astro
+**/.compilado
 **/dist
 
 .github

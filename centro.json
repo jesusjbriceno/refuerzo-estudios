@@ -1,0 +1,10 @@
+{
+  "nombre": "Camino de Clase",
+  "url": "https://caminodeclase.es/",
+  "anio": 2026,
+  "autoria": {
+    "nombre": "Jesús J. Briceño",
+    "url": "https://jesusjbriceno.dev"
+  },
+  "repositorio": "https://github.com/jesusjbriceno/refuerzo-estudios"
+}

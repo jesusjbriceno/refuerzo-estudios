@@ -23,8 +23,6 @@ button:hover,nav button:hover,#quiz button:hover,.experiment:hover{background:va
 #stats span{color:var(--sun)}
 #quiz button[aria-pressed=true]{color:white}
 #lab{scroll-margin:12px}
-.credits{display:block;margin-top:8px;font-size:13px;color:var(--ink)}
-.credits a{color:#075662}
 article .row>div{display:flex;flex-wrap:wrap;gap:7px}
 article button{padding:7px 10px;font-size:13px}
 article button[aria-pressed=true]{background:var(--sun);color:var(--ink)}
@@ -59,3 +57,6 @@ header .volver{display:flex;align-items:center;gap:7px;transform:none;padding:0;
 @media(max-width:680px){header .volver img{display:none}}
 .volver:hover span{background:var(--mint)}
 @media(max-width:480px){header small{max-width:42%;line-height:1.2}}
+
+.cierre-materia p{display:inline-block;background:#091435;color:#fff8e6;padding:5px 10px}
+.cierre-materia a.regreso{display:block;width:fit-content}
