@@ -36,7 +36,7 @@ The seven labs cover orbits, motion, free fall, forces, pulleys, springs and cir
 
 Biology has eight activities with optional local progress. Philosophy offers a timeline, dialogues and a timed mock exam. Its notebook can save and restore completed activities locally. Exam answers are temporary.
 
-In physics, maths and biology, only after selecting **Guardar en este navegador** or **Recuperar progreso**, the last room and results are stored in localStorage for this browser profile and origin. They are shared on a shared profile and do not sync across devices. The app does not submit answers. Solutions are public. Use the activities for practice.
+In physics, maths and biology, only after selecting **Guardar en este navegador** or **Recuperar progreso**, the last room and results are stored in localStorage for this browser profile and origin. They are shared on a shared profile and do not sync across devices. Version 0.5.0 reads older saves until a v2 copy exists. Later changes made in 0.4.0 are not imported into v2. The app does not submit answers. Solutions are public. Use the activities for practice.
 
 ## Help build the next lesson
 

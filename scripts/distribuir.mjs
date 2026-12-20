@@ -1,4 +1,5 @@
-import materias from '../comun/materias.js'
+import mapa from '../comun/aula.js'
+import registro from '../comun/materias.js'
 import {plantilla} from './plantilla.mjs'
 import {createHash} from 'node:crypto'
 import {copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync} from 'node:fs'
@@ -46,12 +47,15 @@ mkdirSync('dist',{recursive:true})
 if(readdirSync('dist').length) throw Error('Usa un directorio dist vacío para evitar archivos residuales')
 mkdirSync('dist/vistas',{recursive:true})
 const views=['0','uno','dos','1','salida','patio'].flatMap(id=>[0,90,180,270].map(h=>'vistas/Vista-'+id+'-'+h+'.webp'))
-const paginas=new Map(materias.map(m=>[normalize(m.href),m]))
+const {aula,validarPines}=mapa
+const {materias,entregas}=registro
+validarPines(materias)
+const paginas=new Map(entregas.map(m=>[normalize(m.href),m]))
 const files=[
-  ...materias.flatMap(m=>[normalize(m.href),...m.recursos.map(name=>join(dirname(m.href),name))]),
-  'comun/materias.js','comun/progreso.js','comun/cuaderno.js',
+  ...entregas.flatMap(m=>[normalize(m.href),...m.recursos.map(name=>join(dirname(m.href),name))]),
+  'comun/controles.css','comun/aula.js','comun/compatibilidad.js','comun/materias.js','comun/progreso.js','comun/cuaderno.js',
   ...views,'recorrido.js','index.html','instituto.css','logo.webp','favicon.svg','movil.css','motor.js',
-  'pasillo-anime.jpg','aula-anime.jpg','aula-ciencias.webp','aula-filosofia.jpg',
+  'pasillo-anime.jpg',...new Set(Object.values(aula.paredes)),
   'LICENSE','LICENSE-CONTENT.md','NOTICE','VERSION'
 ]
 for(const file of files)mkdirSync(join('dist',dirname(file)),{recursive:true})

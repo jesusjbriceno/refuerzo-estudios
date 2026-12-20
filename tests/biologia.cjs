@@ -54,13 +54,16 @@ async function run(){
    }
    assert.match(await page.locator('#score').innerText(),/8 \/ 8/)
    await page.click('#save')
+   await page.locator('#storage').filter({hasText:'Guardado automático'}).waitFor()
    await page.reload()
    assert.match(await page.innerText('#score'),/^0 /)
    await page.click('#resume')
+   await page.locator('#storage').filter({hasText:'Guardado automático'}).waitFor()
    assert.match(await page.innerText('#score'),/^8 /)
    assert.equal(await page.locator('nav button').last().getAttribute('aria-pressed'),'true')
    page.once('dialog',d=>d.accept())
    await page.click('#erase')
+   await page.locator('#storage').filter({hasText:'Progreso borrado'}).waitFor()
    assert.match(await page.innerText('#score'),/^0 /)
    console.log(width,'OK')
   }

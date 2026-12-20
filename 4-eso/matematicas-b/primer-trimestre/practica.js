@@ -35,15 +35,17 @@ function ask(text,answer,tip,success){
     if(!solved)$('answer').focus()
   }
 }
+const completados=()=>lessons.filter(l=>progreso.practica[l.id]?.final).length
 function track(){
-  const final=mode==='final', count=final?lessons.length:3, current=final?round:levels[topic]
+  const final=mode==='final', count=final?lessons.length:3, current=final?completados():levels[topic]
   $('badge').textContent=final?'Desafío final':'Entrenamiento'
   $('progress').textContent=current+' de '+count+(final?' talleres superados':' niveles superados')
   $('trail').replaceChildren()
   for(let n=0;n<count;n++){
     const span=document.createElement('span')
-    span.className=n<current?'passed':n===current?'active':''
-    span.textContent=(n<current?'✓ ':'')+(final?lessons[n].name:n+1)
+    const superado=final?progreso.practica[lessons[n].id]?.final:n<current
+    span.className=superado?'passed':n===(final?round:current)?'active':''
+    span.textContent=(superado?'✓ ':'')+(final?lessons[n].name:n+1)
     $('trail').append(span)
   }
 }
@@ -212,7 +214,7 @@ function start(){
   if(lastKey===i+'-'+n)n=n===5?2:n+1
   lastKey=i+'-'+n
   solved=false
-  $('level').textContent=lessons[i].name+' · '+(final?'Reto '+(i+1)+'/'+lessons.length:'Nivel '+(d+1))
+  $('level').textContent=lessons[i].name+' · '+(final?'Reto '+(completados()+1)+'/'+lessons.length:'Nivel '+(d+1))
   $('solve').hidden=$('advance').hidden=true
   $('help').hidden=false
   $('another').hidden=final
@@ -230,7 +232,10 @@ function switchMode(next){
   $('intro').hidden=mode!=='explore'
   $('work').hidden=mode==='explore'
   for(const id of ['explore','train','final'])$(id).setAttribute('aria-pressed',mode===id)
-  if(mode==='final'&&round===lessons.length)nuevaRonda()
+  if(mode==='final'){
+    round=pendienteFinal()
+    if(round===lessons.length)nuevaRonda()
+  }
   if(mode!=='explore')start()
 }
 for(const id of ['explore','train','final'])$(id).onclick=()=>{if(mode!==id)switchMode(id)}
@@ -257,6 +262,10 @@ const persistir=cuaderno(progreso,i=>{
   score()
   openLesson(i)
   switchMode('explore')
+},()=>{
+  lessons.forEach((l,j)=>levels[j]=progreso.practica[l.id]?.nivel??0)
+  score()
+  if(mode!=='explore')track()
 })
 score()
 openLesson(0)

@@ -12,20 +12,21 @@ function portrait(parent, row, col = 0) {
 }
 function start({personajes, mesas, nodos}) {
   const done=new Retos([...paradas.filter(p=>p.inicio!=='cafe'),...mesas].map(p=>p.inicio))
-  const progreso=new Progreso('filosofia',done)
+  const progreso=new Progreso(entregaActual,done)
   const save=element(book,'button','',toggle)
   const aviso=element(book,'small','')
   aviso.setAttribute('role','status')
   function update(){
     save.textContent=progreso.activo?'Borrar progreso guardado':'Guardar progreso en este dispositivo'
   }
+  const local=almacenamiento(progreso,texto=>aviso.textContent=texto,update)
   function toggle(){
-    try{
+    local.ejecutar(()=>{
       if(progreso.activo)progreso.borrar()
-      else progreso.guardar()
+      else if(!local.guardar())return
       aviso.textContent=''
-    }catch{aviso.textContent='Almacenamiento no disponible'}
-    update()
+      update()
+    })
   }
   try{
     const dato=progreso.leer()
@@ -100,7 +101,7 @@ function start({personajes, mesas, nodos}) {
   }
   function complete(id){
     done.responder(id,true)
-    try{progreso.visitar(id)}catch{aviso.textContent='No se pudo guardar el progreso.'}
+    local.visitar(id)
   }
   ruta({done,complete,home,mesas})
 }

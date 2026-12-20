@@ -23,6 +23,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -35,6 +36,7 @@ jobs:
           node scripts/distribuir.mjs
           node tests/navegador.cjs --dist
           node tests/biologia.cjs --dist
+          node tests/compatibilidad.cjs
       - name: Validar el sitio servido
         run: |
           docker build -t caminodeclase:prueba \
@@ -46,7 +48,7 @@ jobs:
           docker run -d --rm -p 127.0.0.1:8080:80 caminodeclase:prueba
           base=http://127.0.0.1:8080
           curl -fsS --retry 8 --retry-all-errors --retry-delay 1 --retry-max-time 30 "$base/salud" | grep -qx ok
-          materias=$(node -p "require('./comun/materias.js').map(m=>'/'+require('node:path').posix.dirname(m.href)+'/').join(' ')")
+          materias=$(node -p "require('./comun/materias.js').entregas.map(m=>'/'+require('node:path').posix.dirname(m.href)+'/').join(' ')")
           for ruta in / $materias /privacidad/ /LICENSE /NOTICE /LICENSE-CONTENT.md /4-eso/fisica/primer-trimestre/coche.webp; do
             curl -fsS "$base$ruta" -o /dev/null
           done

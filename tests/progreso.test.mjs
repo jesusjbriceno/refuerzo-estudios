@@ -1,3 +1,5 @@
+import registro from '../comun/materias.js'
+const ficha=id=>registro.materias.find(m=>m.id===id)
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {Retos, Progreso} from '../comun/progreso.js'
@@ -12,14 +14,14 @@ for(const marca of ['caminodeclase','cambiodeclase','entreclases']){
     const clave=marca+':4-eso:fisica:fisica-t1:v1'
     const store=navegador({[clave]:'{"last":5,"results":{"0":true,"1":false,"5":true,"8":true}}'})
     const retos=new Retos(ids)
-    const p=new Progreso('fisica',retos,store)
+    const p=new Progreso(ficha('fisica'),retos,store)
     assert.equal(p.leer().last,'muelle')
     assert.equal(retos.aciertos,0)
     p.recuperar(p.leer())
     assert.equal(retos.aciertos,2)
     assert.equal(retos.siguiente('orbitas',true),'movimiento')
     p.guardar()
-    const otro=new Progreso('fisica',new Retos([...ids].reverse()),store)
+    const otro=new Progreso(ficha('fisica'),new Retos([...ids].reverse()),store)
     otro.recuperar(otro.leer())
     assert.equal(otro.retos.estado('orbitas'),true)
     assert.equal(otro.last,'muelle')
@@ -29,7 +31,7 @@ for(const marca of ['caminodeclase','cambiodeclase','entreclases']){
 }
 test('Filosofía conserva mesas y épocas, ignora actividades desconocidas y borra solo su materia',()=>{
   const store=navegador({'camino.filosofia.cafe.v1':'["m","mileto","ajeno"]',otra:'intacta'})
-  const p=new Progreso('filosofia',new Retos(['mileto','m','d']),store)
+  const p=new Progreso(ficha('filosofia'),new Retos(['mileto','m','d']),store)
   p.recuperar(p.leer())
   assert.equal(p.retos.aciertos,2)
   p.guardar()
@@ -37,7 +39,7 @@ test('Filosofía conserva mesas y épocas, ignora actividades desconocidas y bor
   assert.deepEqual([...store.memoria],[['otra','intacta']])
 })
 test('Sin consentimiento no se consulta ni escribe almacenamiento',()=>{
-  const p=new Progreso('biologia',new Retos(['celula']),new Proxy({},{get(){throw Error('bloqueado')}}))
+  const p=new Progreso(ficha('biologia'),new Retos(['celula']),new Proxy({},{get(){throw Error('bloqueado')}}))
   p.visitar('celula')
   assert.throws(()=>p.guardar(),/bloqueado/)
   assert.equal(p.activo,false)
@@ -58,7 +60,7 @@ test('Retos distingue pendientes y fallos y evita contar dos veces',()=>{
 
 test('Una copia dañada no se borra al intentar leerla',()=>{
   const store=navegador()
-  const p=new Progreso('biologia',new Retos(['celula']),store)
+  const p=new Progreso(ficha('biologia'),new Retos(['celula']),store)
   store.setItem(p.clave,'{')
   assert.throws(()=>p.leer())
   assert.equal(store.getItem(p.clave),'{')
@@ -66,12 +68,46 @@ test('Una copia dañada no se borra al intentar leerla',()=>{
 })
 test('Los talleres mantienen sus niveles y la ronda por id tras un cambio de orden',()=>{
   const store=navegador()
-  const p=new Progreso('matematicas-b',new Retos(['ruffini','potencias']),store)
+  const p=new Progreso(ficha('matematicas-b'),new Retos(['ruffini','potencias']),store)
   p.practica.ruffini={nivel:2,final:true}
   p.practica.potencias={nivel:80,final:'sí'}
   p.guardar()
-  const q=new Progreso('matematicas-b',new Retos(['potencias','ruffini']),store)
+  const q=new Progreso(ficha('matematicas-b'),new Retos(['potencias','ruffini']),store)
   q.recuperar(q.leer())
   assert.deepEqual(q.practica.ruffini,{nivel:2,final:true})
   assert.deepEqual(q.practica.potencias,{nivel:0,final:false})
+})
+
+test('Dos sesiones conservan aciertos y no reponen una partida borrada',()=>{
+  const store=navegador()
+  const abrir=()=>new Progreso(ficha('fisica'),new Retos(ids),store)
+  const a=abrir(),b=abrir()
+  a.guardar()
+  b.recuperar(b.leer())
+  a.retos.responder('orbitas',true)
+  a.guardar()
+  b.retos.responder('muelle',true)
+  b.guardar()
+  assert.deepEqual(a.leer().results,{orbitas:true,muelle:true})
+  a.borrar()
+  assert.throws(()=>b.visitar('muelle'))
+  assert.equal(store.memoria.size,0)
+})
+test('Las políticas distinguen último intento, dominio adquirido y primera elección',()=>{
+  const r=new Retos(['a'])
+  r.corregir('a',1,1)
+  r.corregir('a',2,1,true)
+  assert.equal(r.aciertos,1)
+  r.corregir('a',2,1)
+  assert.equal(r.fallos,1)
+})
+test('La v2 tiene prioridad y la cuota agotada conserva la copia anterior',()=>{
+  const store=navegador({'camino.filosofia.cafe.v1':'["m"]'})
+  const p=new Progreso(ficha('filosofia'),new Retos(['m','n']),store)
+  p.retos.responder('n',true)
+  p.guardar()
+  store.setItem=()=>{throw new DOMException('lleno','QuotaExceededError')}
+  p.retos.responder('m',true)
+  assert.throws(()=>p.guardar(),{name:'QuotaExceededError'})
+  assert.deepEqual(p.leer().results,{n:true})
 })

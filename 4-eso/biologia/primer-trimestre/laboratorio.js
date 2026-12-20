@@ -138,8 +138,8 @@ const topics=[
  'El gen y el plásmido ya tienen extremos compatibles. ¿Qué enzima sella la unión?',['Helicasa','Enzima de restricción','ADN ligasa'],2,'La enzima de restricción corta. La ligasa une los fragmentos de ADN.']
 ]
 const retos=new Retos(topics.map(t=>t[0]))
-const progreso=new Progreso('biologia',retos)
-const persistir=cuaderno(progreso,openTopic)
+const progreso=new Progreso(entregaActual,retos)
+const persistir=cuaderno(progreso,openTopic,update)
 function openTopic(i){
   update()
   persistir(i)

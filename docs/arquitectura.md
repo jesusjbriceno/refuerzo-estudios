@@ -31,18 +31,37 @@ Distingue las unidades del control de las de cálculo. Movimiento convierte km/h
 ## Añadir una materia al primer trimestre
 
 1. Crea la carpeta de la asignatura bajo 4-eso y su página primer-trimestre/index.html. Conserva los bloques de comentarios meta, volver y creditos. Cada materia controla el resto del encabezado, sus estilos y su actividad.
-2. En [materias.js](../comun/materias.js) declara un id, un fragmento hash, una acción, el nodo y rumbo de regreso, la posición del botón en porcentajes y los recursos públicos. El primer destino de cada vista es el predeterminado. El fragmento permite seleccionar otro en la misma estantería.
+2. En [materias.js](../comun/materias.js) declara curso, trimestre, un id, un fragmento hash, una acción, el nodo y rumbo de regreso, la posición del botón en porcentajes y los recursos públicos. El primer destino de cada vista es el predeterminado. El fragmento permite seleccionar otro en la misma estantería.
 3. Ejecuta `node scripts/plantilla.mjs --actualizar`. La [plantilla](../scripts/plantilla.mjs) actualiza las fuentes para poder abrirlas localmente y también se aplica al compilar. Las listas de recursos son explícitas para evitar incluir archivos de trabajo.
 4. Prueba la actividad y el regreso desde su estantería. El cuaderno de accesos, la distribución y las rutas de CI se obtienen del registro. Añade pruebas específicas del contenido si procede.
 
 El [catálogo](../catalogo.mjs) valida los planes didácticos. El registro describe las experiencias navegables. No se necesita Astro.
 
+## Cursos, periodos y plano
+
+El cuaderno agrupa las materias por curso. Para añadir un segundo trimestre a la misma materia, añade una entrada a otrosTrimestres con trimestre, recursos y, si hacen falta, datos y adaptador. La página vive en la carpeta del periodo. El primer trimestre mantiene su fragmento histórico. Los demás añaden el nombre del periodo al fragmento. Los adaptadores antiguos solo se declaran en la entrega original.
+
+El [plano del aula](../comun/aula.js) contiene las posiciones, imágenes y escalas. El registro valida la separación entre pines de contenido y retira el anuncio de Lengua al ocupar su lugar. Comprueba visualmente los rótulos en móvil. Registrar un curso permite agrupar sus entregas en el cuaderno. Para representar un aula física distinta hay que ampliar también el plano y el pasillo.
+
 ## Progreso y compatibilidad
 
-[Retos y Progreso](../comun/progreso.js) funcionan sin DOM. El primero corrige, cuenta y busca el siguiente reto pendiente o fallado. El segundo lee y escribe una clave local por materia, `caminodeclase:4-eso:<id>:primer-trimestre:v2`. El objeto tiene last, results y practica. Los resultados son booleanos por id. En Matemáticas, practica contiene nivel y final por taller.
+[Retos y Progreso](../comun/progreso.js) funcionan sin DOM. El primero corrige, cuenta y busca el siguiente reto pendiente o fallado. El segundo lee y escribe una clave local por materia, `caminodeclase:<curso>:<id>:<trimestre>:v2`. El objeto tiene last, results y practica. Los resultados son booleanos por id. En Matemáticas, practica contiene nivel y final por taller.
 
-[Cuaderno](../comun/cuaderno.js) enlaza Guardar, Recuperar y Borrar con Física, Matemáticas y Biología. Al recuperar Física se traducen los índices antiguos según salasV1. Ese orden histórico es fijo. Cada sala referencia su escena numérica y su lección por id. El muelle y la lectura de movimiento se reconocen por id.
+[Cuaderno](../comun/cuaderno.js) enlaza Guardar, Recuperar y Borrar con Física, Matemáticas y Biología. Al recuperar Física se traducen los índices antiguos mediante el [adaptador de compatibilidad](../comun/compatibilidad.js). Ese orden histórico es fijo. Cada sala referencia su escena numérica y su lección por id. El muelle y la lectura de movimiento se reconocen por id.
 
 Filosofía mantiene su interruptor y su recuperación automática. Lee también la lista antigua de camino.filosofia.cafe.v1 y usa los identificadores de mesas y épocas. El marcador de una ronda es temporal. La compilación incrusta los JSON del café y del examen para el ZIP.
 
 Las escrituras nuevas usan v2. La copia anterior queda intacta hasta el borrado de la materia. No cambies un id al mover un reto. Si pasa a evaluar otro concepto, asigna uno nuevo.
+
+
+### Edición simultánea
+
+El navegador serializa las escrituras por clave mediante Web Locks cuando está disponible. Antes de escribir se comparan la copia leída al abrir, los cambios locales y la copia actual. Se conservan los cambios independientes y, ante avances simultáneos, el acierto o el nivel superior. Sin Web Locks solo se puede comparar antes de escribir, sin garantizar atomicidad entre procesos. Borrar desactiva el guardado automático en otras pestañas. El borrado no cierra las actividades abiertas.
+
+Una copia ilegible requiere confirmación para sustituirse. La v2 tiene prioridad sobre la v1 aunque se vuelva a usar un ZIP antiguo. Si la v2 está dañada no se recupera una v1 obsoleta en silencio.
+
+### Corrección
+
+- Física permite rectificar hasta acertar y bloquea las opciones al acertar. Al volver a entrar en la sala comienza otro intento y cuenta su última respuesta.
+- Matemáticas y Biología conservan el acierto en la ronda. El desafío de Matemáticas cuenta talleres completados por identificador.
+- Filosofía puntúa la primera elección de cada pregunta en la ronda y guarda solo la finalización de la actividad. El examen sigue siendo temporal.

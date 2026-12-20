@@ -1,7 +1,8 @@
 import {createHash} from 'node:crypto'
 import {readFileSync,writeFileSync} from 'node:fs'
-import materias from '../comun/materias.js'
+import registro from '../comun/materias.js'
 
+const {entregas}=registro
 const logo=readFileSync('logo.webp')
 const version=createHash('sha1').update('blob '+logo.length+'\0').update(logo).digest('hex').slice(0,8)
 const base='../../../'
@@ -16,7 +17,7 @@ const creditos=[
 
 // Los marcadores mantienen las fuentes navegables sin compilar ni servir HTML.
 export function plantilla(m,html){
-  const titulo=m.nombre+' · 4.º ESO · Camino de Clase'
+  const titulo=m.nombre+' · '+m.cursoNombre+' · '+m.periodo+' · Camino de Clase'
   const url='https://caminodeclase.es/'+m.href.replace('index.html','')
   const partes={
     meta:`<title>${titulo}</title>
@@ -29,13 +30,19 @@ export function plantilla(m,html){
 <meta property="og:type" content="website">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="https://caminodeclase.es/aula-anime.jpg">
+<link rel="stylesheet" href="${base}comun/controles.css">
+<script src="${base}comun/compatibilidad.js"></script>
+<script src="${base}comun/materias.js" data-entrega="${m.href}"></script>
 <script src="${base}comun/progreso.js"></script>
 <script src="${base}comun/cuaderno.js"></script>`,
-    volver:`<a class="volver" href="${base}index.html#${m.hash}">${m.id==='fisica'
+    volver:`<a class="volver" href="${base}index.html#${m.hash}">${m.logo
       ? '<span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg>Volver a la estantería</span><img src="'+base+'logo.webp?v='+version+'" alt="Camino de Clase" width="960" height="320">'
       : '← Estantería'}</a>`,
     creditos:'<small class="credits">© 2026 '+creditos+'</small>'
   }
+  const marcas=[...html.matchAll(/<!-- (\/?(?:meta|volver|creditos)) -->/g)].map(m=>m[1])
+  const esperadas=Object.keys(partes).flatMap(id=>[id,'/'+id])
+  if(marcas.join()!==esperadas.join())throw Error(m.href+': marcadores ausentes, repetidos o desordenados')
   for(const [id,contenido] of Object.entries(partes)){
     const inicio='<!-- '+id+' -->',fin='<!-- /'+id+' -->'
     const a=html.indexOf(inicio),b=html.indexOf(fin)
@@ -45,5 +52,6 @@ export function plantilla(m,html){
   return html
 }
 if(process.argv.includes('--actualizar')){
-  for(const m of materias)writeFileSync(m.href,plantilla(m,readFileSync(m.href,'utf8')))
+  const cambios=entregas.map(m=>[m.href,plantilla(m,readFileSync(m.href,'utf8'))])
+  for(const [ruta,html] of cambios)writeFileSync(ruta,html)
 }

@@ -75,7 +75,9 @@ En Física, Matemáticas B y Biología y Geología, pulsa **Guardar en este nave
 
 En Filosofía activa el guardado desde **Mi cuaderno**. Las actividades completadas se recuperan automáticamente al volver. Las respuestas del simulacro y los textos libres son temporales.
 
-**Borrar progreso** solo afecta a la materia abierta. La versión 0.5.0 reconoce los datos de Física y Filosofía de la 0.4.0 en el mismo perfil y origen.
+**Borrar progreso** solo afecta a la materia abierta. La versión 0.5.0 reconoce los datos de Física y Filosofía de la 0.4.0 en el mismo perfil y origen. Si alternas entre versiones, la 0.5.0 da prioridad a su propia copia (v2). Los avances hechos después con la 0.4.0 en la copia antigua (v1) no se incorporan automáticamente.
+
+Si una copia está dañada, **Guardar** te permite sustituirla tras pedir confirmación. Cancelar la conserva. Cuando dos pestañas guardan el mismo tema, se combinan los cambios por actividad. Si borras el progreso, el guardado se detiene en las demás pestañas. Evita abrir varias copias del ZIP desde carpetas distintas si quieres conservar el mismo progreso.
 
 - Quienes compartan perfil de navegador y origen compartirán el progreso. Cambiar de dominio, protocolo o puerto crea un espacio de almacenamiento distinto.
 - El avance no se sincroniza entre dispositivos. Con archivos locales o almacenamiento bloqueado, la persistencia puede variar según el navegador.

@@ -72,7 +72,7 @@ const lessons = [
  }
 ]
 const retos=new Retos(lessons.map(l=>l.id))
-const progreso=new Progreso('matematicas-b',retos)
+const progreso=new Progreso(entregaActual,retos)
 const control=$('control'), nav=document.querySelector('nav')
 function score(){
   $('score').textContent=retos.aciertos+' / '+lessons.length+' retos'
@@ -128,6 +128,7 @@ function openLesson(i){
 }
 lessons.forEach((_,i)=>{
   const button=document.createElement('button')
+  button.dataset.reto=lessons[i].id
   button.onclick=()=>openLesson(i)
   nav.append(button)
 })

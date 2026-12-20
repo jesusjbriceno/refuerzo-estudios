@@ -8,6 +8,11 @@
 - Las páginas comparten metadatos, enlace de regreso, créditos y gestión de retos.
 - Matemáticas B y Biología incorporan guardado local opcional y repaso de fallos. Matemáticas conserva además niveles y talleres del desafío.
 - Física y Filosofía recuperan el progreso anterior. Los resultados nuevos usan identificadores estables por materia.
+- Las partidas ilegibles se sustituyen con confirmación. Las pestañas combinan avances y respetan el borrado.
+- El registro admite más trimestres y separa el mapa del aula y la compatibilidad con partidas antiguas.
+- Las plantillas se validan en conjunto antes de escribir. Git normaliza los finales de línea de los archivos de texto.
+- El desafío cuenta los talleres completados por identificador. Física bloquea las opciones tras acertar. Se amplían los controles táctiles y se corrige el retroceso lateral.
+- Las pruebas de navegador cubren migraciones desde las versiones 0.1.0 y 0.4.0 y recorridos con actividades reordenadas.
 
 ## [0.4.0] - 2026-12-19
 

@@ -30,19 +30,25 @@ class Retos {
   }
 }
 
-// Este orden describe la versión 0.4.0. No debe seguir el orden visual actual.
-const salasV1=['orbitas','movimiento','caida','fuerzas','polea','muelle','giro']
-const anteriores={
-  fisica:['caminodeclase','cambiodeclase','entreclases'].map(m=>m+':4-eso:fisica:fisica-t1:v1'),
-  filosofia:['camino.filosofia.cafe.v1']
+class CopiaIlegible extends Error {}
+class CambioExterno extends Error {}
+
+// Aplicar solo cambios propios desde la última lectura. Si ambas pestañas
+// avanzaron en el mismo reto, prevalece el acierto o el nivel más alto.
+function combinar(base,local,remoto){
+  if(local===base)return remoto
+  if(remoto===base||local===remoto)return local
+  if(typeof local==='number')return Math.max(local,remoto??0)
+  return local||remoto
 }
 class Progreso {
-  constructor(materia,retos,almacen){
-    this.materia=materia
+  constructor({curso,id,trimestre,adaptador={}},retos,almacen){
+    if(!curso||!id||!trimestre)throw Error('Entrega sin identificar')
+    this.adaptador=adaptador
     this.retos=retos
     this.almacen=almacen
-    this.clave='caminodeclase:4-eso:'+materia+':primer-trimestre:v2'
-    this.claves=[this.clave,...(anteriores[materia]||[])]
+    this.clave=['caminodeclase',curso,id,trimestre,'v2'].join(':')
+    this.claves=[this.clave,...(adaptador.claves??[])]
     this.activo=false
     this.last=retos.ids[0]
     this.practica={}
@@ -52,33 +58,47 @@ class Progreso {
     for(const clave of this.claves){
       const raw=this.storage.getItem(clave)
       if(raw==null)continue
-      const dato=JSON.parse(raw)
-      if(clave!==this.clave && this.materia==='filosofia'){
-        if(!Array.isArray(dato))throw Error('Cuaderno inválido')
-        return {results:Object.fromEntries(dato.map(id=>[id,true]))}
-      }
-      if(!dato?.results || typeof dato.results!=='object' || Array.isArray(dato.results))throw Error('Progreso inválido')
-      if(clave===this.clave)return dato
-      return {last:salasV1[dato.last],results:Object.fromEntries(salasV1.map((id,i)=>[id,dato.results[i]]))}
+      try{
+        const dato=JSON.parse(raw)
+        const copia=clave===this.clave?dato:this.adaptador.migrar(dato)
+        if(!copia?.results||typeof copia.results!=='object'||Array.isArray(copia.results)||
+          Object.values(copia.results).some(v=>typeof v!=='boolean'))throw Error()
+        return {...copia,practica:this.adaptador.normalizar?.(copia.practica,this.retos.ids)??{}}
+      }catch{throw new CopiaIlegible()}
     }
     return null
   }
   recuperar(dato){
     this.retos.cargar(dato.results)
     this.last=this.retos.ids.includes(dato.last)?dato.last:this.retos.ids[0]
-    this.practica={}
-    if(this.materia==='matematicas-b'){
-      for(const id of this.retos.ids){
-        const nivel=dato.practica?.[id]?.nivel
-        this.practica[id]={nivel:[1,2,3].includes(nivel)?nivel:0,final:dato.practica?.[id]?.final===true}
-      }
-    }
+    this.practica=structuredClone(dato.practica)
+    this.base=dato
     this.activo=true
   }
+  datos(){
+    return {results:Object.fromEntries(this.retos.resultados),last:this.last,
+      practica:this.adaptador.normalizar?.(this.practica,this.retos.ids)??{}}
+  }
   guardar(){
-    const results=Object.fromEntries(this.retos.resultados)
-    this.storage.setItem(this.clave,JSON.stringify({results,last:this.last,practica:this.practica}))
-    this.activo=true
+    const datos=this.datos()
+    if(this.activo){
+      const remoto=this.leer()
+      if(!remoto){
+        this.activo=false
+        throw new CambioExterno()
+      }
+      for(const id of this.retos.ids){
+        const valor=combinar(this.base.results[id],datos.results[id],remoto.results[id])
+        if(valor===undefined)delete datos.results[id]
+        else datos.results[id]=valor
+        for(const campo of Object.keys(datos.practica[id]??{})){
+          datos.practica[id][campo]=combinar(this.base.practica[id]?.[campo],
+            datos.practica[id][campo],remoto.practica[id]?.[campo])
+        }
+      }
+    }
+    this.storage.setItem(this.clave,JSON.stringify(datos))
+    this.recuperar(datos)
   }
   visitar(id){
     this.last=id
@@ -86,7 +106,8 @@ class Progreso {
   }
   borrar(){
     this.activo=false
-    for(const clave of this.claves)this.storage.removeItem(clave)
+    // Elimina primero las claves antiguas para que no reaparezcan tras un error.
+    for(const clave of [...this.claves].reverse())this.storage.removeItem(clave)
   }
 }
-if(typeof module!=='undefined')module.exports={Retos,Progreso}
+if(typeof module!=='undefined')module.exports={Retos,Progreso,CopiaIlegible,CambioExterno}
