@@ -1,8 +1,6 @@
 # Historial de Camino de Clase
 
-## [Sin publicar]
-
-### 0.5.0 en desarrollo
+## [0.5.0] - 2026-12-20
 
 - El recorrido, el cuaderno de accesos, la distribución y la CI consultan el mismo registro de materias.
 - Las páginas comparten metadatos, enlace de regreso, créditos y gestión de retos.

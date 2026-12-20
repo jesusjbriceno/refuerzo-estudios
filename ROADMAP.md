@@ -1,6 +1,6 @@
 # Hoja de ruta pública
 
-La 0.5.0 en desarrollo comparte el registro de materias, las plantillas, el progreso y el motor de retos. Cada asignatura mantiene su propia experiencia.
+La 0.5.0 comparte el registro de materias, las plantillas, el progreso y el motor de retos. Cada asignatura mantiene su propia experiencia.
 
 | Prioridad | Trabajo | Cómo saber si está terminado |
 | --- | --- | --- |
