@@ -53,13 +53,16 @@ export function plantilla(m,html){
 <script src="${base}comun/compatibilidad.js"></script>
 <script src="${base}comun/materias.js" data-entrega="${m.href}"></script>
 <script src="${base}comun/progreso.js"></script>
-<script src="${base}comun/cuaderno.js"></script>`,
+<script src="${base}comun/cuaderno.js"></script>
+<script src="${base}comun/sinconexion.js" data-base="${base}"></script>`,
     volver:`<a class="volver" href="${base}index.html#${m.hash}">${m.logo
       ? '<span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg>Volver a la estantería</span><img src="'+base+'logo.webp?v='+version+'" alt="Camino de Clase" width="960" height="320">'
       : '← Estantería'}</a>`,
     creditos:`<div class="cierre-materia">
 <p>${[m.nombre,m.cursoNombre,m.periodo].join(' · ')}</p>
 <a class="regreso" href="${base}index.html#${m.hash}">Volver a la estantería</a>
+<button type="button" class="guardar-materia" hidden>Guardar para estudiar sin conexión</button>
+<span class="estado-guardado" role="status" aria-live="polite"></span>
 </div>
 </div>
 ${pieSitio(base)}`

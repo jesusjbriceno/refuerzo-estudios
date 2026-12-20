@@ -26,8 +26,11 @@ npx --prefix tests playwright install chromium
 PRIVACIDAD_RESPONSABLE=Demo PRIVACIDAD_NIF=X PRIVACIDAD_DOMICILIO=X PRIVACIDAD_EMAIL=a@example.org npm run build
 node tests/navegador.cjs --dist
 node tests/biologia.cjs --dist
+node tests/sinconexion.cjs --dist
 node tests/compatibilidad.cjs
 ```
+
+Para probar el uso sin conexión, sirve `dist` por HTTP (no abras `file://`, que no registra el service worker) y visita el inicio y una materia. El botón **Guardar para estudiar sin conexión** descarga esa materia; después puedes cortar la red o dejar el servidor colgado y recargar: la página debe abrir lo guardado en unos segundos. La prueba `tests/sinconexion.cjs --dist` automatiza ese recorrido con un servidor local que puede fallar o colgar las peticiones, y también comprueba que `file://` sigue funcionando.
 
 `npm run build` ejecuta `scripts/distribuir.mjs --salida .compilado`, compila `src/` con Astro y pasa `scripts/relativizar.mjs dist` para dejar las URL relativas.
 

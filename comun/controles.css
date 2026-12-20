@@ -39,3 +39,15 @@ body > footer.pie-sitio{
 }
 .cierre-materia a.regreso:hover{background:#ffe762}
 .cierre-materia a.regreso:focus-visible{outline:3px solid #075662;outline-offset:5px}
+.cierre-materia .guardar-materia{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:32px;min-width:24px;box-sizing:border-box;
+  margin:10px 3px 0;padding:8px 14px;transform:skew(-6deg);
+  border:2px solid #091536;border-radius:4px;box-shadow:3px 3px #091536;
+  background:#fff8e6;color:#091536;font:700 15px/1.35 system-ui;cursor:pointer
+}
+.cierre-materia .guardar-materia[hidden]{display:none}
+.cierre-materia .guardar-materia:hover{background:#ffe762}
+.cierre-materia .guardar-materia:focus-visible{outline:3px solid #075662;outline-offset:5px}
+.cierre-materia .guardar-materia:disabled{opacity:.7;cursor:progress}
+.cierre-materia .estado-guardado{display:block;margin-top:6px;font:14px/1.4 system-ui}

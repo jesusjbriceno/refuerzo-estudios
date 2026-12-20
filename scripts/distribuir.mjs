@@ -3,10 +3,37 @@ import registro from '../comun/materias.js'
 import {plantilla,pagina,paginas as otras,pieSitio} from './plantilla.mjs'
 import {createHash} from 'node:crypto'
 import {copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync} from 'node:fs'
-import {join, dirname, basename, normalize} from 'node:path'
+import {join, dirname, basename, normalize, resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {generarErrores} from './errores.mjs'
 
+const aPosix=ruta=>ruta.split('\\').join('/')
+const sha256=dato=>createHash('sha256').update(dato).digest('hex')
+
+// Inventario del service worker: entradas relativas a la raíz del sitio.
+// La versión incluye la plantilla, las listas y una huella del contenido de
+// cada archivo para cambiar incluso si un recurso sin hash se modifica.
+export function construirInventario({plantilla,nucleo,materias,archivos}){
+  if(typeof plantilla!=='string'||!Array.isArray(nucleo)||!materias||typeof materias!=='object')
+    throw Error('Inventario inválido')
+  const buscar=ruta=>{
+    const contenido=archivos instanceof Map?archivos.get(ruta):archivos?.[ruta]
+    if(contenido===undefined)throw Error('Falta el contenido de '+ruta)
+    return contenido
+  }
+  const rutas=[...new Set([...nucleo,...Object.values(materias).flat()])].sort()
+  const huellas=Object.fromEntries(rutas.map(ruta=>[ruta,sha256(buscar(ruta))]))
+  const version=sha256(plantilla+'\0'+JSON.stringify({nucleo,materias})+'\0'+JSON.stringify(huellas)).slice(0,12)
+  return {version,nucleo:[...nucleo],materias}
+}
+
+export function generarSw(plantilla,inventario){
+  if(!plantilla.includes('/*__INVENTARIO__*/null'))
+    throw Error('La plantilla sw.template.js no contiene el marcador del inventario')
+  return plantilla.replace('/*__INVENTARIO__*/null',()=>JSON.stringify(inventario))
+}
+
+function main(){
 process.chdir(fileURLToPath(new URL('../',import.meta.url)))
 const argv=process.argv.slice(2)
 let destino='dist'
@@ -66,7 +93,7 @@ const bases=new Map(otras.map(([ruta,base])=>[normalize(ruta),base]))
 const files=[
   ...entregas.flatMap(m=>[normalize(m.href),...m.recursos.map(name=>join(dirname(m.href),name))]),
   ...bases.keys(),'comun/documento.css',
-  'comun/controles.css','comun/aula.js','comun/compatibilidad.js','comun/materias.js','comun/progreso.js','comun/cuaderno.js',
+  'comun/controles.css','comun/aula.js','comun/compatibilidad.js','comun/materias.js','comun/progreso.js','comun/cuaderno.js','comun/sinconexion.js',
   ...views,'recorrido.js','instituto.css','logo.webp','favicon.svg','movil.css','motor.js',
   'pasillo-anime.jpg',...new Set(Object.values(aula.paredes)),
   'LICENSE','LICENSE-CONTENT.md','NOTICE','VERSION'
@@ -74,6 +101,7 @@ const files=[
 for(const file of files)mkdirSync(join(destino,dirname(file)),{recursive:true})
 // Cada cambio de CSS o JS recibe una URL nueva incluso si el proxy ignora la query.
 const assets=new Map()
+const salidas=new Map()
 for(const file of files){
   if(file.endsWith('.html'))continue
   let output=file
@@ -82,6 +110,7 @@ for(const file of files){
     output=file.replace(/\.(css|js)$/,'.'+hash+'.$1')
     assets.set(normalize(file),basename(output))
   }
+  salidas.set(aPosix(normalize(file)),aPosix(normalize(output)))
   copyFileSync(file,join(destino,output))
 }
 const versionar=(html,file)=>html.replace(/(href|src)="([^"]+\.(?:css|js))"/g,(_,attr,url)=>{
@@ -102,10 +131,47 @@ for(const file of files.filter(f=>f.endsWith('.html'))){
     })
     salida=html.replace('<!-- datos-'+materia.id+' -->',()=>bloques.join('\n'))
   }
+  salidas.set(aPosix(normalize(file)),aPosix(normalize(file)))
   writeFileSync(join(destino,file),salida)
 }
 mkdirSync(join(destino,'privacidad'),{recursive:true})
 const controles=assets.get(normalize('comun/controles.css'))
 writeFileSync(join(destino,'privacidad','index.html'),versionar(privacidad,'privacidad/index.html')
   .replace('<!-- pie-sitio -->',pieSitio('../')))
-console.log('Camino de Clase',version,files.length+1+generarErrores(destino,controles),'archivos'+(destino==='dist'?'':' en '+destino))
+salidas.set('privacidad/index.html','privacidad/index.html')
+
+// sw.js conserva una URL estable (/sw.js) y lleva el inventario incrustado.
+const salidaDe=ruta=>salidas.get(aPosix(normalize(ruta)))??aPosix(normalize(ruta))
+const unicos=lista=>[...new Set(lista)]
+const comunAssets=files.filter(f=>/^comun\/.*\.(css|js)$/.test(aPosix(normalize(f))))
+const nucleo=unicos([
+  'index.html','recorrido.js','motor.js',
+  ...comunAssets,
+  'instituto.css','movil.css','logo.webp','favicon.svg',
+  '4-eso/filosofia/primer-trimestre/Kalam-Regular.ttf',
+  ...views,
+  ...Object.values(aula.paredes),
+  'pasillo-anime.jpg',
+  'ayuda/index.html','privacidad/index.html'
+].map(salidaDe))
+const materiasInventario=Object.fromEntries(entregas.map(m=>[
+  aPosix(m.href),
+  unicos([salidaDe(m.href),...m.recursos.map(name=>salidaDe(join(dirname(m.href),name)))])
+]))
+const plantillaSw=readFileSync('scripts/sw.template.js','utf8')
+const archivos=new Map()
+for(const ruta of new Set([...nucleo,...Object.values(materiasInventario).flat()])){
+  if(ruta==='ayuda/index.html'){
+    // Astro compila la ayuda después de distribuir; su huella usa las fuentes.
+    archivos.set(ruta,readFileSync('src/pages/ayuda/index.astro','utf8')+'\0'+readFileSync('src/layouts/Documento.astro','utf8'))
+  }else{
+    archivos.set(ruta,readFileSync(join(destino,ruta)))
+  }
+}
+const inventario=construirInventario({plantilla:plantillaSw,nucleo,materias:materiasInventario,archivos})
+writeFileSync(join(destino,'sw.js'),generarSw(plantillaSw,inventario))
+
+console.log('Camino de Clase',version,files.length+2+generarErrores(destino,controles),'archivos'+(destino==='dist'?'':' en '+destino))
+}
+
+if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))main()

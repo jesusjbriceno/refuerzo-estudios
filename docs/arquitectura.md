@@ -32,6 +32,33 @@ La migración sigue el patrón estrangulador: `node scripts/distribuir.mjs --sal
 
 De momento Astro compila [la ayuda](../src/pages/ayuda/index.astro) con [el layout Documento](../src/layouts/Documento.astro), que enlaza las hojas con hash generadas en `.compilado` y reutiliza `pieSitio('../')`. Las páginas de error se generan con enlaces absolutos porque Nginx las sirve en cualquier ruta; `relativizar` no las toca. El complemento `astro-relative-links` se descartó (el RFC de Astro sigue cerrado): la reescritura propia es pequeña y comprobable.
 
+## Uso sin conexión
+
+`scripts/distribuir.mjs` genera `sw.js` en la raíz de la salida combinando la plantilla `scripts/sw.template.js` con un inventario incrustado: `version`, `nucleo` (el recorrido, las hojas y los recursos del pasillo, además de la ayuda y la privacidad) y `materias` (la página de cada entrega y sus recursos declarados, con los nombres con hash de CSS y JS). La versión resume la plantilla, las listas y una huella del contenido de cada archivo, así que cambia aunque se modifique un recurso sin hash. `sw.js` conserva siempre la URL estable `/sw.js` y Nginx la sirve con `Cache-Control: no-cache`.
+
+El service worker (`scope` en la raíz del sitio) precarga `nucleo` en `caminodeclase-<version>` al instalarse. Las navegaciones y el HTML usan red primero con un límite de 4 segundos: si la red falla o se queda colgada, abre la copia guardada; sin copia devuelve un aviso mínimo que enlaza a la ayuda. Las hojas y scripts con hash, imágenes, fuentes y JSON usan caché primero y luego red, guardando solo respuestas correctas del mismo origen. No intercepta peticiones de otro origen, métodos distintos de GET ni `/salud`.
+
+Lo visitado se guarda en la caché de la versión actual y se renueva al visitar. Lo que el usuario guarda con **Guardar para estudiar sin conexión** vive en `caminodeclase-materias`: esa caché no se borra al activar una versión nueva y conserva también los recursos compartidos de la versión en que se guardó, de modo que la materia sigue disponible sin conexión aunque cambie el sitio; al guardarla de nuevo se actualiza. El mensaje `guardar-materia` descarga la lista completa e informa del progreso, y `estado-materia` responde si todos sus archivos están guardados. La versión nueva no llama a `skipWaiting`: espera a que no queden pestañas abiertas con la anterior para no borrar recursos que esas páginas aún pueden pedir.
+
+El registro (`comun/sinconexion.js`) solo se activa con `serviceWorker` disponible y protocolo HTTP o HTTPS; abierto desde `file://`, el ZIP funciona igual que antes y no muestra el botón. La prueba `tests/sinconexion.cjs --dist` cubre la precarga, el guardado, la red colgada, el modo sin conexión y `file://`.
+
+### Procedimiento de emergencia (kill switch)
+
+Si una versión del service worker diera problemas, publica en la raíz un `sw.js` de retirada y compruébalo con una recarga. No edites `scripts/sw.template.js`: `distribuir.mjs` regenera `sw.js` en cada compilación y exige el marcador del inventario. Sustituye el archivo ya compilado, por ejemplo `dist/sw.js` antes de empaquetar, o monta el archivo de retirada sobre `/usr/share/nginx/html/sw.js` en el contenedor. Puede ser un archivo estático como este:
+
+```js
+self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('activate', event => {
+  event.waitUntil(
+    caches.keys()
+      .then(claves => Promise.all(claves.filter(k => k.startsWith('caminodeclase-')).map(k => caches.delete(k))))
+      .then(() => self.registration.unregister())
+  );
+});
+```
+
+Con `skipWaiting` la retirada se activa en la siguiente navegación sin esperar a que se cierren las pestañas; al terminar borra las cachés del sitio y se desregistra. Si además quieres impedir que vuelva a instalarse, quita `comun/sinconexion.js` de las páginas (en la distribución se publica como `comun/sinconexion.<hash>.js`) en la siguiente compilación. Comprueba después que `/sw.js` devuelve el archivo de retirada y que una recarga normal deja de estar controlada por el service worker.
+
 ## Del pasillo a una respuesta
 
 1. [El recorrido](../recorrido.js) conecta seis posiciones con cuatro vistas por posición. La entrada mira al este desde la puerta del patio. El enlace `#pasillo` mantiene el acceso al cruce mirando al norte. El norte apunta a 4.º. El oeste de 1.º lleva al patio. Al sur y al este del cruce del pasillo no hay salida. En el aula, el frente da acceso a Física y Matemáticas B, la derecha a Biología y la izquierda a Filosofía. El fragmento `#fisica` vuelve a la estantería.

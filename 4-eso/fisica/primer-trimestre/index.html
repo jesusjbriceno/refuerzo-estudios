@@ -12,7 +12,8 @@
 <script src="../../../comun/compatibilidad.js"></script>
 <script src="../../../comun/materias.js" data-entrega="4-eso/fisica/primer-trimestre/index.html"></script>
 <script src="../../../comun/progreso.js"></script>
-<script src="../../../comun/cuaderno.js"></script><!-- /meta -->
+<script src="../../../comun/cuaderno.js"></script>
+<script src="../../../comun/sinconexion.js" data-base="../../../"></script><!-- /meta -->
 <link rel="stylesheet" href="../../../movil.css">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#17233a;font:16px/1.5 system-ui}main,header{width:min(1200px,93%);margin:auto}header,section,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding:21px 0;border-bottom:1px solid #ccd1d2}strong{font-size:23px;letter-spacing:-1px}small,label{font-weight:650}h1{font-size:clamp(35px,5vw,68px);letter-spacing:-.06em;line-height:1;margin:29px 0 12px}h2{font-size:28px;line-height:1.15;letter-spacing:-1px;margin:10px 0}p{margin:10px 0 18px}button,input{font:inherit;cursor:pointer;accent-color:#5142d6}button{border:1px solid #cbd0d5;background:transparent;color:inherit;padding:9px 15px;border-radius:30px;font-weight:600;font-size:14px}button:hover{border-color:#6053ed}button[aria-pressed=true],.go{background:#4637c9;color:white;border-color:transparent}nav{justify-content:start;flex-wrap:wrap;gap:7px;margin:20px 0}section{align-items:stretch;background:white;border-radius:25px;overflow:hidden;box-shadow:0 6px 25px #2026440c;gap:0}article{width:64%;background:radial-gradient(ellipse at 38% 45%,#203967,#0a122d 75%);color:white;display:flex;flex-direction:column;justify-content:space-between;padding:18px}aside{width:36%;padding:26px}svg{width:100%;display:block}input{width:100%;margin:12px 0 19px}output,b{color:#493cc8}article small,.tag{font: bold 12px monospace;letter-spacing:1.5px;color:#88f5db}.tag{color:#5142d6}article .row{flex-wrap:wrap}#stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#stats div{padding:10px;background:#ffffff0e;border-radius:12px;color:#b9c9e7;font-size:13px}#stats span{display:block;color:white;font-size:clamp(14px,1.5vw,21px);font-weight:650}#math{background:#efefff;padding:14px;border-radius:14px;font:600 15px/1.8 monospace}details{margin-top:14px;font-size:15px}summary{cursor:pointer;font-weight:bold}#quiz{padding:23px 28px;background:#def6e9;border-radius:22px;margin-top:18px}#quiz button{margin:4px;background:white}#quiz button[aria-pressed=true]{background:#143c39}#answer{font-weight:600;margin-top:9px}
@@ -50,6 +51,8 @@ section,#quiz,#lesson{color:#162e38}nav button{background:#fffaf0;color:#142734;
 <!-- creditos --><div class="cierre-materia">
 <p>Física · 4.º de ESO · Primer trimestre</p>
 <a class="regreso" href="../../../index.html#fisica">Volver a la estantería</a>
+<button type="button" class="guardar-materia" hidden>Guardar para estudiar sin conexión</button>
+<span class="estado-guardado" role="status" aria-live="polite"></span>
 </div>
 </div>
 <footer class="pie-sitio">

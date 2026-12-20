@@ -11,14 +11,15 @@ try{
 }catch{
   throw Error('Falta .compilado/comun: ejecuta node scripts/distribuir.mjs --salida .compilado antes de astro build')
 }
-function recurso(base){
-  const patron=new RegExp('^'+base+'\\.[a-f0-9]{12}\\.css$')
+function recurso(base,extension='css'){
+  const patron=new RegExp('^'+base+'\\.[a-f0-9]{12}\\.'+extension+'$')
   const nombre=archivos.find(a=>patron.test(a))
   if(!nombre)throw Error('Falta el recurso empaquetado '+base+' en .compilado/comun')
   return nombre
 }
 const documento=recurso('documento')
 const controles=recurso('controles')
+const sinconexion=recurso('sinconexion','js')
 ---
 <!doctype html>
 <html lang="es">
@@ -31,6 +32,7 @@ const controles=recurso('controles')
 <link rel="icon" href="../favicon.svg">
 <link rel="stylesheet" href={'../comun/'+documento}>
 <link rel="stylesheet" href={'../comun/'+controles}>
+<script is:inline src={'../comun/'+sinconexion} data-base="../"></script>
 </head>
 <body>
 <slot />

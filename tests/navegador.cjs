@@ -410,6 +410,7 @@ async function run(){
     }
     const poses=await require('./recorrido.cjs').comprobar(p,process.argv.includes('--dist')?'dist':'.')
     console.log('OK · recorrido caracterizado,',poses,'poses')
+    if(process.argv.includes('--dist'))await require('./sinconexion.cjs').comprobar(browser)
     assert.deepEqual(errors,[])
     console.log('OK · recorrido, 7 salas, 21 magnitudes, extremos, repaso, borrado y móvil')
   }finally{await browser.close()}
