@@ -3,7 +3,8 @@ import assert from 'node:assert/strict'
 import {readFileSync,statSync} from 'node:fs'
 import {dirname,join} from 'node:path'
 import registro from '../comun/materias.js'
-import {plantilla,portada,pieSitio} from '../scripts/plantilla.mjs'
+import {plantilla,portada,pagina,pieSitio} from '../scripts/plantilla.mjs'
+import centro from '../centro.json' with {type:'json'}
 
 const {materias,entregas}=registro
 test('Los destinos, acciones y accesos del registro son únicos',()=>{
@@ -63,4 +64,44 @@ test('El instituto comparte el pie del sitio fuera del recorrido',()=>{
   const html=readFileSync('index.html','utf8').replaceAll('\r\n','\n')
   assert.equal(portada(html),html)
   assert.ok(html.includes('</nav></div>\n'+pieSitio('')))
+})
+
+const original='https://github.com/jesusjbriceno/refuerzo-estudios'
+test('El pie se construye con los datos de centro.json y enlaza la ayuda',()=>{
+  const pie=pieSitio('../')
+  assert.ok(pie.includes('© '+centro.anio+' <a href="'+centro.autoria.url+'"'))
+  assert.ok(pie.includes('>'+centro.autoria.nombre+'</a>'))
+  assert.ok(pie.includes('<a href="../ayuda/index.html" target="_blank" rel="noopener noreferrer">Ayuda</a>'))
+  assert.ok(pie.includes('<a href="'+centro.repositorio+'"'))
+  assert.equal(pie.match(/<a /g).length,6)
+  assert.ok(!pie.includes('Basado en'),'El proyecto original no se cita a sí mismo')
+})
+test('Un fork muestra su centro y conserva la referencia a Camino de Clase',()=>{
+  const fork={...centro,nombre:'Aula Abierta',anio:2027,autoria:{nombre:'IES Ejemplo',url:'https://ies.example.org'},repositorio:'https://github.com/ejemplo/aula'}
+  const pie=pieSitio('',fork)
+  assert.ok(pie.includes('© 2027 <a href="https://ies.example.org" target="_blank" rel="noopener noreferrer">IES Ejemplo</a>'))
+  assert.ok(pie.includes('<a href="https://github.com/ejemplo/aula"'))
+  assert.ok(pie.includes('<a href="'+original+'" target="_blank" rel="noopener noreferrer">Basado en Camino de Clase</a>'))
+  assert.ok(!pie.includes('Jesús J. Briceño'))
+  assert.equal(pie.match(/<a /g).length,7)
+})
+test('El cierre de cada materia solo la identifica, sin avisos curriculares',()=>{
+  for(const m of entregas){
+    assert.equal(m.aviso,undefined,m.nombre)
+    const html=readFileSync(m.href,'utf8').replaceAll('\r\n','\n')
+    assert.equal(html.match(/<div class="cierre-materia">\n<p>(.*?)<\/p>/)[1],[m.nombre,m.cursoNombre,m.periodo].join(' · '))
+    assert.doesNotMatch(html,/Comunidad de Madrid/)
+  }
+})
+test('La ayuda comparte el pie y recoge la información del proyecto',()=>{
+  const html=readFileSync('ayuda/index.html','utf8').replaceAll('\r\n','\n')
+  assert.equal(pagina(html,'../'),html,'Ejecuta node scripts/plantilla.mjs --actualizar')
+  assert.ok(html.includes(pieSitio('../')))
+  assert.match(html,/Comunidad de Madrid/)
+  assert.match(html,/Modelos ideales y tiempos de animación adaptados/)
+  assert.match(html,/Diálogos ficticios con fines educativos/)
+  assert.match(html,/centro\.json/)
+  for(const m of materias)assert.ok(html.includes(m.nombre),m.nombre)
+  for(const id of ['proyecto','recorrido','estudiar','contenidos','progreso','tu-centro','colaborar','licencias'])
+    assert.ok(html.includes('id="'+id+'"'),id)
 })

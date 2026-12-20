@@ -1,4 +1,4 @@
-import {pieSitio} from './plantilla.mjs'
+import {pieSitio,centro} from './plantilla.mjs'
 import {readFileSync,writeFileSync} from 'node:fs'
 import {join} from 'node:path'
 
@@ -7,7 +7,7 @@ const mensajes = {
   403: ['Puerta cerrada', 'No tienes permiso para entrar aquí. Puedes seguir explorando el instituto.'],
   404: ['¿Te has perdido?', 'Este aula no aparece en el plano. Puede que la página haya cambiado de sitio o que el enlace esté incompleto.'],
   405: ['Por aquí no se puede', 'Esta página no admite la acción que has intentado. Vuelve al pasillo para continuar.'],
-  410: ['Esta clase ha terminado', 'Hemos retirado esta página. En el aula encontrarás el material disponible.'],
+  410: ['Esta clase ha terminado', 'Hemos retirado esta página. Desde el pasillo llegarás al material disponible.'],
   429: ['¡Un respiro!', 'Han llegado demasiadas solicitudes seguidas. Espera un poco antes de volver a intentarlo.'],
   500: ['¡Se ha ido la luz!', 'El servidor ha tenido un problema al abrir esta página. Vuelve a intentarlo en unos instantes.'],
   502: ['Se cortó la conexión', 'El servidor ha recibido una respuesta incorrecta. Prueba de nuevo en unos instantes.'],
@@ -20,8 +20,9 @@ export function generarErrores(destino,css='controles.css') {
   for (const [codigo,[titulo,texto]] of Object.entries(mensajes)) {
     const accion = Number(codigo)>=429
       ? '<a href="">Reintentar</a>'
-      : '<a href="/#aula">Aula de 4.º ESO</a>'
-    const datos = {codigo,titulo,texto,accion,css,pie:pieSitio('/')}
+      : '<a href="/ayuda/index.html">Ayuda</a>'
+    // Genéricas: sirven a cualquier curso y a cualquier centro.
+    const datos = {codigo,titulo,texto,accion,css,sitio:centro.nombre,pie:pieSitio('/')}
     writeFileSync(join(destino,codigo+'.html'),plantilla.replace(/{{(\w+)}}/g,(_,k)=>datos[k]))
   }
   return Object.keys(mensajes).length

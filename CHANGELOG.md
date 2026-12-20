@@ -13,6 +13,12 @@
 - Las plantillas se validan en conjunto antes de escribir. Git normaliza los finales de línea de los archivos de texto.
 - El desafío cuenta los talleres completados por identificador. Física bloquea las opciones tras acertar. Se amplían los controles táctiles y se corrige el retroceso lateral.
 - Las pruebas de navegador cubren migraciones desde las versiones 0.1.0 y 0.4.0 y recorridos con actividades reordenadas.
+- `centro.json` define la identidad del centro virtual. La plantilla genera el pie y los metadatos de cada materia a partir de ese archivo.
+- Los forks muestran un enlace «Basado en Camino de Clase» al repositorio original. El sitio original no lo muestra. El pie enlaza la autoría, la ayuda, la privacidad, el repositorio y las dos licencias.
+- Nueva página de ayuda con el recorrido, cómo estudiar, los contenidos y la referencia curricular, el progreso, la creación de un centro propio y las licencias. El aviso curricular sale del cierre de las materias y se traslada a la ayuda.
+- La plantilla exporta `pagina` y `paginas`. La distribución incluye `ayuda/index.html` y la hoja compartida `comun/documento.css` con identificadores de contenido.
+- La integración continua comprueba la ruta `/ayuda/` y la prueba de navegador espera seis enlaces en el pie.
+- Las páginas de error son genéricas: ya no enlazan un aula de curso concreto, ofrecen la ayuda y toman el nombre del sitio de `centro.json`.
 
 ## [0.4.0] - 2026-12-19
 

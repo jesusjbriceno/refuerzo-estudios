@@ -8,7 +8,7 @@
 
 **Software libre y gratuito para aprender experimentando.** Un docente puede proyectar una simulación y pedir una predicción antes de mover el primer control. Un estudiante puede llevarse una copia y repetir la actividad en casa sin conexión. Queremos que la falta de equipamiento o de una cuenta en una plataforma educativa sea una barrera menos para practicar.
 
-**Primer trimestre de 4.º de ESO.** Elige una materia desde el aula o desde Accesos.
+**Un centro virtual de refuerzo de estudios.** Hoy incluye el primer trimestre de 4.º de ESO y está pensado para crecer con más cursos y materias. Elige una materia desde el aula o desde Accesos. La [Ayuda](ayuda/index.html) reúne las instrucciones, los contenidos y cómo crear tu propio centro a partir de un fork.
 
 - [Física](4-eso/fisica/primer-trimestre/index.html) propone siete experimentos con predicciones, ejemplos y retos.
 - [Matemáticas B](4-eso/matematicas-b/primer-trimestre/index.html) ofrece seis talleres, práctica por niveles y un desafío final.
@@ -31,6 +31,8 @@ cd refuerzo-estudios
 ```
 
 Usa ↑ y ↓ para desplazarte y ← y → para girar 90°. Empiezas en la puerta del patio. Pulsa ↑ para entrar en Secundaria y ← para mirar hacia 4.º. [Modelo de Blender](instituto.blend) · [Guía del recorrido](docs/demo.md) · [Privacidad del despliegue](docs/privacidad.md)
+
+La página de [Ayuda](ayuda/index.html) explica el recorrido, cómo estudiar, el progreso y cómo montar tu propio centro virtual.
 
 Para estudiar sin conexión, descomprime el ZIP de la distribución y abre su index.html. Si abres directamente las fuentes, Filosofía necesita un servidor local y falta el aviso de privacidad. Conserva la estructura de carpetas para que se carguen los recursos. Puedes pulsar **Accesos → 4.º de ESO → Física → Primer trimestre** para saltarte el recorrido. En móvil, gira el dispositivo en horizontal. Desde la lección, **Volver a la estantería** recupera la carpeta de Física.
 
@@ -67,7 +69,7 @@ El servidor de desarrollo debe exponer únicamente los archivos de dist. Resérv
 | Muelle | Mantén la elongación en 8 cm y averigua qué rigidez exige una fuerza de 20 N. |
 | Giro | Compara el borde y el punto medio del radio al duplicar las revoluciones por minuto. |
 
-Las simulaciones usan modelos ideales. Algunas escalas de espacio y tiempo se adaptan a la pantalla. Para los cálculos, utiliza las magnitudes y unidades indicadas en el laboratorio. El [plan de Física](4-eso/fisica/plan.json) recoge como referencia la Comunidad de Madrid y el curso 2026–2027. La correspondencia con el currículo oficial está pendiente de verificación.
+Las simulaciones usan modelos ideales. Algunas escalas de espacio y tiempo se adaptan a la pantalla. Para los cálculos, utiliza las magnitudes y unidades indicadas en el laboratorio. El [plan de Física](4-eso/fisica/plan.json) recoge como referencia la Comunidad de Madrid y el curso 2026–2027. La correspondencia con el currículo oficial está pendiente de verificación. La [Ayuda](ayuda/index.html#contenidos) detalla la referencia curricular de cada materia.
 
 ### Progreso y privacidad
 
@@ -90,6 +92,8 @@ Si una copia está dañada, **Guardar** te permite sustituirla tras pedir confir
 
 El sitio actual es estático y se puede editar sin compilar. [ESQUEMA.md](ESQUEMA.md) describe una propuesta futura con Astro y MDX. Las rutas dinámicas y la generación automática de páginas de esa propuesta todavía no están implementadas.
 
+Para crear tu propio centro virtual, haz un fork y edita [centro.json](centro.json). El recorrido, el motor, las plantillas, el progreso y el empaquetado son el núcleo común; [docs/arquitectura.md](docs/arquitectura.md) separa el núcleo de lo que personaliza cada centro.
+
 | Archivo | Responsabilidad |
 | --- | --- |
 | [index.html](index.html) e [instituto.css](instituto.css) | Escenarios, puntos interactivos, transiciones y acceso al aula. |
@@ -98,6 +102,9 @@ El sitio actual es estático y se puede editar sin compilar. [ESQUEMA.md](ESQUEM
 | [lecciones.js](4-eso/fisica/primer-trimestre/lecciones.js) | Explicaciones, ejemplos resueltos y propuestas de experimentación. |
 | [arte.js](4-eso/fisica/primer-trimestre/arte.js) y [manga.css](4-eso/fisica/primer-trimestre/manga.css) | Fondos WebP, objetos SVG y presentación del cuaderno y el laboratorio. |
 | [catalogo.mjs](catalogo.mjs) y [plan.ejemplo.json](plan.ejemplo.json) | Prototipo de agrupación de temas por periodos y entregas. |
+| [centro.json](centro.json) | Identidad del centro virtual: nombre, dirección web, año, autoría y repositorio. Es lo que cambia un fork. |
+| [scripts/plantilla.mjs](scripts/plantilla.mjs) | Lee `centro.json` y genera el pie y los metadatos de las páginas. En un fork añade el enlace al proyecto original. |
+| [ayuda/index.html](ayuda/index.html) | Ayuda e información: recorrido, estudio, contenidos y referencia curricular, progreso, creación de tu propio centro y licencias. |
 | [mapa.py](mapa.py) | Genera el modelo de Blender y sus cámaras de referencia. El recorrido usa las ilustraciones WebP de `vistas/` y el aula ilustrada en JPG. |
 
 ### Editar una lección o añadir una sala

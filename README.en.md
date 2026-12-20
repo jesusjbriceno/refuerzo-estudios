@@ -6,7 +6,7 @@
 
 [Español](README.md) · [Classroom walkthrough](docs/demo.md) · [Contributing](CONTRIBUTING.md) · [Roadmap](ROADMAP.md)
 
-**Free, open-source practice in physics, maths, biology and philosophy in an illustrated school.** Enter the classroom, make a prediction, change a variable and check the result. The current lessons are in Spanish and target the first term of Spain’s fourth year of compulsory secondary education (4.º de ESO). The [Matemáticas B module](4-eso/matematicas-b/primer-trimestre/index.html) offers six workshops, worked examples, guided exercises and a final challenge. You can save completed levels and final challenge workshops locally.
+**Free, open-source practice in physics, maths, biology and philosophy in an illustrated school.** Enter the classroom, make a prediction, change a variable and check the result. The current lessons are in Spanish and target the first term of Spain’s fourth year of compulsory secondary education (4.º de ESO). The project is a general study-reinforcement virtual school and is meant to grow with more courses and subjects. The [help page](ayuda/index.html) (in Spanish) covers navigation, study tips, contents, progress and how to create your own virtual school. The [Matemáticas B module](4-eso/matematicas-b/primer-trimestre/index.html) offers six workshops, worked examples, guided exercises and a final challenge. You can save completed levels and final challenge workshops locally.
 
 ![The school hallway with the yellow classroom door](docs/img/pasillo.jpg)
 
@@ -45,5 +45,7 @@ Teachers can [suggest an activity](https://github.com/jesusjbriceno/refuerzo-est
 Run `node --test catalogo.test.mjs "tests/*.test.mjs"` with Node 24. The optional Playwright suite checks navigation, all four subjects, offline exam loading, saved progress and mobile layout. See [conduct](CODE_OF_CONDUCT.md), [security reporting](SECURITY.md) and [changes](CHANGELOG.md).
 
 ## Attribution
+
+The site identity lives in [centro.json](centro.json): name, URL, year, author and repository. Edit it in a fork to change the footer and page metadata. Forks also show a “Basado en Camino de Clase” link to the original repository. The original site does not show it. To add a subject, follow [the architecture guide](docs/arquitectura.md) (in Spanish), which separates the shared core from what each centre customises.
 
 [Camino de Clase — Refuerzo Estudios](https://github.com/jesusjbriceno/refuerzo-estudios) © 2026 Jesús Briceño. Code is licensed under [Apache 2.0](LICENSE). Keep applicable [NOTICE](NOTICE) credits and mark changed files when redistributing. Educational material and illustrations are covered by [CC BY 4.0](LICENSE-CONTENT.md) to the extent rights are held. Credit the author, link to the source where reasonably practicable, include the licence and indicate changes. Some artwork was created with AI assistance.

@@ -1,6 +1,6 @@
 import mapa from '../comun/aula.js'
 import registro from '../comun/materias.js'
-import {plantilla,portada,pieSitio} from './plantilla.mjs'
+import {plantilla,pagina,paginas as otras,pieSitio} from './plantilla.mjs'
 import {createHash} from 'node:crypto'
 import {copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync} from 'node:fs'
 import {join, dirname, basename, normalize} from 'node:path'
@@ -51,10 +51,12 @@ const {aula,validarPines}=mapa
 const {materias,entregas}=registro
 validarPines(materias)
 const paginas=new Map(entregas.map(m=>[normalize(m.href),m]))
+const bases=new Map(otras.map(([ruta,base])=>[normalize(ruta),base]))
 const files=[
   ...entregas.flatMap(m=>[normalize(m.href),...m.recursos.map(name=>join(dirname(m.href),name))]),
+  ...bases.keys(),'comun/documento.css',
   'comun/controles.css','comun/aula.js','comun/compatibilidad.js','comun/materias.js','comun/progreso.js','comun/cuaderno.js',
-  ...views,'recorrido.js','index.html','instituto.css','logo.webp','favicon.svg','movil.css','motor.js',
+  ...views,'recorrido.js','instituto.css','logo.webp','favicon.svg','movil.css','motor.js',
   'pasillo-anime.jpg',...new Set(Object.values(aula.paredes)),
   'LICENSE','LICENSE-CONTENT.md','NOTICE','VERSION'
 ]
@@ -71,14 +73,15 @@ for(const file of files){
   }
   copyFileSync(file,join('dist',output))
 }
+const versionar=(html,file)=>html.replace(/(href|src)="([^"]+\.(?:css|js))"/g,(_,attr,url)=>{
+  const name=assets.get(join(dirname(file),url))
+  if(!name)throw Error('Recurso sin empaquetar: '+url)
+  return attr+'="'+url.slice(0,url.lastIndexOf('/')+1)+name+'"'
+})
 for(const file of files.filter(f=>f.endsWith('.html'))){
   const materia=paginas.get(file)
   const fuente=readFileSync(file,'utf8')
-  const html=(materia?plantilla(materia,fuente):portada(fuente)).replace(/(href|src)="([^"]+\.(?:css|js))"/g,(_,attr,url)=>{
-    const name=assets.get(join(dirname(file),url))
-    if(!name)throw Error('Recurso sin empaquetar: '+url)
-    return attr+'="'+url.slice(0,url.lastIndexOf('/')+1)+name+'"'
-  })
+  const html=versionar(materia?plantilla(materia,fuente):pagina(fuente,bases.get(file)),file)
   let salida=html
   if(materia?.datos){
     // Al abrir el ZIP con file:// el navegador puede bloquear fetch de JSON.
@@ -92,7 +95,6 @@ for(const file of files.filter(f=>f.endsWith('.html'))){
 }
 mkdirSync(join('dist','privacidad'),{recursive:true})
 const controles=assets.get(normalize('comun/controles.css'))
-writeFileSync(join('dist','privacidad','index.html'),privacidad
-  .replace('comun/controles.css','comun/'+controles)
+writeFileSync(join('dist','privacidad','index.html'),versionar(privacidad,'privacidad/index.html')
   .replace('<!-- pie-sitio -->',pieSitio('../')))
 console.log('Camino de Clase',version,files.length+1+generarErrores('dist',controles),'archivos')

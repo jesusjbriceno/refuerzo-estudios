@@ -2,6 +2,30 @@
 
 Camino de Clase tiene cuatro materias y una página de privacidad y comparte recursos por rutas relativas. El navegador ejecuta los cálculos y guarda el progreso. La distribución estática funciona sin un servicio de datos.
 
+## Núcleo y centro
+
+El proyecto es un centro virtual de refuerzo de estudios. Hoy incluye el primer trimestre de 4.º de ESO y está pensado para crecer con más cursos y materias. Cualquier docente o centro puede hacer un fork y publicar su propio centro virtual.
+
+El **núcleo** es común a todos los centros:
+
+- El recorrido y el motor: [recorrido.js](../recorrido.js), [motor.js](../motor.js), [aula.js](../comun/aula.js) y [cuaderno.js](../comun/cuaderno.js).
+- Las plantillas y el pie: [plantilla.mjs](../scripts/plantilla.mjs). La constante `ORIGEN` guarda el nombre y el repositorio del proyecto original.
+- El progreso y la compatibilidad: [progreso.js](../comun/progreso.js), [cuaderno.js](../comun/cuaderno.js) y [compatibilidad.js](../comun/compatibilidad.js).
+- El empaquetado y las comprobaciones: [distribuir.mjs](../scripts/distribuir.mjs), [Dockerfile](../Dockerfile) y las pruebas.
+
+Cada **centro** personaliza:
+
+- [centro.json](../centro.json): nombre, dirección web, año, autoría y repositorio. `pieSitio` genera el pie de todas las páginas y las metaetiquetas de cada materia a partir de ese archivo.
+- El registro de materias en [comun/materias.js](../comun/materias.js).
+- Los contenidos de `4-eso/…`, las imágenes y las vistas.
+- [ayuda/index.html](../ayuda/index.html), [comun/documento.css](../comun/documento.css) y los datos de privacidad en `.env.prod`.
+
+Si `centro.repositorio` no coincide con `ORIGEN.repositorio`, el pie añade el enlace «Basado en Camino de Clase» al repositorio original. Es coherente con [NOTICE](../NOTICE) y la licencia CC BY 4.0. El sitio original no lo muestra. El pie enlaza la autoría, la ayuda, la privacidad, el repositorio y las dos licencias.
+
+`node scripts/plantilla.mjs --actualizar` refresca `index.html` y `ayuda/index.html` con `pagina` y `paginas`.
+
+[comun/materias.js](../comun/materias.js) todavía mezcla la función núcleo `prepararMaterias` con la lista `registro` de materias del centro. La separación está pendiente, probablemente durante la migración a Astro que describe [ESQUEMA.md](../ESQUEMA.md) como propuesta. Astro aún no está implementado.
+
 ## Del pasillo a una respuesta
 
 1. [El recorrido](../recorrido.js) conecta seis posiciones con cuatro vistas por posición. La entrada mira al este desde la puerta del patio. El enlace `#pasillo` mantiene el acceso al cruce mirando al norte. El norte apunta a 4.º. El oeste de 1.º lleva al patio. Al sur y al este del cruce del pasillo no hay salida. En el aula, el frente da acceso a Física y Matemáticas B, la derecha a Biología y la izquierda a Filosofía. El fragmento `#fisica` vuelve a la estantería.

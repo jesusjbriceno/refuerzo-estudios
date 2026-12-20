@@ -28,7 +28,7 @@ node tests/biologia.cjs --dist
 node tests/compatibilidad.cjs
 ```
 
-Las pruebas de compatibilidad usan las etiquetas locales v0.1.0 y v0.4.0 con perfiles temporales de Chrome. Para comprobar un cambio de plantilla, ejecuta `node scripts/plantilla.mjs --actualizar` y revisa el diff. Git normaliza los textos a LF.
+Las pruebas de compatibilidad usan las etiquetas locales v0.1.0 y v0.4.0 con perfiles temporales de Chrome. Para comprobar un cambio de plantilla, ejecuta `node scripts/plantilla.mjs --actualizar` y revisa el diff. El comando refresca `index.html` y `ayuda/index.html` a partir de `centro.json`. Git normaliza los textos a LF.
 
 Si usas Chrome instalado, define `CHROME_PATH` con la ruta del ejecutable en lugar de instalar Chromium. Para actualizar las capturas ejecuta `node tests/navegador.cjs --dist --capturas` y revisa las diferencias en [la demo](docs/demo.md). Usa un perfil de prueba.
 

@@ -381,7 +381,8 @@ async function run(){
         assert.equal(await pie.count(),1)
         assert.equal(await pie.evaluate(f=>getComputedStyle(f).position),'static')
         assert.equal(await p.locator('.escena-materia a.regreso').evaluate(a=>a.href),portada.href+'#'+m.hash)
-        assert.equal(await pie.locator('.credits a').count(),5)
+        assert.equal(await pie.locator('.credits a').count(),6)
+        assert.equal(await pie.locator('a[href$="ayuda/index.html"]').count(),1)
         for(const a of await pie.locator('.credits a').all()){
           const box=await a.boundingBox()
           assert.ok(box&&box.height>=24&&box.width>=24,'Tamaño táctil en '+m.nombre)

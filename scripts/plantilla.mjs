@@ -3,44 +3,52 @@ import {readFileSync,writeFileSync} from 'node:fs'
 import registro from '../comun/materias.js'
 
 const {entregas}=registro
+// Núcleo: el proyecto del que parte cualquier centro. Cada fork cambia centro.json, no esto.
+const ORIGEN={nombre:'Camino de Clase',repositorio:'https://github.com/jesusjbriceno/refuerzo-estudios'}
+export const centro=JSON.parse(readFileSync(new URL('../centro.json',import.meta.url),'utf8'))
 const logo=readFileSync('logo.webp')
 const version=createHash('sha1').update('blob '+logo.length+'\0').update(logo).digest('hex').slice(0,8)
 const base='../../../'
 const enlace=(url,texto)=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+texto+'</a>'
-export function pieSitio(base){
+export function pieSitio(base,datos=centro){
   const creditos=[
-    enlace('https://jesusjbriceno.dev','Jesús J. Briceño'),
+    enlace(datos.autoria.url,datos.autoria.nombre),
+    enlace(base+'ayuda/index.html','Ayuda'),
     enlace(base+'privacidad/index.html','Privacidad'),
-    enlace('https://github.com/jesusjbriceno/refuerzo-estudios','GitHub'),
+    enlace(datos.repositorio,'GitHub'),
     enlace(base+'LICENSE','Apache 2.0'),
-    enlace(base+'LICENSE-CONTENT.md','CC BY 4.0')
+    enlace(base+'LICENSE-CONTENT.md','CC BY 4.0'),
+    ...datos.repositorio===ORIGEN.repositorio?[]:[enlace(ORIGEN.repositorio,'Basado en '+ORIGEN.nombre)]
   ].join(' · ')
   return `<footer class="pie-sitio">
-<small class="credits">© 2026 ${creditos}</small>
+<small class="credits">© ${datos.anio} ${creditos}</small>
 </footer>`
 }
 
-export function portada(html){
+// Páginas fuera de las materias (instituto, ayuda): solo comparten el pie.
+export function pagina(html,base){
   const patron=/<footer class="pie-sitio">[\s\S]*?<\/footer>/g
-  if(html.match(patron)?.length!==1)throw Error('La portada necesita un único pie de sitio')
-  return html.replace(patron,pieSitio(''))
+  if(html.match(patron)?.length!==1)throw Error('La página necesita un único pie de sitio')
+  return html.replace(patron,pieSitio(base))
 }
+export const portada=html=>pagina(html,'')
+export const paginas=[['index.html',''],['ayuda/index.html','../']]
 
 // Los marcadores mantienen las fuentes navegables sin compilar ni servir HTML.
 export function plantilla(m,html){
-  const titulo=m.nombre+' · '+m.cursoNombre+' · '+m.periodo+' · Camino de Clase'
-  const url='https://caminodeclase.es/'+m.href.replace('index.html','')
+  const titulo=m.nombre+' · '+m.cursoNombre+' · '+m.periodo+' · '+centro.nombre
+  const url=centro.url+m.href.replace('index.html','')
   const partes={
     meta:`<title>${titulo}</title>
 <link rel="icon" href="${base}favicon.svg">
 <link rel="canonical" href="${url}">
 <meta name="description" content="${m.descripcion}">
-<meta property="og:site_name" content="Camino de Clase">
+<meta property="og:site_name" content="${centro.nombre}">
 <meta property="og:title" content="${titulo}">
 <meta property="og:description" content="${m.descripcion}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="https://caminodeclase.es/aula-anime.jpg">
+<meta property="og:image" content="${centro.url}aula-anime.jpg">
 <link rel="stylesheet" href="${base}comun/controles.css">
 <script src="${base}comun/compatibilidad.js"></script>
 <script src="${base}comun/materias.js" data-entrega="${m.href}"></script>
@@ -50,7 +58,7 @@ export function plantilla(m,html){
       ? '<span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg>Volver a la estantería</span><img src="'+base+'logo.webp?v='+version+'" alt="Camino de Clase" width="960" height="320">'
       : '← Estantería'}</a>`,
     creditos:`<div class="cierre-materia">
-<p>${m.aviso ?? [m.nombre,m.cursoNombre,m.periodo].join(' · ')}</p>
+<p>${[m.nombre,m.cursoNombre,m.periodo].join(' · ')}</p>
 <a class="regreso" href="${base}index.html#${m.hash}">Volver a la estantería</a>
 </div>
 </div>
@@ -69,6 +77,6 @@ ${pieSitio(base)}`
 }
 if(process.argv.includes('--actualizar')){
   const cambios=entregas.map(m=>[m.href,plantilla(m,readFileSync(m.href,'utf8'))])
-  cambios.push(['index.html',portada(readFileSync('index.html','utf8'))])
+  for(const [ruta,base] of paginas)cambios.push([ruta,pagina(readFileSync(ruta,'utf8'),base)])
   for(const [ruta,html] of cambios)writeFileSync(ruta,html)
 }
