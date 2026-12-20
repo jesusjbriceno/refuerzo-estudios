@@ -21,6 +21,7 @@
 - Las páginas de error son genéricas: ya no enlazan un aula de curso concreto, ofrecen la ayuda y toman el nombre del sitio de `centro.json`.
 - Una prueba de caracterización fija el recorrido actual (inicio, enlaces directos y las 36 poses con su zona, botones y pines) antes de separar los centros y migrar a Astro.
 - La compilación da un paso incremental a Astro: `package.json` con Astro fijado, `scripts/distribuir.mjs --salida .compilado` alimenta el `publicDir` y `src/pages/ayuda/index.astro` se compila con su layout. `scripts/relativizar.mjs` reescribe las URL `/_astro/` para que la distribución siga funcionando desde `file://`; CI y Docker usan `npm ci && npm run build`.
+- La ayuda explica los bloqueos de Cloudflare que aplican las operadoras durante los partidos de LaLiga, cómo comprobarlos y cómo seguir estudiando con el ZIP sin conexión, enlazado desde `centro.json`.
 
 ## [0.4.0] - 2026-12-19
 

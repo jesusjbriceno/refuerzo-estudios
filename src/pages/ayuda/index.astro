@@ -9,7 +9,7 @@ const canonica=new URL('ayuda/',centro.url).href
 <h1>Ayuda e información</h1>
 <p>Todo lo que necesitas para moverte por el instituto, estudiar con las actividades y, si quieres, crear tu propio centro virtual.</p>
 <nav class="indice" aria-label="Apartados">
-<a href="#proyecto">El proyecto</a><a href="#recorrido">Moverte</a><a href="#estudiar">Estudiar</a><a href="#contenidos">Contenidos</a><a href="#progreso">Tu progreso</a><a href="#tu-centro">Tu propio centro</a><a href="#colaborar">Colaborar</a><a href="#licencias">Licencias</a>
+<a href="#proyecto">El proyecto</a><a href="#recorrido">Moverte</a><a href="#estudiar">Estudiar</a><a href="#contenidos">Contenidos</a><a href="#progreso">Tu progreso</a><a href="#sin-acceso">Si la web no carga</a><a href="#tu-centro">Tu propio centro</a><a href="#colaborar">Colaborar</a><a href="#licencias">Licencias</a>
 </nav>
 
 <h2 id="proyecto">Qué es Camino de Clase</h2>
@@ -44,6 +44,21 @@ const canonica=new URL('ayuda/',centro.url).href
 
 <h2 id="progreso">Tu progreso y tu privacidad</h2>
 <p>No hace falta cuenta. Si activas el guardado, el progreso se queda en este navegador y no se envía a ningún servidor. Se comparte con quien use el mismo perfil de navegador y no se sincroniza entre dispositivos. <strong>Borrar progreso</strong> solo afecta a la materia abierta. Consulta la <a href="../privacidad/index.html">política de privacidad</a>.</p>
+
+<h2 id="sin-acceso">Si la web no carga en días de partido</h2>
+<p>Durante muchos partidos de fútbol, las principales operadoras españolas (Movistar, O2, Vodafone, Orange, MásMóvil, Yoigo, DIGI y sus marcas) bloquean direcciones de Cloudflare a petición de LaLiga. Lo hacen al amparo de la sentencia 310/2024 del Juzgado de lo Mercantil n.º 6 de Barcelona, que permite bloquear direcciones relacionadas con retransmisiones no autorizadas.</p>
+<p>Este sitio se sirve a través de Cloudflare, que comparte cada dirección entre miles de webs. Por eso puede quedar inaccesible aunque no tenga relación con el fútbol. Desde octubre de 2026 ha ocurrido casi todos los fines de semana de liga, sobre todo los sábados por la tarde y los domingos. No es un fallo de tu conexión ni del sitio.</p>
+<h3>Cómo saber si es el bloqueo</h3>
+<ul>
+<li>Hay partido y esta web no carga, pero otras sí.</li>
+<li>La página se queda esperando o tu operadora muestra un aviso.</li>
+<li>En <a href="https://hayahora.futbol/">¿Hay ahora fútbol?</a> puedes ver si hay bloqueos activos en tu operadora.</li>
+</ul>
+<h3>Cómo seguir estudiando</h3>
+<ul>
+<li><strong>Descarga la versión sin conexión.</strong> En las <a href={centro.repositorio+'/releases/latest'}>publicaciones del proyecto</a> encontrarás el archivo ZIP. Descárgalo en cualquier momento, descomprímelo y abre <code>index.html</code>. Funciona sin Internet y no depende de estos bloqueos.</li>
+<li><strong>Vuelve a intentarlo más tarde.</strong> El acceso se recupera cuando terminan los partidos.</li>
+</ul>
 
 <h2 id="tu-centro">Crea tu propio centro</h2>
 <p>Camino de Clase es software libre: puedes hacer un fork y montar tu propio centro virtual con tus cursos y materias.</p>
