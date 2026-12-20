@@ -18,3 +18,9 @@ Thumbs.db
 *.local.*
 
 /referencias-blender/
+
+# Carpeta local
+.local/*
+
+# Seguimiento de trabajo (ODD), fuera del repositorio público
+/odd/
