@@ -23,7 +23,7 @@ aside{background:#9df2d1}
 #feedback:empty{display:none}
 #feedback{margin:16px 0 0}
 #next{margin-top:12px}
-footer{text-align:center;padding:15px 0 35px;font-size:14px}
+
 table{width:100%;border-spacing:4px;font-weight:bold}
 td,th,.tile{padding:8px 2px;background:#ffffff18;border-radius:7px}
 th,b,#view strong{color:#ffda69}

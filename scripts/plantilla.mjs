@@ -7,13 +7,24 @@ const logo=readFileSync('logo.webp')
 const version=createHash('sha1').update('blob '+logo.length+'\0').update(logo).digest('hex').slice(0,8)
 const base='../../../'
 const enlace=(url,texto)=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+texto+'</a>'
-const creditos=[
-  enlace('https://jesusjbriceno.dev','Jesús J. Briceño'),
-  enlace(base+'privacidad/index.html','Privacidad'),
-  enlace('https://github.com/jesusjbriceno/refuerzo-estudios','GitHub'),
-  enlace(base+'LICENSE','Apache 2.0'),
-  enlace(base+'LICENSE-CONTENT.md','CC BY 4.0')
-].join(' · ')
+export function pieSitio(base){
+  const creditos=[
+    enlace('https://jesusjbriceno.dev','Jesús J. Briceño'),
+    enlace(base+'privacidad/index.html','Privacidad'),
+    enlace('https://github.com/jesusjbriceno/refuerzo-estudios','GitHub'),
+    enlace(base+'LICENSE','Apache 2.0'),
+    enlace(base+'LICENSE-CONTENT.md','CC BY 4.0')
+  ].join(' · ')
+  return `<footer class="pie-sitio">
+<small class="credits">© 2026 ${creditos}</small>
+</footer>`
+}
+
+export function portada(html){
+  const patron=/<footer class="pie-sitio">[\s\S]*?<\/footer>/g
+  if(html.match(patron)?.length!==1)throw Error('La portada necesita un único pie de sitio')
+  return html.replace(patron,pieSitio(''))
+}
 
 // Los marcadores mantienen las fuentes navegables sin compilar ni servir HTML.
 export function plantilla(m,html){
@@ -38,7 +49,12 @@ export function plantilla(m,html){
     volver:`<a class="volver" href="${base}index.html#${m.hash}">${m.logo
       ? '<span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg>Volver a la estantería</span><img src="'+base+'logo.webp?v='+version+'" alt="Camino de Clase" width="960" height="320">'
       : '← Estantería'}</a>`,
-    creditos:'<small class="credits">© 2026 '+creditos+'</small>'
+    creditos:`<div class="cierre-materia">
+<p>${m.aviso ?? [m.nombre,m.cursoNombre,m.periodo].join(' · ')}</p>
+<a class="regreso" href="${base}index.html#${m.hash}">Volver a la estantería</a>
+</div>
+</div>
+${pieSitio(base)}`
   }
   const marcas=[...html.matchAll(/<!-- (\/?(?:meta|volver|creditos)) -->/g)].map(m=>m[1])
   const esperadas=Object.keys(partes).flatMap(id=>[id,'/'+id])
@@ -53,5 +69,6 @@ export function plantilla(m,html){
 }
 if(process.argv.includes('--actualizar')){
   const cambios=entregas.map(m=>[m.href,plantilla(m,readFileSync(m.href,'utf8'))])
+  cambios.push(['index.html',portada(readFileSync('index.html','utf8'))])
   for(const [ruta,html] of cambios)writeFileSync(ruta,html)
 }

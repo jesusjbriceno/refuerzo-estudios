@@ -6,16 +6,16 @@ const periodos={
   'tercer-trimestre':['Tercer trimestre','3.er T']
 }
 const registro=[
-  {curso:'4-eso',trimestre:'primer-trimestre',id:'fisica',adaptador:adaptadores.salas,logo:true,nombre:'Física',marca:'Fís.',hash:'fisica',accion:'fisica',nodo:'3',rumbo:0,pin:[44,44],
+  {curso:'4-eso',trimestre:'primer-trimestre',id:'fisica',aviso:'Comunidad de Madrid · Curso 2026–2027 · Contenidos según la guía de clase · Modelos ideales y tiempos de animación adaptados.',adaptador:adaptadores.salas,logo:true,nombre:'Física',marca:'Fís.',hash:'fisica',accion:'fisica',nodo:'3',rumbo:0,pin:[50,51],centro:50,
    descripcion:'Experimenta con siete simulaciones de Física y repasa los errores a tu ritmo.',
    recursos:['manga.css','arte.js','lecciones.js','coche.webp','tierra.webp','satelite.webp',...Array.from({length:7},(_,i)=>'escena-'+i+'.webp')]},
-  {curso:'4-eso',trimestre:'primer-trimestre',id:'matematicas-b',adaptador:adaptadores.talleres,nombre:'Matemáticas B',marca:'Mat.',hash:'mates',accion:'mates',nodo:'3',rumbo:0,pin:[72,44],atajo:[76,51],
+  {curso:'4-eso',trimestre:'primer-trimestre',id:'matematicas-b',adaptador:adaptadores.talleres,nombre:'Matemáticas B',marca:'Mat.',hash:'mates',accion:'mates',nodo:'3',rumbo:0,pin:[76,51],centro:76.6,
    descripcion:'Explora seis talleres de matemáticas con teoría, práctica por niveles y un desafío final.',
    recursos:['teoria.js','retos.js','practica.js','taller.css']},
   {curso:'4-eso',trimestre:'primer-trimestre',id:'biologia',nombre:'Biología y Geología',marca:'Bio.',hash:'bio',accion:'bio',nodo:'ciencias',rumbo:90,pin:[50,56],pared:'Biología',
    descripcion:'Investiga la célula, el ADN y la herencia en ocho experimentos interactivos.',
    recursos:['laboratorio.js','bio.css']},
-  {curso:'4-eso',trimestre:'primer-trimestre',id:'filosofia',adaptador:adaptadores.cafe,nombre:'Filosofía',marca:'Fil.',hash:'filosofia',accion:'filo',nodo:'2',rumbo:270,pin:[50,56],pared:'Filosofía',
+  {curso:'4-eso',trimestre:'primer-trimestre',id:'filosofia',aviso:'Filosofía · 4.º ESO · 1.er trimestre · Diálogos ficticios con fines educativos.',adaptador:adaptadores.cafe,nombre:'Filosofía',marca:'Fil.',hash:'filosofia',accion:'filo',nodo:'2',rumbo:270,pin:[50,56],pared:'Filosofía',
    descripcion:'Viaja por las épocas, participa en el café filosófico y practica con un simulacro de examen.',
    datos:['cafe','banco'],
    recursos:['cafe.js','cafe.css','cafe.json','epocas.jpg','epocas.js','examen.js','banco.json','ruta.js','Kalam-Regular.ttf','OFL.txt','dibujos.jpg','0.jpg','1.jpg']}

@@ -1,6 +1,6 @@
 *{box-sizing:border-box}
 :root{--ink:#091435;--sun:#ffda00;--mint:#17dfdc}
-body{margin:auto;width:min(1100px,92%);color:white;background:linear-gradient(110deg,#091435ee,#09143577),url(../../../aula-anime.jpg) center/cover fixed #091435;font:17px/1.45 system-ui}
+body{margin:0;color:white;background:linear-gradient(110deg,#091435ee,#09143577),url(../../../aula-anime.jpg) center/cover fixed #091435;font:17px/1.45 system-ui}
 header,nav{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin:22px 0}
 a{color:inherit;font-weight:800}
 h1,h2,small,button{font-weight:950;line-height:1.12}
@@ -25,7 +25,7 @@ label,#feedback{font-weight:750}
 #options{display:grid;gap:12px;margin:22px 0}
 #options button{text-align:left}
 button.good{background:#aaff87}button.bad{background:#ffad98}
-footer{text-align:center;padding:24px;font-size:14px}
+
 @media(max-width:760px){section{grid-template-columns:1fr}nav button{font-size:14px;padding:8px}body{font-size:16px}nav{display:grid;grid-template-columns:1fr 1fr}}
 [hidden]{display:none!important}
 .modes,#actions,.entry,#trail{display:flex;flex-wrap:wrap;gap:12px;margin:15px 0}
@@ -70,3 +70,5 @@ footer{text-align:center;padding:24px;font-size:14px}
 [data-cuaderno]{display:flex;flex-wrap:wrap;gap:12px;margin:32px 0 12px}
 [data-cuaderno] p{width:100%;margin:4px 0;font-size:15px}
 [data-cuaderno] #save{background:var(--mint)}
+
+.escena-materia > :is(header,main,[data-cuaderno]){width:min(1100px,92%);margin-inline:auto}

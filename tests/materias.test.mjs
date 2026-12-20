@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {readFileSync,statSync} from 'node:fs'
 import {dirname,join} from 'node:path'
 import registro from '../comun/materias.js'
-import {plantilla} from '../scripts/plantilla.mjs'
+import {plantilla,portada,pieSitio} from '../scripts/plantilla.mjs'
 
 const {materias,entregas}=registro
 test('Los destinos, acciones y accesos del registro son únicos',()=>{
@@ -47,7 +47,7 @@ test('La plantilla rechaza marcadores duplicados, ausentes o cruzados',()=>{
 test('Una quinta materia ocupa su plaza y se detectan pines en conflicto',()=>{
   const lengua={id:'lengua',nombre:'Lengua',nodo:'3',rumbo:0,pin:[24,44],atajo:[24,51]}
   assert.equal(mapa.validarPines([...materias,lengua]).length,0)
-  assert.throws(()=>mapa.validarPines([...materias,{...lengua,pin:[45,44]}]),/Pines/)
+  assert.throws(()=>mapa.validarPines([...materias,{...lengua,atajo:[45,44]}]),/Pines/)
 })
 test('El segundo trimestre y un curso distinto no heredan claves ni migraciones de Física T1',()=>{
   const fisica=materias.find(m=>m.id==='fisica')
@@ -57,4 +57,10 @@ test('El segundo trimestre y un curso distinto no heredan claves ni migraciones 
   assert.deepEqual(claves[1],['caminodeclase:4-eso:fisica:segundo-trimestre:v2'])
   assert.deepEqual(claves[2],['caminodeclase:3-eso:fisica:primer-trimestre:v2'])
   assert.equal(a.entregas[1].href,'4-eso/fisica/segundo-trimestre/index.html')
+})
+
+test('El instituto comparte el pie del sitio fuera del recorrido',()=>{
+  const html=readFileSync('index.html','utf8').replaceAll('\r\n','\n')
+  assert.equal(portada(html),html)
+  assert.ok(html.includes('</nav></div>\n'+pieSitio('')))
 })

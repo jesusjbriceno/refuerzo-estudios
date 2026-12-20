@@ -5,7 +5,7 @@ const aula={
   posiciones:{
     2:{xy:[0,4],salidas:{0:'3',90:'ciencias',180:'1'},escala:1},
     ciencias:{xy:[1,4],salidas:{270:'2'},escala:1.65},
-    3:{estante:true,xy:[0,5],salidas:{180:'2'},escala:2.5}
+    3:{estante:true,xy:[0,5],salidas:{180:'2'},escala:3.75}
   },
   proximas:[{id:'lengua',nombre:'Lengua',pin:[24,51]}]
 }
@@ -17,9 +17,12 @@ function validarPines(lista){
     if(otro)throw Error('Pines demasiado próximos en '+vista+': '+otro.nombre+' y '+nombre)
     usados.push({vista,x,y,nombre})
   }
-  reservar(aula.entrada+'-0',[50,56],'Estantería')
   for(const m of lista){
     if(!aula.posiciones[m.nodo]||!aula.paredes[m.rumbo])throw Error('Vista desconocida en '+m.nombre)
+    if(aula.posiciones[m.nodo].estante){
+      reservar(aula.entrada+'-0',m.atajo??m.pin,m.nombre)
+      continue
+    }
     reservar(m.nodo+'-'+m.rumbo,m.pin,m.nombre)
     if(m.atajo)reservar(aula.entrada+'-0',m.atajo,m.nombre)
   }

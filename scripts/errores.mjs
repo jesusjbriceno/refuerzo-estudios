@@ -1,3 +1,4 @@
+import {pieSitio} from './plantilla.mjs'
 import {readFileSync,writeFileSync} from 'node:fs'
 import {join} from 'node:path'
 
@@ -14,13 +15,13 @@ const mensajes = {
   504: ['¡Ha sonado el timbre!', 'El servidor ha tardado demasiado en responder. Prueba de nuevo en unos instantes.']
 }
 
-export function generarErrores(destino) {
+export function generarErrores(destino,css='controles.css') {
   const plantilla = readFileSync(new URL('./error.template.html',import.meta.url),'utf8')
   for (const [codigo,[titulo,texto]] of Object.entries(mensajes)) {
     const accion = Number(codigo)>=429
       ? '<a href="">Reintentar</a>'
       : '<a href="/#aula">Aula de 4.º ESO</a>'
-    const datos = {codigo,titulo,texto,accion}
+    const datos = {codigo,titulo,texto,accion,css,pie:pieSitio('/')}
     writeFileSync(join(destino,codigo+'.html'),plantilla.replace(/{{(\w+)}}/g,(_,k)=>datos[k]))
   }
   return Object.keys(mensajes).length

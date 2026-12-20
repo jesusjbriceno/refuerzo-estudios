@@ -1,6 +1,6 @@
 import mapa from '../comun/aula.js'
 import registro from '../comun/materias.js'
-import {plantilla} from './plantilla.mjs'
+import {plantilla,portada,pieSitio} from './plantilla.mjs'
 import {createHash} from 'node:crypto'
 import {copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync} from 'node:fs'
 import {join, dirname, basename, normalize} from 'node:path'
@@ -74,7 +74,7 @@ for(const file of files){
 for(const file of files.filter(f=>f.endsWith('.html'))){
   const materia=paginas.get(file)
   const fuente=readFileSync(file,'utf8')
-  const html=(materia?plantilla(materia,fuente):fuente).replace(/(href|src)="([^"]+\.(?:css|js))"/g,(_,attr,url)=>{
+  const html=(materia?plantilla(materia,fuente):portada(fuente)).replace(/(href|src)="([^"]+\.(?:css|js))"/g,(_,attr,url)=>{
     const name=assets.get(join(dirname(file),url))
     if(!name)throw Error('Recurso sin empaquetar: '+url)
     return attr+'="'+url.slice(0,url.lastIndexOf('/')+1)+name+'"'
@@ -91,5 +91,8 @@ for(const file of files.filter(f=>f.endsWith('.html'))){
   writeFileSync(join('dist',file),salida)
 }
 mkdirSync(join('dist','privacidad'),{recursive:true})
-writeFileSync(join('dist','privacidad','index.html'),privacidad)
-console.log('Camino de Clase',version,files.length+1+generarErrores('dist'),'archivos')
+const controles=assets.get(normalize('comun/controles.css'))
+writeFileSync(join('dist','privacidad','index.html'),privacidad
+  .replace('comun/controles.css','comun/'+controles)
+  .replace('<!-- pie-sitio -->',pieSitio('../')))
+console.log('Camino de Clase',version,files.length+1+generarErrores('dist',controles),'archivos')

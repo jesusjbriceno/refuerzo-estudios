@@ -35,6 +35,19 @@ function start(){
 function disponibles(p){
   return materias.filter(m=>m.nodo===p.nodo&&m.rumbo===p.rumbo)
 }
+function estantes(p){
+  if(!aula.posiciones[p.nodo]?.estante)return []
+  return disponibles(p).sort((a,b)=>(a.centro??a.pin[0])-(b.centro??b.pin[0]))
+}
+function vecino(p,paso){
+  const fila=estantes(p)
+  const actual=principal(p)
+  return fila[fila.findIndex(m=>m.id===actual?.id)+paso]
+}
+function enfocar(m){
+  history.replaceState(null,'','#'+m.hash)
+  show(start())
+}
 function principal(p){
   const lista=disponibles(p)
   return lista.flatMap(m=>m.entregas).find(m=>'#'+m.hash===location.hash)??lista[0]
@@ -70,27 +83,45 @@ function show(p){
   const {nodo:id,rumbo:h}=p,n=nodos[id]
   el('photo').src=seleccionar(e,pose,p).destino
   pose=p
-  el('photo').style.scale=aula.posiciones[id]?.escala??1
+  const materia=principal(p)
+  const cerca=!!aula.posiciones[id]?.estante
+  document.body.toggleAttribute('data-estante',cerca)
+  const x=cerca?materia.centro??materia.pin[0]:50
+  const escala=aula.posiciones[id]?.escala??1
+  el('photo').style.translate=cerca?((50-x)*escala)+'% '+(15.6*escala)+'%':'none'
+  el('photo').style.scale=escala
   if(id!=='salida'||h!==90)el('teclas').hidden=true
   const lateral=interior(id)&&h===90
   const izquierda=interior(id)&&h===270
   const pared=interior(id)&&materias.find(m=>m.pared&&m.rumbo===h)
-  const zona=pared?cursoCorto+' · '+pared.nombre:(id==='salida'?'Puerta del patio':n.nombre)+(interior(id)?'':' · '+['Norte','Este','Sur','Oeste'][h/90])
+  const zona=cerca?'Estantería · '+materia.nombre:pared?cursoCorto+' · '+pared.nombre:(id==='salida'?'Puerta del patio':n.nombre)+(interior(id)?'':' · '+['Norte','Este','Sur','Oeste'][h/90])
   el('info').textContent=zona
   document.body.dataset.vista=id+'-'+h
   const next=n.salidas[h],prev=n.salidas[(h+180)%360]
-  const materia=principal(p)
-  const label=materia?'Repaso de '+(materia.pared||materia.nombre):next?etiqueta(id,next):n.bloqueos[h]||'Sin paso'
+  const label=aula.posiciones[next]?.estante?'Acercarse a '+principal({nodo:next,rumbo:h}).nombre:materia?'Repaso de '+(materia.pared||materia.nombre):next?etiqueta(id,next):n.bloqueos[h]||'Sin paso'
   el('photo').alt=zona+'. '+label
   el('go').innerHTML=arrow+'<span>'+label+'</span>'
   el('go').disabled=!materia&&!next
   el('back').disabled=id===aula.entrada&&(lateral||izquierda)||!prev||prev===aula.entrada&&id==='1'
   const back=id==='salida'&&h===90?'Volver al patio':interior(id)||prev==='salida'||prev==='patio'||id==='salida'?etiqueta(id,prev):'Retroceder'
   el('back').innerHTML=arrow+'<span>'+back+'</span>'
-  el('left').disabled=izquierda
-  el('right').disabled=lateral
+  for(const [boton,paso,giro] of [['left',-1,'izquierda'],['right',1,'derecha']]){
+    const b=el(boton),otra=cerca&&vecino(p,paso)
+    b.disabled=cerca?!otra:paso<0?izquierda:lateral
+    b.textContent=cerca?(paso<0?'←':'→'):(paso<0?'↶':'↷')
+    b.title=cerca?(otra?'Ir a '+otra.nombre:'Fin de la estantería'):'Girar a la '+giro
+    b.setAttribute('aria-label',b.title)
+  }
   el('msg').textContent=''
   el('pins').replaceChildren()
+  if(cerca){
+    pin(50,66,materia.nombre,materia.accion)
+    for(const paso of [-1,1]){
+      const otra=vecino(p,paso)
+      if(otra)pin(paso<0?7:93,42,'Ir a '+otra.nombre,paso<0?'girarIzq':'girarDer')
+    }
+    return
+  }
   if(interior(id)){
     if(lateral)pin(8,50,'Volver','girarIzq')
     else if(izquierda)pin(92,50,'Volver','girarDer')
@@ -100,13 +131,13 @@ function show(p){
     }
   }
   for(const m of disponibles(p))pin(...m.pin,m.nombre,m.accion)
-  if(!materia&&!el('go').disabled)pin(50,id===aula.entrada?56:68,label,'avanzar')
+  if(!materia&&!el('go').disabled&&!aula.posiciones[next]?.estante)pin(50,id===aula.entrada?56:68,label,'avanzar')
   if(id==='uno'&&h===90)pin(15,48,'Hacia '+cursoCorto,'girarIzq')
   if(id==='uno'&&h%180===0)pin(h===0?12:82,48,'Girar al patio',h===0?'girarIzq':'girarDer')
   if(id===aula.entrada&&h===0){
 
     for(const m of pendientes)pin(...m.pin,m.nombre+' · Próximamente')
-    for(const m of materias)if(m.atajo)pin(...m.atajo,m.nombre,m.accion)
+    for(const m of estantes({nodo:next,rumbo:h}))pin(...(m.atajo??m.pin),m.nombre,m.accion)
   }
   for(const a of ['girarIzq','girarDer','avanzar']){
     const r=resolver(e,p,a)
@@ -117,6 +148,16 @@ async function move(action){
   if(busy)return
   if(action==='retroceder'&&el('back').disabled)return
   const elegida=principal(pose)
+  const cerca=aula.posiciones[pose.nodo]?.estante
+  if(cerca&&action.startsWith('girar')){
+    const otra=vecino(pose,action==='girarIzq'?-1:1)
+    if(otra)enfocar(otra)
+    return
+  }
+  if(!cerca){
+    const objetivo=materias.find(m=>m.accion===action&&aula.posiciones[m.nodo]?.estante)
+    if(objetivo)return enfocar(objetivo)
+  }
   const destino=action==='avanzar'||action===elegida?.accion?elegida:materias.find(m=>m.accion===action)
   if(destino){location.href=destino.href;return}
   const turn=action.startsWith('girar')
@@ -136,6 +177,7 @@ async function move(action){
     const ms=matchMedia('(prefers-reduced-motion: reduce)').matches?0:classroomTurn?190:115
     const frame={opacity:.38,transform:turn?'translateX('+dx+') scale(1.17)':action==='retroceder'?'scale(.97)':'scale(1.12)'}
     if(ms)await el('photo').animate([{},frame],ms).finished
+    if(cerca&&action==='retroceder')history.replaceState(null,'','#aula')
     show(r.destino)
     if(ms)await el('photo').animate([classroomTurn?{opacity:.55,transform:'translateX('+(action==='girarIzq'?'-8%':'8%')+') scale(1.17)'}:{opacity:.55}, {opacity:1}],ms).finished
   }catch{notice('No se ha podido abrir la escena.')}
