@@ -19,6 +19,7 @@
 - La plantilla exporta `pagina` y `paginas`. La distribución incluye `ayuda/index.html` y la hoja compartida `comun/documento.css` con identificadores de contenido.
 - La integración continua comprueba la ruta `/ayuda/` y la prueba de navegador espera seis enlaces en el pie.
 - Las páginas de error son genéricas: ya no enlazan un aula de curso concreto, ofrecen la ayuda y toman el nombre del sitio de `centro.json`.
+- Una prueba de caracterización fija el recorrido actual (inicio, enlaces directos y las 36 poses con su zona, botones y pines) antes de separar los centros y migrar a Astro.
 
 ## [0.4.0] - 2026-12-19
 

@@ -30,6 +30,8 @@ node tests/compatibilidad.cjs
 
 Las pruebas de compatibilidad usan las etiquetas locales v0.1.0 y v0.4.0 con perfiles temporales de Chrome. Para comprobar un cambio de plantilla, ejecuta `node scripts/plantilla.mjs --actualizar` y revisa el diff. El comando refresca `index.html` y `ayuda/index.html` a partir de `centro.json`. Git normaliza los textos a LF.
 
+La prueba en Chrome incluye la [caracterización del recorrido](tests/recorrido.cjs). Compara el inicio, los enlaces directos y lo que muestra cada una de las 36 poses (zona, botones y pines) con `tests/recorrido.esperado.json`. Si cambias el recorrido a propósito, ejecuta `node tests/recorrido.cjs --dist --actualizar` y revisa el diff de la referencia antes de confirmarlo.
+
 Si usas Chrome instalado, define `CHROME_PATH` con la ruta del ejecutable en lugar de instalar Chromium. Para actualizar las capturas ejecuta `node tests/navegador.cjs --dist --capturas` y revisa las diferencias en [la demo](docs/demo.md). Usa un perfil de prueba.
 
 4. Revisa teclado, móvil, movimiento reducido y los valores límite de los controles afectados. Para corregir una fórmula, incluye el cálculo independiente y una prueba que detecte el error anterior.

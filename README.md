@@ -125,7 +125,7 @@ Con Node.js 24, ejecuta desde la raíz:
 node --test catalogo.test.mjs "tests/*.test.mjs"
 ```
 
-La suite comprueba catálogo, navegación, enlaces, créditos, diálogos y banco de examen. La [prueba en Chrome](tests/navegador.cjs) recorre las siete salas, comprueba los resultados iniciales y los extremos de los controles y verifica el repaso y el borrado. También abre el café y el examen sin conexión. La [prueba de Biología](tests/biologia.cjs) recorre las ocho actividades en dos tamaños de pantalla. Consulta [cómo ejecutarla y actualizar las capturas](CONTRIBUTING.md). El [flujo de integración](.github/workflows/ci.yml) añade la comprobación de la imagen Docker y prepara un ZIP del sitio.
+La suite comprueba catálogo, navegación, enlaces, créditos, diálogos y banco de examen. La [prueba en Chrome](tests/navegador.cjs) recorre las siete salas, comprueba los resultados iniciales y los extremos de los controles y verifica el repaso y el borrado. También abre el café y el examen sin conexión, y compara el plano, los enlaces directos y lo que muestra cada posición del recorrido con [una referencia](tests/recorrido.esperado.json). La [prueba de Biología](tests/biologia.cjs) recorre las ocho actividades en dos tamaños de pantalla. Consulta [cómo ejecutarla y actualizar las capturas](CONTRIBUTING.md). El [flujo de integración](.github/workflows/ci.yml) añade la comprobación de la imagen Docker y prepara un ZIP del sitio.
 
 Antes de enviar cambios:
 
