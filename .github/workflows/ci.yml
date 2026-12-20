@@ -19,6 +19,7 @@ jobs:
       PRIVACIDAD_NIF: 'Ejemplo'
       PRIVACIDAD_DOMICILIO: 'Ejemplo'
       PRIVACIDAD_EMAIL: 'ejemplo@example.org'
+      ASTRO_TELEMETRY_DISABLED: '1'
     steps:
       - uses: actions/checkout@v4
         with:
@@ -27,13 +28,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - run: npm ci
       - run: node --test catalogo.test.mjs "tests/*.test.mjs"
       - name: Probar el recorrido y los laboratorios
         run: |
           npm install --prefix "$RUNNER_TEMP/qa" --ignore-scripts --no-audit --no-fund playwright@1.56.1
           export NODE_PATH="$RUNNER_TEMP/qa/node_modules"
           export CHROME_PATH="$(command -v google-chrome)"
-          node scripts/distribuir.mjs
+          npm run build
           node tests/navegador.cjs --dist
           node tests/biologia.cjs --dist
           node tests/compatibilidad.cjs

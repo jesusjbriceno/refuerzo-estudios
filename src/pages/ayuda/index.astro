@@ -1,9 +1,9 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ayuda · Camino de Clase</title>
-<meta name="description" content="Cómo usar Camino de Clase, qué contenidos incluye, su referencia curricular y cómo crear tu propio centro virtual a partir del proyecto.">
-<link rel="canonical" href="https://caminodeclase.es/ayuda/">
-<link rel="icon" href="../favicon.svg">
-<link rel="stylesheet" href="../comun/documento.css">
-<link rel="stylesheet" href="../comun/controles.css">
+---
+import Documento from '../../layouts/Documento.astro'
+import {centro} from '../../../scripts/plantilla.mjs'
+const canonica=new URL('ayuda/',centro.url).href
+---
+<Documento titulo={'Ayuda · '+centro.nombre} descripcion="Cómo usar Camino de Clase, qué contenidos incluye, su referencia curricular y cómo crear tu propio centro virtual a partir del proyecto." canonica={canonica}>
 <div class="contenido"><header><a href="../index.html">← Camino de Clase</a></header>
 <main>
 <h1>Ayuda e información</h1>
@@ -60,7 +60,4 @@
 <h2 id="licencias">Licencias</h2>
 <p>El código está bajo <a href="../LICENSE">Apache 2.0</a> y las lecciones, ejercicios e ilustraciones bajo <a href="../LICENSE-CONTENT.md">CC BY 4.0</a>. Puedes reutilizarlos, incluso con fines comerciales, si reconoces la autoría e indicas los cambios.</p>
 </main></div>
-<footer class="pie-sitio">
-<small class="credits">© 2026 <a href="https://jesusjbriceno.dev" target="_blank" rel="noopener noreferrer">Jesús J. Briceño</a> · <a href="../ayuda/index.html" target="_blank" rel="noopener noreferrer">Ayuda</a> · <a href="../privacidad/index.html" target="_blank" rel="noopener noreferrer">Privacidad</a> · <a href="https://github.com/jesusjbriceno/refuerzo-estudios" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="../LICENSE" target="_blank" rel="noopener noreferrer">Apache 2.0</a> · <a href="../LICENSE-CONTENT.md" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></small>
-</footer>
-</html>
+</Documento>

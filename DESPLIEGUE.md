@@ -7,14 +7,13 @@ aparte y no se documenta en este repositorio.
 
 ## Ficheros
 
-- `Dockerfile` — build en dos etapas: si hay `package.json` compila (Astro, según ESQUEMA.md) y sirve `dist/`;
-  en el modo actual ejecuta [la lista de distribución](scripts/distribuir.mjs). Incluye los avisos de licencia y deja fuera la documentación operativa y las pruebas.
+- `Dockerfile` — build en dos etapas: compila con `npm ci && npm run build` (Astro en transición, según ESQUEMA.md) y sirve `dist/`. Incluye los avisos de licencia y deja fuera la documentación operativa y las pruebas.
 - `deploy/nginx.conf` — estática con `/salud`, sin caché para HTML, caché larga para `/_astro/` e imágenes.
 - `docker-compose.yml` — servicio `web` (nginx), puerto 3014 del host y healthcheck contra `/salud`.
 
 ## Datos personales y política de privacidad
 
-La política de privacidad es una plantilla (`privacidad/index.template.html`) y se rellena en la compilación: [la lista de distribución](scripts/distribuir.mjs) sustituye los marcadores `{{CLAVE}}` con los datos de `.env.prod` (excluido por `.gitignore` y `.dockerignore`) o del entorno. En ausencia de datos la compilación falla; nunca se publican marcadores sin sustituir.
+La política de privacidad es una plantilla (`privacidad/index.template.html`) y se rellena en la compilación: [la lista de distribución](scripts/distribuir.mjs) sustituye los marcadores `{{CLAVE}}` con los datos de `.env.prod` (excluido por `.gitignore` y `.dockerignore`) o del entorno. En Docker los argumentos de construcción llegan al proceso de compilación. En ausencia de datos la compilación falla; nunca se publican marcadores sin sustituir.
 
 Variables requeridas: `PRIVACIDAD_RESPONSABLE`, `PRIVACIDAD_NIF`, `PRIVACIDAD_DOMICILIO` y `PRIVACIDAD_EMAIL`. Opcional: `PRIVACIDAD_CONSERVACION`.
 

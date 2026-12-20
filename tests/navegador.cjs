@@ -371,6 +371,21 @@ async function run(){
       // Cada entrada del registro debe abrir y volver a su vista, incluso sin red.
       await p.setViewportSize({width:1366,height:768})
       const portada=pathToFileURL('dist/index.html')
+      const ayuda=await browser.newPage({viewport:{width:1366,height:768},reducedMotion:'reduce'})
+      const fallosAyuda=[]
+      ayuda.setDefaultTimeout(5000)
+      ayuda.on('pageerror',e=>fallosAyuda.push(e.message))
+      ayuda.on('requestfailed',r=>{if(!r.failure().errorText.includes('ABORTED'))fallosAyuda.push(r.url())})
+      await ayuda.goto(pathToFileURL('dist/ayuda/index.html').href)
+      await ayuda.locator('h1').waitFor()
+      assert.equal(await ayuda.innerText('h1'),'Ayuda e información')
+      assert.equal(await ayuda.locator('footer.pie-sitio .credits a').count(),6)
+      assert.equal(await ayuda.evaluate(()=>getComputedStyle(document.body).backgroundColor),'rgb(16, 31, 41)')
+      const hojas=await ayuda.locator('link[rel="stylesheet"]').evaluateAll(els=>els.map(e=>e.href))
+      assert.ok(hojas.length>0)
+      for(const url of hojas)assert.match(url,/\.[a-f0-9]{12}\.css$/)
+      assert.deepEqual(fallosAyuda,[])
+      await ayuda.close()
       for(const m of require('../comun/materias.js').entregas){
         await p.goto(portada.href+'#'+m.hash)
         await p.waitForSelector('body[data-vista="'+m.nodo+'-'+m.rumbo+'"]')

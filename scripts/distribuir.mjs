@@ -8,6 +8,17 @@ import {fileURLToPath} from 'node:url'
 import {generarErrores} from './errores.mjs'
 
 process.chdir(fileURLToPath(new URL('../',import.meta.url)))
+const argv=process.argv.slice(2)
+let destino='dist'
+for(let i=0;i<argv.length;i++){
+  if(argv[i]==='--salida'){
+    destino=argv[++i]
+    if(!destino||destino.startsWith('--'))throw Error('Falta el directorio después de --salida')
+  }else if(argv[i].startsWith('--salida=')){
+    destino=argv[i].slice('--salida='.length)
+    if(!destino)throw Error('Falta el directorio después de --salida')
+  }
+}
 const version=readFileSync('VERSION','utf8').trim()
 if(!/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(version)) throw Error('VERSION inválida')
 if(process.env.GITHUB_REF_TYPE==='tag' && process.env.GITHUB_REF_NAME!=='v'+version) throw Error('Etiqueta distinta de VERSION')
@@ -43,9 +54,9 @@ const privacidad=readFileSync('privacidad/index.template.html','utf8').replace(/
 })
 if(privacidad.includes('{{')) throw Error('Quedan marcadores sin sustituir en la política de privacidad')
 
-mkdirSync('dist',{recursive:true})
-if(readdirSync('dist').length) throw Error('Usa un directorio dist vacío para evitar archivos residuales')
-mkdirSync('dist/vistas',{recursive:true})
+mkdirSync(destino,{recursive:true})
+if(readdirSync(destino).length) throw Error('Usa un directorio de salida vacío para evitar archivos residuales')
+mkdirSync(join(destino,'vistas'),{recursive:true})
 const views=['0','uno','dos','1','salida','patio'].flatMap(id=>[0,90,180,270].map(h=>'vistas/Vista-'+id+'-'+h+'.webp'))
 const {aula,validarPines}=mapa
 const {materias,entregas}=registro
@@ -60,7 +71,7 @@ const files=[
   'pasillo-anime.jpg',...new Set(Object.values(aula.paredes)),
   'LICENSE','LICENSE-CONTENT.md','NOTICE','VERSION'
 ]
-for(const file of files)mkdirSync(join('dist',dirname(file)),{recursive:true})
+for(const file of files)mkdirSync(join(destino,dirname(file)),{recursive:true})
 // Cada cambio de CSS o JS recibe una URL nueva incluso si el proxy ignora la query.
 const assets=new Map()
 for(const file of files){
@@ -71,7 +82,7 @@ for(const file of files){
     output=file.replace(/\.(css|js)$/,'.'+hash+'.$1')
     assets.set(normalize(file),basename(output))
   }
-  copyFileSync(file,join('dist',output))
+  copyFileSync(file,join(destino,output))
 }
 const versionar=(html,file)=>html.replace(/(href|src)="([^"]+\.(?:css|js))"/g,(_,attr,url)=>{
   const name=assets.get(join(dirname(file),url))
@@ -91,10 +102,10 @@ for(const file of files.filter(f=>f.endsWith('.html'))){
     })
     salida=html.replace('<!-- datos-'+materia.id+' -->',()=>bloques.join('\n'))
   }
-  writeFileSync(join('dist',file),salida)
+  writeFileSync(join(destino,file),salida)
 }
-mkdirSync(join('dist','privacidad'),{recursive:true})
+mkdirSync(join(destino,'privacidad'),{recursive:true})
 const controles=assets.get(normalize('comun/controles.css'))
-writeFileSync(join('dist','privacidad','index.html'),versionar(privacidad,'privacidad/index.html')
+writeFileSync(join(destino,'privacidad','index.html'),versionar(privacidad,'privacidad/index.html')
   .replace('<!-- pie-sitio -->',pieSitio('../')))
-console.log('Camino de Clase',version,files.length+1+generarErrores('dist',controles),'archivos')
+console.log('Camino de Clase',version,files.length+1+generarErrores(destino,controles),'archivos'+(destino==='dist'?'':' en '+destino))

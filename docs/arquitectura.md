@@ -1,6 +1,6 @@
 # Arquitectura y extensibilidad
 
-Camino de Clase tiene cuatro materias y una página de privacidad y comparte recursos por rutas relativas. El navegador ejecuta los cálculos y guarda el progreso. La distribución estática funciona sin un servicio de datos.
+Camino de Clase tiene cuatro materias, una página de ayuda y una de privacidad, y comparte recursos por rutas relativas. El navegador ejecuta los cálculos y guarda el progreso. La distribución estática funciona sin un servicio de datos.
 
 ## Núcleo y centro
 
@@ -18,13 +18,19 @@ Cada **centro** personaliza:
 - [centro.json](../centro.json): nombre, dirección web, año, autoría y repositorio. `pieSitio` genera el pie de todas las páginas y las metaetiquetas de cada materia a partir de ese archivo.
 - El registro de materias en [comun/materias.js](../comun/materias.js).
 - Los contenidos de `4-eso/…`, las imágenes y las vistas.
-- [ayuda/index.html](../ayuda/index.html), [comun/documento.css](../comun/documento.css) y los datos de privacidad en `.env.prod`.
+- [src/pages/ayuda/index.astro](../src/pages/ayuda/index.astro), [src/layouts/Documento.astro](../src/layouts/Documento.astro), [comun/documento.css](../comun/documento.css) y los datos de privacidad en `.env.prod`.
 
 Si `centro.repositorio` no coincide con `ORIGEN.repositorio`, el pie añade el enlace «Basado en Camino de Clase» al repositorio original. Es coherente con [NOTICE](../NOTICE) y la licencia CC BY 4.0. El sitio original no lo muestra. El pie enlaza la autoría, la ayuda, la privacidad, el repositorio y las dos licencias.
 
-`node scripts/plantilla.mjs --actualizar` refresca `index.html` y `ayuda/index.html` con `pagina` y `paginas`.
+`node scripts/plantilla.mjs --actualizar` refresca `index.html` con `pagina` y `paginas`; la ayuda se compila con Astro.
 
-[comun/materias.js](../comun/materias.js) todavía mezcla la función núcleo `prepararMaterias` con la lista `registro` de materias del centro. La separación está pendiente, probablemente durante la migración a Astro que describe [ESQUEMA.md](../ESQUEMA.md) como propuesta. Astro aún no está implementado.
+[comun/materias.js](../comun/materias.js) todavía mezcla la función núcleo `prepararMaterias` con la lista `registro` de materias del centro. La separación está pendiente, probablemente durante la migración a Astro que describe [ESQUEMA.md](../ESQUEMA.md) como propuesta.
+
+## Compilación con Astro (en transición)
+
+La migración sigue el patrón estrangulador: `node scripts/distribuir.mjs --salida .compilado` genera las páginas y recursos actuales con sus hashes de contenido; Astro lee `.compilado` como `publicDir` y compila `src/` en `dist/`; por último, `node scripts/relativizar.mjs dist` reescribe las URL `/_astro/` a rutas relativas para que la distribución funcione abierta desde `file://`. `npm run build` encadena los tres pasos y [astro.config.mjs](../astro.config.mjs) toma la URL del sitio de `centro.json`.
+
+De momento Astro compila [la ayuda](../src/pages/ayuda/index.astro) con [el layout Documento](../src/layouts/Documento.astro), que enlaza las hojas con hash generadas en `.compilado` y reutiliza `pieSitio('../')`. Las páginas de error se generan con enlaces absolutos porque Nginx las sirve en cualquier ruta; `relativizar` no las toca. El complemento `astro-relative-links` se descartó (el RFC de Astro sigue cerrado): la reescritura propia es pequeña y comprobable.
 
 ## Del pasillo a una respuesta
 
@@ -59,7 +65,7 @@ Distingue las unidades del control de las de cálculo. Movimiento convierte km/h
 3. Ejecuta `node scripts/plantilla.mjs --actualizar`. La [plantilla](../scripts/plantilla.mjs) actualiza las fuentes para poder abrirlas localmente y también se aplica al compilar. Las listas de recursos son explícitas para evitar incluir archivos de trabajo.
 4. Prueba la actividad y el regreso desde su estantería. El cuaderno de accesos, la distribución y las rutas de CI se obtienen del registro. Añade pruebas específicas del contenido si procede.
 
-El [catálogo](../catalogo.mjs) valida los planes didácticos. El registro describe las experiencias navegables. No se necesita Astro.
+El [catálogo](../catalogo.mjs) valida los planes didácticos. El registro describe las experiencias navegables; la compilación con Astro está en transición (ver arriba).
 
 ## Cursos, periodos y plano
 

@@ -1,0 +1,39 @@
+---
+import {readdirSync} from 'node:fs'
+import {join} from 'node:path'
+import {pieSitio} from '../../scripts/plantilla.mjs'
+
+const {titulo,descripcion,canonica}=Astro.props
+const directorio=join(process.cwd(),'.compilado','comun')
+let archivos
+try{
+  archivos=readdirSync(directorio)
+}catch{
+  throw Error('Falta .compilado/comun: ejecuta node scripts/distribuir.mjs --salida .compilado antes de astro build')
+}
+function recurso(base){
+  const patron=new RegExp('^'+base+'\\.[a-f0-9]{12}\\.css$')
+  const nombre=archivos.find(a=>patron.test(a))
+  if(!nombre)throw Error('Falta el recurso empaquetado '+base+' en .compilado/comun')
+  return nombre
+}
+const documento=recurso('documento')
+const controles=recurso('controles')
+---
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{titulo}</title>
+<meta name="description" content={descripcion}>
+<link rel="canonical" href={canonica}>
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href={'../comun/'+documento}>
+<link rel="stylesheet" href={'../comun/'+controles}>
+</head>
+<body>
+<slot />
+<Fragment set:html={pieSitio('../')} />
+</body>
+</html>

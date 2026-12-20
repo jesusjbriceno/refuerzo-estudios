@@ -16,10 +16,11 @@
 - `centro.json` define la identidad del centro virtual. La plantilla genera el pie y los metadatos de cada materia a partir de ese archivo.
 - Los forks muestran un enlace «Basado en Camino de Clase» al repositorio original. El sitio original no lo muestra. El pie enlaza la autoría, la ayuda, la privacidad, el repositorio y las dos licencias.
 - Nueva página de ayuda con el recorrido, cómo estudiar, los contenidos y la referencia curricular, el progreso, la creación de un centro propio y las licencias. El aviso curricular sale del cierre de las materias y se traslada a la ayuda.
-- La plantilla exporta `pagina` y `paginas`. La distribución incluye `ayuda/index.html` y la hoja compartida `comun/documento.css` con identificadores de contenido.
+- La plantilla exporta `pagina` y `paginas`. La distribución incluye la ayuda y la hoja compartida `comun/documento.css` con identificadores de contenido.
 - La integración continua comprueba la ruta `/ayuda/` y la prueba de navegador espera seis enlaces en el pie.
 - Las páginas de error son genéricas: ya no enlazan un aula de curso concreto, ofrecen la ayuda y toman el nombre del sitio de `centro.json`.
 - Una prueba de caracterización fija el recorrido actual (inicio, enlaces directos y las 36 poses con su zona, botones y pines) antes de separar los centros y migrar a Astro.
+- La compilación da un paso incremental a Astro: `package.json` con Astro fijado, `scripts/distribuir.mjs --salida .compilado` alimenta el `publicDir` y `src/pages/ayuda/index.astro` se compila con su layout. `scripts/relativizar.mjs` reescribe las URL `/_astro/` para que la distribución siga funcionando desde `file://`; CI y Docker usan `npm ci && npm run build`.
 
 ## [0.4.0] - 2026-12-19
 

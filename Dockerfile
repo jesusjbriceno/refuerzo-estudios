@@ -1,9 +1,10 @@
 # syntax=docker/dockerfile:1
 #
 # Sitio de refuerzo de estudios («Camino de Clase»).
-# - Sin package.json, empaqueta únicamente los recursos declarados en scripts/distribuir.mjs.
-# - Cuando se monte Astro (ver ESQUEMA.md), teniendo package.json con un
-#   script `build` que genere dist/, esta misma imagen lo detecta y lo compila.
+# - Con package.json compila con `npm ci && npm run build`: distribuir.mjs prepara
+#   .compilado, Astro genera sus páginas en dist y relativizar.mjs deja los enlaces
+#   relativos para el ZIP (Astro en transición).
+# - Sin package.json empaqueta únicamente los recursos declarados en scripts/distribuir.mjs.
 
 FROM node:24-alpine AS build
 # Datos de la política de privacidad: llegan como argumentos de construcción
@@ -13,6 +14,7 @@ ARG PRIVACIDAD_NIF
 ARG PRIVACIDAD_DOMICILIO
 ARG PRIVACIDAD_EMAIL
 ARG PRIVACIDAD_CONSERVACION
+ENV ASTRO_TELEMETRY_DISABLED=1
 WORKDIR /app
 COPY . .
 RUN set -e; \

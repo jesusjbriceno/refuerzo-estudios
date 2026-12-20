@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {readFileSync,statSync} from 'node:fs'
 import {dirname,join} from 'node:path'
 import registro from '../comun/materias.js'
-import {plantilla,portada,pagina,pieSitio} from '../scripts/plantilla.mjs'
+import {plantilla,portada,pagina,paginas,pieSitio} from '../scripts/plantilla.mjs'
 import centro from '../centro.json' with {type:'json'}
 
 const {materias,entregas}=registro
@@ -94,9 +94,12 @@ test('El cierre de cada materia solo la identifica, sin avisos curriculares',()=
   }
 })
 test('La ayuda comparte el pie y recoge la información del proyecto',()=>{
-  const html=readFileSync('ayuda/index.html','utf8').replaceAll('\r\n','\n')
-  assert.equal(pagina(html,'../'),html,'Ejecuta node scripts/plantilla.mjs --actualizar')
-  assert.ok(html.includes(pieSitio('../')))
+  const html=readFileSync('src/pages/ayuda/index.astro','utf8').replaceAll('\r\n','\n')
+  const layout=readFileSync('src/layouts/Documento.astro','utf8').replaceAll('\r\n','\n')
+  assert.ok(html.includes("import Documento from '../../layouts/Documento.astro'"))
+  assert.ok(layout.includes("import {pieSitio} from '../../scripts/plantilla.mjs'"))
+  assert.ok(layout.includes("set:html={pieSitio('../')}"))
+  assert.equal(paginas.some(([ruta])=>ruta==='ayuda/index.html'),false)
   assert.match(html,/Comunidad de Madrid/)
   assert.match(html,/Modelos ideales y tiempos de animación adaptados/)
   assert.match(html,/Diálogos ficticios con fines educativos/)

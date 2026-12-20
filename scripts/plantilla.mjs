@@ -5,7 +5,7 @@ import registro from '../comun/materias.js'
 const {entregas}=registro
 // Núcleo: el proyecto del que parte cualquier centro. Cada fork cambia centro.json, no esto.
 const ORIGEN={nombre:'Camino de Clase',repositorio:'https://github.com/jesusjbriceno/refuerzo-estudios'}
-export const centro=JSON.parse(readFileSync(new URL('../centro.json',import.meta.url),'utf8'))
+export const centro=JSON.parse(readFileSync('centro.json','utf8'))
 const logo=readFileSync('logo.webp')
 const version=createHash('sha1').update('blob '+logo.length+'\0').update(logo).digest('hex').slice(0,8)
 const base='../../../'
@@ -25,14 +25,14 @@ export function pieSitio(base,datos=centro){
 </footer>`
 }
 
-// Páginas fuera de las materias (instituto, ayuda): solo comparten el pie.
+// Páginas fuera de las materias (instituto): solo comparten el pie.
 export function pagina(html,base){
   const patron=/<footer class="pie-sitio">[\s\S]*?<\/footer>/g
   if(html.match(patron)?.length!==1)throw Error('La página necesita un único pie de sitio')
   return html.replace(patron,pieSitio(base))
 }
 export const portada=html=>pagina(html,'')
-export const paginas=[['index.html',''],['ayuda/index.html','../']]
+export const paginas=[['index.html','']]
 
 // Los marcadores mantienen las fuentes navegables sin compilar ni servir HTML.
 export function plantilla(m,html){
