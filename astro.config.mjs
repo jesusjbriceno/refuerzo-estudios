@@ -1,7 +1,5 @@
 import {defineConfig} from 'astro/config'
-import {readFileSync} from 'node:fs'
-
-const centro=JSON.parse(readFileSync(new URL('./centro.json',import.meta.url),'utf8'))
+import {centro} from './scripts/centro.mjs'
 
 export default defineConfig({
   output:'static',

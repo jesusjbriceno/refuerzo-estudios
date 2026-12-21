@@ -1,11 +1,12 @@
 import {createHash} from 'node:crypto'
 import {readFileSync,writeFileSync} from 'node:fs'
 import registro from '../comun/materias.js'
+import {centro} from './centro.mjs'
 
 const {entregas}=registro
-// Núcleo: el proyecto del que parte cualquier centro. Cada fork cambia centro.json, no esto.
+// Núcleo: el proyecto del que parte cualquier centro. Cada fork cambia centros/<id>/centro.json, no esto.
 const ORIGEN={nombre:'Camino de Clase',repositorio:'https://github.com/jesusjbriceno/refuerzo-estudios'}
-export const centro=JSON.parse(readFileSync('centro.json','utf8'))
+export {centro}
 const logo=readFileSync('logo.webp')
 const version=createHash('sha1').update('blob '+logo.length+'\0').update(logo).digest('hex').slice(0,8)
 const base='../../../'

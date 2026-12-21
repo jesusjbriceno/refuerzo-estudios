@@ -1,5 +1,9 @@
 # Historial de Camino de Clase
 
+## [No publicado]
+
+- La identidad del centro vive en `centros/camino-de-clase/centro.json` y en general en `centros/<id>/centro.json`. La variable `CENTRO` elige el centro al compilar (`camino-de-clase` por defecto); un identificador inválido o un centro inexistente detienen la compilación con un error claro.
+
 ## [0.5.0] - 2026-12-20
 
 - El recorrido, el cuaderno de accesos, la distribución y la CI consultan el mismo registro de materias.

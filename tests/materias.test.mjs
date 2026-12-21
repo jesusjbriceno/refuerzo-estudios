@@ -4,7 +4,7 @@ import {readFileSync,statSync} from 'node:fs'
 import {dirname,join} from 'node:path'
 import registro from '../comun/materias.js'
 import {plantilla,portada,pagina,paginas,pieSitio} from '../scripts/plantilla.mjs'
-import centro from '../centro.json' with {type:'json'}
+import {centro} from '../scripts/centro.mjs'
 
 const {materias,entregas}=registro
 test('Los destinos, acciones y accesos del registro son únicos',()=>{
@@ -67,7 +67,7 @@ test('El instituto comparte el pie del sitio fuera del recorrido',()=>{
 })
 
 const original='https://github.com/jesusjbriceno/refuerzo-estudios'
-test('El pie se construye con los datos de centro.json y enlaza la ayuda',()=>{
+test('El pie se construye con los datos del centro y enlaza la ayuda',()=>{
   const pie=pieSitio('../')
   assert.ok(pie.includes('© '+centro.anio+' <a href="'+centro.autoria.url+'"'))
   assert.ok(pie.includes('>'+centro.autoria.nombre+'</a>'))
@@ -115,7 +115,7 @@ test('La ayuda explica los bloqueos de los días de partido y cómo seguir estud
   assert.match(apartado,/Cloudflare/)
   assert.match(apartado,/310\/2024/)
   assert.match(apartado,/href="https:\/\/hayahora\.futbol\/"/)
-  // La descarga sale de centro.json: un fork enlaza sus propias releases.
+  // La descarga sale de centros/<id>/centro.json: un fork enlaza sus propias releases.
   assert.ok(apartado.includes('href={centro.repositorio+\'/releases/latest\'}'))
   assert.ok(html.includes("import {centro} from '../../../scripts/plantilla.mjs'"))
 })

@@ -15,7 +15,7 @@ El **núcleo** es común a todos los centros:
 
 Cada **centro** personaliza:
 
-- [centro.json](../centro.json): nombre, dirección web, año, autoría y repositorio. `pieSitio` genera el pie de todas las páginas y las metaetiquetas de cada materia a partir de ese archivo.
+- [centros/camino-de-clase/centro.json](../centros/camino-de-clase/centro.json): nombre, dirección web, año, autoría y repositorio de cada centro en `centros/<id>/centro.json`. `pieSitio` genera el pie de todas las páginas y las metaetiquetas de cada materia a partir de ese archivo.
 - El registro de materias en [comun/materias.js](../comun/materias.js).
 - Los contenidos de `4-eso/…`, las imágenes y las vistas.
 - [src/pages/ayuda/index.astro](../src/pages/ayuda/index.astro), [src/layouts/Documento.astro](../src/layouts/Documento.astro), [comun/documento.css](../comun/documento.css) y los datos de privacidad en `.env.prod`.
@@ -28,7 +28,7 @@ Si `centro.repositorio` no coincide con `ORIGEN.repositorio`, el pie añade el e
 
 ## Compilación con Astro (en transición)
 
-La migración sigue el patrón estrangulador: `node scripts/distribuir.mjs --salida .compilado` genera las páginas y recursos actuales con sus hashes de contenido; Astro lee `.compilado` como `publicDir` y compila `src/` en `dist/`; por último, `node scripts/relativizar.mjs dist` reescribe las URL `/_astro/` a rutas relativas para que la distribución funcione abierta desde `file://`. `npm run build` encadena los tres pasos y [astro.config.mjs](../astro.config.mjs) toma la URL del sitio de `centro.json`.
+La migración sigue el patrón estrangulador: `node scripts/distribuir.mjs --salida .compilado` genera las páginas y recursos actuales con sus hashes de contenido; Astro lee `.compilado` como `publicDir` y compila `src/` en `dist/`; por último, `node scripts/relativizar.mjs dist` reescribe las URL `/_astro/` a rutas relativas para que la distribución funcione abierta desde `file://`. `npm run build` encadena los tres pasos y [astro.config.mjs](../astro.config.mjs) toma la URL del sitio de `centros/<id>/centro.json` a través de [scripts/centro.mjs](../scripts/centro.mjs). La variable `CENTRO` elige el identificador del centro al compilar (`camino-de-clase` por defecto) y debe existir `centros/<id>/centro.json`.
 
 De momento Astro compila [la ayuda](../src/pages/ayuda/index.astro) con [el layout Documento](../src/layouts/Documento.astro), que enlaza las hojas con hash generadas en `.compilado` y reutiliza `pieSitio('../')`. Las páginas de error se generan con enlaces absolutos porque Nginx las sirve en cualquier ruta; `relativizar` no las toca. El complemento `astro-relative-links` se descartó (el RFC de Astro sigue cerrado): la reescritura propia es pequeña y comprobable.
 
