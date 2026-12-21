@@ -47,18 +47,14 @@ test('El registro derivado del catálogo equivale a la instantánea de 4840a8d',
   assert.deepEqual(actual,renombrarOrden(esperado))
 })
 
-test('index y cada entrega incrustan el catálogo y los puestos para el navegador',()=>{
-  const {catalogo,interacciones}=cargarCentro(dirCentro)
-  const leer=(html,id)=>{
-    const bloque=html.match(new RegExp('<script type="application/json" id="'+id+'">([\\s\\S]*?)</script>'))
-    assert.ok(bloque,id+' incrustado')
-    assert.ok(!bloque[1].includes('<'),id+' escapa <')
-    return JSON.parse(bloque[1])
-  }
-  for(const ruta of ['index.html',...registro.entregas.map(m=>m.href)]){
-    const html=readFileSync(ruta,'utf8')
-    assert.deepEqual(leer(html,'catalogo'),catalogo,ruta+' catálogo')
-    assert.deepEqual(leer(html,'puestos'),interacciones.puestos,ruta+' puestos')
+test('La portada incrusta catálogo, puestos y plano; las fuentes de materia no llevan cromo',()=>{
+  const portada=readFileSync('src/pages/index.astro','utf8')
+  assert.match(portada,/bloquesCatalogo\(datosCentro\)/)
+  assert.match(portada,/bloquePlano\(plano\)/)
+  for(const m of registro.entregas){
+    const fuente=readFileSync(join(dirname(m.href),'cuerpo.html'),'utf8')
+    assert.ok(!fuente.includes('id="catalogo"'),m.href)
+    assert.ok(!fuente.includes('id="puestos"'),m.href)
   }
 })
 

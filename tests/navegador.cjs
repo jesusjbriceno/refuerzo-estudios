@@ -16,7 +16,7 @@ async function run(){
       fs.mkdirSync('docs/img',{recursive:true})
       await (selector?p.locator(selector):p).screenshot({path:'docs/img/'+name+'.jpg',quality:87})
     }
-    await p.goto(pathToFileURL(process.argv.includes('--dist')?'dist/index.html':'index.html').href)
+    await p.goto(pathToFileURL('dist/index.html').href)
     await p.locator('#photo').evaluate(img=>img.decode())
     await p.locator('header img').evaluate(img=>img.decode())
     async function comprobarVersiones(){
@@ -226,7 +226,7 @@ async function run(){
     await marker()
     await p.click('#marcas a')
     await p.waitForURL('**/primer-trimestre/index.html')
-    await p.goto(pathToFileURL(process.argv.includes('--dist')?'dist/index.html':'index.html').href+'#aula')
+    await p.goto(pathToFileURL('dist/index.html').href+'#aula')
     await p.click('#go')
     await p.waitForFunction(()=>pose.nodo==='3'&&!busy)
     assert.equal(await p.locator('#pins [data-action="mates"]').count(),0)

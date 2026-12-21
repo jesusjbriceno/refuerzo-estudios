@@ -4,6 +4,8 @@ import {readFileSync, existsSync} from 'node:fs'
 import {dirname, resolve} from 'node:path'
 import {runInNewContext} from 'node:vm'
 import {catalogo} from '../catalogo.mjs'
+import registro from '../comun/materias.js'
+import {volverMateria} from '../scripts/plantilla.mjs'
 
 const read = file => readFileSync(file, 'utf8')
 const {resolver, seleccionar, preparar} = runInNewContext(read('motor.js')+'\n;({resolver, seleccionar, preparar})',{URL})
@@ -50,22 +52,26 @@ test('créditos y licencia de la distribución',()=>{
   assert.match(read('LICENSE-CONTENT.md'),/CC BY 4.0/)
 })
 test('la política de privacidad se rellena en la compilación desde .env.prod',()=>{
-  const plantilla=read('privacidad/index.template.html')
+  const pagina=read('src/pages/privacidad/index.astro')
   const claves=new Set([...read('.env.example').matchAll(/^([A-Z][A-Z0-9_]*)=/gm)].map(m=>m[1]))
-  const usadas=new Set([...plantilla.matchAll(/\{\{([A-Z][A-Z0-9_]*)\}\}/g)].map(m=>m[1]))
-  for(const k of usadas) assert.ok(k==='FECHA_ACTUALIZACION'||claves.has(k),'clave sin documentar en .env.example: '+k)
+  const usadas=new Set([...pagina.matchAll(/PRIVACIDAD_[A-Z0-9_]+/g)].map(m=>m[0]))
+  for(const k of usadas) assert.ok(claves.has(k),'clave sin documentar en .env.example: '+k)
   for(const k of ['PRIVACIDAD_RESPONSABLE','PRIVACIDAD_NIF','PRIVACIDAD_DOMICILIO','PRIVACIDAD_EMAIL']) assert.ok(usadas.has(k),k)
+  assert.ok(pagina.includes('FECHA_ACTUALIZACION'),'fecha de actualización')
+  assert.equal(existsSync('privacidad/index.template.html'),false,'plantilla de privacidad retirada')
   assert.match(read('.gitignore'),/^\.env\.\*$/m)
   assert.match(read('.gitignore'),/^!\.env\.example$/m)
   assert.match(read('.dockerignore'),/\*\*\/\.env\.\*/)
-  assert.match(read('index.html'),/href="privacidad\/index\.html"/)
-  assert.match(read('4-eso/fisica/primer-trimestre/index.html'),/href="\.\.\/\.\.\/\.\.\/privacidad\/index\.html"/)
+  assert.match(read('src/pages/index.astro'),/pieSitio\(''\)/)
+  assert.match(read('4-eso/fisica/primer-trimestre/cuerpo.html'),/href="\.\.\/\.\.\/\.\.\/privacidad\/index\.html"/)
 })
 
 test('las dos entradas versionan el logo con su identificador de contenido',async()=>{
   const {createHash}=await import('node:crypto')
   const bytes=readFileSync('logo.webp')
   const id=createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex').slice(0,8)
-  for(const file of ['index.html','4-eso/fisica/primer-trimestre/index.html'])
-    assert.ok(read(file).includes('logo.webp?v='+id+'"'),file)
+  assert.match(read('src/pages/index.astro'),/versionLogo/)
+  assert.equal(existsSync('index.html'),false,'la portada ya no es una fuente HTML')
+  for(const m of registro.entregas.filter(m=>m.logo))
+    assert.ok(volverMateria(m).includes('logo.webp?v='+id+'"'),m.href)
 })

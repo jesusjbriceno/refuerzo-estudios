@@ -1,0 +1,58 @@
+<div class="escena-materia">
+<header><strong id="score"></strong></header>
+<main>
+<h1>Matemáticas B</h1> <b>4.º ESO · Primer trimestre</b>
+<nav aria-label="Talleres"></nav>
+<div class="modes">
+<button id="explore" aria-pressed="true">Explorar</button>
+<button id="train" aria-pressed="false">Practicar paso a paso</button>
+<button id="final" aria-pressed="false">★ Desafío final</button>
+</div>
+<details id="notebook" open>
+<summary><span id="unit"></span> · Teoría y ejemplo resuelto</summary>
+<div id="notes"></div>
+</details>
+<section id="intro">
+<article>
+<small id="chapter"></small>
+<h2 id="title"></h2>
+<p id="goal"></p>
+<div id="board"></div>
+<label for="control" id="label"></label>
+<input id="control" type="range">
+<p id="explain"></p>
+</article>
+<aside>
+<small>Tu turno</small>
+<h2 id="question"></h2>
+<div id="options"></div>
+<p role="status" id="feedback"></p>
+<button id="next" hidden>Siguiente reto →</button>
+</aside>
+</section>
+<section id="work" hidden>
+<article>
+<small id="level"></small>
+<h2 id="mission"></h2>
+<div id="game"></div>
+<form id="solve">
+<label for="answer" id="prompt"></label>
+<div class="entry"><input id="answer" autocomplete="off" type="number" step="1" required><button>Comprobar</button></div>
+</form>
+<div id="actions"></div>
+<p id="result" role="status"></p>
+<button id="advance" hidden></button>
+</article>
+<aside>
+<small id="badge"></small>
+<h2 id="progress"></h2>
+<div id="trail"></div>
+<button id="help">Dame una pista</button>
+<p id="hint" role="status"></p>
+<button id="another">Otro ejercicio</button>
+</aside>
+</section>
+</main>
+<div data-cuaderno aria-label="Progreso" role="group"></div>
+</div>
+<script src="teoria.js"></script><script src="retos.js"></script><script src="practica.js"></script>

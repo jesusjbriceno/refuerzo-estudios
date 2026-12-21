@@ -6,7 +6,7 @@
 
 [Español](README.md) · [Classroom walkthrough](docs/demo.md) · [Contributing](CONTRIBUTING.md) · [Roadmap](ROADMAP.md)
 
-**Free, open-source practice in physics, maths, biology and philosophy in an illustrated school.** Enter the classroom, make a prediction, change a variable and check the result. The current lessons are in Spanish and target the first term of Spain’s fourth year of compulsory secondary education (4.º de ESO). The project is a general study-reinforcement virtual school and is meant to grow with more courses and subjects. The [help page](src/pages/ayuda/index.astro) (in Spanish) covers navigation, study tips, contents, progress and how to create your own virtual school. The [Matemáticas B module](4-eso/matematicas-b/primer-trimestre/index.html) offers six workshops, worked examples, guided exercises and a final challenge. You can save completed levels and final challenge workshops locally.
+**Free, open-source practice in physics, maths, biology and philosophy in an illustrated school.** Enter the classroom, make a prediction, change a variable and check the result. The current lessons are in Spanish and target the first term of Spain’s fourth year of compulsory secondary education (4.º de ESO). The project is a general study-reinforcement virtual school and is meant to grow with more courses and subjects. The [help page](src/pages/ayuda/index.astro) (in Spanish) covers navigation, study tips, contents, progress and how to create your own virtual school. The [Matemáticas B module](4-eso/matematicas-b/primer-trimestre/cuerpo.html) offers six workshops, worked examples, guided exercises and a final challenge. You can save completed levels and final challenge workshops locally.
 
 ![The school hallway with the yellow classroom door](docs/img/pasillo.jpg)
 
@@ -42,6 +42,8 @@ In physics, maths and biology, only after selecting **Guardar en este navegador*
 ## Help build the next lesson
 
 Teachers can [suggest an activity](https://github.com/jesusjbriceno/refuerzo-estudios/issues/new?template=contenido.md) in English or Spanish. Include a common misconception, a worked example and a way to verify the answer. Leave out personal student data. Developers can review [the architecture](docs/arquitectura.md), [testing instructions](CONTRIBUTING.md) and [release process](docs/releases.md). These detailed guides are in Spanish.
+
+Subject pages are plain HTML bodies compiled by Astro: each subject keeps `cuerpo.html` (body) and `cabecera.html` (its own head styles), and `src/layouts/Materia.astro` adds metadata, common scripts, the back link, credits and footer; no subject keeps a source `index.html`. `npm run dev` generates `.compilado` and runs `astro dev`, serving `/`, `/ayuda/`, `/privacidad/` and the subjects; see [the architecture guide](docs/arquitectura.md) (in Spanish).
 
 Run `npm ci` and `npm test` with Node 24. The optional Playwright suite checks navigation, all four subjects, offline exam loading, saved progress and mobile layout. See [conduct](CODE_OF_CONDUCT.md), [security reporting](SECURITY.md) and [changes](CHANGELOG.md).
 

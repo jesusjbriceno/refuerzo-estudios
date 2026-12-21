@@ -84,7 +84,7 @@
           "datos": ["cafe", "banco"],
           "recursos": [
             "cafe.js", "cafe.css", "cafe.json", "epocas.jpg", "epocas.js", "examen.js",
-            "banco.json", "ruta.js", "Kalam-Regular.ttf", "OFL.txt", "dibujos.jpg", "0.jpg", "1.jpg"
+            "banco.json", "ruta.js", "dibujos.jpg", "0.jpg", "1.jpg"
           ]
         }
       ]

@@ -1,12 +1,8 @@
-<!doctype html>
-<html lang="es">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex">
-<title>{{codigo}} · {{titulo}} | {{sitio}}</title>
-<link rel="icon" href="/favicon.svg">
-<style>
-*{box-sizing:border-box}
+---
+import {versionLogo} from '../../scripts/plantilla.mjs'
+
+const {codigo,titulo,texto,css,sitio,pie}=Astro.props
+const estilos=`*{box-sizing:border-box}
 body{margin:0;display:flex;flex-direction:column;min-height:100svh}
 .error{--ink:#091435;--sun:#ffda00;margin:0;color:var(--ink);font:17px/1.45 system-ui;
  flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
@@ -31,23 +27,35 @@ nav a:hover,nav a:focus-visible{transform:translateY(-3px);outline:3px solid #16
 @media(max-width:600px){.error{align-items:center;padding:36px 6vw;background-position:65% center}svg{width:29%}}
 @media(max-height:500px) and (min-width:650px){
  .error{flex-direction:row;align-items:center;padding:30px 4vw;gap:5vw}
- main{padding:18px 22px}img{width:22vw}svg{width:24%}h1{font-size:26px;margin:12px 0 6px}p{font-size:15px;margin-bottom:12px}}
-</style>
-<link rel="stylesheet" href="/comun/{{css}}">
+ main{padding:18px 22px}img{width:22vw}svg{width:24%}h1{font-size:26px;margin:12px 0 6px}p{font-size:15px;margin-bottom:12px}}`
+---
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{codigo+' · '+titulo+' | '+sitio}</title>
+<link rel="icon" href="/favicon.svg">
+<style is:inline set:html={estilos}></style>
+<link rel="stylesheet" href={'/comun/'+css}>
+</head>
+<body>
 <div class="error">
-<img src="/logo.webp?v=a59e78d5" alt="{{sitio}}">
+<img src={'/logo.webp?v='+versionLogo} alt={sitio}>
 <main>
 <strong>ERROR</strong>
-<b>{{codigo}}</b>
+<b>{codigo}</b>
 <svg aria-hidden="true" viewBox="0 0 170 120" stroke="#091435" stroke-width="4" stroke-linejoin="round">
  <path d="M4 96C75 141 87 58 47 74S66 137 113 55" stroke-dasharray="7 6" fill="none"/>
  <path fill="white" d="M55 32 161 6 129 88 104 59 83 74 87 47Z"/>
  <path fill="#84c8f5" d="M87 47 161 6 104 59 83 74Z"/>
  <path fill="#ffda00" d="M84 74 104 59 97 52Z"/>
 </svg>
-<h1>{{titulo}}</h1>
-<p>{{texto}}</p>
-<nav aria-label="Continuar"><a href="/#pasillo">← Volver al pasillo</a>{{accion}}</nav>
+<h1>{titulo}</h1>
+<p>{texto}</p>
+<nav aria-label="Continuar"><a href="/#pasillo">← Volver al pasillo</a>{Number(codigo)>=429 ? <a href="">Reintentar</a> : <a href="/ayuda/index.html">Ayuda</a>}</nav>
 </main></div>
-{{pie}}
+<Fragment set:html={pie} />
+</body>
 </html>

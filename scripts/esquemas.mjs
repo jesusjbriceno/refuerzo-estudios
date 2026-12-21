@@ -385,19 +385,8 @@ export function bloquesCatalogo({catalogo,interacciones}){
   return jsonIncrustado('catalogo',catalogo)+'\n'+jsonIncrustado('puestos',interacciones.puestos)
 }
 
-export function incrustarCatalogo(html,datos){
-  const reemplazar=(texto,id,valor)=>{
-    const patron=new RegExp('<script type="application/json" id="'+id+'">[\\s\\S]*?<\\/script>')
-    if(!patron.test(texto))throw new Error('La página necesita el bloque <script type="application/json" id="'+id+'">')
-    return texto.replace(patron,()=>jsonIncrustado(id,valor))
-  }
-  return reemplazar(reemplazar(html,'catalogo',datos.catalogo),'puestos',datos.interacciones.puestos)
-}
-
-export function incrustarPlano(html,plano){
-  const patron=/<script type="application\/json" id="plano">[\s\S]*?<\/script>/
-  if(!patron.test(html))throw new Error('index.html necesita el bloque <script type="application/json" id="plano">')
-  return html.replace(patron,()=>jsonIncrustado('plano',plano))
+export function bloquePlano(plano){
+  return jsonIncrustado('plano',plano)
 }
 
 export function aMotor(navegacion){

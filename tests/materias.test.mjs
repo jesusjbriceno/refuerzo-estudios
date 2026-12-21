@@ -1,13 +1,18 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {readFileSync,statSync} from 'node:fs'
-import {dirname,join} from 'node:path'
+import {cpSync,existsSync,mkdtempSync,readFileSync,rmSync,statSync,symlinkSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {dirname,join,relative,sep} from 'node:path'
+import {execFileSync} from 'node:child_process'
 import registro from '../comun/materias.js'
-import {plantilla,portada,pagina,paginas,pieSitio} from '../scripts/plantilla.mjs'
+import {baseMateria,cierreMateria,cuerpoMateria,pieSitio,volverMateria} from '../scripts/plantilla.mjs'
 import {centro,dirCentro} from '../scripts/centro.mjs'
-import {cargarCentro} from '../scripts/esquemas.mjs'
+import {cargarCentro,planoCentro} from '../scripts/esquemas.mjs'
 
 const {materias,entregas}=registro
+const escapar=texto=>texto.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')
+const cuerpoDe=m=>join(dirname(m.href),'cuerpo.html')
+
 test('Los destinos, acciones y accesos del registro son únicos',()=>{
   for(const campo of ['hash','accion','href']){
     const valores=materias.map(m=>m[campo])
@@ -22,29 +27,55 @@ test('Los destinos, acciones y accesos del registro son únicos',()=>{
     assert.ok(m.pin.every(n=>n>=0&&n<=100))
   }
 })
-for(const m of entregas)test(m.nombre+' comparte plantilla y declara sus recursos',()=>{
-  const html=readFileSync(m.href,'utf8').replaceAll('\r\n','\n')
-  assert.equal(plantilla(m,html),html,'Ejecuta node scripts/plantilla.mjs --actualizar')
-  assert.ok(html.includes('index.html#'+m.hash))
-  for(const recurso of m.recursos){
-    assert.match(recurso,/^[a-zA-Z0-9_-]+\.(?:css|js|webp|jpg|json|ttf|txt)$/)
-    assert.ok(statSync(join(dirname(m.href),recurso)).isFile())
-  }
-  for(const id of m.datos??[]){
-    assert.ok(m.recursos.includes(id+'.json'))
-    assert.ok(html.includes('<!-- datos-'+m.id+' -->'))
+test('Ninguna materia guarda un index.html de origen',()=>{
+  for(const m of entregas){
+    assert.equal(existsSync(m.href),false,m.href+' no debe existir como fuente')
+    assert.ok(statSync(cuerpoDe(m)).isFile(),cuerpoDe(m))
   }
 })
 
-import {Progreso,Retos} from '../comun/progreso.js'
-test('La plantilla rechaza marcadores duplicados, ausentes o cruzados',()=>{
-  const m=materias[0],html=readFileSync(m.href,'utf8')
-  for(const cambio of [
-    html.replace('<main>','<main><!-- creditos -->'),
-    html.replace('<!-- /meta -->',''),
-    html.replace('<!-- /meta -->','<!-- volver -->').replace('<header><!-- volver -->','<header><!-- /meta -->')
-  ])assert.throws(()=>plantilla(m,cambio),/marcadores/)
+test('Las fuentes de cada materia son HTML sin cromo del centro',()=>{
+  for(const m of entregas){
+    const cuerpo=readFileSync(cuerpoDe(m),'utf8').replaceAll('\r\n','\n')
+    for(const prohibido of ['<!doctype','<html','<body','<!-- meta -->','<!-- /meta -->','<!-- volver -->','<!-- creditos -->','<!-- /creditos -->','<!-- datos-','class="volver"','cierre-materia','pie-sitio','comun/controles.css','comun/compatibilidad.js','comun/materias.js','comun/progreso.js','comun/cuaderno.js','comun/sinconexion.js'])
+      assert.ok(!cuerpo.includes(prohibido),m.href+' contiene '+prohibido)
+    assert.ok(cuerpo.includes('<div class="escena-materia">'),m.href)
+    assert.ok(cuerpo.includes('<header>'),m.href)
+    const cabecera=readFileSync(join(dirname(m.href),'cabecera.html'),'utf8').replaceAll('\r\n','\n')
+    assert.match(cabecera,/rel="stylesheet"/,m.href+' cabecera')
+    assert.ok(!cabecera.includes('<body'),m.href+' cabecera sin body')
+    assert.ok(!cabecera.includes('<title'),m.href+' cabecera sin title')
+    for(const recurso of m.recursos){
+      assert.match(recurso,/^[a-zA-Z0-9_-]+\.(?:css|js|webp|jpg|json|ttf|txt)$/)
+      assert.ok(statSync(join(dirname(m.href),recurso)).isFile())
+    }
+    for(const id of m.datos??[])assert.ok(m.recursos.includes(id+'.json'))
+  }
 })
+
+test('El layout añade volver, cierre, pie y datos sin tocar el cuerpo',()=>{
+  for(const m of entregas){
+    const original=readFileSync(cuerpoDe(m),'utf8').replaceAll('\r\n','\n')
+    const html=cuerpoMateria(m,original)
+    assert.ok(html.includes(volverMateria(m)),m.href+' volver')
+    assert.ok(html.includes(cierreMateria(m)),m.href+' cierre')
+    assert.ok(html.includes(pieSitio(baseMateria(m))),m.href+' pie')
+    assert.equal((html.match(/<div class="escena-materia">/g)??[]).length,1,m.href)
+    for(const id of m.datos??[])
+      assert.ok(html.includes('<script type="application/json" id="datos-'+id+'">'),m.href+' datos '+id)
+    assert.ok(html.includes('<header>'+volverMateria(m)),m.href+' volver al inicio del header')
+  }
+})
+
+test('cuerpoMateria rechaza cromo duplicado o estructura incompleta',()=>{
+  const m=materias[0],html=readFileSync(cuerpoDe(m),'utf8')
+  assert.throws(()=>cuerpoMateria(m,html.replace('<header>','<header><a class="volver" href="#">x</a>')),/volver/)
+  assert.throws(()=>cuerpoMateria(m,html.replace('<header>','<header><div class="cierre-materia"></div>')),/créditos|cierre/)
+  assert.throws(()=>cuerpoMateria(m,html.replace('<div class="escena-materia">','<div>')),/escena-materia/)
+  assert.throws(()=>cuerpoMateria(m,html.replace(/<header>[\s\S]*?<\/header>/,'')),/header/)
+})
+
+import {Progreso,Retos} from '../comun/progreso.js'
 test('El segundo trimestre y un curso distinto no heredan claves ni migraciones de Física T1',()=>{
   const {catalogo:base,interacciones}=cargarCentro(dirCentro)
   const conTrimestre=structuredClone(base)
@@ -67,9 +98,9 @@ test('El segundo trimestre y un curso distinto no heredan claves ni migraciones 
 })
 
 test('El instituto comparte el pie del sitio fuera del recorrido',()=>{
-  const html=readFileSync('index.html','utf8').replaceAll('\r\n','\n')
-  assert.equal(portada(html),html)
-  assert.ok(html.includes('</nav></div>\n'+pieSitio('')))
+  const fuente=readFileSync('src/pages/index.astro','utf8').replaceAll('\r\n','\n')
+  assert.match(fuente,/<\/nav><\/div>[\s\S]{0,200}pieSitio\(''\)/)
+  assert.equal(existsSync('index.html'),false,'la portada ya no es una fuente HTML')
 })
 
 const original='https://github.com/jesusjbriceno/refuerzo-estudios'
@@ -94,9 +125,9 @@ test('Un fork muestra su centro y conserva la referencia a Camino de Clase',()=>
 test('El cierre de cada materia solo la identifica, sin avisos curriculares',()=>{
   for(const m of entregas){
     assert.equal(m.aviso,undefined,m.nombre)
-    const html=readFileSync(m.href,'utf8').replaceAll('\r\n','\n')
-    assert.equal(html.match(/<div class="cierre-materia">\n<p>(.*?)<\/p>/)[1],[m.nombre,m.cursoNombre,m.periodo].join(' · '))
-    assert.doesNotMatch(html,/Comunidad de Madrid/)
+    const cierre=cierreMateria(m)
+    assert.equal(cierre.match(/<div class="cierre-materia">\n<p>(.*?)<\/p>/)[1],[m.nombre,m.cursoNombre,m.periodo].join(' · '))
+    assert.doesNotMatch(cierre,/Comunidad de Madrid/)
   }
 })
 test('La ayuda comparte el pie y recoge la información del proyecto',()=>{
@@ -105,7 +136,8 @@ test('La ayuda comparte el pie y recoge la información del proyecto',()=>{
   assert.ok(html.includes("import Documento from '../../layouts/Documento.astro'"))
   assert.ok(layout.includes("import {pieSitio} from '../../scripts/plantilla.mjs'"))
   assert.ok(layout.includes("set:html={pieSitio('../')}"))
-  assert.equal(paginas.some(([ruta])=>ruta==='ayuda/index.html'),false)
+  assert.ok(existsSync('src/pages/index.astro'))
+  assert.equal(existsSync('privacidad/index.template.html'),false)
   assert.match(html,/Comunidad de Madrid/)
   assert.match(html,/Modelos ideales y tiempos de animación adaptados/)
   assert.match(html,/Diálogos ficticios con fines educativos/)
@@ -124,4 +156,87 @@ test('La ayuda explica los bloqueos de los días de partido y cómo seguir estud
   // La descarga sale de centros/<id>/centro.json: un fork enlaza sus propias releases.
   assert.ok(apartado.includes('href={centro.repositorio+\'/releases/latest\'}'))
   assert.ok(html.includes("import {centro} from '../../../scripts/plantilla.mjs'"))
+})
+
+test('La fuente Kalam vive en el núcleo y no en una materia',()=>{
+  const css=readFileSync('comun/controles.css','utf8')
+  assert.match(css,/url\(["']?fuentes\/Kalam-Regular\.ttf["']?\)/)
+  assert.ok(!css.includes('4-eso'))
+  assert.ok(statSync('comun/fuentes/Kalam-Regular.ttf').isFile())
+  assert.ok(statSync('comun/fuentes/OFL.txt').isFile())
+  const {catalogo}=cargarCentro(dirCentro)
+  const recursos=catalogo.materias.flatMap(m=>m.entregas.flatMap(e=>e.recursos))
+  assert.ok(!recursos.includes('Kalam-Regular.ttf'))
+  assert.ok(!recursos.includes('OFL.txt'))
+  assert.match(readFileSync('NOTICE','utf8'),/comun\/fuentes\/OFL\.txt/)
+})
+
+test('Cada entrega del registro se compila en dist en su URL con el layout de materia',()=>{
+  const tmp=mkdtempSync(join(tmpdir(),'materias-astro-'))
+  try{
+    const omitir=new Set(['.git','node_modules','dist','.compilado','.astro','odd','.local','tests','docs'])
+    cpSync('.',tmp,{
+      recursive:true,
+      filter:origen=>{
+        const rel=relative('.',origen).split(sep).join('/')
+        if(!rel)return true
+        const primero=rel.split('/')[0]
+        return !omitir.has(primero)&&!primero.startsWith('.env')
+      }
+    })
+    symlinkSync(join(process.cwd(),'node_modules'),join(tmp,'node_modules'),'dir')
+    const env={
+      ...process.env,
+      PRIVACIDAD_RESPONSABLE:'Prueba',PRIVACIDAD_NIF:'00000000T',
+      PRIVACIDAD_DOMICILIO:'Prueba',PRIVACIDAD_EMAIL:'prueba@example.org',
+      ASTRO_TELEMETRY_DISABLED:'1'
+    }
+    execFileSync(process.execPath,['scripts/distribuir.mjs','--salida','.compilado'],{cwd:tmp,env,stdio:'pipe'})
+    execFileSync(process.execPath,[join(tmp,'node_modules/astro/bin/astro.mjs'),'build'],{cwd:tmp,env,stdio:'pipe'})
+    execFileSync(process.execPath,['scripts/relativizar.mjs','dist'],{cwd:tmp,env,stdio:'pipe'})
+    const datos=cargarCentro(dirCentro)
+    const {catalogo,interacciones}=datos
+    const portada=readFileSync(join(tmp,'dist','index.html'),'utf8')
+    const leerDato=(id)=>{
+      const bloque=portada.match(new RegExp('<script type="application/json" id="'+id+'">([\\s\\S]*?)<\\/script>'))
+      assert.ok(bloque,id+' en la portada')
+      assert.ok(!bloque[1].includes('<'),id+' escapa <')
+      return JSON.parse(bloque[1])
+    }
+    assert.deepEqual(leerDato('catalogo'),catalogo,'portada catálogo')
+    assert.deepEqual(leerDato('puestos'),interacciones.puestos,'portada puestos')
+    assert.deepEqual(leerDato('plano'),planoCentro(datos),'portada plano')
+    assert.ok(portada.includes(pieSitio('')),'portada pie')
+    assert.ok(portada.indexOf('</nav></div>')<portada.indexOf(pieSitio('')),'portada pie tras el recorrido')
+    assert.match(portada,/logo\.webp\?v=[0-9a-f]{8}"/,'portada logo versionado')
+    const privada=readFileSync(join(tmp,'dist','privacidad','index.html'),'utf8')
+    assert.match(privada,/Privacidad y protección de datos/)
+    assert.ok(privada.includes('Prueba, con NIF 00000000T y domicilio en Prueba.'),'privacidad rellenada')
+    assert.match(privada,/href="mailto:prueba@example\.org"/)
+    assert.ok(!privada.includes('{{'),'privacidad sin marcadores')
+    assert.ok(privada.includes(pieSitio('../')),'privacidad pie')
+    for(const m of entregas){
+      const ruta=join(tmp,'dist',m.href)
+      assert.ok(existsSync(ruta),m.href)
+      const html=readFileSync(ruta,'utf8')
+      const titulo=[m.nombre,m.cursoNombre,m.periodo,centro.nombre].join(' · ')
+      assert.ok(html.includes('<title>'+titulo+'</title>'),m.href+' título')
+      const url=centro.url+m.href.replace('index.html','')
+      assert.ok(html.includes('<link rel="canonical" href="'+url+'">'),m.href+' canonical')
+      assert.match(html,new RegExp('src="[^"]*comun/materias\\.[0-9a-f]{12}\\.js" data-entrega="'+escapar(m.href)+'"'),m.href+' data-entrega')
+      const leer=id=>{
+        const bloque=html.match(new RegExp('<script type="application/json" id="'+id+'">([\\s\\S]*?)<\\/script>'))
+        assert.ok(bloque,id+' en '+m.href)
+        return JSON.parse(bloque[1])
+      }
+      assert.deepEqual(leer('catalogo'),catalogo,m.href+' catálogo')
+      assert.deepEqual(leer('puestos'),interacciones.puestos,m.href+' puestos')
+      assert.ok(html.includes('<footer class="pie-sitio">'),m.href+' pie')
+      assert.ok(html.includes('<div class="cierre-materia">'),m.href+' cierre')
+      assert.ok(!html.includes('/_astro/'),m.href+' sin recursos /_astro/')
+      assert.doesNotMatch(html,/<!-- (?:meta|volver|creditos|datos-)/,m.href+' sin marcadores')
+    }
+  }finally{
+    rmSync(tmp,{recursive:true,force:true})
+  }
 })

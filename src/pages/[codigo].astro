@@ -1,0 +1,15 @@
+---
+import Error from '../layouts/Error.astro'
+import {mensajes} from '../../scripts/errores.mjs'
+import {centro,pieSitio,nombreRecurso} from '../../scripts/plantilla.mjs'
+
+export function getStaticPaths(){
+  return Object.keys(mensajes).map(codigo=>({params:{codigo}}))
+}
+
+const {codigo}=Astro.params
+const [titulo,texto]=mensajes[codigo]
+const css=nombreRecurso('comun/controles.css')
+const pie=pieSitio('/')
+---
+<Error codigo={codigo} titulo={titulo} texto={texto} css={css} sitio={centro.nombre} pie={pie} />

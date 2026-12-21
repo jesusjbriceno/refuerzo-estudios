@@ -41,14 +41,18 @@ test('distribuir genera sw.js con inventario completo y nombre estable',()=>{
       stdio:'pipe'
     })
     assert.deepEqual(readdirSync(destino).filter(nombre=>/^sw\./i.test(nombre)),['sw.js'],'sw.js conserva una URL estable')
+    for(const ruta of ['index.html','privacidad/index.html','400.html','404.html','500.html','504.html'])
+      assert.equal(existsSync(join(destino,ruta)),false,ruta+' la compila Astro después')
     const sw=readFileSync(join(destino,'sw.js'),'utf8')
     const encontrado=sw.match(/const INVENTARIO = (\{[\s\S]*?\});/)
     assert.ok(encontrado,'sw.js incrusta el inventario')
     const inventario=JSON.parse(encontrado[1])
     assert.match(inventario.version,/^[0-9a-f]{12,}$/)
     const nucleo=new Set(inventario.nucleo)
-    for(const ruta of ['index.html','ayuda/index.html','privacidad/index.html','logo.webp','favicon.svg','pasillo-anime.jpg'])
+    for(const ruta of ['index.html','ayuda/index.html','privacidad/index.html','logo.webp','favicon.svg','pasillo-anime.jpg','comun/fuentes/Kalam-Regular.ttf'])
       assert.ok(nucleo.has(ruta),'núcleo: '+ruta)
+    assert.ok(existsSync(join(destino,'comun/fuentes/Kalam-Regular.ttf')),'fuente Kalam en el núcleo')
+    assert.ok(existsSync(join(destino,'comun/fuentes/OFL.txt')),'licencia de la fuente')
     for(const base of ['instituto.css','movil.css','recorrido.js','motor.js','comun/controles.css','comun/sinconexion.js','comun/documento.css']){
       const ext=base.endsWith('.css')?'.css':'.js'
       const patron=new RegExp('^'+escapar(base.slice(0,-ext.length))+'\\.([0-9a-f]{12})\\'+ext+'$')
@@ -63,14 +67,15 @@ test('distribuir genera sw.js con inventario completo y nombre estable',()=>{
       for(const fondo of new Set(Object.values(sala.fondos)))
         assert.ok(nucleo.has(fondo),'núcleo: '+fondo)
     for(const ruta of inventario.nucleo){
-      if(ruta==='ayuda/index.html')continue // la genera Astro después de distribuir
+      if(['index.html','ayuda/index.html','privacidad/index.html'].includes(ruta))continue // las genera Astro después de distribuir
       assert.ok(existsSync(join(destino,ruta)),'núcleo existente: '+ruta)
     }
     assert.deepEqual(Object.keys(inventario.materias).sort(),registro.entregas.map(m=>m.href).sort())
     for(const m of registro.entregas){
       const lista=inventario.materias[m.href]
       assert.ok(lista.includes(m.href),m.href+' contiene su página')
-      assert.ok(existsSync(join(destino,m.href)),m.href)
+      assert.equal(existsSync(join(destino,m.href)),false,m.href+' la compila Astro después')
+      assert.ok(!lista.some(ruta=>ruta.endsWith('/Kalam-Regular.ttf')),m.href+' no lleva la fuente')
       for(const recurso of m.recursos){
         const esperado=join(dirname(m.href),recurso).replaceAll('\\','/')
         const ext=/\.(css|js)$/.test(esperado)?esperado.slice(esperado.lastIndexOf('.')):''

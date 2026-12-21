@@ -1,16 +1,31 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Privacidad · Camino de Clase</title>
-<!-- Plantilla: scripts/distribuir.mjs la rellena en la compilación con los datos de .env.prod (excluido de Git) y escribe dist/privacidad/index.html. -->
-<meta name="description" content="Política de privacidad de Camino de Clase: sitio educativo sin cuentas, sin cookies de seguimiento y con el progreso guardado solo en el navegador.">
-<link rel="canonical" href="https://caminodeclase.es/privacidad/">
-<link rel="stylesheet" href="../comun/documento.css">
-<link rel="stylesheet" href="../comun/controles.css">
+---
+import {centro,pieSitio,nombreRecurso} from '../../../scripts/plantilla.mjs'
+import {datosPrivacidad} from '../../../scripts/privacidad.mjs'
+
+const privacidad=datosPrivacidad()
+const recurso=ruta=>'../'+ruta.slice(0,ruta.lastIndexOf('/')+1)+nombreRecurso(ruta)
+const canonica=new URL('privacidad/',centro.url).href
+const descripcion='Política de privacidad de Camino de Clase: sitio educativo sin cuentas, sin cookies de seguimiento y con el progreso guardado solo en el navegador.'
+---
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{'Privacidad · '+centro.nombre}</title>
+<meta name="description" content={descripcion}>
+<link rel="canonical" href={canonica}>
+<link rel="stylesheet" href={recurso('comun/documento.css')}>
+<link rel="stylesheet" href={recurso('comun/controles.css')}>
+</head>
+<body>
 <div class="contenido"><header><a href="../index.html">← Camino de Clase</a></header>
 <main>
 <h1>Privacidad y protección de datos</h1>
-<p>Última actualización: {{FECHA_ACTUALIZACION}}.</p>
+<p>Última actualización: {privacidad.FECHA_ACTUALIZACION}.</p>
 
 <h2>Responsable del tratamiento</h2>
-<p>{{PRIVACIDAD_RESPONSABLE}}, con NIF {{PRIVACIDAD_NIF}} y domicilio en {{PRIVACIDAD_DOMICILIO}}. Para cualquier cuestión sobre esta política puedes escribir a <a href="mailto:{{PRIVACIDAD_EMAIL}}">{{PRIVACIDAD_EMAIL}}</a>.</p>
+<p>{privacidad.PRIVACIDAD_RESPONSABLE}, con NIF {privacidad.PRIVACIDAD_NIF} y domicilio en {privacidad.PRIVACIDAD_DOMICILIO}. Para cualquier cuestión sobre esta política puedes escribir a <a href={'mailto:'+privacidad.PRIVACIDAD_EMAIL}>{privacidad.PRIVACIDAD_EMAIL}</a>.</p>
 
 <h2>Qué datos se tratan y para qué</h2>
 <p>Camino de Clase es un sitio educativo estático e informativo. No tiene formularios, cuentas de usuario, comentarios ni publicidad, y no utiliza cookies propias ni de terceros para analítica o seguimiento.</p>
@@ -21,13 +36,13 @@
 </ul>
 
 <h2>Cuánto tiempo se conservan</h2>
-<p>El progreso guardado en el navegador permanece hasta que lo borras. Los registros del servidor se conservan {{PRIVACIDAD_CONSERVACION}}.</p>
+<p>El progreso guardado en el navegador permanece hasta que lo borras. Los registros del servidor se conservan {privacidad.PRIVACIDAD_CONSERVACION}.</p>
 
 <h2>Destinatarios</h2>
 <p>El sitio se aloja en un proveedor de servicios de alojamiento que actúa como encargado del tratamiento por cuenta del responsable. No se ceden datos a otros terceros salvo obligación legal.</p>
 
 <h2>Tus derechos</h2>
-<p>Puedes ejercer los derechos de acceso, rectificación, supresión, limitación del tratamiento, portabilidad y oposición escribiendo a <a href="mailto:{{PRIVACIDAD_EMAIL}}">{{PRIVACIDAD_EMAIL}}</a>. Si consideras que no se ha atendido correctamente tu solicitud, puedes presentar una reclamación ante la Agencia Española de Protección de Datos en <a href="https://www.aepd.es" rel="noopener">www.aepd.es</a>.</p>
+<p>Puedes ejercer los derechos de acceso, rectificación, supresión, limitación del tratamiento, portabilidad y oposición escribiendo a <a href={'mailto:'+privacidad.PRIVACIDAD_EMAIL}>{privacidad.PRIVACIDAD_EMAIL}</a>. Si consideras que no se ha atendido correctamente tu solicitud, puedes presentar una reclamación ante la Agencia Española de Protección de Datos en <a href="https://www.aepd.es" rel="noopener">www.aepd.es</a>.</p>
 
 <h2>Uso educativo con menores</h2>
 <p>El material está pensado para estudiar sin crear cuentas ni aportar datos personales. Docentes y familias pueden utilizarlo sin necesidad de facilitar información del alumnado.</p>
@@ -36,6 +51,7 @@
 <p>Si el funcionamiento del sitio cambia, esta página se actualizará y se modificará la fecha del encabezado.</p>
 
 </main></div>
-<!-- pie-sitio -->
-<script src="../comun/sinconexion.js" data-base="../"></script>
+<Fragment set:html={pieSitio('../')} />
+<script is:inline src={recurso('comun/sinconexion.js')} data-base="../"></script>
+</body>
 </html>
