@@ -29,10 +29,19 @@ function comprobar(banco){
   exigir(document.querySelector('[aria-current]').dataset.sala==='plumas','sala inicial')
   exigir(chip()==='Cuaderno 0/4','chip inicial: '+chip())
   ancho('plumas')
+  // La app interpola los textos del banco con escapar (también comillas):
+  // comparar contra el texto tal y como se renderiza, no contra la cadena cruda.
+  const escapado=t=>t.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')
+  const renderizado=t=>{const s=document.createElement('div');s.innerHTML=escapado(t);return s.textContent}
+  // Las comillas y los apóstrofos del banco se ven como texto, no como marcado.
+  const muestra=banco.plumas.autores[0][6]+' Dice "esto" y \'aquello\' con & y <marca>.'
+  const sonda=document.createElement('div')
+  sonda.innerHTML=escapado(muestra)
+  exigir(sonda.children.length===0&&sonda.textContent===muestra,'las comillas del banco se ven como texto, no como marcado')
   document.querySelector('#modo').click()
   for(let n=0;n<9;n++){
     const pista=document.querySelector('.lengua-plumas blockquote').textContent
-    const i=banco.plumas.autores.findIndex(a=>a[6]===pista)
+    const i=banco.plumas.autores.findIndex(a=>renderizado(a[6])===pista)
     exigir(i>=0,'pista sin autor: '+pista)
     const botones=document.querySelector('.lengua-plumas nav').children
     botones[(i+1)%9].click()
