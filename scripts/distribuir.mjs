@@ -1,7 +1,7 @@
 import registro from '../comun/materias.js'
 import {cargarCentro,planoCentro,incrustarPlano,incrustarCatalogo} from './esquemas.mjs'
 import {dirCentro} from './centro.mjs'
-import {plantilla,pagina,paginas as otras,pieSitio} from './plantilla.mjs'
+import {pagina,paginas as otras,pieSitio} from './plantilla.mjs'
 import {createHash} from 'node:crypto'
 import {copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync} from 'node:fs'
 import {join, dirname, basename, normalize, resolve} from 'node:path'
@@ -95,13 +95,13 @@ const vistasPlano=[...new Set([
   ]),
   ...plano.salas.flatMap(sala=>Object.values(sala.fondos))
 ].map(rutaArchivo))]
-const {materias,entregas}=registro
-const paginas=new Map(entregas.map(m=>[normalize(m.href),m]))
+const {entregas}=registro
 const bases=new Map(otras.map(([ruta,base])=>[normalize(ruta),base]))
 const files=[
-  ...entregas.flatMap(m=>[normalize(m.href),...m.recursos.map(name=>join(dirname(m.href),name))]),
+  ...entregas.flatMap(m=>m.recursos.map(name=>join(dirname(m.href),name))),
   ...bases.keys(),'comun/documento.css',
   'comun/controles.css','comun/compatibilidad.js','comun/materias.js','comun/progreso.js','comun/cuaderno.js','comun/sinconexion.js',
+  'comun/fuentes/Kalam-Regular.ttf','comun/fuentes/OFL.txt',
   ...vistasPlano,'recorrido.js','instituto.css','logo.webp','favicon.svg','movil.css','motor.js',
   'pasillo-anime.jpg',
   'LICENSE','LICENSE-CONTENT.md','NOTICE','VERSION'
@@ -127,19 +127,10 @@ const versionar=(html,file)=>html.replace(/(href|src)="([^"]+\.(?:css|js))"/g,(_
   return attr+'="'+url.slice(0,url.lastIndexOf('/')+1)+name+'"'
 })
 for(const file of files.filter(f=>f.endsWith('.html'))){
-  const materia=paginas.get(file)
   const fuente=readFileSync(file,'utf8')
-  const html=versionar(materia?plantilla(materia,fuente):pagina(fuente,bases.get(file)),file)
-  let salida=html
+  const html=pagina(fuente,bases.get(file))
+  let salida=versionar(html,file)
   if(file==='index.html')salida=incrustarPlano(incrustarCatalogo(salida,datosCentro),plano)
-  if(materia?.datos){
-    // Al abrir el ZIP con file:// el navegador puede bloquear fetch de JSON.
-    const bloques=materia.datos.map(id=>{
-      const contenido=JSON.parse(readFileSync(join(dirname(file),id+'.json'),'utf8'))
-      return '<script type="application/json" id="datos-'+id+'">'+JSON.stringify(contenido).replaceAll('<','\\u003c')+'</script>'
-    })
-    salida=html.replace('<!-- datos-'+materia.id+' -->',()=>bloques.join('\n'))
-  }
   salidas.set(aPosix(normalize(file)),aPosix(normalize(file)))
   writeFileSync(join(destino,file),salida)
 }
@@ -169,11 +160,18 @@ const materiasInventario=Object.fromEntries(entregas.map(m=>[
   unicos([salidaDe(m.href),...m.recursos.map(name=>salidaDe(join(dirname(m.href),name)))])
 ]))
 const plantillaSw=readFileSync('scripts/sw.template.js','utf8')
+const fuentesMateria=new Map(entregas.map(m=>[aPosix(m.href),[
+  m.href,join(dirname(m.href),'cabecera.html'),'src/layouts/Materia.astro','src/pages/[...materia].astro',
+  'scripts/plantilla.mjs',join(dirCentro,'centro.json'),join(dirCentro,'catalogo.json'),join(dirCentro,'interacciones.json')
+].map(ruta=>readFileSync(ruta,'utf8')).join('\0')]))
 const archivos=new Map()
 for(const ruta of new Set([...nucleo,...Object.values(materiasInventario).flat()])){
   if(ruta==='ayuda/index.html'){
     // Astro compila la ayuda después de distribuir; su huella usa las fuentes.
     archivos.set(ruta,readFileSync('src/pages/ayuda/index.astro','utf8')+'\0'+readFileSync('src/layouts/Documento.astro','utf8'))
+  }else if(fuentesMateria.has(ruta)){
+    // Las páginas de materia las compila Astro después de distribuir.
+    archivos.set(ruta,fuentesMateria.get(ruta))
   }else{
     archivos.set(ruta,readFileSync(join(destino,ruta)))
   }

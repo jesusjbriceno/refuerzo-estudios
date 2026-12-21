@@ -1,6 +1,6 @@
 @font-face{
   font-family:Kalam;
-  src:url("../4-eso/filosofia/primer-trimestre/Kalam-Regular.ttf") format("truetype");
+  src:url("fuentes/Kalam-Regular.ttf") format("truetype");
   font-display:swap;
 }
 :root{--manuscrita:Kalam,cursive}

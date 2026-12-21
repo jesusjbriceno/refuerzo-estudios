@@ -47,8 +47,10 @@ test('distribuir genera sw.js con inventario completo y nombre estable',()=>{
     const inventario=JSON.parse(encontrado[1])
     assert.match(inventario.version,/^[0-9a-f]{12,}$/)
     const nucleo=new Set(inventario.nucleo)
-    for(const ruta of ['index.html','ayuda/index.html','privacidad/index.html','logo.webp','favicon.svg','pasillo-anime.jpg'])
+    for(const ruta of ['index.html','ayuda/index.html','privacidad/index.html','logo.webp','favicon.svg','pasillo-anime.jpg','comun/fuentes/Kalam-Regular.ttf'])
       assert.ok(nucleo.has(ruta),'núcleo: '+ruta)
+    assert.ok(existsSync(join(destino,'comun/fuentes/Kalam-Regular.ttf')),'fuente Kalam en el núcleo')
+    assert.ok(existsSync(join(destino,'comun/fuentes/OFL.txt')),'licencia de la fuente')
     for(const base of ['instituto.css','movil.css','recorrido.js','motor.js','comun/controles.css','comun/sinconexion.js','comun/documento.css']){
       const ext=base.endsWith('.css')?'.css':'.js'
       const patron=new RegExp('^'+escapar(base.slice(0,-ext.length))+'\\.([0-9a-f]{12})\\'+ext+'$')
@@ -70,7 +72,8 @@ test('distribuir genera sw.js con inventario completo y nombre estable',()=>{
     for(const m of registro.entregas){
       const lista=inventario.materias[m.href]
       assert.ok(lista.includes(m.href),m.href+' contiene su página')
-      assert.ok(existsSync(join(destino,m.href)),m.href)
+      assert.equal(existsSync(join(destino,m.href)),false,m.href+' la compila Astro después')
+      assert.ok(!lista.some(ruta=>ruta.endsWith('/Kalam-Regular.ttf')),m.href+' no lleva la fuente')
       for(const recurso of m.recursos){
         const esperado=join(dirname(m.href),recurso).replaceAll('\\','/')
         const ext=/\.(css|js)$/.test(esperado)?esperado.slice(esperado.lastIndexOf('.')):''

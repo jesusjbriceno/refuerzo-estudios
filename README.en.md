@@ -43,6 +43,8 @@ In physics, maths and biology, only after selecting **Guardar en este navegador*
 
 Teachers can [suggest an activity](https://github.com/jesusjbriceno/refuerzo-estudios/issues/new?template=contenido.md) in English or Spanish. Include a common misconception, a worked example and a way to verify the answer. Leave out personal student data. Developers can review [the architecture](docs/arquitectura.md), [testing instructions](CONTRIBUTING.md) and [release process](docs/releases.md). These detailed guides are in Spanish.
 
+Subject pages are plain HTML bodies compiled by Astro: each subject keeps `index.html` (body) and `cabecera.html` (its own head styles), and `src/layouts/Materia.astro` adds metadata, common scripts, the back link, credits and footer. Generate `.compilado` and run `npx astro dev` to preview them; see [the architecture guide](docs/arquitectura.md) (in Spanish).
+
 Run `npm ci` and `npm test` with Node 24. The optional Playwright suite checks navigation, all four subjects, offline exam loading, saved progress and mobile layout. See [conduct](CODE_OF_CONDUCT.md), [security reporting](SECURITY.md) and [changes](CHANGELOG.md).
 
 ## Attribution

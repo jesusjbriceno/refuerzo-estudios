@@ -8,7 +8,7 @@ async function run(){
    const page=await browser.newPage({viewport:width===390?{width:844,height:390}:{width,height:800},reducedMotion:'reduce'})
    page.setDefaultTimeout(2500)
    page.on('pageerror',e=>{throw e})
-   const home=process.env.BIO_URL||pathToFileURL(process.argv.includes('--dist')?'dist/index.html':'index.html').href
+   const home=process.env.BIO_URL||pathToFileURL('dist/index.html').href
    for(const hash of ['#aula','#bio']){
     await page.goto(home+hash)
     if(hash==='#aula'){

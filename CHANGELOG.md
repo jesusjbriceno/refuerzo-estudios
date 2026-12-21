@@ -2,6 +2,8 @@
 
 ## [No publicado]
 
+- Las páginas de cada materia se compilan con Astro: `4-eso/<materia>/<trimestre>/index.html` guarda solo el cuerpo HTML y `cabecera.html` sus estilos propios; `src/layouts/Materia.astro` y `src/pages/[...materia].astro` añaden metadatos, scripts comunes, enlace de volver, cierre y pie con las mismas URL, hashes y `data-entrega`. `scripts/distribuir.mjs` deja de copiar y rellenar los marcadores de las materias y `scripts/plantilla.mjs --actualizar` solo refresca `index.html`.
+- La fuente Kalam y su licencia `OFL.txt` pasan al núcleo en `comun/fuentes/`; `comun/controles.css` apunta allí, Filosofía deja de declararlas en el catálogo y `NOTICE` recoge la ruta nueva.
 - El catálogo académico (`catalogo.json`) y los puestos espaciales (`interacciones.json`) se separan del núcleo: `comun/materias.js` solo deriva entregas, hashes, hrefs, periodos, `cursoNombre` y el orden de la estantería (`orden` en lugar de `centro`), y ambos datos se incrustan en las páginas para funcionar desde `file://`. `comun/compatibilidad.js` usa adaptadores genéricos (`indices`, `lista` y `niveles`) definidos por la entrada `compatibilidad` del catálogo. Se conservan las URL, los fragmentos y las claves de progreso.
 - El recorrido lee el plano del centro incrustado en `index.html`: el motor, las salas y sus fondos, las salidas con sus etiquetas y retrocesos, las zonas, los pines y las próximas salen de `centros/<id>/` al compilar. `comun/aula.js` deja de guardar geometría y se retira del núcleo; las vistas y fondos de la distribución también se derivan del plano.
 - Corregido: la estantería con rumbo 90, 180 o 270 se muestra como una pose interior normal, sin lanzar el error de `show()` al no haber materia en esa vista.

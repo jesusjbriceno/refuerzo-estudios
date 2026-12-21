@@ -9,7 +9,7 @@ El proyecto es un centro virtual de refuerzo de estudios. Hoy incluye el primer 
 El **núcleo** es común a todos los centros:
 
 - El recorrido y el motor: [recorrido.js](../recorrido.js), [motor.js](../motor.js) y [cuaderno.js](../comun/cuaderno.js). El recorrido lee el plano compilado e incrustado en `index.html`; la geometría del aula vive en los datos del centro y `comun/aula.js` se ha retirado.
-- Las plantillas y el pie: [plantilla.mjs](../scripts/plantilla.mjs). La constante `ORIGEN` guarda el nombre y el repositorio del proyecto original.
+- Las plantillas, el layout y el pie: [plantilla.mjs](../scripts/plantilla.mjs) y [src/layouts/Materia.astro](../src/layouts/Materia.astro). La constante `ORIGEN` guarda el nombre y el repositorio del proyecto original. La fuente Kalam vive en el núcleo, en `comun/fuentes/`.
 - El progreso y la compatibilidad: [progreso.js](../comun/progreso.js), [cuaderno.js](../comun/cuaderno.js) y [compatibilidad.js](../comun/compatibilidad.js), con adaptadores genéricos que leen la entrada `compatibilidad` del catálogo.
 - La derivación del registro académico: [materias.js](../comun/materias.js). No contiene datos de ningún centro: construye entregas, hashes, hrefs, periodos y el orden de la estantería a partir del catálogo y de los puestos.
 - El empaquetado y las comprobaciones: [distribuir.mjs](../scripts/distribuir.mjs), [Dockerfile](../Dockerfile) y las pruebas.
@@ -23,7 +23,7 @@ Cada **centro** personaliza:
 
 Si `centro.repositorio` no coincide con `ORIGEN.repositorio`, el pie añade el enlace «Basado en Camino de Clase» al repositorio original. Es coherente con [NOTICE](../NOTICE) y la licencia CC BY 4.0. El sitio original no lo muestra. El pie enlaza la autoría, la ayuda, la privacidad, el repositorio y las dos licencias.
 
-`node scripts/plantilla.mjs --actualizar` refresca `index.html` con `pagina` y `paginas`; la ayuda se compila con Astro.
+`node scripts/plantilla.mjs --actualizar` refresca `index.html` con `pagina` y `paginas`; las materias y la ayuda se compilan con Astro.
 
 [comun/materias.js](../comun/materias.js) ya no contiene datos de ningún centro: `prepararMaterias(catalogo,puestos)` deriva las entregas, los hashes, los hrefs, los periodos, el `cursoNombre` (desde `catalogo.cursos`) y el orden de la estantería (`orden` de los puestos). En el navegador lee los bloques JSON incrustados `#catalogo` y `#puestos`; en Node lee `centros/<id>/catalogo.json` e `interacciones.json` del centro seleccionado.
 
@@ -36,13 +36,31 @@ Cada centro describe sus datos en `centros/<id>/` con cuatro archivos JSON:
 - [interacciones.json](../centros/camino-de-clase/interacciones.json): dónde se sitúa cada materia en el espacio, los puestos próximos y los pines de navegación.
 - [catalogo.json](../centros/camino-de-clase/catalogo.json): cursos, periodos y materias (datos académicos, entregas y compatibilidad del progreso). Los planes didácticos viven junto al contenido, en `4-eso/<materia>/plan.json`, y el catálogo los referencia.
 
-El núcleo (`recorrido.js`, `motor.js`, `comun/*` y `scripts/*`) no contiene datos de un centro concreto: los esquemas y el adaptador están en [scripts/esquemas.mjs](../scripts/esquemas.mjs), y `src/content.config.ts` los carga como colección de Astro. `scripts/distribuir.mjs` usa `cargarCentro(dirCentro)` y `planoCentro` para incrustar en `index.html`, dentro de `<script type="application/json" id="plano">`, el motor de `aMotor(navegacion)`, las salas y sus fondos, las salidas con sus etiquetas y retrocesos, las zonas, los pines de navegación y las próximas. El plano escapa `<` y funciona desde `file://` sin `fetch`. `npm run build` rechaza con un mensaje en español que nombra la ruta cualquier dato inválido o incoherente del centro seleccionado. El registro de materias se construye en `comun/materias.js` a partir de `catalogo.json` y de los `puestos` de `interacciones.json`. `scripts/plantilla.mjs` y `scripts/distribuir.mjs` incrustan ambos datos en `index.html` y en cada página de entrega como `<script type="application/json" id="catalogo">` y `<script type="application/json" id="puestos">`; así funcionan también desde `file://` sin `fetch` y `plantilla.mjs --actualizar` sigue siendo idempotente.
+El núcleo (`recorrido.js`, `motor.js`, `comun/*` y `scripts/*`) no contiene datos de un centro concreto: los esquemas y el adaptador están en [scripts/esquemas.mjs](../scripts/esquemas.mjs), y `src/content.config.ts` los carga como colección de Astro. `scripts/distribuir.mjs` usa `cargarCentro(dirCentro)` y `planoCentro` para incrustar en `index.html`, dentro de `<script type="application/json" id="plano">`, el motor de `aMotor(navegacion)`, las salas y sus fondos, las salidas con sus etiquetas y retrocesos, las zonas, los pines de navegación y las próximas. El plano escapa `<` y funciona desde `file://` sin `fetch`. `npm run build` rechaza con un mensaje en español que nombra la ruta cualquier dato inválido o incoherente del centro seleccionado. El registro de materias se construye en `comun/materias.js` a partir de `catalogo.json` y de los `puestos` de `interacciones.json`. `scripts/plantilla.mjs` y `scripts/distribuir.mjs` incrustan ambos datos en `index.html`, y el layout `Materia.astro` los incrusta en cada página de entrega con `bloquesCatalogo(datosCentro)` como `<script type="application/json" id="catalogo">` y `<script type="application/json" id="puestos">`; así funcionan también desde `file://` sin `fetch` y `plantilla.mjs --actualizar` sigue siendo idempotente para `index.html`.
 
 ## Compilación con Astro (en transición)
 
-La migración sigue el patrón estrangulador: `node scripts/distribuir.mjs --salida .compilado` genera las páginas y recursos actuales con sus hashes de contenido; Astro lee `.compilado` como `publicDir` y compila `src/` en `dist/`; por último, `node scripts/relativizar.mjs dist` reescribe las URL `/_astro/` a rutas relativas para que la distribución funcione abierta desde `file://`. `npm run build` encadena los tres pasos y [astro.config.mjs](../astro.config.mjs) toma la URL del sitio de `centros/<id>/centro.json` a través de [scripts/centro.mjs](../scripts/centro.mjs). La variable `CENTRO` elige el identificador del centro al compilar (`camino-de-clase` por defecto) y debe existir `centros/<id>/centro.json`.
+La migración sigue el patrón estrangulador: `node scripts/distribuir.mjs --salida .compilado` copia y versiona los recursos (incluida la fuente Kalam de `comun/fuentes/`) y genera la portada, la privacidad, las páginas de error y `sw.js`; Astro lee `.compilado` como `publicDir` y compila `src/` en `dist/`; por último, `node scripts/relativizar.mjs dist` reescribe las URL `/_astro/` a rutas relativas para que la distribución funcione abierta desde `file://`. `npm run build` encadena los tres pasos y [astro.config.mjs](../astro.config.mjs) toma la URL del sitio de `centros/<id>/centro.json` a través de [scripts/centro.mjs](../scripts/centro.mjs). La variable `CENTRO` elige el identificador del centro al compilar (`camino-de-clase` por defecto) y debe existir `centros/<id>/centro.json`.
 
-De momento Astro compila [la ayuda](../src/pages/ayuda/index.astro) con [el layout Documento](../src/layouts/Documento.astro), que enlaza las hojas con hash generadas en `.compilado` y reutiliza `pieSitio('../')`. Las páginas de error se generan con enlaces absolutos porque Nginx las sirve en cualquier ruta; `relativizar` no las toca. El complemento `astro-relative-links` se descartó (el RFC de Astro sigue cerrado): la reescritura propia es pequeña y comprobable.
+Astro compila [la ayuda](../src/pages/ayuda/index.astro) con [el layout Documento](../src/layouts/Documento.astro) y cada entrega del registro con [el layout Materia](../src/layouts/Materia.astro) mediante la ruta dinámica [src/pages/[...materia].astro](../src/pages/[...materia].astro), que toma las rutas de `comun/materias.js`. Cada carpeta de materia guarda dos archivos HTML planos, sin sintaxis de Astro ni cromo del centro:
+
+- `index.html`: el cuerpo HTML tal cual, con su `<div class="escena-materia">`, su `<header>` y sus scripts. No incluye `<head>`, metadatos, enlace de volver, créditos, pie ni scripts comunes.
+- `cabecera.html`: las etiquetas propias del `<head>` de la materia (hojas de estilo, `<style>` y scripts de cabecera si hicieran falta).
+
+El layout completa los metadatos (`title`, `canonical`, `description`, `og:*`, favicon), los scripts y hojas comunes con hash y `data-entrega`, los bloques `#catalogo` y `#puestos`, el enlace de volver, el cierre con `cierreMateria`, el pie con `pieSitio` y los datos incrustados de la materia antes de sus scripts. Reutiliza `baseMateria`, `volverMateria`, `cierreMateria`, `cuerpoMateria`, `versionarReferencias` y `bloquesCatalogo`, y no emite recursos `/_astro/` para las materias. `scripts/distribuir.mjs` ya no copia ni rellena los `index.html` de las materias: solo copia y versiona sus recursos.
+
+Para previsualizar las materias con `astro dev` hay que generar antes `.compilado` (con datos de privacidad ficticios o de tu archivo de entorno), porque el servidor sirve los recursos con hash desde `publicDir`:
+
+```sh
+node -e "require('fs').rmSync('.compilado',{recursive:true,force:true})"
+PRIVACIDAD_RESPONSABLE=Demo PRIVACIDAD_NIF=X PRIVACIDAD_DOMICILIO=X PRIVACIDAD_EMAIL=a@example.org \
+  node scripts/distribuir.mjs --salida .compilado
+npx astro dev
+```
+
+Abre `http://localhost:4321/4-eso/fisica/primer-trimestre/` (o la URL de otra entrega). La portada (`/`), la privacidad y los errores siguen generándose en `distribuir.mjs` y pasarán a Astro en la parte b; hasta entonces `astro dev` sirve las materias y la ayuda por su URL.
+
+Las páginas de error se generan con enlaces absolutos porque Nginx las sirve en cualquier ruta; `relativizar` no las toca. El complemento `astro-relative-links` se descartó (el RFC de Astro sigue cerrado): la reescritura propia es pequeña y comprobable.
 
 ## Uso sin conexión
 
@@ -99,9 +117,9 @@ Distingue las unidades del control de las de cálculo. Movimiento convierte km/h
 
 ## Añadir una materia al primer trimestre
 
-1. Crea la carpeta de la asignatura bajo 4-eso y su página primer-trimestre/index.html. Conserva los bloques de comentarios meta, volver y creditos. Cada materia controla el resto del encabezado, sus estilos y su actividad.
+1. Crea la carpeta de la asignatura bajo 4-eso con su `primer-trimestre/index.html` (solo el cuerpo HTML, con `<div class="escena-materia">` y un `<header>`) y su `cabecera.html` (estilos propios). No incluyas metadatos, enlace de volver, créditos, pie ni scripts comunes: el layout [Materia](../src/layouts/Materia.astro) los añade al compilar. Los datos incrustados de la materia se insertan antes de sus scripts.
 2. En `centros/<id>/catalogo.json` declara la materia con curso, id, nombre, marca, descripción, fragmento hash y sus entregas (trimestre, recursos públicos, datos y descripción si hacen falta). Si conserva datos heredados del progreso, añade su entrada `compatibilidad`. En `centros/<id>/interacciones.json` añade su puesto a `puestos` con nodo, rumbo, posición del botón en porcentajes, acción y `orden` de la estantería; usa `pared` y `atajo` si proceden. No hace falta editar `comun/materias.js`.
-3. Ejecuta `node scripts/plantilla.mjs --actualizar`. La [plantilla](../scripts/plantilla.mjs) actualiza las fuentes para poder abrirlas localmente y también se aplica al compilar. Las listas de recursos son explícitas para evitar incluir archivos de trabajo.
+3. Declara cada CSS, JS, imagen, JSON o fuente en `recursos`. Las listas son explícitas para evitar incluir archivos de trabajo. Para previsualizar las materias, genera `.compilado` y ejecuta `npx astro dev` como se explica en [Compilación con Astro](#compilación-con-astro-en-transición); `plantilla.mjs --actualizar` ya no se usa para las materias.
 4. Prueba la actividad y el regreso desde su estantería. El cuaderno de accesos, la distribución y las rutas de CI se obtienen del catálogo y de los puestos. La compilación valida los datos y los incrusta en las páginas. Añade pruebas específicas del contenido si procede.
 
 El [catálogo](../catalogo.mjs) valida los planes didácticos. El registro describe las experiencias navegables; la compilación con Astro está en transición (ver arriba).

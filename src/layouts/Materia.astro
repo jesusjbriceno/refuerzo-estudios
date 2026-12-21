@@ -1,0 +1,51 @@
+---
+import {readFileSync} from 'node:fs'
+import {dirname,join} from 'node:path'
+import {centro,baseMateria,nombreRecurso,versionarReferencias,cuerpoMateria} from '../../scripts/plantilla.mjs'
+import {cargarCentro,bloquesCatalogo} from '../../scripts/esquemas.mjs'
+import {dirCentro} from '../../scripts/centro.mjs'
+
+const {m}=Astro.props
+const datosCentro=cargarCentro(dirCentro)
+const base=baseMateria(m)
+const titulo=m.nombre+' · '+m.cursoNombre+' · '+m.periodo+' · '+centro.nombre
+const url=centro.url+m.href.replace('index.html','')
+const recurso=ruta=>base+ruta.slice(0,ruta.lastIndexOf('/')+1)+nombreRecurso(ruta)
+const cabecera=versionarReferencias(
+  readFileSync(join(dirname(m.href),'cabecera.html'),'utf8').replaceAll('\r\n','\n'),
+  m.href
+)
+const cuerpo=versionarReferencias(
+  readFileSync(m.href,'utf8').replaceAll('\r\n','\n'),
+  m.href
+)
+const cuerpoFinal=cuerpoMateria(m,cuerpo)
+---
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{titulo}</title>
+<link rel="icon" href={base+'favicon.svg'}>
+<link rel="canonical" href={url}>
+<meta name="description" content={m.descripcion}>
+<meta property="og:site_name" content={centro.nombre}>
+<meta property="og:title" content={titulo}>
+<meta property="og:description" content={m.descripcion}>
+<meta property="og:type" content="website">
+<meta property="og:url" content={url}>
+<meta property="og:image" content={centro.url+'aula-anime.jpg'}>
+<link rel="stylesheet" href={recurso('comun/controles.css')}>
+<Fragment set:html={bloquesCatalogo(datosCentro)} />
+<script is:inline src={recurso('comun/compatibilidad.js')}></script>
+<script is:inline src={recurso('comun/materias.js')} data-entrega={m.href}></script>
+<script is:inline src={recurso('comun/progreso.js')}></script>
+<script is:inline src={recurso('comun/cuaderno.js')}></script>
+<script is:inline src={recurso('comun/sinconexion.js')} data-base={base}></script>
+<Fragment set:html={cabecera} />
+</head>
+<body class="pagina-materia">
+<Fragment set:html={cuerpoFinal} />
+</body>
+</html>

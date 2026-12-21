@@ -34,7 +34,7 @@ Usa ↑ y ↓ para desplazarte y ← y → para girar 90°. Empiezas en la puert
 
 La página de [Ayuda](src/pages/ayuda/index.astro) explica el recorrido, cómo estudiar, el progreso y cómo montar tu propio centro virtual.
 
-Para estudiar sin conexión, descomprime el ZIP de la distribución y abre su index.html. Si abres directamente las fuentes, Filosofía necesita un servidor local y falta el aviso de privacidad. Conserva la estructura de carpetas para que se carguen los recursos. Puedes pulsar **Accesos → 4.º de ESO → Física → Primer trimestre** para saltarte el recorrido. En móvil, gira el dispositivo en horizontal. Desde la lección, **Volver a la estantería** recupera la carpeta de Física.
+Para estudiar sin conexión, descomprime el ZIP de la distribución y abre su index.html. Las páginas de las materias ya no se abren directamente desde sus fuentes: se compilan con Astro (ver [Desarrollo](#desarrollo)). Conserva la estructura de carpetas para que se carguen los recursos. Puedes pulsar **Accesos → 4.º de ESO → Física → Primer trimestre** para saltarte el recorrido. En móvil, gira el dispositivo en horizontal. Desde la lección, **Volver a la estantería** recupera la carpeta de Física.
 
 Para probar el guardado con un origen estable y ver el aviso local, compila con Node 24 y sirve únicamente `dist` con Python 3. Copia `.env.example` a `.env.prod` y completa los datos de privacidad; después ejecuta desde la raíz:
 
@@ -94,7 +94,7 @@ Si una copia está dañada, **Guardar** te permite sustituirla tras pedir confir
 
 [Arquitectura y extensibilidad](docs/arquitectura.md) · [Versionado y releases](docs/releases.md) · [Seguridad](SECURITY.md)
 
-La compilación es incremental con Astro. `node scripts/distribuir.mjs --salida .compilado` genera las páginas y recursos actuales con sus identificadores de contenido; Astro usa `.compilado` como `publicDir` y compila `src/` (de momento la página de ayuda) en `dist/`; `node scripts/relativizar.mjs dist` reescribe las URL `/_astro/` de Astro a rutas relativas para que el ZIP funcione desde `file://`. El resto del sitio sigue siendo HTML, CSS y JavaScript editables sin compilar. [ESQUEMA.md](ESQUEMA.md) describe la propuesta completa con Astro y MDX; las rutas dinámicas y la generación automática de páginas todavía no están implementadas.
+La compilación es incremental con Astro. `node scripts/distribuir.mjs --salida .compilado` copia y versiona los recursos y genera la portada, la privacidad, las páginas de error y `sw.js`; Astro usa `.compilado` como `publicDir` y compila `src/`: la ayuda con su layout y cada materia con `src/layouts/Materia.astro` desde `src/pages/[...materia].astro`; `node scripts/relativizar.mjs dist` reescribe las URL `/_astro/` de Astro a rutas relativas para que el ZIP funcione desde `file://`. Cada materia guarda su cuerpo en `4-eso/<materia>/<trimestre>/index.html` y su head propio en `cabecera.html`, sin marcadores ni cromo del centro. Para previsualizar las materias con `npx astro dev`, genera antes `.compilado` con datos de privacidad (consulta [la arquitectura](docs/arquitectura.md#compilación-con-astro-en-transición)). [ESQUEMA.md](ESQUEMA.md) describe la propuesta completa con Astro y MDX.
 
 Para crear tu propio centro virtual, haz un fork y edita [centros/camino-de-clase/centro.json](centros/camino-de-clase/centro.json). El recorrido, el motor, las plantillas, el progreso y el empaquetado son el núcleo común; [docs/arquitectura.md](docs/arquitectura.md) separa el núcleo de lo que personaliza cada centro. Los cuatro archivos JSON que describen un centro (`centro`, `navegacion`, `interacciones` y `catalogo`) y su validación al compilar se explican en [Datos de un centro](docs/arquitectura.md#datos-de-un-centro).
 
@@ -104,13 +104,14 @@ Para añadir una materia o cambiar su curso, trimestre, recursos y compatibilida
 | --- | --- |
 | [index.html](index.html) e [instituto.css](instituto.css) | Escenarios, puntos interactivos, transiciones y acceso al aula. |
 | [motor.js](motor.js) | Valida el escenario con `preparar`, resuelve movimientos con `resolver` y elige las vistas con `seleccionar`. |
-| [Física · index.html](4-eso/fisica/primer-trimestre/index.html) | Define las salas en `rooms`, los cálculos, la animación, los controles, los retos y el progreso. |
+| [Física · index.html](4-eso/fisica/primer-trimestre/index.html) | Cuerpo HTML de la página de Física, con las salas en `rooms`, los cálculos, la animación, los controles, los retos y el progreso. El layout `Materia.astro` añade la cabecera, el volver, los créditos y el pie. |
 | [lecciones.js](4-eso/fisica/primer-trimestre/lecciones.js) | Explicaciones, ejemplos resueltos y propuestas de experimentación. |
 | [arte.js](4-eso/fisica/primer-trimestre/arte.js) y [manga.css](4-eso/fisica/primer-trimestre/manga.css) | Fondos WebP, objetos SVG y presentación del cuaderno y el laboratorio. |
 | [catalogo.mjs](catalogo.mjs) y [plan.ejemplo.json](plan.ejemplo.json) | Prototipo de agrupación de temas por periodos y entregas. |
 | [centros/camino-de-clase/centro.json](centros/camino-de-clase/centro.json) | Identidad del centro virtual: nombre, dirección web, año, autoría y repositorio. Es lo que cambia un fork. |
 | [centros/camino-de-clase/catalogo.json](centros/camino-de-clase/catalogo.json) e [interacciones.json](centros/camino-de-clase/interacciones.json) | Catálogo académico (cursos, periodos, materias, entregas y compatibilidad) y puestos espaciales (nodo, rumbo, pin, acción y orden de la estantería). |
-| [scripts/plantilla.mjs](scripts/plantilla.mjs) | Lee `centros/<id>/centro.json` (por defecto `camino-de-clase`) y genera el pie y los metadatos de las páginas. En un fork añade el enlace al proyecto original. |
+| [scripts/plantilla.mjs](scripts/plantilla.mjs) | Lee `centros/<id>/centro.json` (por defecto `camino-de-clase`) y genera el pie y los metadatos de la portada; `Materia.astro` reutiliza sus piezas para las materias. En un fork añade el enlace al proyecto original. |
+| [src/layouts/Materia.astro](src/layouts/Materia.astro) y [src/pages/[...materia].astro](src/pages/[...materia].astro) | Layout y ruta dinámica de cada entrega: metadatos, scripts y estilos con hash, `#catalogo`, `#puestos`, volver, cierre y pie alrededor del cuerpo HTML de la materia. |
 | [src/pages/ayuda/index.astro](src/pages/ayuda/index.astro) y [src/layouts/Documento.astro](src/layouts/Documento.astro) | Ayuda e información: recorrido, estudio, contenidos y referencia curricular, progreso, creación de tu propio centro y licencias. |
 | [mapa.py](mapa.py) | Genera el modelo de Blender y sus cámaras de referencia. El recorrido usa las ilustraciones WebP de `vistas/` y el aula ilustrada en JPG. |
 

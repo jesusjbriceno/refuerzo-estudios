@@ -236,8 +236,6 @@ module.exports = {
         "examen.js",
         "banco.json",
         "ruta.js",
-        "Kalam-Regular.ttf",
-        "OFL.txt",
         "dibujos.jpg",
         "0.jpg",
         "1.jpg"
@@ -281,8 +279,6 @@ module.exports = {
             "examen.js",
             "banco.json",
             "ruta.js",
-            "Kalam-Regular.ttf",
-            "OFL.txt",
             "dibujos.jpg",
             "0.jpg",
             "1.jpg"
@@ -427,8 +423,6 @@ module.exports = {
         "examen.js",
         "banco.json",
         "ruta.js",
-        "Kalam-Regular.ttf",
-        "OFL.txt",
         "dibujos.jpg",
         "0.jpg",
         "1.jpg"
