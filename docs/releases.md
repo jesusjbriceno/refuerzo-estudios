@@ -12,4 +12,4 @@ El contrato público incluye las rutas de acceso a los materiales y el significa
 4. La automatización verifica etiqueta, versión e historial, ejecuta las pruebas y crea un borrador con el ZIP. Requiere permiso de escritura de contenidos en el trabajo de release. Si falla, revisa el registro antes de reintentar. No muevas una etiqueta publicada.
 5. Contrasta las notas con el historial. Descomprime el ZIP en una carpeta nueva, abre index.html, prueba las cuatro materias sin conexión, abre el examen y revisa créditos y recursos. Publica el borrador manualmente. El despliegue del servidor sigue un proceso independiente.
 
-Para preparar solo los archivos locales, ejecuta `node scripts/distribuir.mjs` en una copia limpia con Node 24. Si dist ya contiene archivos, conserva o mueve esos archivos antes de repetir. La lista de distribución es explícita. Actualízala al incorporar recursos o materias.
+Para preparar solo los archivos locales, ejecuta `npm run build` en una copia limpia con Node 24 y los datos de privacidad. La lista de recursos de distribución es explícita en `scripts/distribuir.mjs`; actualízala al incorporar recursos o materias.

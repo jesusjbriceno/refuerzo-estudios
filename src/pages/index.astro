@@ -1,0 +1,62 @@
+---
+import {centro,pieSitio,nombreRecurso,versionLogo} from '../../scripts/plantilla.mjs'
+import {cargarCentro,planoCentro,bloquesCatalogo,bloquePlano} from '../../scripts/esquemas.mjs'
+import {dirCentro} from '../../scripts/centro.mjs'
+
+const datosCentro=cargarCentro(dirCentro)
+const plano=planoCentro(datosCentro)
+const recurso=ruta=>ruta.slice(0,ruta.lastIndexOf('/')+1)+nombreRecurso(ruta)
+const titulo=centro.nombre+' · Instituto'
+const descripcion='Recorre un instituto ilustrado y aprende Física, Matemáticas B, Biología y Filosofía con simulaciones interactivas gratuitas, sin cuenta y con código abierto.'
+---
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{titulo}</title>
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href={recurso('movil.css')}>
+<link rel="canonical" href={centro.url}>
+<meta name="description" content={descripcion}>
+<meta property="og:site_name" content={centro.nombre}>
+<meta property="og:title" content={titulo}>
+<meta property="og:description" content={descripcion}>
+<meta property="og:type" content="website">
+<meta property="og:url" content={centro.url}>
+<meta property="og:image" content={centro.url+'pasillo-anime.jpg'}>
+<link rel="stylesheet" href={recurso('comun/controles.css')}>
+<link rel="stylesheet" href={recurso('instituto.css')}>
+</head>
+<body>
+<aside class="giro"><div><strong>Gira el móvil</strong><p>Para explorar Camino de Clase, coloca la pantalla en horizontal.</p></div></aside>
+<div class="recorrido">
+<header><img class="marca" src={'logo.webp?v='+versionLogo} width="960" height="320" alt={centro.nombre}><details id="menu"><summary><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="2" width="16" height="20" rx="2"/><path d="M2 7h6M2 12h6M2 17h6M12 7h5M12 11h3"/></svg>Accesos</summary>
+<nav aria-label="Cuaderno de accesos">
+  <div class="barra">
+    <button id="anterior" type="button">← Atrás</button>
+    <a href="#pasillo">Pasillo</a>
+  </div>
+  <div id="hoja">
+    <div class="titulo"><strong id="pagina" aria-live="polite"></strong><a id="visitar"></a></div>
+    <div id="marcas"></div>
+  </div>
+</nav>
+</details></header>
+<main id="view"><img id="photo" alt=""><div id="info" aria-live="polite"></div><div id="pins"></div><div id="msg" role="status"></div></main>
+<div id="teclas"><span aria-hidden="true"><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd></span>Usa los cursores<br>para moverte y girar</div>
+<nav class="desplazamientos" aria-label="Desplazamientos">
+<div class="pad"><button id="go"></button>
+<button id="left" aria-label="Girar a la izquierda" title="Girar a la izquierda">↶</button><b aria-hidden="true"></b>
+<button id="right" aria-label="Girar a la derecha" title="Girar a la derecha">↷</button><button id="back"></button></div>
+</nav></div>
+<Fragment set:html={pieSitio('')} />
+<Fragment set:html={bloquesCatalogo(datosCentro)} />
+<Fragment set:html={bloquePlano(plano)} />
+<script is:inline src={recurso('motor.js')}></script>
+<script is:inline src={recurso('comun/compatibilidad.js')}></script>
+<script is:inline src={recurso('comun/materias.js')}></script>
+<script is:inline src={recurso('recorrido.js')}></script>
+<script is:inline src={recurso('comun/sinconexion.js')} data-base=""></script>
+</body>
+</html>

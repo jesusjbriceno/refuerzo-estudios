@@ -5,12 +5,13 @@ import {tmpdir} from 'node:os'
 import {dirname,join,relative,sep} from 'node:path'
 import {execFileSync} from 'node:child_process'
 import registro from '../comun/materias.js'
-import {baseMateria,cierreMateria,cuerpoMateria,pieSitio,portada,paginas,volverMateria} from '../scripts/plantilla.mjs'
+import {baseMateria,cierreMateria,cuerpoMateria,pieSitio,volverMateria} from '../scripts/plantilla.mjs'
 import {centro,dirCentro} from '../scripts/centro.mjs'
-import {cargarCentro} from '../scripts/esquemas.mjs'
+import {cargarCentro,planoCentro} from '../scripts/esquemas.mjs'
 
 const {materias,entregas}=registro
 const escapar=texto=>texto.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')
+const cuerpoDe=m=>join(dirname(m.href),'cuerpo.html')
 
 test('Los destinos, acciones y accesos del registro son únicos',()=>{
   for(const campo of ['hash','accion','href']){
@@ -26,9 +27,16 @@ test('Los destinos, acciones y accesos del registro son únicos',()=>{
     assert.ok(m.pin.every(n=>n>=0&&n<=100))
   }
 })
+test('Ninguna materia guarda un index.html de origen',()=>{
+  for(const m of entregas){
+    assert.equal(existsSync(m.href),false,m.href+' no debe existir como fuente')
+    assert.ok(statSync(cuerpoDe(m)).isFile(),cuerpoDe(m))
+  }
+})
+
 test('Las fuentes de cada materia son HTML sin cromo del centro',()=>{
   for(const m of entregas){
-    const cuerpo=readFileSync(m.href,'utf8').replaceAll('\r\n','\n')
+    const cuerpo=readFileSync(cuerpoDe(m),'utf8').replaceAll('\r\n','\n')
     for(const prohibido of ['<!doctype','<html','<body','<!-- meta -->','<!-- /meta -->','<!-- volver -->','<!-- creditos -->','<!-- /creditos -->','<!-- datos-','class="volver"','cierre-materia','pie-sitio','comun/controles.css','comun/compatibilidad.js','comun/materias.js','comun/progreso.js','comun/cuaderno.js','comun/sinconexion.js'])
       assert.ok(!cuerpo.includes(prohibido),m.href+' contiene '+prohibido)
     assert.ok(cuerpo.includes('<div class="escena-materia">'),m.href)
@@ -47,7 +55,7 @@ test('Las fuentes de cada materia son HTML sin cromo del centro',()=>{
 
 test('El layout añade volver, cierre, pie y datos sin tocar el cuerpo',()=>{
   for(const m of entregas){
-    const original=readFileSync(m.href,'utf8').replaceAll('\r\n','\n')
+    const original=readFileSync(cuerpoDe(m),'utf8').replaceAll('\r\n','\n')
     const html=cuerpoMateria(m,original)
     assert.ok(html.includes(volverMateria(m)),m.href+' volver')
     assert.ok(html.includes(cierreMateria(m)),m.href+' cierre')
@@ -60,7 +68,7 @@ test('El layout añade volver, cierre, pie y datos sin tocar el cuerpo',()=>{
 })
 
 test('cuerpoMateria rechaza cromo duplicado o estructura incompleta',()=>{
-  const m=materias[0],html=readFileSync(m.href,'utf8')
+  const m=materias[0],html=readFileSync(cuerpoDe(m),'utf8')
   assert.throws(()=>cuerpoMateria(m,html.replace('<header>','<header><a class="volver" href="#">x</a>')),/volver/)
   assert.throws(()=>cuerpoMateria(m,html.replace('<header>','<header><div class="cierre-materia"></div>')),/créditos|cierre/)
   assert.throws(()=>cuerpoMateria(m,html.replace('<div class="escena-materia">','<div>')),/escena-materia/)
@@ -90,9 +98,9 @@ test('El segundo trimestre y un curso distinto no heredan claves ni migraciones 
 })
 
 test('El instituto comparte el pie del sitio fuera del recorrido',()=>{
-  const html=readFileSync('index.html','utf8').replaceAll('\r\n','\n')
-  assert.equal(portada(html),html)
-  assert.ok(html.includes('</nav></div>\n'+pieSitio('')))
+  const fuente=readFileSync('src/pages/index.astro','utf8').replaceAll('\r\n','\n')
+  assert.match(fuente,/<\/nav><\/div>[\s\S]{0,200}pieSitio\(''\)/)
+  assert.equal(existsSync('index.html'),false,'la portada ya no es una fuente HTML')
 })
 
 const original='https://github.com/jesusjbriceno/refuerzo-estudios'
@@ -128,7 +136,8 @@ test('La ayuda comparte el pie y recoge la información del proyecto',()=>{
   assert.ok(html.includes("import Documento from '../../layouts/Documento.astro'"))
   assert.ok(layout.includes("import {pieSitio} from '../../scripts/plantilla.mjs'"))
   assert.ok(layout.includes("set:html={pieSitio('../')}"))
-  assert.equal(paginas.some(([ruta])=>ruta==='ayuda/index.html'),false)
+  assert.ok(existsSync('src/pages/index.astro'))
+  assert.equal(existsSync('privacidad/index.template.html'),false)
   assert.match(html,/Comunidad de Madrid/)
   assert.match(html,/Modelos ideales y tiempos de animación adaptados/)
   assert.match(html,/Diálogos ficticios con fines educativos/)
@@ -185,7 +194,27 @@ test('Cada entrega del registro se compila en dist en su URL con el layout de ma
     execFileSync(process.execPath,['scripts/distribuir.mjs','--salida','.compilado'],{cwd:tmp,env,stdio:'pipe'})
     execFileSync(process.execPath,[join(tmp,'node_modules/astro/bin/astro.mjs'),'build'],{cwd:tmp,env,stdio:'pipe'})
     execFileSync(process.execPath,['scripts/relativizar.mjs','dist'],{cwd:tmp,env,stdio:'pipe'})
-    const {catalogo,interacciones}=cargarCentro(dirCentro)
+    const datos=cargarCentro(dirCentro)
+    const {catalogo,interacciones}=datos
+    const portada=readFileSync(join(tmp,'dist','index.html'),'utf8')
+    const leerDato=(id)=>{
+      const bloque=portada.match(new RegExp('<script type="application/json" id="'+id+'">([\\s\\S]*?)<\\/script>'))
+      assert.ok(bloque,id+' en la portada')
+      assert.ok(!bloque[1].includes('<'),id+' escapa <')
+      return JSON.parse(bloque[1])
+    }
+    assert.deepEqual(leerDato('catalogo'),catalogo,'portada catálogo')
+    assert.deepEqual(leerDato('puestos'),interacciones.puestos,'portada puestos')
+    assert.deepEqual(leerDato('plano'),planoCentro(datos),'portada plano')
+    assert.ok(portada.includes(pieSitio('')),'portada pie')
+    assert.ok(portada.indexOf('</nav></div>')<portada.indexOf(pieSitio('')),'portada pie tras el recorrido')
+    assert.match(portada,/logo\.webp\?v=[0-9a-f]{8}"/,'portada logo versionado')
+    const privada=readFileSync(join(tmp,'dist','privacidad','index.html'),'utf8')
+    assert.match(privada,/Privacidad y protección de datos/)
+    assert.ok(privada.includes('Prueba, con NIF 00000000T y domicilio en Prueba.'),'privacidad rellenada')
+    assert.match(privada,/href="mailto:prueba@example\.org"/)
+    assert.ok(!privada.includes('{{'),'privacidad sin marcadores')
+    assert.ok(privada.includes(pieSitio('../')),'privacidad pie')
     for(const m of entregas){
       const ruta=join(tmp,'dist',m.href)
       assert.ok(existsSync(ruta),m.href)

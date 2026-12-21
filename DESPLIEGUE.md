@@ -13,7 +13,7 @@ aparte y no se documenta en este repositorio.
 
 ## Datos personales y política de privacidad
 
-La política de privacidad es una plantilla (`privacidad/index.template.html`) y se rellena en la compilación: [la lista de distribución](scripts/distribuir.mjs) sustituye los marcadores `{{CLAVE}}` con los datos de `.env.prod` (excluido por `.gitignore` y `.dockerignore`) o del entorno. En Docker los argumentos de construcción llegan al proceso de compilación. En ausencia de datos la compilación falla; nunca se publican marcadores sin sustituir.
+La política de privacidad es una página de Astro ([src/pages/privacidad/index.astro](src/pages/privacidad/index.astro)) y se rellena en la compilación: [scripts/privacidad.mjs](scripts/privacidad.mjs) toma los datos de `.env.prod` (excluido por `.gitignore` y `.dockerignore`) o del entorno. En Docker los argumentos de construcción llegan al proceso de compilación. En ausencia de datos la compilación falla; nunca se publica la política sin sus datos.
 
 Variables requeridas: `PRIVACIDAD_RESPONSABLE`, `PRIVACIDAD_NIF`, `PRIVACIDAD_DOMICILIO` y `PRIVACIDAD_EMAIL`. Opcional: `PRIVACIDAD_CONSERVACION`.
 

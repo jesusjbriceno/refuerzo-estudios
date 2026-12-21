@@ -10,7 +10,7 @@ Los enlaces del pasillo, del panel de progreso y del pie de Física abren la pol
 
 Copia [.env.example](../.env.example) a `.env.prod` fuera del control de versiones y completa los campos PRIVACIDAD_* para el responsable, NIF, domicilio, correo y plazo real de conservación. Los valores del entorno tienen prioridad. Comprueba los proveedores, transferencias, registros, plazos y bases jurídicas del servicio real antes de publicar. Los datos del aviso son públicos en el HTML final.
 
-Consulta [Despliegue](../DESPLIEGUE.md). Ejecuta `node scripts/distribuir.mjs` con dist vacío y sirve solo dist. El aviso se genera en `dist/privacidad/index.html`. En el ZIP de demostración se usan valores ficticios. Para producción recompila con los valores de la instalación. No incluyas ficheros .env en el paquete.
+Consulta [Despliegue](../DESPLIEGUE.md). Ejecuta `npm run build` y sirve solo `dist`. El aviso se genera en `dist/privacidad/index.html` desde [src/pages/privacidad/index.astro](../src/pages/privacidad/index.astro) con los datos que reúne [scripts/privacidad.mjs](../scripts/privacidad.mjs). En el ZIP de demostración se usan valores ficticios. Para producción recompila con los valores de la instalación. No incluyas ficheros .env en el paquete.
 
 ## Referencias
 

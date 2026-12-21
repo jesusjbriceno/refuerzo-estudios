@@ -1,10 +1,9 @@
 # syntax=docker/dockerfile:1
 #
 # Sitio de refuerzo de estudios («Camino de Clase»).
-# - Con package.json compila con `npm ci && npm run build`: distribuir.mjs prepara
-#   .compilado, Astro genera sus páginas en dist y relativizar.mjs deja los enlaces
-#   relativos para el ZIP (Astro en transición).
-# - Sin package.json empaqueta únicamente los recursos declarados en scripts/distribuir.mjs.
+# - Compila con `npm ci && npm run build`: distribuir.mjs prepara .compilado
+#   (recursos y sw.js), Astro genera todas las páginas en dist y relativizar.mjs deja
+#   los enlaces relativos para el ZIP.
 
 FROM node:24-alpine AS build
 # Datos de la política de privacidad: llegan como argumentos de construcción
@@ -19,14 +18,10 @@ WORKDIR /app
 COPY . .
 RUN set -e; \
     mkdir -p /sitio; \
-    if [ -f package.json ]; then \
-      if [ -f package-lock.json ]; then npm ci --no-audit --no-fund; \
-      else npm install --no-audit --no-fund; fi; \
-      npm run build; \
-      cp -r dist/. /sitio/; \
-    else \
-      node scripts/distribuir.mjs && cp -r dist/. /sitio/; \
-    fi; \
+    if [ -f package-lock.json ]; then npm ci --no-audit --no-fund; \
+    else npm install --no-audit --no-fund; fi; \
+    npm run build; \
+    cp -r dist/. /sitio/; \
     cp LICENSE NOTICE LICENSE-CONTENT.md /sitio/; \
     test -f /sitio/index.html
 

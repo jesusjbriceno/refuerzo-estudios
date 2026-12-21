@@ -8,5 +8,5 @@ export default defineConfig({
   srcDir:'src',
   site:centro.url,
   trailingSlash:'ignore',
-  build:{format:'directory'}
+  build:{format:'preserve'}
 })

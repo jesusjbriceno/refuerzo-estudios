@@ -1,12 +1,10 @@
 import registro from '../comun/materias.js'
-import {cargarCentro,planoCentro,incrustarPlano,incrustarCatalogo} from './esquemas.mjs'
+import {cargarCentro,planoCentro} from './esquemas.mjs'
 import {dirCentro} from './centro.mjs'
-import {pagina,paginas as otras,pieSitio} from './plantilla.mjs'
 import {createHash} from 'node:crypto'
-import {copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync} from 'node:fs'
-import {join, dirname, basename, normalize, resolve} from 'node:path'
+import {copyFileSync, mkdirSync, readdirSync, readFileSync, writeFileSync} from 'node:fs'
+import {join, dirname, normalize, resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
-import {generarErrores} from './errores.mjs'
 
 const aPosix=ruta=>ruta.split('\\').join('/')
 const sha256=dato=>createHash('sha256').update(dato).digest('hex')
@@ -52,36 +50,6 @@ if(!/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(version)) throw Error('VER
 if(process.env.GITHUB_REF_TYPE==='tag' && process.env.GITHUB_REF_NAME!=='v'+version) throw Error('Etiqueta distinta de VERSION')
 if(process.env.GITHUB_REF_TYPE==='tag' && !readFileSync('CHANGELOG.md','utf8').includes('## ['+version+']')) throw Error('Falta la entrada de la versión')
 
-// Política de privacidad: los datos personales se rellenan en la compilación
-// desde .env.prod (excluido de Git) o desde variables del entorno, y nunca se
-// guardan en el repositorio. Se valida antes de escribir nada en dist.
-function leerEnv(ruta){
-  const datos={}
-  if(!existsSync(ruta)) return datos
-  for(const linea of readFileSync(ruta,'utf8').split(/\r?\n/)){
-    if(linea.trim().startsWith('#')) continue
-    const m=linea.match(/^\s*([A-Z][A-Z0-9_]*)\s*=\s*(.*?)\s*$/)
-    if(m) datos[m[1]]=m[2].replace(/^(['"])([\s\S]*)\1$/,'$2')
-  }
-  return datos
-}
-const REQUERIDAS=['PRIVACIDAD_RESPONSABLE','PRIVACIDAD_NIF','PRIVACIDAD_DOMICILIO','PRIVACIDAD_EMAIL']
-const datos=leerEnv('.env.prod')
-for(const k of [...REQUERIDAS,'PRIVACIDAD_CONSERVACION']){
-  const v=process.env[k]?.trim()
-  if(v) datos[k]=v
-}
-if(!datos.PRIVACIDAD_CONSERVACION) datos.PRIVACIDAD_CONSERVACION='un máximo de 30 días, salvo que deban conservarse para acreditar una incidencia de seguridad'
-const faltan=REQUERIDAS.filter(k=>!datos[k])
-if(faltan.length) throw Error('Faltan datos de privacidad ('+faltan.join(', ')+'). Copia .env.example a .env.prod y rellénalo, o pásalos como variables de entorno')
-const escapar=v=>v.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
-datos.FECHA_ACTUALIZACION=new Date().toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Madrid'})
-const privacidad=readFileSync('privacidad/index.template.html','utf8').replace(/\{\{([A-Z_]+)\}\}/g,(_,k)=>{
-  if(!datos[k]) throw Error('Falta el valor de '+k+' para la política de privacidad')
-  return escapar(datos[k])
-})
-if(privacidad.includes('{{')) throw Error('Quedan marcadores sin sustituir en la política de privacidad')
-
 mkdirSync(destino,{recursive:true})
 if(readdirSync(destino).length) throw Error('Usa un directorio de salida vacío para evitar archivos residuales')
 mkdirSync(join(destino,'vistas'),{recursive:true})
@@ -96,10 +64,9 @@ const vistasPlano=[...new Set([
   ...plano.salas.flatMap(sala=>Object.values(sala.fondos))
 ].map(rutaArchivo))]
 const {entregas}=registro
-const bases=new Map(otras.map(([ruta,base])=>[normalize(ruta),base]))
 const files=[
   ...entregas.flatMap(m=>m.recursos.map(name=>join(dirname(m.href),name))),
-  ...bases.keys(),'comun/documento.css',
+  'comun/documento.css',
   'comun/controles.css','comun/compatibilidad.js','comun/materias.js','comun/progreso.js','comun/cuaderno.js','comun/sinconexion.js',
   'comun/fuentes/Kalam-Regular.ttf','comun/fuentes/OFL.txt',
   ...vistasPlano,'recorrido.js','instituto.css','logo.webp','favicon.svg','movil.css','motor.js',
@@ -108,37 +75,16 @@ const files=[
 ]
 for(const file of files)mkdirSync(join(destino,dirname(file)),{recursive:true})
 // Cada cambio de CSS o JS recibe una URL nueva incluso si el proxy ignora la query.
-const assets=new Map()
 const salidas=new Map()
 for(const file of files){
-  if(file.endsWith('.html'))continue
   let output=file
   if(/\.(css|js)$/.test(file)){
     const hash=createHash('sha256').update(readFileSync(file)).digest('hex').slice(0,12)
     output=file.replace(/\.(css|js)$/,'.'+hash+'.$1')
-    assets.set(normalize(file),basename(output))
   }
   salidas.set(aPosix(normalize(file)),aPosix(normalize(output)))
   copyFileSync(file,join(destino,output))
 }
-const versionar=(html,file)=>html.replace(/(href|src)="([^"]+\.(?:css|js))"/g,(_,attr,url)=>{
-  const name=assets.get(join(dirname(file),url))
-  if(!name)throw Error('Recurso sin empaquetar: '+url)
-  return attr+'="'+url.slice(0,url.lastIndexOf('/')+1)+name+'"'
-})
-for(const file of files.filter(f=>f.endsWith('.html'))){
-  const fuente=readFileSync(file,'utf8')
-  const html=pagina(fuente,bases.get(file))
-  let salida=versionar(html,file)
-  if(file==='index.html')salida=incrustarPlano(incrustarCatalogo(salida,datosCentro),plano)
-  salidas.set(aPosix(normalize(file)),aPosix(normalize(file)))
-  writeFileSync(join(destino,file),salida)
-}
-mkdirSync(join(destino,'privacidad'),{recursive:true})
-const controles=assets.get(normalize('comun/controles.css'))
-writeFileSync(join(destino,'privacidad','index.html'),versionar(privacidad,'privacidad/index.html')
-  .replace('<!-- pie-sitio -->',pieSitio('../')))
-salidas.set('privacidad/index.html','privacidad/index.html')
 
 // sw.js conserva una URL estable (/sw.js) y lleva el inventario incrustado.
 const salidaDe=ruta=>salidas.get(aPosix(normalize(ruta)))??aPosix(normalize(ruta))
@@ -160,26 +106,30 @@ const materiasInventario=Object.fromEntries(entregas.map(m=>[
   unicos([salidaDe(m.href),...m.recursos.map(name=>salidaDe(join(dirname(m.href),name)))])
 ]))
 const plantillaSw=readFileSync('scripts/sw.template.js','utf8')
-const fuentesMateria=new Map(entregas.map(m=>[aPosix(m.href),[
-  m.href,join(dirname(m.href),'cabecera.html'),'src/layouts/Materia.astro','src/pages/[...materia].astro',
-  'scripts/plantilla.mjs',join(dirCentro,'centro.json'),join(dirCentro,'catalogo.json'),join(dirCentro,'interacciones.json')
-].map(ruta=>readFileSync(ruta,'utf8')).join('\0')]))
+const datosCentroFuentes=['centro.json','navegacion.json','interacciones.json','catalogo.json'].map(nombre=>join(dirCentro,nombre))
+const leerFuentes=rutas=>rutas.map(ruta=>readFileSync(ruta,'utf8')).join('\0')
+const fuentesMateria=new Map(entregas.map(m=>[aPosix(m.href),leerFuentes([
+  join(dirname(m.href),'cuerpo.html'),join(dirname(m.href),'cabecera.html'),
+  ...(m.datos??[]).map(id=>join(dirname(m.href),id+'.json')),
+  'src/layouts/Materia.astro','src/pages/[...materia]/index.astro',
+  'scripts/plantilla.mjs','scripts/esquemas.mjs',
+  ...datosCentroFuentes
+])]))
+const fuentesPortada=leerFuentes(['src/pages/index.astro','scripts/plantilla.mjs','scripts/esquemas.mjs',...datosCentroFuentes])
+const fuentesAyuda=leerFuentes(['src/pages/ayuda/index.astro','src/layouts/Documento.astro','scripts/plantilla.mjs',...datosCentroFuentes])
+const fuentesPrivacidad=leerFuentes(['src/pages/privacidad/index.astro','scripts/privacidad.mjs','scripts/plantilla.mjs',...datosCentroFuentes])
 const archivos=new Map()
 for(const ruta of new Set([...nucleo,...Object.values(materiasInventario).flat()])){
-  if(ruta==='ayuda/index.html'){
-    // Astro compila la ayuda después de distribuir; su huella usa las fuentes.
-    archivos.set(ruta,readFileSync('src/pages/ayuda/index.astro','utf8')+'\0'+readFileSync('src/layouts/Documento.astro','utf8'))
-  }else if(fuentesMateria.has(ruta)){
-    // Las páginas de materia las compila Astro después de distribuir.
-    archivos.set(ruta,fuentesMateria.get(ruta))
-  }else{
-    archivos.set(ruta,readFileSync(join(destino,ruta)))
-  }
+  if(ruta==='index.html') archivos.set(ruta,fuentesPortada)
+  else if(ruta==='ayuda/index.html') archivos.set(ruta,fuentesAyuda)
+  else if(ruta==='privacidad/index.html') archivos.set(ruta,fuentesPrivacidad)
+  else if(fuentesMateria.has(ruta)) archivos.set(ruta,fuentesMateria.get(ruta))
+  else archivos.set(ruta,readFileSync(join(destino,ruta)))
 }
 const inventario=construirInventario({plantilla:plantillaSw,nucleo,materias:materiasInventario,archivos})
 writeFileSync(join(destino,'sw.js'),generarSw(plantillaSw,inventario))
 
-console.log('Camino de Clase',version,files.length+2+generarErrores(destino,controles),'archivos'+(destino==='dist'?'':' en '+destino))
+console.log('Camino de Clase',version,files.length+1,'archivos'+(destino==='dist'?'':' en '+destino))
 }
 
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))main()

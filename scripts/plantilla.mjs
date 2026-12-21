@@ -1,15 +1,13 @@
 import {createHash} from 'node:crypto'
-import {readFileSync,writeFileSync} from 'node:fs'
+import {readFileSync} from 'node:fs'
 import {basename,dirname,join,normalize} from 'node:path'
-import {centro,dirCentro} from './centro.mjs'
-import {cargarCentro,planoCentro,incrustarPlano,incrustarCatalogo} from './esquemas.mjs'
+import {centro} from './centro.mjs'
 
-const datosCentro=cargarCentro(dirCentro)
 // Núcleo: el proyecto del que parte cualquier centro. Cada fork cambia centros/<id>/centro.json, no esto.
 const ORIGEN={nombre:'Camino de Clase',repositorio:'https://github.com/jesusjbriceno/refuerzo-estudios'}
 export {centro}
 const logo=readFileSync('logo.webp')
-const version=createHash('sha1').update('blob '+logo.length+'\0').update(logo).digest('hex').slice(0,8)
+export const versionLogo=createHash('sha1').update('blob '+logo.length+'\0').update(logo).digest('hex').slice(0,8)
 const enlace=(url,texto)=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+texto+'</a>'
 export function pieSitio(base,datos=centro){
   const creditos=[
@@ -26,22 +24,13 @@ export function pieSitio(base,datos=centro){
 </footer>`
 }
 
-// Páginas fuera de las materias (instituto): solo comparten el pie.
-export function pagina(html,base){
-  const patron=/<footer class="pie-sitio">[\s\S]*?<\/footer>/g
-  if(html.match(patron)?.length!==1)throw Error('La página necesita un único pie de sitio')
-  return html.replace(patron,pieSitio(base))
-}
-export const portada=html=>pagina(html,'')
-export const paginas=[['index.html','']]
-
 export function baseMateria(m){
   return '../'.repeat(m.href.split('/').length-1)
 }
 
 export function volverMateria(m,base=baseMateria(m)){
   return `<a class="volver" href="${base}index.html#${m.hash}">${m.logo
-    ? '<span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg>Volver a la estantería</span><img src="'+base+'logo.webp?v='+version+'" alt="Camino de Clase" width="960" height="320">'
+    ? '<span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg>Volver a la estantería</span><img src="'+base+'logo.webp?v='+versionLogo+'" alt="Camino de Clase" width="960" height="320">'
     : '← Estantería'}</a>`
 }
 
@@ -115,11 +104,3 @@ export function versionarReferencias(html,archivo){
   })
 }
 
-if(process.argv.includes('--actualizar')){
-  const cambios=paginas.map(([ruta,base])=>{
-    let html=pagina(readFileSync(ruta,'utf8'),base)
-    if(ruta==='index.html')html=incrustarPlano(incrustarCatalogo(html,datosCentro),planoCentro(datosCentro))
-    return [ruta,html]
-  })
-  for(const [ruta,html] of cambios)writeFileSync(ruta,html)
-}

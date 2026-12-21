@@ -1,7 +1,7 @@
 ---
 import {createRequire} from 'node:module'
 import {join} from 'node:path'
-import Materia from '../layouts/Materia.astro'
+import Materia from '../../layouts/Materia.astro'
 
 export function getStaticPaths(){
   const require=createRequire(join(process.cwd(),'package.json'))

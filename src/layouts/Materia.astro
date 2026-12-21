@@ -11,12 +11,13 @@ const base=baseMateria(m)
 const titulo=m.nombre+' · '+m.cursoNombre+' · '+m.periodo+' · '+centro.nombre
 const url=centro.url+m.href.replace('index.html','')
 const recurso=ruta=>base+ruta.slice(0,ruta.lastIndexOf('/')+1)+nombreRecurso(ruta)
+const rutaCuerpo=join(dirname(m.href),'cuerpo.html')
 const cabecera=versionarReferencias(
   readFileSync(join(dirname(m.href),'cabecera.html'),'utf8').replaceAll('\r\n','\n'),
   m.href
 )
 const cuerpo=versionarReferencias(
-  readFileSync(m.href,'utf8').replaceAll('\r\n','\n'),
+  readFileSync(rutaCuerpo,'utf8').replaceAll('\r\n','\n'),
   m.href
 )
 const cuerpoFinal=cuerpoMateria(m,cuerpo)
