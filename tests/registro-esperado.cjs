@@ -1,19 +1,11 @@
-// Instantánea de {materias,entregas} de comun/materias.js en 4840a8d.
-// Actualizada en T8: Filosofía en su primer plano (filosofia/270) y atajos de pared de Biología y Filosofía.
+// Instantánea de {materias,entregas} de comun/materias.js.
+// Actualizada en T7: Lengua entra en la estantería (nodo 3, pin 24,51) y deja de estar en próximas.
 // Se omiten las funciones de adaptador. El campo antiguo centro se correlaciona con orden en la prueba.
 module.exports = {
   "materias": [
     {
       "curso": "4-eso",
-      "trimestre": "primer-trimestre",
       "id": "fisica",
-      "adaptador": {
-        "claves": [
-          "caminodeclase:4-eso:fisica:fisica-t1:v1",
-          "cambiodeclase:4-eso:fisica:fisica-t1:v1",
-          "entreclases:4-eso:fisica:fisica-t1:v1"
-        ]
-      },
       "logo": true,
       "nombre": "Física",
       "marca": "Fís.",
@@ -26,7 +18,14 @@ module.exports = {
         51
       ],
       "centro": 50,
-      "descripcion": "Experimenta con siete simulaciones de Física y repasa los errores a tu ritmo.",
+      "adaptador": {
+        "claves": [
+          "caminodeclase:4-eso:fisica:fisica-t1:v1",
+          "cambiodeclase:4-eso:fisica:fisica-t1:v1",
+          "entreclases:4-eso:fisica:fisica-t1:v1"
+        ]
+      },
+      "trimestre": "primer-trimestre",
       "recursos": [
         "manga.css",
         "arte.js",
@@ -42,6 +41,7 @@ module.exports = {
         "escena-5.webp",
         "escena-6.webp"
       ],
+      "descripcion": "Experimenta con siete simulaciones de Física y repasa los errores a tu ritmo.",
       "cursoNombre": "4.º de ESO",
       "periodo": "Primer trimestre",
       "abreviatura": "1.er T",
@@ -49,15 +49,7 @@ module.exports = {
       "entregas": [
         {
           "curso": "4-eso",
-          "trimestre": "primer-trimestre",
           "id": "fisica",
-          "adaptador": {
-            "claves": [
-              "caminodeclase:4-eso:fisica:fisica-t1:v1",
-              "cambiodeclase:4-eso:fisica:fisica-t1:v1",
-              "entreclases:4-eso:fisica:fisica-t1:v1"
-            ]
-          },
           "logo": true,
           "nombre": "Física",
           "marca": "Fís.",
@@ -70,7 +62,14 @@ module.exports = {
             51
           ],
           "centro": 50,
-          "descripcion": "Experimenta con siete simulaciones de Física y repasa los errores a tu ritmo.",
+          "adaptador": {
+            "claves": [
+              "caminodeclase:4-eso:fisica:fisica-t1:v1",
+              "cambiodeclase:4-eso:fisica:fisica-t1:v1",
+              "entreclases:4-eso:fisica:fisica-t1:v1"
+            ]
+          },
+          "trimestre": "primer-trimestre",
           "recursos": [
             "manga.css",
             "arte.js",
@@ -86,6 +85,7 @@ module.exports = {
             "escena-5.webp",
             "escena-6.webp"
           ],
+          "descripcion": "Experimenta con siete simulaciones de Física y repasa los errores a tu ritmo.",
           "cursoNombre": "4.º de ESO",
           "periodo": "Primer trimestre",
           "abreviatura": "1.er T",
@@ -95,9 +95,7 @@ module.exports = {
     },
     {
       "curso": "4-eso",
-      "trimestre": "primer-trimestre",
       "id": "matematicas-b",
-      "adaptador": {},
       "nombre": "Matemáticas B",
       "marca": "Mat.",
       "hash": "mates",
@@ -109,13 +107,15 @@ module.exports = {
         51
       ],
       "centro": 76.6,
-      "descripcion": "Explora seis talleres de matemáticas con teoría, práctica por niveles y un desafío final.",
+      "adaptador": {},
+      "trimestre": "primer-trimestre",
       "recursos": [
         "teoria.js",
         "retos.js",
         "practica.js",
         "taller.css"
       ],
+      "descripcion": "Explora seis talleres de matemáticas con teoría, práctica por niveles y un desafío final.",
       "cursoNombre": "4.º de ESO",
       "periodo": "Primer trimestre",
       "abreviatura": "1.er T",
@@ -123,9 +123,7 @@ module.exports = {
       "entregas": [
         {
           "curso": "4-eso",
-          "trimestre": "primer-trimestre",
           "id": "matematicas-b",
-          "adaptador": {},
           "nombre": "Matemáticas B",
           "marca": "Mat.",
           "hash": "mates",
@@ -137,13 +135,15 @@ module.exports = {
             51
           ],
           "centro": 76.6,
-          "descripcion": "Explora seis talleres de matemáticas con teoría, práctica por niveles y un desafío final.",
+          "adaptador": {},
+          "trimestre": "primer-trimestre",
           "recursos": [
             "teoria.js",
             "retos.js",
             "practica.js",
             "taller.css"
           ],
+          "descripcion": "Explora seis talleres de matemáticas con teoría, práctica por niveles y un desafío final.",
           "cursoNombre": "4.º de ESO",
           "periodo": "Primer trimestre",
           "abreviatura": "1.er T",
@@ -153,7 +153,6 @@ module.exports = {
     },
     {
       "curso": "4-eso",
-      "trimestre": "primer-trimestre",
       "id": "biologia",
       "nombre": "Biología y Geología",
       "marca": "Bio.",
@@ -170,11 +169,12 @@ module.exports = {
         92,
         50
       ],
-      "descripcion": "Investiga la célula, el ADN y la herencia en ocho experimentos interactivos.",
+      "trimestre": "primer-trimestre",
       "recursos": [
         "laboratorio.js",
         "bio.css"
       ],
+      "descripcion": "Investiga la célula, el ADN y la herencia en ocho experimentos interactivos.",
       "cursoNombre": "4.º de ESO",
       "periodo": "Primer trimestre",
       "abreviatura": "1.er T",
@@ -182,7 +182,6 @@ module.exports = {
       "entregas": [
         {
           "curso": "4-eso",
-          "trimestre": "primer-trimestre",
           "id": "biologia",
           "nombre": "Biología y Geología",
           "marca": "Bio.",
@@ -199,11 +198,12 @@ module.exports = {
             92,
             50
           ],
-          "descripcion": "Investiga la célula, el ADN y la herencia en ocho experimentos interactivos.",
+          "trimestre": "primer-trimestre",
           "recursos": [
             "laboratorio.js",
             "bio.css"
           ],
+          "descripcion": "Investiga la célula, el ADN y la herencia en ocho experimentos interactivos.",
           "cursoNombre": "4.º de ESO",
           "periodo": "Primer trimestre",
           "abreviatura": "1.er T",
@@ -213,13 +213,7 @@ module.exports = {
     },
     {
       "curso": "4-eso",
-      "trimestre": "primer-trimestre",
       "id": "filosofia",
-      "adaptador": {
-        "claves": [
-          "camino.filosofia.cafe.v1"
-        ]
-      },
       "nombre": "Filosofía",
       "marca": "Fil.",
       "hash": "filosofia",
@@ -235,11 +229,16 @@ module.exports = {
         8,
         50
       ],
-      "descripcion": "Viaja por las épocas, participa en el café filosófico y practica con un simulacro de examen.",
+      "adaptador": {
+        "claves": [
+          "camino.filosofia.cafe.v1"
+        ]
+      },
       "datos": [
         "cafe",
         "banco"
       ],
+      "trimestre": "primer-trimestre",
       "recursos": [
         "cafe.js",
         "cafe.css",
@@ -253,6 +252,7 @@ module.exports = {
         "0.jpg",
         "1.jpg"
       ],
+      "descripcion": "Viaja por las épocas, participa en el café filosófico y practica con un simulacro de examen.",
       "cursoNombre": "4.º de ESO",
       "periodo": "Primer trimestre",
       "abreviatura": "1.er T",
@@ -260,13 +260,7 @@ module.exports = {
       "entregas": [
         {
           "curso": "4-eso",
-          "trimestre": "primer-trimestre",
           "id": "filosofia",
-          "adaptador": {
-            "claves": [
-              "camino.filosofia.cafe.v1"
-            ]
-          },
           "nombre": "Filosofía",
           "marca": "Fil.",
           "hash": "filosofia",
@@ -282,11 +276,16 @@ module.exports = {
             8,
             50
           ],
-          "descripcion": "Viaja por las épocas, participa en el café filosófico y practica con un simulacro de examen.",
+          "adaptador": {
+            "claves": [
+              "camino.filosofia.cafe.v1"
+            ]
+          },
           "datos": [
             "cafe",
             "banco"
           ],
+          "trimestre": "primer-trimestre",
           "recursos": [
             "cafe.js",
             "cafe.css",
@@ -300,10 +299,71 @@ module.exports = {
             "0.jpg",
             "1.jpg"
           ],
+          "descripcion": "Viaja por las épocas, participa en el café filosófico y practica con un simulacro de examen.",
           "cursoNombre": "4.º de ESO",
           "periodo": "Primer trimestre",
           "abreviatura": "1.er T",
           "href": "4-eso/filosofia/primer-trimestre/index.html"
+        }
+      ]
+    },
+    {
+      "curso": "4-eso",
+      "id": "lengua",
+      "nombre": "Lengua",
+      "marca": "Len.",
+      "hash": "lengua",
+      "accion": "lengua",
+      "nodo": "3",
+      "rumbo": 0,
+      "pin": [
+        24,
+        51
+      ],
+      "centro": 24,
+      "datos": [
+        "banco"
+      ],
+      "trimestre": "primer-trimestre",
+      "recursos": [
+        "lengua.css",
+        "actividades.js",
+        "banco.json"
+      ],
+      "descripcion": "Identifica nueve firmas literarias, lee una carta en cuatro corrientes, forma y clasifica palabras en el taller y une hilos de significado.",
+      "cursoNombre": "4.º de ESO",
+      "periodo": "Primer trimestre",
+      "abreviatura": "1.er T",
+      "href": "4-eso/lengua/primer-trimestre/index.html",
+      "entregas": [
+        {
+          "curso": "4-eso",
+          "id": "lengua",
+          "nombre": "Lengua",
+          "marca": "Len.",
+          "hash": "lengua",
+          "accion": "lengua",
+          "nodo": "3",
+          "rumbo": 0,
+          "pin": [
+            24,
+            51
+          ],
+          "centro": 24,
+          "datos": [
+            "banco"
+          ],
+          "trimestre": "primer-trimestre",
+          "recursos": [
+            "lengua.css",
+            "actividades.js",
+            "banco.json"
+          ],
+          "descripcion": "Identifica nueve firmas literarias, lee una carta en cuatro corrientes, forma y clasifica palabras en el taller y une hilos de significado.",
+          "cursoNombre": "4.º de ESO",
+          "periodo": "Primer trimestre",
+          "abreviatura": "1.er T",
+          "href": "4-eso/lengua/primer-trimestre/index.html"
         }
       ]
     }
@@ -311,15 +371,7 @@ module.exports = {
   "entregas": [
     {
       "curso": "4-eso",
-      "trimestre": "primer-trimestre",
       "id": "fisica",
-      "adaptador": {
-        "claves": [
-          "caminodeclase:4-eso:fisica:fisica-t1:v1",
-          "cambiodeclase:4-eso:fisica:fisica-t1:v1",
-          "entreclases:4-eso:fisica:fisica-t1:v1"
-        ]
-      },
       "logo": true,
       "nombre": "Física",
       "marca": "Fís.",
@@ -332,7 +384,14 @@ module.exports = {
         51
       ],
       "centro": 50,
-      "descripcion": "Experimenta con siete simulaciones de Física y repasa los errores a tu ritmo.",
+      "adaptador": {
+        "claves": [
+          "caminodeclase:4-eso:fisica:fisica-t1:v1",
+          "cambiodeclase:4-eso:fisica:fisica-t1:v1",
+          "entreclases:4-eso:fisica:fisica-t1:v1"
+        ]
+      },
+      "trimestre": "primer-trimestre",
       "recursos": [
         "manga.css",
         "arte.js",
@@ -348,6 +407,7 @@ module.exports = {
         "escena-5.webp",
         "escena-6.webp"
       ],
+      "descripcion": "Experimenta con siete simulaciones de Física y repasa los errores a tu ritmo.",
       "cursoNombre": "4.º de ESO",
       "periodo": "Primer trimestre",
       "abreviatura": "1.er T",
@@ -355,9 +415,7 @@ module.exports = {
     },
     {
       "curso": "4-eso",
-      "trimestre": "primer-trimestre",
       "id": "matematicas-b",
-      "adaptador": {},
       "nombre": "Matemáticas B",
       "marca": "Mat.",
       "hash": "mates",
@@ -369,13 +427,15 @@ module.exports = {
         51
       ],
       "centro": 76.6,
-      "descripcion": "Explora seis talleres de matemáticas con teoría, práctica por niveles y un desafío final.",
+      "adaptador": {},
+      "trimestre": "primer-trimestre",
       "recursos": [
         "teoria.js",
         "retos.js",
         "practica.js",
         "taller.css"
       ],
+      "descripcion": "Explora seis talleres de matemáticas con teoría, práctica por niveles y un desafío final.",
       "cursoNombre": "4.º de ESO",
       "periodo": "Primer trimestre",
       "abreviatura": "1.er T",
@@ -383,7 +443,6 @@ module.exports = {
     },
     {
       "curso": "4-eso",
-      "trimestre": "primer-trimestre",
       "id": "biologia",
       "nombre": "Biología y Geología",
       "marca": "Bio.",
@@ -400,11 +459,12 @@ module.exports = {
         92,
         50
       ],
-      "descripcion": "Investiga la célula, el ADN y la herencia en ocho experimentos interactivos.",
+      "trimestre": "primer-trimestre",
       "recursos": [
         "laboratorio.js",
         "bio.css"
       ],
+      "descripcion": "Investiga la célula, el ADN y la herencia en ocho experimentos interactivos.",
       "cursoNombre": "4.º de ESO",
       "periodo": "Primer trimestre",
       "abreviatura": "1.er T",
@@ -412,13 +472,7 @@ module.exports = {
     },
     {
       "curso": "4-eso",
-      "trimestre": "primer-trimestre",
       "id": "filosofia",
-      "adaptador": {
-        "claves": [
-          "camino.filosofia.cafe.v1"
-        ]
-      },
       "nombre": "Filosofía",
       "marca": "Fil.",
       "hash": "filosofia",
@@ -434,11 +488,16 @@ module.exports = {
         8,
         50
       ],
-      "descripcion": "Viaja por las épocas, participa en el café filosófico y practica con un simulacro de examen.",
+      "adaptador": {
+        "claves": [
+          "camino.filosofia.cafe.v1"
+        ]
+      },
       "datos": [
         "cafe",
         "banco"
       ],
+      "trimestre": "primer-trimestre",
       "recursos": [
         "cafe.js",
         "cafe.css",
@@ -452,10 +511,40 @@ module.exports = {
         "0.jpg",
         "1.jpg"
       ],
+      "descripcion": "Viaja por las épocas, participa en el café filosófico y practica con un simulacro de examen.",
       "cursoNombre": "4.º de ESO",
       "periodo": "Primer trimestre",
       "abreviatura": "1.er T",
       "href": "4-eso/filosofia/primer-trimestre/index.html"
+    },
+    {
+      "curso": "4-eso",
+      "id": "lengua",
+      "nombre": "Lengua",
+      "marca": "Len.",
+      "hash": "lengua",
+      "accion": "lengua",
+      "nodo": "3",
+      "rumbo": 0,
+      "pin": [
+        24,
+        51
+      ],
+      "centro": 24,
+      "datos": [
+        "banco"
+      ],
+      "trimestre": "primer-trimestre",
+      "recursos": [
+        "lengua.css",
+        "actividades.js",
+        "banco.json"
+      ],
+      "descripcion": "Identifica nueve firmas literarias, lee una carta en cuatro corrientes, forma y clasifica palabras en el taller y une hilos de significado.",
+      "cursoNombre": "4.º de ESO",
+      "periodo": "Primer trimestre",
+      "abreviatura": "1.er T",
+      "href": "4-eso/lengua/primer-trimestre/index.html"
     }
   ]
 }

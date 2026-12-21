@@ -8,6 +8,7 @@ Jesús Briceño ofrece los materiales educativos y las ilustraciones originales 
 
 - Incluye explicaciones, enunciados, ejemplos, soluciones, pistas y textos de los retos, incluso cuando estén integrados en archivos HTML, JavaScript o JSON.
 - Incluye las imágenes del proyecto, los fondos, los objetos ilustrados y la expresión gráfica de las ilustraciones SVG. Algunas imágenes se crearon con ayuda de IA. La licencia alcanza únicamente los derechos que el titular pueda conceder.
+- Los textos de Lengua de 4.º ESO son pastiches originales «a la manera de» autores de los siglos XVIII y XIX, creados con ayuda de IA (ChatGPT y Codex); se registran en [NOTICE](NOTICE).
 - El código que presenta el material, calcula los resultados, dibuja y anima los objetos se distribuye bajo [Apache 2.0](LICENSE). Si reutilizas ambos tipos de material, aplica a cada parte su licencia.
 - Se respetan los avisos propios de terceros. Las condiciones de atribución no se aplican a elementos de dominio público ni a usos permitidos por una excepción legal.
 

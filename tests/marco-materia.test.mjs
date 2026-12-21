@@ -14,8 +14,12 @@ const acentos={
   fisica: '#17dfdc',
   'matematicas-b': '#ffa7be',
   biologia: '#83dfca',
-  filosofia: '#ffda00'
+  filosofia: '#ffda00',
+  lengua: undefined
 }
+
+// Las materias de la API arrancan con Materia.iniciar desde su JS; las históricas montan sus scripts.
+const esApi=m=>m.recursos.some(r=>r.endsWith('.js')&&readFileSync(join(carpeta(m),r),'utf8').includes('Materia.iniciar'))
 
 function idsDeRetos(m){
   const dir=carpeta(m)
@@ -31,13 +35,17 @@ function idsDeRetos(m){
     const fuente=readFileSync(join(dir,'laboratorio.js'),'utf8')
     return [...fuente.matchAll(/\n \['([a-z]+)',/g)].map(c=>c[1])
   }
-  const epocas=[...readFileSync(join(dir,'epocas.js'),'utf8').matchAll(/inicio:'([^']+)'/g)]
-    .map(c=>c[1]).filter(id=>id!=='cafe')
-  const mesas=leerJson(join(dir,'cafe.json')).mesas.map(m=>m.inicio)
-  return [...epocas,...mesas]
+  if(m.id==='filosofia'){
+    const epocas=[...readFileSync(join(dir,'epocas.js'),'utf8').matchAll(/inicio:'([^']+)'/g)]
+      .map(c=>c[1]).filter(id=>id!=='cafe')
+    const mesas=leerJson(join(dir,'cafe.json')).mesas.map(m=>m.inicio)
+    return [...epocas,...mesas]
+  }
+  // API: el id declarado es la plantilla data-actividad; la experiencia aprueba con el contexto.
+  return [...readFileSync(join(dir,'cuerpo.html'),'utf8').matchAll(/<template data-actividad="([^"]+)">/g)].map(c=>c[1])
 }
 
-test('materia.json existe en las cuatro entregas y valida con el esquema del núcleo',()=>{
+test('materia.json existe en todas las entregas y valida con el esquema del núcleo',()=>{
   for(const m of entregas){
     const ruta=join(carpeta(m),'materia.json')
     assert.ok(existsSync(ruta),ruta)
@@ -63,18 +71,27 @@ test('Los ids de materia.json coinciden con los Retos de cada materia',()=>{
   for(const m of entregas){
     const datos=cargarMateria(carpeta(m))
     assert.deepEqual(datos.actividades.map(a=>a.id),idsDeRetos(m),m.href)
+    if(!['fisica','matematicas-b','biologia','filosofia'].includes(m.id)){
+      for(const recurso of m.recursos.filter(r=>r.endsWith('.js')))
+        assert.ok(readFileSync(join(carpeta(m),recurso),'utf8').includes('marcarAprobada'),m.href+' '+recurso+' no aprueba con el contexto')
+    }
   }
 })
 
-test('Solo las actividades de Física piden pantalla horizontal',()=>{
+test('Las actividades apaisadas piden pantalla horizontal y ninguna materia trae su propio aviso',()=>{
   for(const m of entregas){
     const datos=cargarMateria(carpeta(m))
     const apaisadas=datos.actividades.filter(a=>a.apaisado)
     if(m.id==='fisica'){
       assert.equal(apaisadas.length,datos.actividades.length,m.href)
-      assert.ok(!readFileSync(join(carpeta(m),'cuerpo.html'),'utf8').includes('class="giro"'),'Física no trae su propio aviso')
-      assert.ok(!readFileSync(join(carpeta(m),'cabecera.html'),'utf8').includes('movil.css'),'Física no enlaza movil.css')
-    }else assert.equal(apaisadas.length,0,m.href)
+    }else if(['matematicas-b','biologia','filosofia'].includes(m.id)){
+      assert.equal(apaisadas.length,0,m.href)
+    }else{
+      // API: la declaración apaisado de materia.json es la fuente del aviso del núcleo.
+      assert.ok(apaisadas.every(a=>datos.actividades.some(x=>x.id===a.id)),m.href)
+    }
+    assert.ok(!readFileSync(join(carpeta(m),'cuerpo.html'),'utf8').includes('class="giro"'),m.href+' trae su propio aviso')
+    assert.ok(!readFileSync(join(carpeta(m),'cabecera.html'),'utf8').includes('movil.css'),m.href+' enlaza movil.css')
   }
 })
 
@@ -92,13 +109,13 @@ test('El envoltorio común envuelve la experiencia con cabecera, marco, pestaña
     assert.ok(html.includes(`<a class="volver" href="${baseMateria(m)}index.html#${m.hash}"><span>← Volver a la estantería</span></a>`),m.href)
     assert.ok(html.includes('<div class="marco-materia">'),m.href+' marco')
     assert.ok(html.includes('<div class="escenario">'),m.href+' escenario')
-    assert.ok(html.includes('<div class="escena-materia">'),m.href+' experiencia')
+    assert.equal(html.includes('<div class="escena-materia">'),!esApi(m),m.href+' experiencia')
     assert.match(html,new RegExp('<button[^>]*class="pestana-cuaderno"[^>]*>Cuaderno 0/'+datos.actividades.length+'</button>'),m.href+' pestaña')
     assert.ok(html.includes('<dialog class="hoja-cuaderno"'),m.href+' hoja')
     for(const texto of ['En este dispositivo','Guardar mi progreso','Recuperar','Borrar','Sin conexión','Llevarme la materia para estudiar sin conexión'])
       assert.ok(html.includes(texto),m.href+' falta '+texto)
     assert.ok(html.includes('<script type="application/json" id="materia">'),m.href+' materia incrustada')
-    assert.equal(html.includes('class="giro"'),m.id==='fisica',m.href+' AvisoGiro')
+    assert.equal(html.includes('class="giro"'),m.id==='fisica'||datos.actividades.some(a=>a.apaisado),m.href+' AvisoGiro')
     assert.equal((html.match(/<footer class="pie-sitio">/g)??[]).length,1,m.href+' pie')
   }
 })

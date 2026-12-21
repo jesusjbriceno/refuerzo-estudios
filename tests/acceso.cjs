@@ -4,6 +4,7 @@ const {chromium}=require('playwright')
 const assert=require('node:assert/strict')
 const {pathToFileURL}=require('node:url')
 const casos=[
+  {nombre:'Lengua',accion:'lengua',pose:'3-0',url:'**/lengua/primer-trimestre/index.html',repaso:'Repaso de Lengua'},
   {nombre:'Física',accion:'fisica',pose:'3-0',url:'**/fisica/primer-trimestre/index.html',repaso:'Repaso de Física'},
   {nombre:'Matemáticas B',accion:'mates',pose:'3-0',url:'**/matematicas-b/primer-trimestre/index.html',repaso:'Repaso de Matemáticas B'},
   {nombre:'Biología',accion:'bio',pose:'ciencias-90',url:'**/biologia/primer-trimestre/index.html',repaso:'Repaso de Biología'},

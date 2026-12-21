@@ -12,6 +12,8 @@ import {cargarCentro,planoCentro,cargarMateria} from '../scripts/esquemas.mjs'
 const {materias,entregas}=registro
 const escapar=texto=>texto.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')
 const cuerpoDe=m=>join(dirname(m.href),'cuerpo.html')
+// Las materias de la API arrancan con Materia.iniciar desde su JS; las históricas montan escena-materia.
+const esApi=m=>m.recursos.some(r=>r.endsWith('.js')&&readFileSync(join(dirname(m.href),r),'utf8').includes('Materia.iniciar'))
 
 test('Los destinos, acciones y accesos del registro son únicos',()=>{
   for(const campo of ['hash','accion','href']){
@@ -39,7 +41,11 @@ test('Las fuentes de cada materia son HTML sin cromo del centro',()=>{
     const cuerpo=readFileSync(cuerpoDe(m),'utf8').replaceAll('\r\n','\n')
     for(const prohibido of ['<!doctype','<html','<body','<!-- meta -->','<!-- /meta -->','<!-- volver -->','<!-- creditos -->','<!-- /creditos -->','<!-- datos-','class="volver"','cierre-materia','pie-sitio','comun/controles.css','comun/compatibilidad.js','comun/materias.js','comun/progreso.js','comun/cuaderno.js','comun/sinconexion.js'])
       assert.ok(!cuerpo.includes(prohibido),m.href+' contiene '+prohibido)
-    assert.ok(cuerpo.includes('<div class="escena-materia">'),m.href)
+    const api=esApi(m)
+    if(api){
+      assert.ok(/<template data-(escenario|actividad)/.test(cuerpo),m.href+' experiencia en plantillas')
+      assert.ok(cuerpo.includes('<script src='),m.href+' script de la experiencia')
+    }else assert.ok(cuerpo.includes('<div class="escena-materia">'),m.href)
     assert.ok(!cuerpo.includes('id="progress"')||m.id!=='fisica',m.href)
     const cabecera=readFileSync(join(dirname(m.href),'cabecera.html'),'utf8').replaceAll('\r\n','\n')
     assert.match(cabecera,/rel="stylesheet"/,m.href+' cabecera')
@@ -53,6 +59,13 @@ test('Las fuentes de cada materia son HTML sin cromo del centro',()=>{
   }
 })
 
+test('Los cuerpos no repiten identificadores entre sus plantillas',()=>{
+  for(const m of entregas){
+    const ids=[...readFileSync(cuerpoDe(m),'utf8').matchAll(/ id="([^"]+)"/g)].map(t=>t[1])
+    assert.equal(new Set(ids).size,ids.length,m.href+' ids repetidos: '+ids.join(', '))
+  }
+})
+
 test('El layout añade volver, cierre, pie y datos sin tocar el cuerpo',()=>{
   for(const m of entregas){
     const original=readFileSync(cuerpoDe(m),'utf8').replaceAll('\r\n','\n')
@@ -60,7 +73,7 @@ test('El layout añade volver, cierre, pie y datos sin tocar el cuerpo',()=>{
     assert.ok(html.includes(volverMateria(m)),m.href+' volver')
     assert.ok(html.includes(cierreMateria(m)),m.href+' cierre')
     assert.ok(html.includes(pieSitio(baseMateria(m))),m.href+' pie')
-    assert.equal((html.match(/<div class="escena-materia">/g)??[]).length,1,m.href)
+    assert.equal((html.match(/<div class="escena-materia">/g)??[]).length,esApi(m)?0:1,m.href)
     for(const id of m.datos??[])
       assert.ok(html.includes('<script type="application/json" id="datos-'+id+'">'),m.href+' datos '+id)
     assert.ok(html.includes('<header class="cabecera-materia">\n'+volverMateria(m)),m.href+' volver en la cabecera')
@@ -236,7 +249,7 @@ test('Cada entrega del registro se compila en dist en su URL con el layout de ma
       assert.ok(!html.includes('/_astro/'),m.href+' sin recursos /_astro/')
       assert.doesNotMatch(html,/<!-- (?:meta|volver|creditos|datos-)/,m.href+' sin marcadores')
       const manifiesto=cargarMateria(dirname(m.href))
-      assert.ok(html.includes('style="--acento:'+manifiesto.acento+'"'),m.href+' acento')
+      assert.ok(html.includes('style="--acento:'+(manifiesto.acento??'#17dfdc')+'"'),m.href+' acento')
       assert.ok(html.includes('<header class="cabecera-materia">'),m.href+' cabecera')
       assert.ok(html.includes([m.cursoNombre,m.nombre,m.periodo].join(' / ')),m.href+' migas')
       const volver=(html.match(/<a class="volver" href="[^"]+"><span>← Volver a la estantería<\/span><\/a>/g)??[])
@@ -248,7 +261,7 @@ test('Cada entrega del registro se compila en dist en su URL con el layout de ma
         assert.ok(html.includes(texto),m.href+' hoja '+texto)
       assert.ok(html.includes('<script type="application/json" id="materia">'),m.href+' materia')
       assert.deepEqual(leer('materia'),manifiesto,m.href+' manifiesto incrustado')
-      assert.equal(html.includes('class="giro"'),m.id==='fisica',m.href+' AvisoGiro')
+      assert.equal(html.includes('class="giro"'),m.id==='fisica'||manifiesto.actividades.some(a=>a.apaisado),m.href+' AvisoGiro')
       assert.equal((html.match(/data-cuaderno/g)??[]).length,1,m.href+' un solo cuaderno')
       assert.equal((html.match(/class="cabecera-materia"/g)??[]).length,1,m.href+' una cabecera')
       if(m.id==='fisica'){

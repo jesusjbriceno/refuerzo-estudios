@@ -145,7 +145,7 @@
     },
     {
       "id": "3",
-      "nombre": "Estantería · Física y Matemáticas B",
+      "nombre": "Estantería · Física, Matemáticas B y Lengua",
       "xy": [0, 5],
       "sala": "aula",
       "estante": true,

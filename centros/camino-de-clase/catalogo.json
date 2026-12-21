@@ -88,6 +88,21 @@
           ]
         }
       ]
+    },
+    {
+      "curso": "4-eso",
+      "id": "lengua",
+      "nombre": "Lengua",
+      "marca": "Len.",
+      "descripcion": "Identifica nueve firmas literarias, lee una carta en cuatro corrientes, forma y clasifica palabras en el taller y une hilos de significado.",
+      "hash": "lengua",
+      "entregas": [
+        {
+          "trimestre": "primer-trimestre",
+          "datos": ["banco"],
+          "recursos": ["lengua.css", "actividades.js", "banco.json"]
+        }
+      ]
     }
   ]
 }
