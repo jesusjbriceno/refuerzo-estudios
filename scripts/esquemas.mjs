@@ -324,6 +324,13 @@ export const esquemaDatosCentro=z.object({
     const nombre=materia?.nombre??puesto.materia
     const sala=nodo.sala?salasPorId.get(nodo.sala):undefined
     const entrada=sala?.entrada??entradaPrincipal
+    if(sala){
+      const nodoEntrada=nodosPorId.get(sala.entrada)
+      if(nodo.id!==sala.entrada&&!Object.values(nodoEntrada?.salidas??{}).some(salida=>salida.a===nodo.id))
+        fallo(['interacciones','puestos',i,'nodo'],'la materia «'+nombre+'» necesita un primer plano al que se llegue desde la entrada de la sala «'+sala.id+'» en un solo paso')
+      if(puesto.pared&&!puesto.atajo)
+        fallo(['interacciones','puestos',i,'atajo'],'la materia de pared «'+nombre+'» necesita atajo para su pin en la entrada del aula')
+    }
     if(nodo.estante){
       if(entrada)reservar(entrada+'-0',puesto.atajo??puesto.pin,nombre,['interacciones','puestos',i,'pin'])
       return

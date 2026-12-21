@@ -105,8 +105,10 @@ function show(p){
     if(lateral)pin(8,50,'Volver','girarIzq')
     else if(izquierda)pin(92,50,'Volver','girarDer')
     else {
+      const enEntrada=id===sala?.entrada&&h===0
       for(const m of materias.filter(m=>m.pared))
-        pin(m.rumbo===270?8:92,50,m.pared,m.rumbo===270?'girarIzq':'girarDer')
+        if(enEntrada)pin(...(m.atajo??[m.rumbo===270?8:92,50]),m.pared,m.accion)
+        else pin(m.rumbo===270?8:92,50,m.pared,m.rumbo===270?'girarIzq':'girarDer')
     }
   }
   for(const m of disponibles(p))pin(...m.pin,m.nombre,m.accion)
@@ -133,7 +135,7 @@ async function move(action){
     return
   }
   if(!cerca){
-    const objetivo=materias.find(m=>m.accion===action&&enEstante(m.nodo))
+    const objetivo=materias.find(m=>m.accion===action&&(m.nodo!==pose.nodo||m.rumbo!==pose.rumbo))
     if(objetivo)return enfocar(objetivo)
   }
   const destino=action==='avanzar'||action===elegida?.accion?elegida:materias.find(m=>m.accion===action)

@@ -24,8 +24,9 @@ async function run(){
    for(const hash of ['#aula','#bio']){
     await page.goto(home+hash)
     if(hash==='#aula'){
-     assert.equal(await page.locator('[data-action="bio"]').count(),0)
-     await page.click('[data-action="girarDer"]')
+     assert.equal(await page.locator('[data-action="bio"]').count(),1)
+     assert.equal(await page.locator('[data-action="bio"]').getAttribute('aria-label'),'Biología')
+     await page.click('#right')
      await page.waitForSelector('body[data-vista="2-90"]')
      await page.keyboard.press('ArrowLeft')
      await page.waitForSelector('body[data-vista="2-0"]')

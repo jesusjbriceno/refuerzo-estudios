@@ -22,15 +22,17 @@
       "rumbo": 90,
       "pin": [50, 56],
       "accion": "bio",
-      "pared": "Biología"
+      "pared": "Biología",
+      "atajo": [92, 50]
     },
     {
       "materia": "4-eso/filosofia",
-      "nodo": "2",
+      "nodo": "filosofia",
       "rumbo": 270,
       "pin": [50, 56],
       "accion": "filo",
-      "pared": "Filosofía"
+      "pared": "Filosofía",
+      "atajo": [8, 50]
     }
   ],
   "proximas": [

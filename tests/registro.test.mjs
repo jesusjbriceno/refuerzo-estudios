@@ -41,7 +41,7 @@ test('El núcleo no contiene datos de un centro concreto',()=>{
   assert.deepEqual(apariciones,[],'El núcleo contiene datos del centro: '+apariciones.join(', '))
 })
 
-test('El registro derivado del catálogo equivale a la instantánea de 4840a8d',()=>{
+test('El registro derivado del catálogo equivale a la instantánea actualizada en T8',()=>{
   assert.deepEqual(Object.keys(registro).sort(),['entregas','materias','prepararMaterias'])
   const actual=JSON.parse(JSON.stringify({materias:registro.materias,entregas:registro.entregas}))
   assert.deepEqual(actual,renombrarOrden(esperado))

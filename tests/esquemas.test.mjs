@@ -164,8 +164,13 @@ test('próximas, pines y etiquetas de salida llegan al plano del recorrido',()=>
   assert.equal(plano.nodos.salida.atras,'Entrar en Secundaria')
   assert.equal(plano.nodos['2'].salidas['90'].atras,false)
   assert.equal(plano.nodos['2'].salidas['180'].etiqueta,'Salir del aula')
+  assert.deepEqual(plano.nodos['2'].salidas['270'],{etiqueta:'Acercarse a Filosofía',atras:false})
+  assert.deepEqual(plano.nodos.filosofia.salidas['90'],{etiqueta:'Volver al aula',atras:'Volver al aula'})
   assert.deepEqual(plano.salas,navegacion.salas)
   assert.deepEqual(plano.alias,navegacion.alias)
+  assert.deepEqual(interacciones.puestos.map(p=>p.atajo),[
+    undefined,undefined,[92,50],[8,50]
+  ])
 })
 
 test('Las formas inválidas de cada archivo nombran la ruta en español',()=>{
@@ -197,6 +202,16 @@ test('Rechaza salas, entradas y nodos de sala incoherentes',()=>{
     /navegacion\.salas\.0\.entrada: .*no pertenece/)
   assert.match(errorDe(d=>{d.navegacion.nodos.find(n=>n.id==='3').sala='fantasma'}),
     /navegacion\.nodos\.\d+\.sala: .*fantasma/)
+})
+
+test('Rechaza puestos sin primer plano desde la entrada o sin atajo en pared',()=>{
+  assert.match(errorDe(d=>{
+    d.navegacion.nodos.push({id:'fondo',nombre:'Fondo',xy:[1,5],sala:'aula',salidas:{}})
+    d.interacciones.puestos.find(p=>p.materia.endsWith('/biologia')).nodo='fondo'
+  }),/interacciones\.puestos\.\d+\.nodo: .*(primer plano|un solo paso)/)
+  assert.match(errorDe(d=>{
+    delete d.interacciones.puestos.find(p=>p.materia.endsWith('/biologia')).atajo
+  }),/interacciones\.puestos\.\d+\.atajo: /)
 })
 
 test('Rechaza nodos fuera de sala sin las cuatro vistas',()=>{

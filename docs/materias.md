@@ -201,7 +201,9 @@ En [interacciones.json](../centros/camino-de-clase/interacciones.json), dentro d
 | `pin` | Dos números entre 0 y 100 (porcentajes del aula). En la misma vista, dos pines no pueden estar a menos de 10 unidades. |
 | `accion` | Única en todos los puestos. |
 | `orden` | Opcional. Posición en la estantería. |
-| `pared`, `atajo` | Opcionales. Rótulo de pared y acceso directo desde la entrada del aula. |
+| `pared`, `atajo` | Opcionales. Rótulo de pared y pin de acceso directo en la entrada del aula; una materia de pared debe declarar ambos. |
+
+Toda materia necesita un primer plano alcanzable desde la entrada de la sala en un solo paso: su puesto debe estar en el nodo de entrada, en un nodo al que apunte una salida directa de la entrada o en la estantería. El pin de la entrada (con `atajo` si es de pared) lleva a ese primer plano con un clic de aproximación y el botón «Repaso de <materia>» del primer plano abre la materia con un clic de acceso. `npm run build` rechaza un puesto que no cumpla esta regla o una materia de pared sin `atajo`.
 
 Si la materia aparecía en `proximas`, el recorrido deja de anunciarla en cuanto existe un puesto con su id o su nombre. No hace falta borrar la entrada.
 
