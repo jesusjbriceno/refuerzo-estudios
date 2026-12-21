@@ -93,6 +93,8 @@ body.pagina-materia{
   box-shadow:var(--boton-sombra);cursor:pointer;white-space:nowrap;
 }
 .pestana-cuaderno:hover{background:var(--sol-hover)}
+/* R4-003: punto visible con la hoja cerrada cuando el autoguardado se detiene */
+.pestana-cuaderno.sin-guardar::before{content:'';width:9px;height:9px;margin-bottom:4px;background:var(--sol);border:2px solid var(--ink);border-radius:50%}
 
 /* Hoja del cuaderno */
 .hoja-cuaderno{

@@ -2,9 +2,37 @@ Materia.iniciar = function (escenario, contexto) {
   'use strict'
   const banco = contexto.datos('banco')
   // Solo los textos de literatura se interpolan en marcado local.
+  // R3-004 de L28: escapar también las comillas, para que un texto del banco
+  // con «"» o «'» se vea como texto y no abra ni cierre marcado.
   const escapar = texto => typeof texto === 'string'
     ? texto.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+      .replaceAll('"','&quot;').replaceAll("'",'&#39;')
     : texto
+  // R2-002 de L28: cada tipo de fila del banco se lee con un lector propio que
+  // nombra sus campos; nada se consume por índices posicionales sueltos.
+  const conCampos = campos => fila => Object.fromEntries(campos.map((campo,i)=>[campo,fila[i]]))
+  const leerAutor = conCampos(['firma','nombre','epoca','obra','genero','detalle','reto'])
+  const leerEpoca = conCampos(['fecha','nombre','titulo','escena','clave','obra'])
+  const leerFragmento = conCampos(['correcta','fragmento','motivo'])
+  const leerPar = conCampos(['ejemplo','concepto','pista','razon'])
+  const leerCaso = fila => ({ nombre:fila[0], teoria:fila[1], pares:fila.slice(2).map(leerPar) })
+  // R2-003 de L26: qué piezas pueden retirarse durante la clasificación se
+  // deduce del rol con nombre de cada pieza y no de la cadena mágica
+  // «pre raiz suf»: solo en una palabra con prefijo y sufijo alrededor de la
+  // raíz (tres piezas que empiezan por el prefijo) puede probarse a retirar
+  // un afijo «pre» o «suf»; la raíz nunca se retira.
+  function leerReto (fila) {
+    const [pista, objetivo, cadenaRoles, tipo, ayuda, razon, extras] = fila
+    const roles = cadenaRoles.split(' ')
+    return {
+      pista, objetivo, tipo, ayuda, razon, extras,
+      roles,
+      retirables: roles.length===3 && roles[0]==='pre' ? ['pre','suf'] : [],
+    }
+  }
+  // R2-004 de L28: el umbral de superación de la carta, en una constante con
+  // nombre (la plantilla habla de «al menos seis» de los fragmentos del banco).
+  const UMBRAL_CARTA = 6
   const salas = { plumas, carta, taller, hilos }
   const menu = escenario.querySelector('.lengua-salas')
   const espacios = escenario.querySelector('.lengua-espacios')
@@ -43,14 +71,14 @@ Materia.iniciar = function (escenario, contexto) {
   activar(contexto.actividades.some(a => a.id === guardada) ? guardada : contexto.actividades[0].id)
 
   function plumas(raiz, aprobar) {
-    const autores = banco.plumas.autores.map(fila => fila.map(escapar))
+    const autores = banco.plumas.autores.map(fila => leerAutor(fila.map(escapar)))
     const nav = raiz.querySelector('nav')
     const panel = raiz.querySelector('article')
     const modo = raiz.querySelector('#modo')
     let ronda = [], puntos = 0, intento = false, resuelto = false
-    autores.forEach(([nombre], i) => {
+    autores.forEach(({firma}, i) => {
       const b = document.createElement('button')
-      b.innerHTML = '<i aria-hidden="true">' + nombre[0] + '</i>' + nombre
+      b.innerHTML = '<i aria-hidden="true">' + firma[0] + '</i>' + firma
       b.onclick = () => elegir(i)
       nav.append(b)
     })
@@ -60,10 +88,11 @@ Materia.iniciar = function (escenario, contexto) {
     function elegir(i) {
       if (resuelto) return
       marcar(i)
-      const [,nombre,epoca,obra,genero,detalle] = autores[i]
+      const {nombre,epoca,obra,genero,detalle} = autores[i]
       if (ronda.length && i !== ronda[0]) {
         intento = true
-        panel.querySelector('p').textContent = 'Prueba otra vez. La pista apunta a ' + autores[ronda[0]][2] + ' · ' + autores[ronda[0]][4] + '.'
+        const pista = autores[ronda[0]]
+        panel.querySelector('p').textContent = 'Prueba otra vez. La pista apunta a ' + pista.epoca + ' · ' + pista.genero + '.'
         return
       }
       resuelto = ronda.length > 0
@@ -86,7 +115,7 @@ Materia.iniciar = function (escenario, contexto) {
         modo.focus()
         return
       }
-      panel.innerHTML = '<small>PISTA '+(autores.length+1-ronda.length)+' / '+autores.length+' · RECREACIÓN</small><h2>¿Quién firma?</h2><blockquote>'+autores[ronda[0]][6]+'</blockquote><p>Elige un autor de la galería.</p>'
+      panel.innerHTML = '<small>PISTA '+(autores.length+1-ronda.length)+' / '+autores.length+' · RECREACIÓN</small><h2>¿Quién firma?</h2><blockquote>'+autores[ronda[0]].reto+'</blockquote><p>Elige un autor de la galería.</p>'
       nav.firstChild.focus()
     }
     modo.onclick = () => {
@@ -112,8 +141,8 @@ Materia.iniciar = function (escenario, contexto) {
   }
 
   function carta(raiz, aprobar) {
-    const epocas = banco.carta.epocas.map(fila => fila.map(escapar))
-    const casos = banco.carta.casos.map(fila => fila.map(escapar))
+    const epocas = banco.carta.epocas.map(fila => leerEpoca(fila.map(escapar)))
+    const casos = banco.carta.casos.map(fila => leerFragmento(fila.map(escapar)))
     const nav = raiz.querySelector('nav')
     const papel = raiz.querySelector('article')
     const nota = raiz.querySelector('aside')
@@ -135,14 +164,15 @@ Materia.iniciar = function (escenario, contexto) {
     function leer(i) {
       actual = i
       seleccionar(i)
-      const [,nombre,titulo,escena,clave,obra] = epocas[i]
+      const {nombre,titulo,escena,clave} = epocas[i]
       texto(nombre,escena.replaceAll('|',''))
       nota.innerHTML = '<small>EN QUÉ FIJARTE</small><h2>'+titulo+'</h2><p>'+clave+'</p>'
       accion('Subrayar la pista y ver la obra',()=>{
         texto(nombre,escena.replace(/\|(.+?)\|/,'<mark>$1</mark>'))
         nota.lastChild.remove()
         const p = document.createElement('p')
-        p.textContent = banco.carta.epocas[i][5]
+        // La obra se lee cruda del banco: va en textContent, no se interpola.
+        p.textContent = leerEpoca(banco.carta.epocas[i]).obra
         nota.append(p)
       })
     }
@@ -150,14 +180,14 @@ Materia.iniciar = function (escenario, contexto) {
       respondido = false
       seleccionar(-1)
       if (indice === casos.length) {
-        if (puntos >= 6) aprobar()
+        if (puntos >= UMBRAL_CARTA) aprobar()
         else contexto.anunciar('Repite la ronda para alcanzar seis aciertos.')
         texto('RESULTADO',puntos+' de '+casos.length+' aciertos')
         nota.innerHTML = '<h2>¿Qué pistas has usado?</h2><p>En el Realismo, busca el retrato social. En el Naturalismo, fíjate en cómo el medio o la herencia explican la conducta.</p>'
         accion('Otra ronda', iniciar).focus()
         return
       }
-      texto('FRAGMENTO '+(indice+1)+' / '+casos.length,casos[indice][1])
+      texto('FRAGMENTO '+(indice+1)+' / '+casos.length,casos[indice].fragmento)
       nota.innerHTML = '<h2>¿A qué corriente se acerca más?</h2><p>Elige una de las cuatro corrientes de arriba.</p>'
       nav.firstChild.focus()
     }
@@ -165,10 +195,10 @@ Materia.iniciar = function (escenario, contexto) {
       if (indice < 0) return leer(i)
       if (respondido || indice >= casos.length) return
       respondido = true
-      const [correcta,,motivo] = casos[indice]
+      const {correcta,motivo} = casos[indice]
       seleccionar(correcta)
       if (i===correcta) puntos++
-      nota.innerHTML = '<small>'+(i===correcta?'¡ACIERTO!':'HAS ELEGIDO '+epocas[i][1])+'</small><h2>'+epocas[correcta][1]+'</h2><p>'+motivo+'</p>'
+      nota.innerHTML = '<small>'+(i===correcta?'¡ACIERTO!':'HAS ELEGIDO '+epocas[i].nombre)+'</small><h2>'+epocas[correcta].nombre+'</h2><p>'+motivo+'</p>'
       accion(indice===casos.length-1?'Ver resultado':'Siguiente →',()=>{indice++; pregunta()}).focus()
     }
     function iniciar() {
@@ -182,7 +212,7 @@ Materia.iniciar = function (escenario, contexto) {
       reto.textContent = 'Jugar a identificar textos →'
       leer(actual)
     }
-    epocas.forEach(([fecha,nombre],i)=>{
+    epocas.forEach(({fecha,nombre},i)=>{
       const b = document.createElement('button')
       b.innerHTML = '<small>'+fecha+'</small>'+nombre
       b.onclick = ()=>elegir(i)
@@ -192,7 +222,8 @@ Materia.iniciar = function (escenario, contexto) {
   }
 
   function taller(raiz, aprobar) {
-    const { tipos, retos } = banco.taller
+    const tipos = banco.taller.tipos
+    const retos = banco.taller.retos.map(leerReto)
     const $ = id => raiz.querySelector('#'+id)
     const nombres = {raiz:'Raíz',flex:'Flexión',pre:'Prefijo',suf:'Sufijo',base:'Base'}
     let numero = 0, puntos = 0, seleccion, piezas, fase, limpio
@@ -205,7 +236,7 @@ Materia.iniciar = function (escenario, contexto) {
     function pintar() {
       $('mesa').replaceChildren()
       $('banco').replaceChildren()
-      const roles = retos[numero][2].split(' ')
+      const reto = retos[numero]
       for (const i of [...seleccion,...piezas.map((_,j)=>j).filter(j=>!seleccion.includes(j))]) {
         const pos = seleccion.indexOf(i)
         const b = boton(piezas[i],()=>{
@@ -226,10 +257,12 @@ Materia.iniciar = function (escenario, contexto) {
         b.setAttribute('aria-label',(pos<0?'Añadir ':'Retirar ')+piezas[i])
         if (fase!=='montar') {
           if (pos<0) continue
-          b.disabled = fase==='resuelto' || roles.length!==3 || roles[0]!=='pre' || pos===1
-          b.classList.add(roles[pos])
+          // R2-003 de L26: se retira por nombre de rol (afijo «pre» o «suf»),
+          // no por posición.
+          b.disabled = fase==='resuelto' || !reto.retirables.includes(reto.roles[pos])
+          b.classList.add(reto.roles[pos])
           const etiqueta = document.createElement('span')
-          etiqueta.textContent = nombres[roles[pos]]
+          etiqueta.textContent = nombres[reto.roles[pos]]
           b.append(etiqueta)
           if (b.disabled) b.removeAttribute('aria-label')
           else b.setAttribute('aria-label','Probar sin '+piezas[i])
@@ -240,7 +273,7 @@ Materia.iniciar = function (escenario, contexto) {
       $('ayuda').disabled = fase!=='montar'
     }
     function empezar() {
-      const [pista,objetivo,,,,,extras] = retos[numero]
+      const {pista,objetivo,extras} = retos[numero]
       fase = 'montar'
       limpio = true
       seleccion = []
@@ -263,29 +296,30 @@ Materia.iniciar = function (escenario, contexto) {
     }
     $('ayuda').onclick = ()=>{
       limpio = false
-      $('mensaje').textContent = retos[numero][4]
+      $('mensaje').textContent = retos[numero].ayuda
     }
     $('verificar').onclick = ()=>{
       if (fase!=='montar') return
+      const reto = retos[numero]
       const propuesta = seleccion.map(i=>piezas[i]).join(':')
-      if (propuesta!==retos[numero][1]) {
+      if (propuesta!==reto.objetivo) {
         limpio = false
-        $('mensaje').textContent = 'Revisa «'+propuesta.replaceAll(':','')+'». '+retos[numero][4]
+        $('mensaje').textContent = 'Revisa «'+propuesta.replaceAll(':','')+'». '+reto.ayuda
         return
       }
       fase = 'clasificar'
       pintar()
       for (const b of $('tipos').children) b.disabled = false
-      $('mensaje').textContent = retos[numero][2]==='pre raiz suf'?'Pulsa el prefijo o el sufijo para probar sin él. Después clasifica la palabra completa.':'¡Bien! Ahora elige el tipo de palabra.'
+      $('mensaje').textContent = reto.retirables.length?'Pulsa el prefijo o el sufijo para probar sin él. Después clasifica la palabra completa.':'¡Bien! Ahora elige el tipo de palabra.'
       $('tipos').firstChild.focus()
     }
     function clasificar(i) {
       if (fase!=='clasificar') return
-      const [,,roles,tipo,,razon] = retos[numero]
+      const {roles,tipo,razon,retirables} = retos[numero]
       if (i!==tipo) {
         limpio = false
         $('tipos').children[i].disabled = true
-        $('mensaje').textContent = roles==='pre raiz suf'?'Prueba a eliminar solo el prefijo y después solo el sufijo. ¿Hay un paso intermedio válido?':'Revisa las etiquetas. Cuenta las bases y distingue flexión de derivación.'
+        $('mensaje').textContent = retirables.length?'Prueba a eliminar solo el prefijo y después solo el sufijo. ¿Hay un paso intermedio válido?':'Revisa las etiquetas. Cuenta las bases y distingue flexión de derivación.'
         return
       }
       fase = 'resuelto'
@@ -312,7 +346,7 @@ Materia.iniciar = function (escenario, contexto) {
   }
 
   function hilos(raiz, aprobar) {
-    const { casos } = banco.hilos
+    const casos = banco.hilos.casos.map(leerCaso)
     const porId = id => raiz.querySelector('#'+id)
     const izquierda = porId('ejemplos')
     const derecha = porId('conceptos')
@@ -321,7 +355,9 @@ Materia.iniciar = function (escenario, contexto) {
     const pista = porId('pista-hilos')
     const svg = raiz.querySelector('svg')
     const colores = ['#942033','#143f84','#005547']
-    let ronda = 0, puntos = 0, elegido, orden, unidos, ayudas
+    // Apoyos por ejemplo: pista pedida o emparejamiento fallido. Las conexiones
+    // sin apoyo suman punto (R2-003 de L28).
+    let ronda = 0, puntos = 0, elegido, orden, unidos, conApoyo
     function dibujar() {
       const marco = svg.getBoundingClientRect()
       svg.replaceChildren()
@@ -348,7 +384,7 @@ Materia.iniciar = function (escenario, contexto) {
       elegido = i
       Array.from(izquierda.children).forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
       pista.disabled = i===null
-      if (i!==null) estado.textContent = '¿Con qué concepto unirías «'+casos[ronda][i+2][0]+'»?'
+      if (i!==null) estado.textContent = '¿Con qué concepto unirías «'+casos[ronda].pares[i].ejemplo+'»?'
     }
     function conectar(i) {
       if (elegido===null) {
@@ -356,18 +392,18 @@ Materia.iniciar = function (escenario, contexto) {
         return
       }
       if (i!==elegido) {
-        ayudas.add(elegido)
-        estado.textContent = 'Revisa la conexión. '+casos[ronda][elegido+2][2]
+        conApoyo.add(elegido)
+        estado.textContent = 'Revisa la conexión. '+casos[ronda].pares[elegido].pista
         return
       }
-      if (!ayudas.has(i)) puntos++
+      if (!conApoyo.has(i)) puntos++
       unidos.add(i)
       for(const b of [izquierda.children[i],derecha.children[orden.indexOf(i)]]) {
         b.disabled = true
         b.style.setProperty('--hilo',colores[i])
         b.textContent = '✓ '+(i+1)+' · '+b.textContent
       }
-      const [ejemplo,concepto,,razon] = casos[ronda][i+2]
+      const {ejemplo,concepto,razon} = casos[ronda].pares[i]
       estado.textContent = concepto+'. '+razon
       const apunte = document.createElement('li')
       apunte.textContent = ejemplo+' → '+concepto+'. '+razon
@@ -387,29 +423,29 @@ Materia.iniciar = function (escenario, contexto) {
       } else izquierda.querySelector(':enabled').focus()
     }
     function cargar() {
-      const [nombre,teoria,...pares] = casos[ronda]
-      porId('titulo').textContent = nombre
-      porId('teoria').textContent = teoria
+      const caso = casos[ronda]
+      porId('titulo').textContent = caso.nombre
+      porId('teoria').textContent = caso.teoria
       porId('marcador').textContent = 'CASO '+(ronda+1)+' / '+casos.length
       estado.textContent = 'Cada conexión sin pistas ni errores suma un punto.'
       avanzar.hidden = true
       avanzar.textContent = 'Otro caso →'
       pista.hidden = false
       unidos = new Set()
-      ayudas = new Set()
+      conApoyo = new Set()
       orden = [0,1,2]
       for(let i=2;i>0;i--) {
         const j = Math.floor(Math.random()*(i+1))
         ;[orden[i],orden[j]] = [orden[j],orden[i]]
       }
-      izquierda.replaceChildren(...pares.map(([texto],i)=>tarjeta(texto,()=>elegir(i))))
-      derecha.replaceChildren(...orden.map(i=>tarjeta(pares[i][1],()=>conectar(i))))
+      izquierda.replaceChildren(...caso.pares.map(({ejemplo},i)=>tarjeta(ejemplo,()=>elegir(i))))
+      derecha.replaceChildren(...orden.map(i=>tarjeta(caso.pares[i].concepto,()=>conectar(i))))
       elegir(null)
       dibujar()
     }
     pista.onclick = ()=>{
-      ayudas.add(elegido)
-      estado.textContent = casos[ronda][elegido+2][2]
+      conApoyo.add(elegido)
+      estado.textContent = casos[ronda].pares[elegido].pista
     }
     avanzar.onclick = ()=>{
       ronda = (ronda+1)%casos.length

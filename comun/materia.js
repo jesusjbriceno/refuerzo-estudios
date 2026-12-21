@@ -89,8 +89,12 @@
     const progreso=new Progreso(entrega,retos)
     const estado=crearEstado(almacen,claveEstado(entrega),LIMITE_ESTADO,avisar)
     // Avisos de cambio de progreso: Recuperar, Borrar y «Repasar fallos» en la hoja del núcleo.
+    // Cada oyente va aislado: si uno falla, los demás siguen y el flujo del núcleo no se corta.
     const oyentes=new Set()
-    const avisarCambio=()=>{for(const oyente of oyentes)oyente()}
+    const avisarCambio=()=>{
+      for(const oyente of oyentes)try{oyente()}
+      catch(error){console.error('Error en un oyente de alCambiarProgreso:',error)}
+    }
     const persistir=cuaderno(progreso,avisarCambio,()=>{})
     const contexto={
       actividades,
@@ -108,6 +112,10 @@
         if(typeof aprobada!=='boolean')throw Error('Estado inválido para la actividad: '+id)
         retos.responder(id,aprobada)
         persistir(retos.ids.indexOf(id))
+      },
+      activar(id){
+        if(!retos.ids.includes(id))throw Error('Actividad desconocida en materia.json: '+id)
+        persistir.activar(id)
       }
     }
     Materia.iniciar(escenario,contexto)
