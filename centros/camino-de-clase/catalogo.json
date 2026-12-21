@@ -1,0 +1,93 @@
+{
+  "cursos": [
+    {"id": "4-eso", "nombre": "4.º de ESO"}
+  ],
+  "periodos": [
+    {"id": "primer-trimestre", "nombre": "Primer trimestre", "abreviatura": "1.er T"},
+    {"id": "segundo-trimestre", "nombre": "Segundo trimestre", "abreviatura": "2.º T"},
+    {"id": "tercer-trimestre", "nombre": "Tercer trimestre", "abreviatura": "3.er T"}
+  ],
+  "materias": [
+    {
+      "curso": "4-eso",
+      "id": "fisica",
+      "nombre": "Física",
+      "marca": "Fís.",
+      "descripcion": "Experimenta con siete simulaciones de Física y repasa los errores a tu ritmo.",
+      "hash": "fisica",
+      "logo": true,
+      "plan": "4-eso/fisica/plan.json",
+      "compatibilidad": {
+        "tipo": "indices",
+        "claves": [
+          "caminodeclase:4-eso:fisica:fisica-t1:v1",
+          "cambiodeclase:4-eso:fisica:fisica-t1:v1",
+          "entreclases:4-eso:fisica:fisica-t1:v1"
+        ],
+        "orden": ["orbitas", "movimiento", "caida", "fuerzas", "polea", "muelle", "giro"]
+      },
+      "entregas": [
+        {
+          "trimestre": "primer-trimestre",
+          "recursos": [
+            "manga.css", "arte.js", "lecciones.js", "coche.webp", "tierra.webp", "satelite.webp",
+            "escena-0.webp", "escena-1.webp", "escena-2.webp", "escena-3.webp",
+            "escena-4.webp", "escena-5.webp", "escena-6.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "curso": "4-eso",
+      "id": "matematicas-b",
+      "nombre": "Matemáticas B",
+      "marca": "Mat.",
+      "descripcion": "Explora seis talleres de matemáticas con teoría, práctica por niveles y un desafío final.",
+      "hash": "mates",
+      "plan": "4-eso/matematicas-b/plan.json",
+      "compatibilidad": {"tipo": "niveles"},
+      "entregas": [
+        {
+          "trimestre": "primer-trimestre",
+          "recursos": ["teoria.js", "retos.js", "practica.js", "taller.css"]
+        }
+      ]
+    },
+    {
+      "curso": "4-eso",
+      "id": "biologia",
+      "nombre": "Biología y Geología",
+      "marca": "Bio.",
+      "descripcion": "Investiga la célula, el ADN y la herencia en ocho experimentos interactivos.",
+      "hash": "bio",
+      "entregas": [
+        {
+          "trimestre": "primer-trimestre",
+          "recursos": ["laboratorio.js", "bio.css"]
+        }
+      ]
+    },
+    {
+      "curso": "4-eso",
+      "id": "filosofia",
+      "nombre": "Filosofía",
+      "marca": "Fil.",
+      "descripcion": "Viaja por las épocas, participa en el café filosófico y practica con un simulacro de examen.",
+      "hash": "filosofia",
+      "compatibilidad": {
+        "tipo": "lista",
+        "claves": ["camino.filosofia.cafe.v1"]
+      },
+      "entregas": [
+        {
+          "trimestre": "primer-trimestre",
+          "datos": ["cafe", "banco"],
+          "recursos": [
+            "cafe.js", "cafe.css", "cafe.json", "epocas.jpg", "epocas.js", "examen.js",
+            "banco.json", "ruta.js", "Kalam-Regular.ttf", "OFL.txt", "dibujos.jpg", "0.jpg", "1.jpg"
+          ]
+        }
+      ]
+    }
+  ]
+}

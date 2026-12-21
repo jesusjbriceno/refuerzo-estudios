@@ -26,6 +26,17 @@ Si `centro.repositorio` no coincide con `ORIGEN.repositorio`, el pie añade el e
 
 [comun/materias.js](../comun/materias.js) todavía mezcla la función núcleo `prepararMaterias` con la lista `registro` de materias del centro. La separación está pendiente, probablemente durante la migración a Astro que describe [ESQUEMA.md](../ESQUEMA.md) como propuesta.
 
+## Datos de un centro
+
+Cada centro describe sus datos en `centros/<id>/` con cuatro archivos JSON:
+
+- [centro.json](../centros/camino-de-clase/centro.json): identidad del centro (nombre, dirección web, año, autoría y repositorio).
+- [navegacion.json](../centros/camino-de-clase/navegacion.json): plano del recorrido, salas, nodos, vistas, bloqueos y etiquetas de sus salidas.
+- [interacciones.json](../centros/camino-de-clase/interacciones.json): dónde se sitúa cada materia en el espacio, los puestos próximos y los pines de navegación.
+- [catalogo.json](../centros/camino-de-clase/catalogo.json): cursos, periodos y materias (datos académicos, entregas y compatibilidad del progreso). Los planes didácticos viven junto al contenido, en `4-eso/<materia>/plan.json`, y el catálogo los referencia.
+
+El núcleo (`recorrido.js`, `motor.js`, `comun/*` y `scripts/*`) no contiene datos de un centro concreto: los esquemas y el adaptador están en [scripts/esquemas.mjs](../scripts/esquemas.mjs), y `src/content.config.ts` los carga como colección de Astro. `npm run build` rechaza con un mensaje en español que nombra la ruta cualquier dato inválido o incoherente del centro seleccionado. La migración del recorrido y del catálogo para que lean estos archivos está en curso.
+
 ## Compilación con Astro (en transición)
 
 La migración sigue el patrón estrangulador: `node scripts/distribuir.mjs --salida .compilado` genera las páginas y recursos actuales con sus hashes de contenido; Astro lee `.compilado` como `publicDir` y compila `src/` en `dist/`; por último, `node scripts/relativizar.mjs dist` reescribe las URL `/_astro/` a rutas relativas para que la distribución funcione abierta desde `file://`. `npm run build` encadena los tres pasos y [astro.config.mjs](../astro.config.mjs) toma la URL del sitio de `centros/<id>/centro.json` a través de [scripts/centro.mjs](../scripts/centro.mjs). La variable `CENTRO` elige el identificador del centro al compilar (`camino-de-clase` por defecto) y debe existir `centros/<id>/centro.json`.

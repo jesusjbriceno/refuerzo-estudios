@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "titulo": "Camino de Clase",
+  "inicio": {"nodo": "salida", "rumbo": 90},
+  "alias": {"pasillo": "0", "aula": "2"},
+  "salas": [
+    {
+      "id": "aula",
+      "nombre": "4.º ESO",
+      "entrada": "2",
+      "fondos": {
+        "0": "aula-anime.jpg",
+        "90": "aula-ciencias.webp",
+        "180": "aula-anime.jpg",
+        "270": "aula-filosofia.jpg"
+      }
+    }
+  ],
+  "nodos": [
+    {
+      "id": "salida",
+      "nombre": "Entrada al patio",
+      "zona": "Puerta del patio",
+      "xy": [-1, 1],
+      "vistas": {
+        "0": "vistas/Vista-salida-0.webp?v=2",
+        "90": "vistas/Vista-salida-90.webp?v=2",
+        "180": "vistas/Vista-salida-180.webp?v=2",
+        "270": "vistas/Vista-salida-270.webp?v=2"
+      },
+      "salidas": {
+        "90": {"a": "uno", "etiqueta": "Entrar en Secundaria", "atras": "Entrar en Secundaria"},
+        "270": {"a": "patio", "etiqueta": "Avanzar por el patio", "atras": "Volver al patio"}
+      }
+    },
+    {
+      "id": "patio",
+      "nombre": "Patio",
+      "xy": [-2, 1],
+      "vistas": {
+        "0": "vistas/Vista-patio-0.webp?v=2",
+        "90": "vistas/Vista-patio-90.webp?v=2",
+        "180": "vistas/Vista-patio-180.webp?v=2",
+        "270": "vistas/Vista-patio-270.webp?v=2"
+      },
+      "salidas": {
+        "90": {"a": "salida", "etiqueta": "Volver al instituto", "atras": "Volver al instituto"}
+      }
+    },
+    {
+      "id": "0",
+      "nombre": "Secundaria",
+      "xy": [0, 0],
+      "vistas": {
+        "0": "vistas/Vista-0-0.webp?v=2",
+        "90": "vistas/Vista-0-90.webp?v=2",
+        "180": "vistas/Vista-0-180.webp?v=2",
+        "270": "vistas/Vista-0-270.webp?v=2"
+      },
+      "bloqueos": {"90": "Bachillerato · En obras", "180": "Primaria · Suelo mojado"},
+      "salidas": {"0": {"a": "uno"}}
+    },
+    {
+      "id": "uno",
+      "nombre": "1.º ESO · Patio",
+      "xy": [0, 1],
+      "vistas": {
+        "0": "vistas/Vista-uno-0.webp?v=2",
+        "90": "vistas/Vista-uno-90.webp?v=2",
+        "180": "vistas/Vista-uno-180.webp?v=2",
+        "270": "vistas/Vista-uno-270.webp?v=2"
+      },
+      "bloqueos": {"90": "1.º ESO · Aula cerrada"},
+      "salidas": {
+        "0": {"a": "dos"},
+        "180": {"a": "0"},
+        "270": {"a": "salida", "etiqueta": "Salir al patio", "atras": "Salir al patio"}
+      }
+    },
+    {
+      "id": "dos",
+      "nombre": "2.º ESO",
+      "xy": [0, 2],
+      "vistas": {
+        "0": "vistas/Vista-dos-0.webp?v=2",
+        "90": "vistas/Vista-dos-90.webp?v=2",
+        "180": "vistas/Vista-dos-180.webp?v=2",
+        "270": "vistas/Vista-dos-270.webp?v=2"
+      },
+      "bloqueos": {"90": "2.º ESO · Aula cerrada"},
+      "salidas": {
+        "0": {"a": "1"},
+        "180": {"a": "uno"}
+      }
+    },
+    {
+      "id": "1",
+      "nombre": "3.º y 4.º ESO",
+      "xy": [0, 3],
+      "vistas": {
+        "0": "vistas/Vista-1-0.webp?v=2",
+        "90": "vistas/Vista-1-90.webp?v=2",
+        "180": "vistas/Vista-1-180.webp?v=2",
+        "270": "vistas/Vista-1-270.webp?v=2"
+      },
+      "bloqueos": {"90": "3.º ESO · Aula cerrada"},
+      "salidas": {
+        "0": {"a": "2", "etiqueta": "Entrar en 4.º de ESO", "atras": false},
+        "180": {"a": "dos"}
+      }
+    },
+    {
+      "id": "2",
+      "nombre": "Dentro de 4.º ESO",
+      "xy": [0, 4],
+      "sala": "aula",
+      "escala": 1,
+      "salidas": {
+        "0": {"a": "3", "etiqueta": "Ir a la estantería", "atras": "Ir a la estantería"},
+        "90": {"a": "ciencias", "etiqueta": "Acercarse a Biología y Geología", "atras": false},
+        "180": {"a": "1", "etiqueta": "Salir del aula", "atras": "Salir del aula"}
+      }
+    },
+    {
+      "id": "ciencias",
+      "nombre": "Biología y Geología",
+      "xy": [1, 4],
+      "sala": "aula",
+      "escala": 1.65,
+      "salidas": {
+        "270": {"a": "2", "etiqueta": "Volver al aula", "atras": "Volver al aula"}
+      }
+    },
+    {
+      "id": "3",
+      "nombre": "Estantería · Física y Matemáticas B",
+      "xy": [0, 5],
+      "sala": "aula",
+      "estante": true,
+      "escala": 3.75,
+      "salidas": {
+        "180": {"a": "2", "etiqueta": "Volver al aula", "atras": "Volver al aula"}
+      }
+    }
+  ]
+}

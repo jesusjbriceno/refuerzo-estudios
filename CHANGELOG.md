@@ -3,6 +3,7 @@
 ## [No publicado]
 
 - La identidad del centro vive en `centros/camino-de-clase/centro.json` y en general en `centros/<id>/centro.json`. La variable `CENTRO` elige el centro al compilar (`camino-de-clase` por defecto); un identificador inválido o un centro inexistente detienen la compilación con un error claro.
+- Los datos de cada centro se separan en `centros/<id>/navegacion.json`, `interacciones.json` y `catalogo.json`, equivalentes al recorrido y al registro actuales. [scripts/esquemas.mjs](scripts/esquemas.mjs) los valida junto con `centro.json` y los planes didácticos; `npm run build` rechaza datos inválidos o incoherentes con un mensaje en español que indica la ruta.
 
 ## [0.5.0] - 2026-12-20
 
