@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "chosen": "03-marco-cuaderno.html",
+  "handoffs": {
+    "03-marco-cuaderno.html": {
+      "status": "in_progress",
+      "queued": false,
+      "sentAt": "2026-12-21T12:29:21.607Z",
+      "startedAt": "2026-12-21T12:29:26.170Z",
+      "implementedAt": null,
+      "feature": "odd/tasks/materias-coherencia.md",
+      "note": "T4a: envoltorio común (marco, pestaña Cuaderno, volver, cierre, tokens) en las 4 materias sin tocar sus experiencias."
+    }
+  }
+}

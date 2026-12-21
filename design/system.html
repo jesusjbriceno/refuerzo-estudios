@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440, initial-scale=1">
+<title>Sistema visual · Camino de Clase</title>
+<style>
+:root{
+  --ink:#091435;
+  --ink-borde:#091536;
+  --papel:#fff8e4;
+  --papel-claro:#fffdf1;
+  --papel-alto:#fff8e6;
+  --sol:#ffda00;
+  --sol-hover:#ffe762;
+  --mint:#17dfdc;
+  --foco:#075662;
+  --tinta-clara:#d9e1ef;
+  --aula-1:#161134;
+  --aula-2:#101730;
+  --fuente:system-ui,sans-serif;
+  --serif:Georgia,serif;
+  --mono:monospace;
+  --radio:4px;
+  --sombra:3px 3px var(--ink);
+}
+*{box-sizing:border-box}
+html{background:var(--ink)}
+body{
+  margin:0;color:var(--ink);font-family:var(--fuente);
+  background:
+    radial-gradient(circle at 18% 8%,var(--aula-1) 0,transparent 42%),
+    radial-gradient(circle at 82% 14%,var(--aula-2) 0,transparent 45%),
+    radial-gradient(#253255 1px,transparent 1px) 0 0/6px 6px,
+    var(--ink);
+  min-width:1440px;
+}
+.board{width:1440px;margin:0 auto;padding:28px 32px 40px;display:grid;gap:22px}
+.masthead{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;color:var(--papel-alto)}
+.masthead h1{
+  margin:0;font-style:italic;font-weight:950;letter-spacing:-.045em;
+  font-size:clamp(34px,4vw,58px);line-height:1;color:var(--sol);
+  text-shadow:4px 4px var(--ink);
+}
+.masthead p{margin:8px 0 0;color:var(--papel-alto);font-size:15px;max-width:760px}
+.masthead .rastro{font-size:12px;line-height:1.5;text-align:right;color:var(--tinta-clara);max-width:420px}
+.masthead .rastro code{font-family:var(--mono);color:var(--sol)}
+.card{
+  background:var(--papel);border:3px solid var(--ink);border-radius:var(--radio);
+  box-shadow:5px 5px var(--ink);padding:20px 22px;
+}
+.card > h2{
+  margin:0 0 14px;font-style:italic;font-weight:950;letter-spacing:-.045em;
+  font-size:26px;line-height:1.1;
+}
+.card > h2 small{font:700 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--foco);margin-left:10px;vertical-align:middle}
+.nota{margin:0;font-size:13px;line-height:1.5;color:color-mix(in srgb,var(--ink) 78%,transparent)}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.swatch{border:2px solid var(--ink);border-radius:var(--radio);overflow:hidden;background:var(--papel-claro);box-shadow:3px 3px var(--ink)}
+.swatch .muestra{height:68px;display:flex;align-items:flex-end;justify-content:space-between;padding:8px;font:700 11px var(--mono)}
+.swatch .datos{padding:8px 10px;display:grid;gap:3px;font-size:12px;line-height:1.35}
+.swatch .datos b{font-family:var(--mono);font-size:12px}
+.swatch .datos span{color:color-mix(in srgb,var(--ink) 72%,transparent)}
+.tipos{display:grid;grid-template-columns:1.1fr 1fr;gap:22px;align-items:start}
+.tipo-h1{margin:0;font-style:italic;font-weight:950;letter-spacing:-.045em;font-size:64px;line-height:1;color:var(--ink);text-shadow:4px 4px var(--mint)}
+.tipo-h2{margin:10px 0 0;font-style:italic;font-weight:950;letter-spacing:-.04em;font-size:34px;line-height:1.1}
+.tipo-body{margin:12px 0 0;font-size:17px;line-height:1.5;max-width:58ch}
+.tipo-small{margin:12px 0 0;font:700 12px var(--fuente);letter-spacing:.11em;text-transform:uppercase}
+.tipo-mano{margin:12px 0 0;font:21px/30px cursive;color:var(--foco)}
+.tipo-serif{margin:10px 0 0;font:italic 700 26px/1.15 var(--serif)}
+.tipo-mono{margin:10px 0 0;font:600 15px/1.8 var(--mono);background:var(--tinta-clara);padding:10px 12px;border-radius:var(--radio);overflow:hidden}
+.escala{display:grid;gap:8px}
+.fila{display:grid;grid-template-columns:190px 1fr;gap:14px;align-items:center;font-size:13px}
+.fila code{font-family:var(--mono);font-size:12px}
+.barra{height:22px;border:2px solid var(--ink);border-radius:2px;background:var(--sol);box-shadow:2px 2px var(--ink)}
+.barra.menta{background:var(--mint)}
+.barra.papel{background:var(--papel-claro)}
+.radios{display:flex;flex-wrap:wrap;gap:12px}
+.radio-caja{width:92px;min-height:76px;display:grid;place-items:center;text-align:center;background:var(--papel-claro);border:2px solid var(--ink);box-shadow:3px 3px var(--ink);font:700 12px var(--mono);padding:6px}
+.sombras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 22px}
+.sombra{background:var(--papel-claro);border:2px solid var(--ink);padding:10px;font-size:12px;line-height:1.35}
+.sombra code{display:block;font-family:var(--mono);font-size:11px;margin-top:5px;color:var(--foco);word-break:break-word}
+.movimiento{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+.pista{display:flex;align-items:center;gap:12px;border:2px dashed color-mix(in srgb,var(--ink) 35%,transparent);border-radius:var(--radio);padding:12px 14px;background:var(--papel-claro);font-size:13px}
+.pelota{width:28px;height:28px;border-radius:50%;border:2px solid var(--ink);background:var(--sol);box-shadow:2px 2px var(--ink)}
+@media (prefers-reduced-motion: no-preference){
+  .pelota{animation:viaje 2s ease-in-out infinite alternate}
+  .hoja-muestra{transition:transform .25s ease, background .45s ease}
+  .hoja-muestra:hover{transform:translateX(10px);background:var(--mint)}
+  @keyframes viaje{from{transform:translateX(0)}to{transform:translateX(120px)}}
+}
+@media (prefers-reduced-motion: reduce){
+  .pelota{animation:none}
+  .hoja-muestra{transition:none}
+}
+.botones{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  font:italic 900 15px/1.25 var(--fuente);color:var(--ink);background:var(--papel-alto);
+  border:2px solid var(--ink);border-radius:var(--radio);box-shadow:3px 3px var(--ink);
+  padding:8px 14px;transform:skew(-6deg);text-decoration:none;cursor:pointer;min-height:34px;
+}
+.btn > span{display:inline-block;transform:skew(6deg)}
+.btn--primary{background:var(--sol)}
+.btn--primary:hover{background:var(--sol-hover)}
+.btn--ghost{background:transparent;box-shadow:none;border-style:dashed;font-weight:800;font-style:normal;transform:none}
+.btn--offline{background:var(--papel);font-style:normal;font-weight:800;font-size:14px;transform:none}
+.btn:focus-visible{outline:3px solid var(--foco);outline-offset:3px}
+.btn[disabled]{opacity:.7;cursor:progress}
+.cabecera-demo{
+  border:2px solid var(--ink);border-radius:var(--radio);box-shadow:4px 4px var(--ink);
+  background:var(--papel-claro);padding:14px 16px;display:grid;gap:12px;
+}
+.barra-sup{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.migas{font:700 12px var(--fuente);letter-spacing:.06em;text-transform:uppercase;color:color-mix(in srgb,var(--ink) 74%,transparent)}
+.migas b{color:var(--foco)}
+.acento-demo{--acento:var(--mint)}
+.acento-demo.filo{--acento:var(--sol)}
+.compo-titulo{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.compo-titulo h3{
+  margin:0;font-style:italic;font-weight:950;letter-spacing:-.045em;font-size:42px;line-height:1;
+  padding-bottom:5px;background:linear-gradient(var(--acento),var(--acento)) 0 100%/100% 5px no-repeat;
+}
+.contador{font:800 13px var(--fuente);display:inline-flex;align-items:center;gap:8px}
+.contador b{font-style:italic;font-weight:950;font-size:18px}
+.chip{
+  display:inline-flex;align-items:center;gap:8px;border:2px solid var(--ink);border-radius:var(--radio);
+  box-shadow:2px 2px var(--ink);background:var(--papel);padding:6px 10px;font:800 13px var(--fuente);
+}
+.chip .mini-barra{width:64px;height:8px;border:2px solid var(--ink);border-radius:2px;background:var(--papel-claro);overflow:hidden}
+.chip .mini-barra span{display:block;height:100%;width:34%;background:var(--acento)}
+.tabs-demo{display:flex;gap:8px;flex-wrap:wrap}
+.tab-demo{
+  display:grid;gap:2px;min-width:104px;padding:7px 10px;border:2px solid var(--ink);border-radius:var(--radio);
+  background:var(--papel);font:700 12px/1.2 var(--fuente);text-align:left;
+}
+.tab-demo small{font:700 10px var(--fuente);letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--ink) 65%,transparent)}
+.tab-demo[aria-current="page"]{background:var(--acento);box-shadow:3px 3px var(--ink)}
+.tab-demo .ok{color:var(--foco)}
+.tab-demo:focus-visible{outline:3px solid var(--foco);outline-offset:3px}
+.tab-demo.foco-demo{outline:3px solid var(--foco);outline-offset:3px}
+.cuaderno-demo{
+  display:grid;grid-template-columns:1.25fr .9fr;gap:18px;align-items:start;
+  background:var(--ink);color:var(--papel-alto);border:3px solid var(--ink);border-radius:var(--radio);
+  box-shadow:5px 5px var(--ink);padding:16px 18px;
+}
+.cuaderno-demo h3{margin:0;font:italic 900 16px var(--fuente);letter-spacing:-.02em;color:var(--sol)}
+.cuaderno-demo .kicker{margin:0 0 4px;font:800 10px var(--fuente);letter-spacing:.12em;text-transform:uppercase;color:var(--tinta-clara)}
+.cuaderno-demo p{margin:0;font-size:13px;line-height:1.45;color:var(--tinta-clara)}
+.cuaderno-demo strong{color:var(--papel-alto);font-style:italic;font-weight:950;font-size:20px}
+.cuaderno-demo .barra-prog{height:12px;border:2px solid var(--papel-alto);border-radius:2px;background:color-mix(in srgb,var(--papel-alto) 16%,transparent);overflow:hidden;margin:8px 0}
+.cuaderno-demo .barra-prog span{display:block;height:100%;width:29%;background:var(--mint)}
+.cuaderno-demo .acciones{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.cuaderno-demo .btn--ghost{color:var(--papel-alto);border-color:var(--papel-alto);font-style:normal}
+.cuaderno-demo .offline{border-top:2px dashed color-mix(in srgb,var(--papel-alto) 35%,transparent);padding-top:12px}
+.cierre-demo{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  background:var(--papel-claro);border:3px solid var(--ink);border-radius:var(--radio);
+  box-shadow:5px 5px var(--ink);padding:14px 16px;
+}
+.cierre-demo p{margin:0;font-size:14px}
+.pie-demo{margin:0;background:var(--ink);color:var(--tinta-clara);padding:6px 12px;font-size:13px;line-height:1.4;text-align:center}
+.pie-demo a{color:var(--papel-alto);text-decoration:underline;text-underline-offset:3px;padding:4px 2px;display:inline-flex;min-height:24px;align-items:center}
+.pie-demo a:hover,.pie-demo a:focus-visible{color:var(--sol)}
+.pie-demo a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.giro-demo{
+  display:grid;place-items:center;text-align:center;background:var(--ink);color:var(--papel);
+  border:3px solid var(--ink);border-radius:var(--radio);box-shadow:5px 5px var(--ink);
+  padding:18px;font-size:15px;gap:8px;
+}
+.giro-demo strong{font:italic 950 28px var(--fuente);color:var(--sol)}
+.giro-demo .movil{
+  display:block;width:78px;height:40px;border:4px solid var(--papel);border-radius:9px;transform:rotate(-12deg);
+  background:linear-gradient(var(--sol),var(--sol)) center/18px 18px no-repeat;
+}
+.incoherencias{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;font-size:12px;line-height:1.45}
+.incoherencias div{border-left:4px solid var(--sol);padding:2px 0 2px 10px}
+.incoherencias b{display:block;font:italic 900 14px var(--fuente);margin-bottom:2px}
+.incoherencias code{font-family:var(--mono);font-size:11px}
+footer.cierre-sistema{margin-top:4px;color:var(--tinta-clara);font-size:12px;text-align:center}
+</style>
+</head>
+<body>
+<main class="board">
+  <header class="masthead">
+    <div>
+      <h1>Sistema visual de Camino de Clase</h1>
+      <p>Tokens y componentes encontrados en los estilos del repositorio. Sincronizado para la tarea T3 (<code>odd/tasks/materias-coherencia.md</code>). Las piezas comunes proponen un único cromo; las actividades conservan su contenido.</p>
+    </div>
+    <p class="rastro">Valores solo de fuentes reales:<br><code>comun/controles.css</code> · <code>instituto.css</code> · <code>manga.css</code> · <code>taller.css</code> · <code>bio.css</code> · <code>cafe.css</code> · <code>cabecera.html</code></p>
+  </header>
+
+  <section class="card" aria-labelledby="colores">
+    <h2 id="colores">Color <small>valores encontrados</small></h2>
+    <div class="cols">
+      <div class="swatch"><div class="muestra" style="background:#091435;color:#fff8e6"><span>--ink</span><span>#091435</span></div><div class="datos"><b>--ink</b><span>Tinta, bordes, sombras, paneles oscuros</span><span>instituto.css · manga.css · taller.css</span></div></div>
+      <div class="swatch"><div class="muestra" style="background:#ffda00;color:#091435"><span>--sun</span><span>#ffda00</span></div><div class="datos"><b>--sun</b><span>Acción principal, pines, acento por defecto</span><span>instituto.css:1</span></div></div>
+      <div class="swatch"><div class="muestra" style="background:#17dfdc;color:#091435"><span>--mint</span><span>#17dfdc</span></div><div class="datos"><b>--mint</b><span>Apoyo, hover, etiquetas de materia</span><span>manga.css:1 · taller.css:2</span></div></div>
+      <div class="swatch"><div class="muestra" style="background:#fff8e4;color:#091435;border-bottom:2px solid #091435"><span>--paper</span><span>#fff8e4</span></div><div class="datos"><b>--paper</b><span>Papel crema de paneles y botones</span><span>instituto.css:1</span></div></div>
+      <div class="swatch"><div class="muestra" style="background:#fffdf1;color:#091435;border-bottom:2px solid #091435"><span>papel pautado</span><span>#fffdf1</span></div><div class="datos"><b>#fffdf1</b><span>Papel de lectura de Física</span><span>manga.css:18</span></div></div>
+      <div class="swatch"><div class="muestra" style="background:#075662;color:#fff8e6"><span>foco</span><span>#075662</span></div><div class="datos"><b>#075662</b><span>Anillo de foco del núcleo</span><span>controles.css:41</span></div></div>
+      <div class="swatch"><div class="muestra" style="background:#161134;color:#fff8e6"><span>aula profunda</span><span>#161134</span></div><div class="datos"><b>#161134</b><span>Inicio del degradado del aula ilustrada</span><span>manga.css:2</span></div></div>
+      <div class="swatch"><div class="muestra" style="background:#101730;color:#fff8e6"><span>aula noche</span><span>#101730</span></div><div class="datos"><b>#101730</b><span>Segundo plano del aula de Filosofía</span><span>cafe.css:3</span></div></div>
+    </div>
+    <p class="nota" style="margin-top:12px">La paleta de materias se documenta completa en <code>design/system.md</code>. El sistema no inventa colores nuevos: el acento de cada materia es un único valor opcional que el núcleo aplica a su variable de acento.</p>
+  </section>
+
+  <section class="card" aria-labelledby="tipografia">
+    <h2 id="tipografia">Tipografía <small>system-ui · Georgia · monospace · Kalam</small></h2>
+    <div class="tipos">
+      <div>
+        <p class="tipo-h1">Física.</p>
+        <p class="tipo-h2">Caída libre: ¿qué cambia en la Luna?</p>
+        <p class="tipo-body">Suelta una esfera desde el reposo. El modelo ignora el aire y toma hacia abajo como sentido positivo. El tiempo depende de la raíz cuadrada de la altura: si la altura se multiplica por cuatro, tarda el doble.</p>
+      </div>
+      <div>
+        <p class="tipo-small">4.º ESO / Física / Primer trimestre</p>
+        <p class="tipo-serif">Filosofía en el tiempo</p>
+        <p class="tipo-mano">Cuaderno · El puerto de Mileto: del mito al logos.</p>
+        <p class="tipo-mono">P(−2) = 0 ⇒ (x + 2) es factor</p>
+      </div>
+    </div>
+    <div class="escala" style="margin-top:18px">
+      <div class="fila"><code>Display · italic 950 · clamp(34px,6vw,74px)</code><div style="font:italic 950 34px/1.05 var(--fuente);letter-spacing:-.05em">De la célula al ADN</div></div>
+      <div class="fila"><code>Cuerpo · 16–17px / 1.45–1.5 system-ui</code><div style="font-size:17px;line-height:1.45">Enuncia la hipótesis, prueba con el control y anota lo que observas.</div></div>
+      <div class="fila"><code>Etiqueta · 700 12px · tracking .11em</code><div style="font:700 12px var(--fuente);letter-spacing:.11em;text-transform:uppercase">Reto de laboratorio</div></div>
+      <div class="fila"><code>Manuscrita · var(--manuscrita) Kalam,cursive</code><div style="font:21px/30px cursive;color:var(--foco)">Apuntes del primer trimestre</div></div>
+      <div class="fila"><code>Pie · 13px/1.4 system-ui</code><div style="font-size:13px;line-height:1.4">© 2026 Jesús J. Briceño · Ayuda · Privacidad · Apache 2.0 · CC BY 4.0</div></div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="medidas">
+    <h2 id="medidas">Espaciado, radios y sombras <small>medidas encontradas</small></h2>
+    <div style="display:grid;grid-template-columns:1.05fr 1fr;gap:26px">
+      <div>
+        <h3 style="margin:0 0 10px;font:italic 900 16px var(--fuente)">Espaciado y objetivos</h3>
+        <div class="escala">
+          <div class="fila"><code>gap 7px</code><div class="barra papel" style="width:7px"></div></div>
+          <div class="fila"><code>gap 9px</code><div class="barra menta" style="width:9px"></div></div>
+          <div class="fila"><code>gap 12px</code><div class="barra" style="width:12px"></div></div>
+          <div class="fila"><code>gap 14px</code><div class="barra" style="width:14px"></div></div>
+          <div class="fila"><code>padding 8px 13px</code><div class="barra" style="width:13px;height:26px"></div></div>
+          <div class="fila"><code>--line 30px</code><div class="barra menta" style="width:30px"></div></div>
+          <div class="fila"><code>objetivo mínimo 24px</code><div style="width:24px;height:24px;border:2px solid var(--ink);background:var(--sol);box-shadow:2px 2px var(--ink)"></div></div>
+          <div class="fila"><code>--key clamp(42px,6.8svh,58px)</code><div style="width:50px;height:50px;border-radius:50%;border:3px solid var(--ink);background:var(--sol);box-shadow:3px 3px var(--ink)"></div></div>
+        </div>
+      </div>
+      <div>
+        <h3 style="margin:0 0 10px;font:italic 900 16px var(--fuente)">Radios</h3>
+        <div class="radios">
+          <div class="radio-caja" style="border-radius:0">0</div>
+          <div class="radio-caja" style="border-radius:3px">3px</div>
+          <div class="radio-caja" style="border-radius:4px;background:var(--sol)">4px</div>
+          <div class="radio-caja" style="border-radius:6px">6px</div>
+          <div class="radio-caja" style="border-radius:9px">9px</div>
+          <div class="radio-caja" style="border-radius:10px">10px</div>
+          <div class="radio-caja" style="border-radius:12px">12px</div>
+          <div class="radio-caja" style="border-radius:19px">19px</div>
+          <div class="radio-caja" style="border-radius:30px">30px</div>
+          <div class="radio-caja" style="border-radius:50%">50%</div>
+        </div>
+        <p class="nota" style="margin-top:10px">El núcleo propone <code>4px</code> (el radio de sus propios botones en <code>controles.css:37</code>). Las variantes de 0, 3, 9, 12 y 30 px se listan en «Incoherencias detectadas».</p>
+      </div>
+    </div>
+    <h3 style="margin:22px 0 10px;font:italic 900 16px var(--fuente)">Sombras</h3>
+    <div class="sombras">
+      <div class="sombra" style="box-shadow:3px 3px #091435">Núcleo y aula <code>3px 3px var(--ink)</code></div>
+      <div class="sombra" style="box-shadow:4px 5px #091435">Matemáticas y Filosofía <code>4px 5px var(--ink)</code></div>
+      <div class="sombra" style="box-shadow:5px 5px #091435">Secciones de Física <code>5px 5px var(--ink)</code></div>
+      <div class="sombra" style="box-shadow:5px 6px #091435">Biología <code>5px 6px</code></div>
+      <div class="sombra" style="box-shadow:2px 3px #122844">Biología botones <code>2px 3px #122844</code></div>
+      <div class="sombra" style="box-shadow:2px 2px #112039">Filosofía diálogo <code>2px 2px #112039</code></div>
+      <div class="sombra" style="box-shadow:0 0 0 0 transparent;border-style:dashed">Sombra nula <code>none</code></div>
+      <div class="sombra" style="box-shadow:inset 7px 0 #f1ab27">Física en línea <code>inset 7px 0 #f1ab27</code></div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="movimiento">
+    <h2 id="movimiento">Movimiento <small>con reduced-motion respetado</small></h2>
+    <div class="movimiento">
+      <div class="pista"><span class="pelota" aria-hidden="true"></span><span><b>0.45s ease</b> · foto del aula y <b>0.25s</b> · barra de equilibrio. <code>prefers-reduced-motion: reduce</code> lo desactiva.</span></div>
+      <div class="pista hoja-muestra"><span style="display:inline-block">Hoja que se desplaza 10px y cambia a menta al pasar el cursor o enfocar</span></div>
+      <div class="pista"><span><b>0.24s ease-out</b> · aparición de vista en Biología (solo si no hay movimiento reducido)</span></div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="componentes">
+    <h2 id="componentes">Componentes del cromo común <small>misma estructura en todas las materias</small></h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+      <div class="cabecera-demo acento-demo">
+        <div class="barra-sup">
+          <a class="btn btn--primary" href="#componentes" aria-label="Volver a la estantería"><span>← Volver a la estantería</span></a>
+          <p class="migas" style="margin:0">4.º ESO / <b>Física</b> / 1.er trimestre</p>
+          <span class="chip"><span>2 / 7</span><span class="mini-barra"><span></span></span></span>
+        </div>
+        <div class="compo-titulo">
+          <h3>Física</h3>
+          <span class="contador">2 de 7 salas superadas</span>
+        </div>
+        <nav class="tabs-demo" aria-label="Actividades de Física">
+          <span class="tab-demo"><small>Sala · <span class="ok">✓</span></small>Órbitas</span>
+          <span class="tab-demo"><small><span class="ok">✓</span> 02</small>Movimiento</span>
+          <span class="tab-demo" aria-current="page"><small>03 · Sala</small>Caída libre</span>
+          <span class="tab-demo foco-demo"><small>04 · Sala</small>Fuerzas</span>
+        </nav>
+        <p class="nota"><b>CabeceraMateria + VolverEstanteria + NavActividades.</b> El foco de teclado se muestra con anillo <code>#075662</code>; «✓» marca lo superado y el acento <code>--acento</code> marca la actividad actual. En Filosofía el acento sería <code>#ffda00</code> y el tipo «Taller».</p>
+      </div>
+      <div style="display:grid;gap:16px">
+        <div class="cuaderno-demo">
+          <div>
+            <p class="kicker">En este dispositivo</p>
+            <h3>Cuaderno · Mi progreso</h3>
+            <p style="margin-top:6px"><strong>2 de 7</strong> actividades superadas</p>
+            <div class="barra-prog"><span></span></div>
+            <p>Guardado automático activo. Al volver, pulsa Recuperar. El progreso es local y lo comparte quien use este perfil.</p>
+            <div class="acciones">
+              <button class="btn btn--primary" type="button"><span>Guardar mi progreso</span></button>
+              <button class="btn btn--ghost" type="button">Recuperar</button>
+              <button class="btn btn--ghost" type="button">Borrar</button>
+            </div>
+          </div>
+          <div class="offline">
+            <p class="kicker">Sin conexión</p>
+            <h3>Estudiar sin internet</h3>
+            <p style="margin-top:6px">Descarga esta materia para abrirla sin conexión.</p>
+            <div class="acciones">
+              <button class="btn btn--offline" type="button">⇩ Llevarme la materia para estudiar sin conexión</button>
+            </div>
+          </div>
+        </div>
+        <div class="cierre-demo">
+          <p><b>Física · 4.º de ESO · Primer trimestre</b></p>
+          <a class="btn btn--primary" href="#componentes"><span>← Volver a la estantería</span></a>
+        </div>
+        <div class="botones">
+          <button class="btn btn--primary" type="button"><span>Primario</span></button>
+          <button class="btn" type="button"><span>Secundario</span></button>
+          <button class="btn btn--ghost" type="button">Terciario</button>
+          <button class="btn btn--primary" type="button" disabled><span>Guardando…</span></button>
+          <span class="btn btn--primary" style="outline:3px solid var(--foco);outline-offset:3px"><span>Foco visible</span></span>
+        </div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1.1fr .9fr;gap:20px;margin-top:20px;align-items:start">
+      <div class="giro-demo">
+        <span class="movil" aria-hidden="true"></span>
+        <strong>Gira el móvil</strong>
+        <span>Para explorar Camino de Clase, coloca la pantalla en horizontal.</span>
+        <span class="nota" style="color:var(--tinta-clara)">AvisoGiro · solo en vertical y &lt;768 px o puntero táctil</span>
+      </div>
+      <div class="pie-demo">
+        © 2026 <a href="#componentes">Jesús J. Briceño</a> · <a href="#componentes">Ayuda</a> · <a href="#componentes">Privacidad</a> · <a href="#componentes">GitHub</a> · <a href="#componentes">Apache 2.0</a> · <a href="#componentes">CC BY 4.0</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="incoherencias">
+    <h2 id="incoherencias">Incoherencias detectadas <small>entrada del brief</small></h2>
+    <div class="incoherencias">
+      <div><b>Botón primario</b>Física: <code>#ffda00</code>, radio 3px, skew(-7deg). Matemáticas: base <code>#fff9e9</code>, radio 0. Biología: blanco, radio 9px, hover <code>#ffcf48</code>. Filosofía: <code>#fff9e8</code>, radio 12px. Núcleo: radio 4px, skew(-6deg).</div>
+      <div><b>Anillo de foco</b><code>#075662</code> en el núcleo, <code>#ee507a</code> en Matemáticas, <code>#fa6690</code> en Biología, <code>turquoise</code> en Filosofía, <code>#09e7de</code> o sin outline en Física y el aula.</div>
+      <div><b>Radio</b>Conviven 0, 3, 4, 6, 9, 10, 12, 19, 30 y 34 px. El núcleo usa 4 px; Física en línea usaba 30 px en píldora.</div>
+      <div><b>Paleta tinta</b><code>#091435</code>, <code>#091536</code>, <code>#101930</code>, <code>#122844</code>, <code>#142734</code>, <code>#17233a</code>. Física arrastra dos paletas: navy/menta y la anterior indigo <code>#4637c9</code>.</div>
+      <div><b>Papel y amarillo</b>Papel: <code>#fff8e4</code>, <code>#fff8e6</code>, <code>#fff9e9</code>, <code>#fff9e8</code>, <code>#fffef7</code>. Amarillo: <code>#ffda00</code>, <code>#ffda24</code>, <code>#ffbf40</code>, <code>#ffcf48</code>.</div>
+      <div><b>Fuente de títulos</b><code>system-ui</code> itálica 950 en Física y Matemáticas, 1000 en Biología, <code>Georgia</code> en Filosofía, sin itálica en la cabecera en línea de Física y <code>Kalam</code> en el cuaderno.</div>
+    </div>
+  </section>
+
+  <footer class="cierre-sistema">Sistema sincronizado desde el repositorio · sin imágenes, fuentes ni scripts externos · <code>design/system.md</code></footer>
+</main>
+</body>
+</html>

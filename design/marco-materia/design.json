@@ -1,0 +1,35 @@
+{
+  "title": "Marco de materia: un envoltorio común para experiencias distintas",
+  "brief": "Tres direcciones del envoltorio de página (título y acciones comunes, cuaderno con guardado en dispositivo y sin conexión, cierre, pie, aviso de giro y acento por materia) aplicadas a la vez a tres experiencias muy distintas: Física (salas con sliders y reto), Filosofía (tableta con línea de tiempo, café y simulacro) y Matemáticas B (talleres con modos), más una adaptación móvil de 390 px de la dirección más sólida.",
+  "feature": "odd/tasks/materias-coherencia.md",
+  "artboards": [
+    {
+      "file": "01-banda-titulo.html",
+      "title": "Banda de título",
+      "tradeoff": "Cabecera y cierre como bandas de papel teñidas por el acento: máxima coherencia y lectura horizontal inmediata; las dos bandas consumen alto visible y encierran la experiencia entre franjas.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "02-rotulo-dock.html",
+      "title": "Rótulo y dock",
+      "tradeoff": "La experiencia ocupa la página completa y solo un rótulo arriba a la izquierda y un dock flotante abajo a la derecha llevan las acciones comunes; la cabecera no forma una línea única y el dock puede tapar la esquina inferior del contenido.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "03-marco-cuaderno.html",
+      "title": "Marco de cuaderno",
+      "tradeoff": "La página es un cuaderno teñido por el acento y la experiencia vive dentro de un marco fino con pestaña lateral «Cuaderno N/M»; la pestaña gana jerarquía y ahorra cabecera, pero estrecha el marco y es más difícil de pulsar en pantallas estrechas.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "01-banda-titulo-movil.html",
+      "title": "Banda de título · móvil 390 px",
+      "tradeoff": "Adaptación de la dirección 01: la banda se apila en columna, los objetivos táctiles crecen y el AvisoGiro sustituye la página solo cuando la actividad declara apaisado: true; la página se alarga y exige desplazamiento vertical.",
+      "width": 390,
+      "height": 1313
+    }
+  ]
+}

@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390, initial-scale=1">
+<title>01 · Barra superior · móvil 390 px</title>
+<style>
+:root{
+  --ink:#091435;
+  --papel:#fff8e4;
+  --papel-claro:#fffdf1;
+  --papel-alto:#fff8e6;
+  --sol:#ffda00;
+  --sol-hover:#ffe762;
+  --mint:#17dfdc;
+  --foco:#075662;
+  --tinta-clara:#d9e1ef;
+  --aula-1:#161134;
+  --aula-2:#101730;
+  --fuente:system-ui,sans-serif;
+  --mono:monospace;
+}
+*{box-sizing:border-box}
+html,body{width:390px;margin:0;padding:0}
+body{
+  color:var(--ink);font-family:var(--fuente);min-height:1480px;
+  background:
+    radial-gradient(circle at 14% 6%,var(--aula-1) 0,transparent 42%),
+    radial-gradient(circle at 88% 8%,var(--aula-2) 0,transparent 42%),
+    radial-gradient(#253255 1px,transparent 1px) 0 0/6px 6px,
+    var(--ink);
+}
+.board{width:390px;padding:10px 8px 14px;display:grid;gap:8px}
+.tablero-cab{color:var(--papel-alto);padding:0 2px}
+.tablero-cab .fila{display:flex;align-items:baseline;gap:8px}
+.tablero-cab .num{font:italic 950 20px/1 var(--fuente);color:var(--sol);text-shadow:2px 2px var(--ink)}
+.tablero-cab h1{margin:0;font:italic 950 20px/1.1 var(--fuente);letter-spacing:-.04em}
+.tablero-cab p{margin:4px 0 0;font-size:11px;line-height:1.4;color:var(--tinta-clara)}
+.rotulo{display:flex;justify-content:space-between;align-items:center;font-size:10px;color:var(--tinta-clara);padding:0 2px}
+.rotulo b{font:italic 900 11.5px var(--fuente);color:var(--papel-alto)}
+.acento-chip{display:inline-flex;align-items:center;gap:4px;font-family:var(--mono);font-size:9.5px}
+.acento-chip i{width:9px;height:9px;border-radius:50%;border:2px solid var(--ink);display:inline-block;background:#17dfdc}
+.pagina{
+  --acento:#17dfdc;
+  border:3px solid var(--ink);border-radius:4px;box-shadow:5px 5px var(--ink);
+  padding:8px;display:flex;flex-direction:column;gap:7px;
+  background:
+    radial-gradient(ellipse at 78% 8%,color-mix(in srgb,var(--acento) 38%,var(--sol)) 0%,transparent 26%),
+    linear-gradient(160deg,var(--aula-1) 0%,var(--ink) 54%,var(--aula-2) 100%);
+}
+.barra{
+  background:var(--papel-alto);border:2px solid var(--ink);border-radius:4px;box-shadow:3px 3px var(--ink);
+  padding:7px 8px;display:grid;gap:5px;
+}
+.barra-sup{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:40px;
+  font:italic 900 12px/1.2 var(--fuente);color:var(--ink);background:var(--papel-alto);
+  border:2px solid var(--ink);border-radius:4px;box-shadow:3px 3px var(--ink);
+  padding:7px 12px;text-decoration:none;cursor:pointer;
+}
+.btn--primary{background:var(--sol)}
+.btn--primary:hover{background:var(--sol-hover)}
+.btn--sec{background:var(--papel-claro);font-style:normal;font-weight:800}
+.btn--ghost{background:transparent;border:2px dashed color-mix(in srgb,var(--papel-alto) 55%,transparent);color:var(--papel-alto);box-shadow:none;font-style:normal;font-weight:800;min-height:36px;padding:5px 9px;font-size:11px}
+.btn:focus-visible,.tab:focus-visible,.link-volver:focus-visible,.chip:focus-visible,.cuaderno button:focus-visible{outline:3px solid var(--foco);outline-offset:3px}
+.foco-demo{outline:3px solid var(--foco);outline-offset:3px}
+.migas{margin:0;font:700 9.5px var(--fuente);letter-spacing:.05em;text-transform:uppercase;color:color-mix(in srgb,var(--ink) 70%,transparent)}
+.migas b{color:var(--foco);font-weight:900}
+.chip{display:inline-flex;align-items:center;gap:5px;border:2px solid var(--ink);border-radius:4px;background:var(--papel);padding:4px 6px;font:800 10px var(--fuente);box-shadow:2px 2px var(--ink);min-height:30px}
+.chip .mini{width:44px;height:8px;border:2px solid var(--ink);border-radius:2px;background:var(--papel-claro);overflow:hidden;display:block}
+.chip .mini span{display:block;height:100%;width:29%;background:var(--acento)}
+.hoja{
+  background:var(--papel);border:3px solid var(--ink);border-radius:4px;box-shadow:4px 4px var(--ink);
+  padding:9px;display:flex;flex-direction:column;gap:7px;
+}
+.cab{display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
+.cab h2{
+  margin:0;font:italic 950 28px/1 var(--fuente);letter-spacing:-.045em;
+  padding-bottom:4px;background:linear-gradient(var(--acento),var(--acento)) 0 100%/100% 4px no-repeat;
+}
+.contador{font:800 9.5px var(--fuente);text-align:right;line-height:1.2}
+.contador b{display:block;font:italic 950 15px var(--fuente)}
+.sub{margin:2px 0 0;font-size:10px;line-height:1.35;color:color-mix(in srgb,var(--ink) 75%,transparent)}
+.tabs{display:flex;gap:5px;margin:0;padding:0;list-style:none;overflow:hidden}
+.tab{
+  flex:0 0 78px;display:grid;gap:1px;align-content:center;text-align:left;
+  padding:5px 5px;border:2px solid var(--ink);border-radius:4px;background:var(--papel-claro);
+  box-shadow:2px 2px var(--ink);font:800 9.5px/1.12 var(--fuente);color:var(--ink);min-height:40px;
+}
+.tab small{font:800 7.5px/1.1 var(--fuente);letter-spacing:.05em;text-transform:uppercase;color:color-mix(in srgb,var(--ink) 62%,transparent)}
+.tab .ok{color:var(--foco);font-weight:900}
+.tab[aria-current="page"]{background:var(--acento);box-shadow:3px 3px var(--ink)}
+.aviso-desliza{margin:0;font-size:9px;line-height:1.3;color:color-mix(in srgb,var(--ink) 65%,transparent)}
+.ruta{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.link-volver{
+  display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:2px;border:0;background:transparent;
+  font:800 10.5px var(--fuente);color:var(--foco);text-decoration:underline;text-underline-offset:2px;cursor:pointer;
+}
+.tipo{font:800 8px var(--fuente);letter-spacing:.11em;text-transform:uppercase;background:var(--ink);color:var(--papel-alto);padding:3px 6px;border-radius:2px}
+.actividad{
+  display:flex;flex-direction:column;gap:6px;border:2px solid var(--ink);border-radius:4px;
+  background:var(--papel-claro);padding:9px;
+  background-image:repeating-linear-gradient(0deg,transparent 0 23px,color-mix(in srgb,var(--ink) 7%,transparent) 23px 24px);
+}
+.actividad h3{margin:0;font:italic 950 17px/1.12 var(--fuente);letter-spacing:-.03em}
+.actividad p{margin:0;font-size:11px;line-height:1.5}
+.controles{display:flex;flex-wrap:wrap;gap:5px}
+.control{display:inline-flex;align-items:center;gap:5px;border:2px solid var(--ink);border-radius:3px;background:var(--papel);padding:4px 6px;font:700 9.5px var(--fuente)}
+.control i{display:inline-block;width:40px;height:5px;background:linear-gradient(90deg,var(--acento) 0 62%,color-mix(in srgb,var(--ink) 22%,transparent) 62% 100%);border:1px solid var(--ink);border-radius:2px}
+.reto{border-left:4px solid var(--acento);padding-left:8px;display:flex;flex-direction:column;gap:5px}
+.kicker{font:800 8px var(--fuente);letter-spacing:.11em;text-transform:uppercase;color:var(--foco)}
+.reto p{margin:0;font-weight:800;font-size:10.5px;line-height:1.35}
+.opciones{display:grid;gap:5px}
+.op{display:block;border:2px solid var(--ink);border-radius:3px;background:var(--papel);padding:7px 8px;font:750 10.5px/1.25 var(--fuente);min-height:34px}
+.op.elegida{background:var(--acento);box-shadow:2px 2px var(--ink)}
+.paso{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-items:center}
+.paso .pos{grid-column:1/-1;text-align:center;font:800 9.5px var(--fuente);color:color-mix(in srgb,var(--ink) 70%,transparent);order:-1}
+.paso .btn{width:100%;min-height:40px}
+.cuaderno{
+  background:var(--ink);color:var(--papel-alto);border:3px solid var(--ink);border-radius:4px;box-shadow:4px 4px var(--ink);
+  padding:9px;display:grid;gap:9px;
+}
+.cuaderno .kicker{color:var(--tinta-clara);margin:0 0 2px}
+.cuaderno h3{margin:0;font:italic 900 12.5px var(--fuente);color:var(--sol)}
+.cuaderno p{margin:2px 0 0;font-size:10.5px;line-height:1.4;color:var(--tinta-clara)}
+.cuaderno strong{font:italic 950 15px var(--fuente);color:var(--papel-alto)}
+.progreso-linea{display:flex;align-items:center;gap:6px;margin-top:4px}
+.barra-prog{flex:1;height:10px;border:2px solid var(--papel-alto);border-radius:2px;overflow:hidden;background:color-mix(in srgb,var(--papel-alto) 15%,transparent)}
+.barra-prog span{display:block;height:100%;width:29%;background:var(--acento)}
+.botones{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.cuaderno .btn{font-size:11px;min-height:38px;padding:6px 9px;transform:none}
+.cuaderno .btn--primary{flex:1 1 100%}
+.cuaderno .btn--ghost{flex:1;font-size:10.5px;min-height:34px}
+.offline{border-top:2px dashed color-mix(in srgb,var(--papel-alto) 38%,transparent);padding-top:8px}
+.btn--offline{
+  display:inline-flex;align-items:center;justify-content:center;text-align:left;margin-top:5px;width:100%;
+  border:2px solid var(--papel-alto);border-radius:4px;background:var(--papel);color:var(--ink);
+  font:800 11px/1.3 var(--fuente);padding:7px 9px;box-shadow:2px 2px var(--papel-alto);cursor:pointer;min-height:44px;
+}
+.cierre{
+  background:var(--papel-claro);border:2px solid var(--ink);border-radius:4px;box-shadow:3px 3px var(--ink);
+  padding:7px 8px;display:grid;gap:7px;
+}
+.cierre p{margin:0;font:700 10.5px var(--fuente);text-align:center}
+.cierre .btn{width:100%;min-height:42px}
+.pie-materia{display:grid;gap:7px}
+.pie{margin:0;background:var(--ink);color:var(--tinta-clara);border-radius:2px;padding:5px 8px;font-size:9.5px;line-height:1.4;text-align:center}
+.pie b{color:var(--papel-alto);font-weight:600}
+/* Estado AvisoGiro */
+.aviso-giro{
+  border:3px solid var(--ink);border-radius:4px;box-shadow:5px 5px var(--ink);
+  background:var(--ink);color:var(--papel);min-height:132px;
+  display:grid;place-items:center;text-align:center;padding:12px 16px;gap:5px;
+}
+.aviso-giro .movil{
+  display:block;width:78px;height:40px;border:4px solid var(--papel);border-radius:9px;
+  transform:rotate(-12deg);background:linear-gradient(var(--sol),var(--sol)) center/16px 16px no-repeat;
+}
+.aviso-giro strong{font:italic 950 26px/1.1 var(--fuente);color:var(--sol)}
+.aviso-giro span{font-size:13px;line-height:1.4;color:var(--papel)}
+</style>
+</head>
+<body>
+<main class="board">
+  <header class="tablero-cab">
+    <div class="fila"><span class="num">01</span><h1>Barra superior · móvil</h1></div>
+    <p>La misma dirección a 390 px: barra con volver y progreso, pestañas deslizables, actividad apilada, cuaderno debajo y objetivos táctiles cómodos.</p>
+  </header>
+
+  <div class="rotulo"><b>Página en vertical (contenido adaptado)</b><span class="acento-chip"><i></i>acento #17dfdc</span></div>
+
+  <div class="pagina" role="region" aria-label="Física en pantalla estrecha">
+    <div class="barra">
+      <div class="barra-sup">
+        <a class="btn btn--primary" href="#"><span>← Volver a la estantería</span></a>
+        <span class="chip" aria-label="2 de 7 actividades superadas"><b>2 / 7</b><span class="mini"><span></span></span></span>
+      </div>
+      <p class="migas">4.º ESO / Física / 1.er trimestre</p>
+    </div>
+
+    <div class="hoja">
+      <div class="cab">
+        <div><h2>Física</h2><p class="sub">Siete salas para explorar la teoría y ponerla a prueba.</p></div>
+        <span class="contador"><b>2 de 7</b>salas<br>superadas</span>
+      </div>
+
+      <nav class="tabs" aria-label="Actividades de Física">
+        <button class="tab" type="button"><small>01 · Sala ✓</small>Órbitas</button>
+        <button class="tab" type="button"><small>02 · Sala ✓</small>Movimiento</button>
+        <button class="tab" type="button" aria-current="page"><small>03 · Sala</small>Caída libre</button>
+        <button class="tab foco-demo" type="button"><small>04 · Sala</small>Fuerzas</button>
+      </nav>
+      <p class="aviso-desliza">← Desliza para ver Polea, Muelle y Giro →</p>
+
+      <div class="ruta">
+        <button class="link-volver" type="button">← Índice de actividades</button>
+        <span class="tipo">Sala 03</span>
+      </div>
+
+      <article class="actividad">
+        <h3>Caída libre: ¿qué cambia en la Luna?</h3>
+        <p>Suelta una esfera desde el reposo. El modelo ignora el aire y toma hacia abajo como sentido positivo: el tiempo depende de la raíz cuadrada de la altura.</p>
+        <div class="controles">
+          <span class="control">Altura <i></i> 45 m</span>
+          <span class="control">Gravedad <i></i> 9,8 m/s²</span>
+          <span class="control">Tiempo 3,03 s</span>
+        </div>
+        <div class="reto">
+          <span class="kicker">Reto de sala</span>
+          <p>Si la altura se multiplica por cuatro, ¿cuánto tarda en caer desde el reposo?</p>
+          <div class="opciones">
+            <span class="op elegida">El doble</span>
+            <span class="op">Cuatro veces más</span>
+            <span class="op">Lo mismo</span>
+          </div>
+        </div>
+      </article>
+
+      <div class="paso">
+        <span class="pos">Sala 03 de 07 · foco visible en 04</span>
+        <button class="btn btn--sec" type="button">← Anterior</button>
+        <button class="btn btn--primary" type="button">Siguiente →</button>
+      </div>
+    </div>
+
+    <section class="cuaderno" aria-label="Cuaderno de progreso de Física">
+      <div>
+        <p class="kicker">En este dispositivo</p>
+        <h3>Cuaderno · Mi progreso</h3>
+        <p><strong>2 de 7</strong> salas superadas</p>
+        <div class="progreso-linea"><span class="barra-prog"><span></span></span></div>
+        <p>Guardado automático activo. Al volver, pulsa Recuperar.</p>
+        <div class="botones">
+          <button class="btn btn--primary" type="button">Guardar mi progreso</button>
+          <button class="btn btn--ghost" type="button">Recuperar</button>
+          <button class="btn btn--ghost" type="button">Borrar</button>
+        </div>
+      </div>
+      <div class="offline">
+        <p class="kicker">Sin conexión</p>
+        <h3>Estudiar sin internet</h3>
+        <p>Descarga esta materia para abrirla sin conexión.</p>
+        <button class="btn--offline" type="button">⇩ Llevarme la materia para estudiar sin conexión</button>
+      </div>
+    </section>
+
+    <footer class="pie-materia">
+<div class="cierre">
+      <p>Física · 4.º de ESO · Primer trimestre</p>
+      <a class="btn btn--primary" href="#">← Volver a la estantería</a>
+    </div>
+<p class="pie"><b>© 2026 Jesús J. Briceño</b> · Ayuda · Privacidad · GitHub<br>Apache 2.0 · CC BY 4.0</p>
+    </footer>
+  </div>
+
+  <div class="rotulo"><b>AvisoGiro · estado en vertical con puntero táctil (≤767 px)</b><span>sustituye a la página</span></div>
+  <div class="aviso-giro" role="alert">
+    <span class="movil" aria-hidden="true"></span>
+    <strong>Gira el móvil</strong>
+    <span>Para explorar Camino de Clase, coloca la pantalla en horizontal.</span>
+  </div>
+</main>
+</body>
+</html>
