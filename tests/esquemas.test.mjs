@@ -99,10 +99,10 @@ test('catálogo y puestos reconstruyen el registro actual',()=>{
       descripcion:entrega.descripcion??materia.descripcion,hash:materia.hash,
       accion:puesto.accion,nodo:puesto.nodo,rumbo:puesto.rumbo,pin:puesto.pin,
       pared:puesto.pared,atajo:puesto.atajo,datos:entrega.datos,recursos:entrega.recursos,
-      logo:materia.logo,centro:puesto.orden
+      logo:materia.logo,orden:puesto.orden
     }
     for(const campo of campos)assert.deepEqual(recombinada[campo],actual[campo],actual.id+' '+campo)
-    assert.deepEqual(recombinada.centro,actual.centro,actual.id+' centro')
+    assert.deepEqual(recombinada.orden,actual.orden,actual.id+' orden')
     assert.equal(materia.entregas.length,actual.entregas.length,actual.id+' entregas')
     materia.entregas.forEach((e,i)=>{
       const hash=i?materia.hash+'-'+e.trimestre:materia.hash
@@ -119,32 +119,36 @@ test('catálogo y puestos reconstruyen el registro actual',()=>{
   }
 })
 
-test('los periodos coinciden con los definidos en materias.js',()=>{
-  const base=registro.materias[0]
-  const [conTrimestres]=registro.prepararMaterias([{...base,otrosTrimestres:[
+test('los periodos coinciden con los definidos en el catálogo',()=>{
+  const copia=structuredClone(catalogo)
+  const base=copia.materias[0]
+  base.entregas.push(
     {trimestre:'segundo-trimestre',recursos:[]},
     {trimestre:'tercer-trimestre',recursos:[]}
-  ]}])
+  )
+  const [conTrimestres]=registro.prepararMaterias(copia,interacciones.puestos)
   const esperados=conTrimestres.entregas.map(e=>({id:e.trimestre,nombre:e.periodo,abreviatura:e.abreviatura}))
   assert.deepEqual(catalogo.periodos,esperados)
 })
 
-test('la compatibilidad del catálogo coincide con comun/compatibilidad.js',()=>{
+test('la compatibilidad del catálogo usa los adaptadores genéricos',()=>{
   const porId=id=>catalogo.materias.find(m=>m.id===id).compatibilidad
   const fisica=porId('fisica')
   assert.equal(fisica.tipo,'indices')
-  assert.deepEqual(fisica.claves,compat.salas.claves)
+  const indices=compat.indices(fisica)
+  assert.deepEqual(indices.claves,fisica.claves)
   assert.equal(fisica.orden.length,7)
   for(let i=0;i<fisica.orden.length;i++){
-    const r=compat.salas.migrar({last:i,results:{[i]:true}})
+    const r=indices.migrar({last:i,results:{[i]:true}})
     assert.equal(r.last,fisica.orden[i])
     assert.deepEqual(r.results,{[fisica.orden[i]]:true})
   }
   const filosofia=porId('filosofia')
   assert.equal(filosofia.tipo,'lista')
-  assert.deepEqual(filosofia.claves,compat.cafe.claves)
+  const lista=compat.lista(filosofia)
+  assert.deepEqual(lista.claves,filosofia.claves)
   assert.equal(porId('matematicas-b').tipo,'niveles')
-  assert.equal(typeof compat.talleres.normalizar,'function')
+  assert.equal(typeof compat.niveles().normalizar,'function')
 })
 
 test('próximas, pines y etiquetas de salida llegan al plano del recorrido',()=>{

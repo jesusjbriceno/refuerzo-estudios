@@ -1,5 +1,5 @@
 import registro from '../comun/materias.js'
-import {cargarCentro,planoCentro,incrustarPlano} from './esquemas.mjs'
+import {cargarCentro,planoCentro,incrustarPlano,incrustarCatalogo} from './esquemas.mjs'
 import {dirCentro} from './centro.mjs'
 import {plantilla,pagina,paginas as otras,pieSitio} from './plantilla.mjs'
 import {createHash} from 'node:crypto'
@@ -131,7 +131,7 @@ for(const file of files.filter(f=>f.endsWith('.html'))){
   const fuente=readFileSync(file,'utf8')
   const html=versionar(materia?plantilla(materia,fuente):pagina(fuente,bases.get(file)),file)
   let salida=html
-  if(file==='index.html')salida=incrustarPlano(salida,plano)
+  if(file==='index.html')salida=incrustarPlano(incrustarCatalogo(salida,datosCentro),plano)
   if(materia?.datos){
     // Al abrir el ZIP con file:// el navegador puede bloquear fetch de JSON.
     const bloques=materia.datos.map(id=>{
@@ -153,11 +153,13 @@ salidas.set('privacidad/index.html','privacidad/index.html')
 const salidaDe=ruta=>salidas.get(aPosix(normalize(ruta)))??aPosix(normalize(ruta))
 const unicos=lista=>[...new Set(lista)]
 const comunAssets=files.filter(f=>/^comun\/.*\.(css|js)$/.test(aPosix(normalize(f))))
+const fuentesCss=[...readFileSync('comun/controles.css','utf8').matchAll(/url\(["']?([^"')]+)["']?\)/g)]
+  .map(([,ruta])=>normalize(join('comun',ruta))).filter(ruta=>!/^[a-z]+:/i.test(ruta))
 const nucleo=unicos([
   'index.html','recorrido.js','motor.js',
   ...comunAssets,
   'instituto.css','movil.css','logo.webp','favicon.svg',
-  '4-eso/filosofia/primer-trimestre/Kalam-Regular.ttf',
+  ...fuentesCss,
   ...vistasPlano,
   'pasillo-anime.jpg',
   'ayuda/index.html','privacidad/index.html'

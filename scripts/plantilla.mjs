@@ -2,9 +2,10 @@ import {createHash} from 'node:crypto'
 import {readFileSync,writeFileSync} from 'node:fs'
 import registro from '../comun/materias.js'
 import {centro,dirCentro} from './centro.mjs'
-import {cargarCentro,planoCentro,incrustarPlano} from './esquemas.mjs'
+import {cargarCentro,planoCentro,incrustarPlano,incrustarCatalogo,bloquesCatalogo} from './esquemas.mjs'
 
 const {entregas}=registro
+const datosCentro=cargarCentro(dirCentro)
 // Núcleo: el proyecto del que parte cualquier centro. Cada fork cambia centros/<id>/centro.json, no esto.
 const ORIGEN={nombre:'Camino de Clase',repositorio:'https://github.com/jesusjbriceno/refuerzo-estudios'}
 export {centro}
@@ -52,6 +53,7 @@ export function plantilla(m,html){
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${centro.url}aula-anime.jpg">
 <link rel="stylesheet" href="${base}comun/controles.css">
+${bloquesCatalogo(datosCentro)}
 <script src="${base}comun/compatibilidad.js"></script>
 <script src="${base}comun/materias.js" data-entrega="${m.href}"></script>
 <script src="${base}comun/progreso.js"></script>
@@ -84,7 +86,7 @@ if(process.argv.includes('--actualizar')){
   const cambios=entregas.map(m=>[m.href,plantilla(m,readFileSync(m.href,'utf8'))])
   for(const [ruta,base] of paginas){
     let html=pagina(readFileSync(ruta,'utf8'),base)
-    if(ruta==='index.html')html=incrustarPlano(html,planoCentro(cargarCentro(dirCentro)))
+    if(ruta==='index.html')html=incrustarPlano(incrustarCatalogo(html,datosCentro),planoCentro(datosCentro))
     cambios.push([ruta,html])
   }
   for(const [ruta,html] of cambios)writeFileSync(ruta,html)

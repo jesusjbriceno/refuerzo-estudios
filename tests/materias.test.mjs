@@ -4,7 +4,8 @@ import {readFileSync,statSync} from 'node:fs'
 import {dirname,join} from 'node:path'
 import registro from '../comun/materias.js'
 import {plantilla,portada,pagina,paginas,pieSitio} from '../scripts/plantilla.mjs'
-import {centro} from '../scripts/centro.mjs'
+import {centro,dirCentro} from '../scripts/centro.mjs'
+import {cargarCentro} from '../scripts/esquemas.mjs'
 
 const {materias,entregas}=registro
 test('Los destinos, acciones y accesos del registro son únicos',()=>{
@@ -45,9 +46,20 @@ test('La plantilla rechaza marcadores duplicados, ausentes o cruzados',()=>{
   ])assert.throws(()=>plantilla(m,cambio),/marcadores/)
 })
 test('El segundo trimestre y un curso distinto no heredan claves ni migraciones de Física T1',()=>{
-  const fisica=materias.find(m=>m.id==='fisica')
-  const [a,b]=registro.prepararMaterias([{...fisica,otrosTrimestres:[{trimestre:'segundo-trimestre',recursos:[]}]},
-    {...fisica,curso:'3-eso',adaptador:undefined}])
+  const {catalogo:base,interacciones}=cargarCentro(dirCentro)
+  const conTrimestre=structuredClone(base)
+  conTrimestre.materias.find(m=>m.id==='fisica').entregas.push({trimestre:'segundo-trimestre',recursos:[]})
+  const a=registro.prepararMaterias(conTrimestre,interacciones.puestos).find(m=>m.id==='fisica')
+  const otro=structuredClone(base)
+  otro.cursos.push({id:'3-eso',nombre:'3.º de ESO'})
+  const copia=structuredClone(base.materias.find(m=>m.id==='fisica'))
+  copia.curso='3-eso'
+  delete copia.compatibilidad
+  delete copia.plan
+  otro.materias.push(copia)
+  const puestos=structuredClone(interacciones.puestos)
+  puestos.push({...puestos.find(p=>p.materia==='4-eso/fisica'),materia:'3-eso/fisica'})
+  const b=registro.prepararMaterias(otro,puestos).find(m=>m.id==='fisica'&&m.curso==='3-eso')
   const claves=[...a.entregas,b].map(m=>new Progreso(m,new Retos(['x'])).claves)
   assert.deepEqual(claves[1],['caminodeclase:4-eso:fisica:segundo-trimestre:v2'])
   assert.deepEqual(claves[2],['caminodeclase:3-eso:fisica:primer-trimestre:v2'])

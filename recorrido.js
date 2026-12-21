@@ -23,7 +23,7 @@ function disponibles(p){
 }
 function estantes(p){
   if(!enEstante(p.nodo))return []
-  return disponibles(p).sort((a,b)=>(a.centro??a.pin[0])-(b.centro??b.pin[0]))
+  return disponibles(p).sort((a,b)=>(a.orden??a.pin[0])-(b.orden??b.pin[0]))
 }
 function vecino(p,paso){
   const fila=estantes(p)
@@ -63,7 +63,7 @@ function show(p){
   const materia=principal(p)
   const cerca=enEstante(id)&&!!materia
   document.body.toggleAttribute('data-estante',cerca)
-  const x=cerca?materia.centro??materia.pin[0]:50
+  const x=cerca?materia.orden??materia.pin[0]:50
   const escala=enEstante(id)&&!cerca?1:m0.escala??1
   el('photo').style.translate=cerca?((50-x)*escala)+'% '+(15.6*escala)+'%':'none'
   el('photo').style.scale=escala
