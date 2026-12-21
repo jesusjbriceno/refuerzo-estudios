@@ -119,6 +119,8 @@ Distingue las unidades del control de las de cálculo. Movimiento convierte km/h
 
 ## Añadir una materia al primer trimestre
 
+El contrato de una materia (archivos, manifiesto `materia.json` propuesto, qué pone el núcleo, registro y prompt para ChatGPT) está en [docs/materias.md](materias.md).
+
 1. Crea la carpeta de la asignatura bajo 4-eso con su `primer-trimestre/cuerpo.html` (solo el cuerpo HTML, con `<div class="escena-materia">` y un `<header>`) y su `cabecera.html` (estilos propios). No guardes un `index.html` de origen. No incluyas metadatos, enlace de volver, créditos, pie ni scripts comunes: el layout [Materia](../src/layouts/Materia.astro) los añade al compilar y genera la URL `index.html`. Los datos incrustados de la materia se insertan antes de sus scripts.
 2. En `centros/<id>/catalogo.json` declara la materia con curso, id, nombre, marca, descripción, fragmento hash y sus entregas (trimestre, recursos públicos, datos y descripción si hacen falta). Si conserva datos heredados del progreso, añade su entrada `compatibilidad`. En `centros/<id>/interacciones.json` añade su puesto a `puestos` con nodo, rumbo, posición del botón en porcentajes, acción y `orden` de la estantería; usa `pared` y `atajo` si proceden. No hace falta editar `comun/materias.js`.
 3. Declara cada CSS, JS, imagen, JSON o fuente en `recursos`. Las listas son explícitas para evitar incluir archivos de trabajo. Para previsualizar las materias, ejecuta `npm run dev` como se explica en [Compilación con Astro](#compilación-con-astro-en-transición).
