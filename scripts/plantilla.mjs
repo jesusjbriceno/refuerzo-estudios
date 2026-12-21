@@ -59,7 +59,7 @@ function pestanaCuaderno(materia){
 
 function avisoGiro(materia){
   if(!materia.actividades.some(a=>a.apaisado))return ''
-  return `<aside class="giro" aria-hidden="true"><div><strong>Gira el móvil</strong><p>Para explorar Camino de Clase, coloca la pantalla en horizontal.</p></div></aside>
+  return `<aside class="giro"><div><strong>Gira el móvil</strong><p>Para explorar Camino de Clase, coloca la pantalla en horizontal.</p></div></aside>
 `
 }
 

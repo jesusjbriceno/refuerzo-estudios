@@ -402,6 +402,15 @@ async function run(){
       await p.click('a[href="#examen"]')
       await p.getByText('Entrenamiento · Con apuntes').click()
       await p.getByRole('button',{name:'Entregar'}).waitFor()
+      // Recuperar desde el cuaderno no reinicia un examen en curso.
+      const pregunta=p.locator('section:not([hidden]) select').first()
+      const respuesta=await pregunta.locator('option').nth(1).textContent()
+      await pregunta.selectOption({label:respuesta})
+      await abrirCuaderno(p)
+      p.once('dialog',d=>d.accept())
+      await p.click('#resume')
+      await cerrarCuaderno(p)
+      assert.equal(await p.locator('section:not([hidden]) select').first().inputValue(),respuesta)
       console.log('OK · Filosofía, café y entrenamiento sin conexión')
       // Cada entrada del registro debe abrir y volver a su vista, incluso sin red.
       await p.setViewportSize({width:1366,height:768})

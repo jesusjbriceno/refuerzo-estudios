@@ -18,7 +18,9 @@ function start({personajes, mesas, nodos}) {
     const dato=progreso.leer()
     if(dato)progreso.recuperar(dato)
   }catch{avisoInicial='No se pudo recuperar el cuaderno.'}
-  const persistir=cuaderno(progreso,()=>window.dispatchEvent(new HashChangeEvent('hashchange')),()=>{},{conservarAlBorrar:true})
+  // Redibujar la vista vuelve a montar el examen: durante un intento se conservan las respuestas.
+  const redibujar=()=>{if(location.hash!=='#examen')window.dispatchEvent(new HashChangeEvent('hashchange'))}
+  const persistir=cuaderno(progreso,redibujar,()=>{},{conservarAlBorrar:true})
   if(avisoInicial){const estado=document.getElementById('storage');if(estado)estado.textContent=avisoInicial}
   document.querySelector('#notes').onclick = () => {
     const page = book.querySelector('section')
