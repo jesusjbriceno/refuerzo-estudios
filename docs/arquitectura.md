@@ -8,15 +8,16 @@ El proyecto es un centro virtual de refuerzo de estudios. Hoy incluye el primer 
 
 El **núcleo** es común a todos los centros:
 
-- El recorrido y el motor: [recorrido.js](../recorrido.js), [motor.js](../motor.js), [aula.js](../comun/aula.js) y [cuaderno.js](../comun/cuaderno.js).
+- El recorrido y el motor: [recorrido.js](../recorrido.js), [motor.js](../motor.js) y [cuaderno.js](../comun/cuaderno.js). El recorrido lee el plano compilado e incrustado en `index.html`; la geometría del aula vive en los datos del centro y `comun/aula.js` se ha retirado.
 - Las plantillas y el pie: [plantilla.mjs](../scripts/plantilla.mjs). La constante `ORIGEN` guarda el nombre y el repositorio del proyecto original.
-- El progreso y la compatibilidad: [progreso.js](../comun/progreso.js), [cuaderno.js](../comun/cuaderno.js) y [compatibilidad.js](../comun/compatibilidad.js).
+- El progreso y la compatibilidad: [progreso.js](../comun/progreso.js), [cuaderno.js](../comun/cuaderno.js) y [compatibilidad.js](../comun/compatibilidad.js), con adaptadores genéricos que leen la entrada `compatibilidad` del catálogo.
+- La derivación del registro académico: [materias.js](../comun/materias.js). No contiene datos de ningún centro: construye entregas, hashes, hrefs, periodos y el orden de la estantería a partir del catálogo y de los puestos.
 - El empaquetado y las comprobaciones: [distribuir.mjs](../scripts/distribuir.mjs), [Dockerfile](../Dockerfile) y las pruebas.
 
 Cada **centro** personaliza:
 
-- [centro.json](../centro.json): nombre, dirección web, año, autoría y repositorio. `pieSitio` genera el pie de todas las páginas y las metaetiquetas de cada materia a partir de ese archivo.
-- El registro de materias en [comun/materias.js](../comun/materias.js).
+- [centros/camino-de-clase/centro.json](../centros/camino-de-clase/centro.json): nombre, dirección web, año, autoría y repositorio de cada centro en `centros/<id>/centro.json`. `pieSitio` genera el pie de todas las páginas y las metaetiquetas de cada materia a partir de ese archivo.
+- El catálogo académico en [centros/camino-de-clase/catalogo.json](../centros/camino-de-clase/catalogo.json) y los puestos espaciales en [centros/camino-de-clase/interacciones.json](../centros/camino-de-clase/interacciones.json). [comun/materias.js](../comun/materias.js) solo deriva el registro a partir de ambos.
 - Los contenidos de `4-eso/…`, las imágenes y las vistas.
 - [src/pages/ayuda/index.astro](../src/pages/ayuda/index.astro), [src/layouts/Documento.astro](../src/layouts/Documento.astro), [comun/documento.css](../comun/documento.css) y los datos de privacidad en `.env.prod`.
 
@@ -24,11 +25,22 @@ Si `centro.repositorio` no coincide con `ORIGEN.repositorio`, el pie añade el e
 
 `node scripts/plantilla.mjs --actualizar` refresca `index.html` con `pagina` y `paginas`; la ayuda se compila con Astro.
 
-[comun/materias.js](../comun/materias.js) todavía mezcla la función núcleo `prepararMaterias` con la lista `registro` de materias del centro. La separación está pendiente, probablemente durante la migración a Astro que describe [ESQUEMA.md](../ESQUEMA.md) como propuesta.
+[comun/materias.js](../comun/materias.js) ya no contiene datos de ningún centro: `prepararMaterias(catalogo,puestos)` deriva las entregas, los hashes, los hrefs, los periodos, el `cursoNombre` (desde `catalogo.cursos`) y el orden de la estantería (`orden` de los puestos). En el navegador lee los bloques JSON incrustados `#catalogo` y `#puestos`; en Node lee `centros/<id>/catalogo.json` e `interacciones.json` del centro seleccionado.
+
+## Datos de un centro
+
+Cada centro describe sus datos en `centros/<id>/` con cuatro archivos JSON:
+
+- [centro.json](../centros/camino-de-clase/centro.json): identidad del centro (nombre, dirección web, año, autoría y repositorio).
+- [navegacion.json](../centros/camino-de-clase/navegacion.json): plano del recorrido, salas, nodos, vistas, bloqueos y etiquetas de sus salidas.
+- [interacciones.json](../centros/camino-de-clase/interacciones.json): dónde se sitúa cada materia en el espacio, los puestos próximos y los pines de navegación.
+- [catalogo.json](../centros/camino-de-clase/catalogo.json): cursos, periodos y materias (datos académicos, entregas y compatibilidad del progreso). Los planes didácticos viven junto al contenido, en `4-eso/<materia>/plan.json`, y el catálogo los referencia.
+
+El núcleo (`recorrido.js`, `motor.js`, `comun/*` y `scripts/*`) no contiene datos de un centro concreto: los esquemas y el adaptador están en [scripts/esquemas.mjs](../scripts/esquemas.mjs), y `src/content.config.ts` los carga como colección de Astro. `scripts/distribuir.mjs` usa `cargarCentro(dirCentro)` y `planoCentro` para incrustar en `index.html`, dentro de `<script type="application/json" id="plano">`, el motor de `aMotor(navegacion)`, las salas y sus fondos, las salidas con sus etiquetas y retrocesos, las zonas, los pines de navegación y las próximas. El plano escapa `<` y funciona desde `file://` sin `fetch`. `npm run build` rechaza con un mensaje en español que nombra la ruta cualquier dato inválido o incoherente del centro seleccionado. El registro de materias se construye en `comun/materias.js` a partir de `catalogo.json` y de los `puestos` de `interacciones.json`. `scripts/plantilla.mjs` y `scripts/distribuir.mjs` incrustan ambos datos en `index.html` y en cada página de entrega como `<script type="application/json" id="catalogo">` y `<script type="application/json" id="puestos">`; así funcionan también desde `file://` sin `fetch` y `plantilla.mjs --actualizar` sigue siendo idempotente.
 
 ## Compilación con Astro (en transición)
 
-La migración sigue el patrón estrangulador: `node scripts/distribuir.mjs --salida .compilado` genera las páginas y recursos actuales con sus hashes de contenido; Astro lee `.compilado` como `publicDir` y compila `src/` en `dist/`; por último, `node scripts/relativizar.mjs dist` reescribe las URL `/_astro/` a rutas relativas para que la distribución funcione abierta desde `file://`. `npm run build` encadena los tres pasos y [astro.config.mjs](../astro.config.mjs) toma la URL del sitio de `centro.json`.
+La migración sigue el patrón estrangulador: `node scripts/distribuir.mjs --salida .compilado` genera las páginas y recursos actuales con sus hashes de contenido; Astro lee `.compilado` como `publicDir` y compila `src/` en `dist/`; por último, `node scripts/relativizar.mjs dist` reescribe las URL `/_astro/` a rutas relativas para que la distribución funcione abierta desde `file://`. `npm run build` encadena los tres pasos y [astro.config.mjs](../astro.config.mjs) toma la URL del sitio de `centros/<id>/centro.json` a través de [scripts/centro.mjs](../scripts/centro.mjs). La variable `CENTRO` elige el identificador del centro al compilar (`camino-de-clase` por defecto) y debe existir `centros/<id>/centro.json`.
 
 De momento Astro compila [la ayuda](../src/pages/ayuda/index.astro) con [el layout Documento](../src/layouts/Documento.astro), que enlaza las hojas con hash generadas en `.compilado` y reutiliza `pieSitio('../')`. Las páginas de error se generan con enlaces absolutos porque Nginx las sirve en cualquier ruta; `relativizar` no las toca. El complemento `astro-relative-links` se descartó (el RFC de Astro sigue cerrado): la reescritura propia es pequeña y comprobable.
 
@@ -88,23 +100,23 @@ Distingue las unidades del control de las de cálculo. Movimiento convierte km/h
 ## Añadir una materia al primer trimestre
 
 1. Crea la carpeta de la asignatura bajo 4-eso y su página primer-trimestre/index.html. Conserva los bloques de comentarios meta, volver y creditos. Cada materia controla el resto del encabezado, sus estilos y su actividad.
-2. En [materias.js](../comun/materias.js) declara curso, trimestre, un id, un fragmento hash, una acción, el nodo y rumbo de regreso, la posición del botón en porcentajes y los recursos públicos. El primer destino de cada vista es el predeterminado. El fragmento permite seleccionar otro en la misma estantería.
+2. En `centros/<id>/catalogo.json` declara la materia con curso, id, nombre, marca, descripción, fragmento hash y sus entregas (trimestre, recursos públicos, datos y descripción si hacen falta). Si conserva datos heredados del progreso, añade su entrada `compatibilidad`. En `centros/<id>/interacciones.json` añade su puesto a `puestos` con nodo, rumbo, posición del botón en porcentajes, acción y `orden` de la estantería; usa `pared` y `atajo` si proceden. No hace falta editar `comun/materias.js`.
 3. Ejecuta `node scripts/plantilla.mjs --actualizar`. La [plantilla](../scripts/plantilla.mjs) actualiza las fuentes para poder abrirlas localmente y también se aplica al compilar. Las listas de recursos son explícitas para evitar incluir archivos de trabajo.
-4. Prueba la actividad y el regreso desde su estantería. El cuaderno de accesos, la distribución y las rutas de CI se obtienen del registro. Añade pruebas específicas del contenido si procede.
+4. Prueba la actividad y el regreso desde su estantería. El cuaderno de accesos, la distribución y las rutas de CI se obtienen del catálogo y de los puestos. La compilación valida los datos y los incrusta en las páginas. Añade pruebas específicas del contenido si procede.
 
 El [catálogo](../catalogo.mjs) valida los planes didácticos. El registro describe las experiencias navegables; la compilación con Astro está en transición (ver arriba).
 
 ## Cursos, periodos y plano
 
-El cuaderno agrupa las materias por curso. Para añadir un segundo trimestre a la misma materia, añade una entrada a otrosTrimestres con trimestre, recursos y, si hacen falta, datos y adaptador. La página vive en la carpeta del periodo. El primer trimestre mantiene su fragmento histórico. Los demás añaden el nombre del periodo al fragmento. Los adaptadores antiguos solo se declaran en la entrega original.
+El cuaderno agrupa las materias por curso. Para añadir un segundo trimestre a la misma materia, añade una entrada al array `entregas` de la materia en `centros/<id>/catalogo.json` con `trimestre`, `recursos` y, si hacen falta, `datos` y `descripcion`. La página vive en la carpeta del periodo. El primer trimestre mantiene su fragmento histórico. Los demás añaden el nombre del periodo al fragmento. La compatibilidad con partidas antiguas se declara en la materia (`compatibilidad`) y solo se aplica a su primera entrega.
 
-El [plano del aula](../comun/aula.js) contiene las posiciones, imágenes y escalas. El registro valida la separación entre pines de contenido y retira el anuncio de Lengua al ocupar su lugar. Comprueba visualmente los rótulos en móvil. Registrar un curso permite agrupar sus entregas en el cuaderno. Para representar un aula física distinta hay que ampliar también el plano y el pasillo.
+El plano de las salas vive en `centros/<id>/navegacion.json` e `interacciones.json`, y el recorrido lo lee incrustado en la página. El orden de la estantería sale de `orden` en los puestos. Los esquemas validan al compilar la separación entre pines de contenido y retiran el anuncio de Lengua al ocupar su lugar. Comprueba visualmente los rótulos en móvil. Registrar un curso permite agrupar sus entregas en el cuaderno. Para representar un aula física distinta basta con cambiar los datos del centro; el núcleo no guarda nodos, etiquetas de paso ni alias.
 
 ## Progreso y compatibilidad
 
 [Retos y Progreso](../comun/progreso.js) funcionan sin DOM. El primero corrige, cuenta y busca el siguiente reto pendiente o fallado. El segundo lee y escribe una clave local por materia, `caminodeclase:<curso>:<id>:<trimestre>:v2`. El objeto tiene last, results y practica. Los resultados son booleanos por id. En Matemáticas, practica contiene nivel y final por taller.
 
-[Cuaderno](../comun/cuaderno.js) enlaza Guardar, Recuperar y Borrar con Física, Matemáticas y Biología. Al recuperar Física se traducen los índices antiguos mediante el [adaptador de compatibilidad](../comun/compatibilidad.js). Ese orden histórico es fijo. Cada sala referencia su escena numérica y su lección por id. El muelle y la lectura de movimiento se reconocen por id.
+[Cuaderno](../comun/cuaderno.js) enlaza Guardar, Recuperar y Borrar con Física, Matemáticas y Biología. El [módulo de compatibilidad](../comun/compatibilidad.js) expone adaptadores genéricos `indices`, `lista` y `niveles`; `comun/materias.js` los construye con la entrada `compatibilidad` de cada materia del catálogo. Así, recuperar Física traduce los índices antiguos con el orden histórico y las claves antiguas guardadas en `catalogo.json`, sin nombres de materias en el núcleo. Cada sala referencia su escena numérica y su lección por id. El muelle y la lectura de movimiento se reconocen por id.
 
 Filosofía mantiene su interruptor y su recuperación automática. Lee también la lista antigua de camino.filosofia.cafe.v1 y usa los identificadores de mesas y épocas. El marcador de una ronda es temporal. La compilación incrusta los JSON del café y del examen para el ZIP.
 

@@ -1,0 +1,44 @@
+{
+  "puestos": [
+    {
+      "materia": "4-eso/fisica",
+      "nodo": "3",
+      "rumbo": 0,
+      "pin": [50, 51],
+      "accion": "fisica",
+      "orden": 50
+    },
+    {
+      "materia": "4-eso/matematicas-b",
+      "nodo": "3",
+      "rumbo": 0,
+      "pin": [76, 51],
+      "accion": "mates",
+      "orden": 76.6
+    },
+    {
+      "materia": "4-eso/biologia",
+      "nodo": "ciencias",
+      "rumbo": 90,
+      "pin": [50, 56],
+      "accion": "bio",
+      "pared": "Biología"
+    },
+    {
+      "materia": "4-eso/filosofia",
+      "nodo": "2",
+      "rumbo": 270,
+      "pin": [50, 56],
+      "accion": "filo",
+      "pared": "Filosofía"
+    }
+  ],
+  "proximas": [
+    {"id": "lengua", "nombre": "Lengua", "pin": [24, 51]}
+  ],
+  "pines": [
+    {"nodo": "uno", "rumbo": 90, "pin": [15, 48], "texto": "Hacia 4.º ESO", "accion": "girarIzq"},
+    {"nodo": "uno", "rumbo": 0, "pin": [12, 48], "texto": "Girar al patio", "accion": "girarIzq"},
+    {"nodo": "uno", "rumbo": 180, "pin": [82, 48], "texto": "Girar al patio", "accion": "girarDer"}
+  ]
+}

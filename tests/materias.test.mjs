@@ -4,7 +4,8 @@ import {readFileSync,statSync} from 'node:fs'
 import {dirname,join} from 'node:path'
 import registro from '../comun/materias.js'
 import {plantilla,portada,pagina,paginas,pieSitio} from '../scripts/plantilla.mjs'
-import centro from '../centro.json' with {type:'json'}
+import {centro,dirCentro} from '../scripts/centro.mjs'
+import {cargarCentro} from '../scripts/esquemas.mjs'
 
 const {materias,entregas}=registro
 test('Los destinos, acciones y accesos del registro son únicos',()=>{
@@ -35,7 +36,6 @@ for(const m of entregas)test(m.nombre+' comparte plantilla y declara sus recurso
   }
 })
 
-import mapa from '../comun/aula.js'
 import {Progreso,Retos} from '../comun/progreso.js'
 test('La plantilla rechaza marcadores duplicados, ausentes o cruzados',()=>{
   const m=materias[0],html=readFileSync(m.href,'utf8')
@@ -45,15 +45,21 @@ test('La plantilla rechaza marcadores duplicados, ausentes o cruzados',()=>{
     html.replace('<!-- /meta -->','<!-- volver -->').replace('<header><!-- volver -->','<header><!-- /meta -->')
   ])assert.throws(()=>plantilla(m,cambio),/marcadores/)
 })
-test('Una quinta materia ocupa su plaza y se detectan pines en conflicto',()=>{
-  const lengua={id:'lengua',nombre:'Lengua',nodo:'3',rumbo:0,pin:[24,44],atajo:[24,51]}
-  assert.equal(mapa.validarPines([...materias,lengua]).length,0)
-  assert.throws(()=>mapa.validarPines([...materias,{...lengua,atajo:[45,44]}]),/Pines/)
-})
 test('El segundo trimestre y un curso distinto no heredan claves ni migraciones de Física T1',()=>{
-  const fisica=materias.find(m=>m.id==='fisica')
-  const [a,b]=registro.prepararMaterias([{...fisica,otrosTrimestres:[{trimestre:'segundo-trimestre',recursos:[]}]},
-    {...fisica,curso:'3-eso',adaptador:undefined}])
+  const {catalogo:base,interacciones}=cargarCentro(dirCentro)
+  const conTrimestre=structuredClone(base)
+  conTrimestre.materias.find(m=>m.id==='fisica').entregas.push({trimestre:'segundo-trimestre',recursos:[]})
+  const a=registro.prepararMaterias(conTrimestre,interacciones.puestos).find(m=>m.id==='fisica')
+  const otro=structuredClone(base)
+  otro.cursos.push({id:'3-eso',nombre:'3.º de ESO'})
+  const copia=structuredClone(base.materias.find(m=>m.id==='fisica'))
+  copia.curso='3-eso'
+  delete copia.compatibilidad
+  delete copia.plan
+  otro.materias.push(copia)
+  const puestos=structuredClone(interacciones.puestos)
+  puestos.push({...puestos.find(p=>p.materia==='4-eso/fisica'),materia:'3-eso/fisica'})
+  const b=registro.prepararMaterias(otro,puestos).find(m=>m.id==='fisica'&&m.curso==='3-eso')
   const claves=[...a.entregas,b].map(m=>new Progreso(m,new Retos(['x'])).claves)
   assert.deepEqual(claves[1],['caminodeclase:4-eso:fisica:segundo-trimestre:v2'])
   assert.deepEqual(claves[2],['caminodeclase:3-eso:fisica:primer-trimestre:v2'])
@@ -67,7 +73,7 @@ test('El instituto comparte el pie del sitio fuera del recorrido',()=>{
 })
 
 const original='https://github.com/jesusjbriceno/refuerzo-estudios'
-test('El pie se construye con los datos de centro.json y enlaza la ayuda',()=>{
+test('El pie se construye con los datos del centro y enlaza la ayuda',()=>{
   const pie=pieSitio('../')
   assert.ok(pie.includes('© '+centro.anio+' <a href="'+centro.autoria.url+'"'))
   assert.ok(pie.includes('>'+centro.autoria.nombre+'</a>'))
@@ -115,7 +121,7 @@ test('La ayuda explica los bloqueos de los días de partido y cómo seguir estud
   assert.match(apartado,/Cloudflare/)
   assert.match(apartado,/310\/2024/)
   assert.match(apartado,/href="https:\/\/hayahora\.futbol\/"/)
-  // La descarga sale de centro.json: un fork enlaza sus propias releases.
+  // La descarga sale de centros/<id>/centro.json: un fork enlaza sus propias releases.
   assert.ok(apartado.includes('href={centro.repositorio+\'/releases/latest\'}'))
   assert.ok(html.includes("import {centro} from '../../../scripts/plantilla.mjs'"))
 })

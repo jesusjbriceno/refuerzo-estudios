@@ -96,7 +96,9 @@ Si una copia está dañada, **Guardar** te permite sustituirla tras pedir confir
 
 La compilación es incremental con Astro. `node scripts/distribuir.mjs --salida .compilado` genera las páginas y recursos actuales con sus identificadores de contenido; Astro usa `.compilado` como `publicDir` y compila `src/` (de momento la página de ayuda) en `dist/`; `node scripts/relativizar.mjs dist` reescribe las URL `/_astro/` de Astro a rutas relativas para que el ZIP funcione desde `file://`. El resto del sitio sigue siendo HTML, CSS y JavaScript editables sin compilar. [ESQUEMA.md](ESQUEMA.md) describe la propuesta completa con Astro y MDX; las rutas dinámicas y la generación automática de páginas todavía no están implementadas.
 
-Para crear tu propio centro virtual, haz un fork y edita [centro.json](centro.json). El recorrido, el motor, las plantillas, el progreso y el empaquetado son el núcleo común; [docs/arquitectura.md](docs/arquitectura.md) separa el núcleo de lo que personaliza cada centro.
+Para crear tu propio centro virtual, haz un fork y edita [centros/camino-de-clase/centro.json](centros/camino-de-clase/centro.json). El recorrido, el motor, las plantillas, el progreso y el empaquetado son el núcleo común; [docs/arquitectura.md](docs/arquitectura.md) separa el núcleo de lo que personaliza cada centro. Los cuatro archivos JSON que describen un centro (`centro`, `navegacion`, `interacciones` y `catalogo`) y su validación al compilar se explican en [Datos de un centro](docs/arquitectura.md#datos-de-un-centro).
+
+Para añadir una materia o cambiar su curso, trimestre, recursos y compatibilidad edita [centros/camino-de-clase/catalogo.json](centros/camino-de-clase/catalogo.json); para su puesto en el aula (nodo, rumbo, pin, acción y orden de la estantería) edita [centros/camino-de-clase/interacciones.json](centros/camino-de-clase/interacciones.json). [comun/materias.js](comun/materias.js) solo deriva el registro y no se toca.
 
 | Archivo | Responsabilidad |
 | --- | --- |
@@ -106,8 +108,9 @@ Para crear tu propio centro virtual, haz un fork y edita [centro.json](centro.js
 | [lecciones.js](4-eso/fisica/primer-trimestre/lecciones.js) | Explicaciones, ejemplos resueltos y propuestas de experimentación. |
 | [arte.js](4-eso/fisica/primer-trimestre/arte.js) y [manga.css](4-eso/fisica/primer-trimestre/manga.css) | Fondos WebP, objetos SVG y presentación del cuaderno y el laboratorio. |
 | [catalogo.mjs](catalogo.mjs) y [plan.ejemplo.json](plan.ejemplo.json) | Prototipo de agrupación de temas por periodos y entregas. |
-| [centro.json](centro.json) | Identidad del centro virtual: nombre, dirección web, año, autoría y repositorio. Es lo que cambia un fork. |
-| [scripts/plantilla.mjs](scripts/plantilla.mjs) | Lee `centro.json` y genera el pie y los metadatos de las páginas. En un fork añade el enlace al proyecto original. |
+| [centros/camino-de-clase/centro.json](centros/camino-de-clase/centro.json) | Identidad del centro virtual: nombre, dirección web, año, autoría y repositorio. Es lo que cambia un fork. |
+| [centros/camino-de-clase/catalogo.json](centros/camino-de-clase/catalogo.json) e [interacciones.json](centros/camino-de-clase/interacciones.json) | Catálogo académico (cursos, periodos, materias, entregas y compatibilidad) y puestos espaciales (nodo, rumbo, pin, acción y orden de la estantería). |
+| [scripts/plantilla.mjs](scripts/plantilla.mjs) | Lee `centros/<id>/centro.json` (por defecto `camino-de-clase`) y genera el pie y los metadatos de las páginas. En un fork añade el enlace al proyecto original. |
 | [src/pages/ayuda/index.astro](src/pages/ayuda/index.astro) y [src/layouts/Documento.astro](src/layouts/Documento.astro) | Ayuda e información: recorrido, estudio, contenidos y referencia curricular, progreso, creación de tu propio centro y licencias. |
 | [mapa.py](mapa.py) | Genera el modelo de Blender y sus cámaras de referencia. El recorrido usa las ilustraciones WebP de `vistas/` y el aula ilustrada en JPG. |
 
@@ -116,7 +119,7 @@ Para crear tu propio centro virtual, haz un fork y edita [centro.json](centro.js
 1. En `lecciones.js`, localiza la entrada de `lessons`. Cada ejemplo separa sus pasos con `|`.
 2. En `rooms`, usa los mismos identificadores que en `lessons`. Cada entrada contiene identificador, número de escena, nombre, pregunta inicial, descripción, controles, función de cálculo, reto, opciones, índice de la respuesta correcta desde cero y explicación.
 3. Define cada control como `[nombre, unidad, mínimo, máximo, valorInicial, paso]`. La función de cálculo recibe los valores en ese orden y devuelve las magnitudes, la fórmula, la explicación y una función que dibuja el instante pedido.
-4. Si añades una sala, incluye `escena-N.webp` junto a la página y completa `escenario(i)` en `arte.js`. Los índices empiezan en cero. Declara el recurso en [el registro](comun/materias.js).
+4. Si añades una sala, incluye `escena-N.webp` junto a la página y completa `escenario(i)` en `arte.js`. Los índices empiezan en cero. Declara el recurso en `centros/<id>/catalogo.json` y, si cambia su puesto en el aula, en `centros/<id>/interacciones.json`; no edites `comun/materias.js`.
 5. Conserva el identificador de cada reto al reordenar salas. Si cambia su significado, usa uno nuevo. Consulta [cómo ampliar el catálogo](docs/arquitectura.md).
 
 El catálogo reúne las entregas con `publicada: true`, elimina repeticiones y comprueba que los temas estén disponibles. **Cambiar el plan JSON no modifica el menú ni restringe el acceso a los archivos.** La página actual enlaza los contenidos directamente. Deja los borradores privados fuera del repositorio y de la imagen publicada.

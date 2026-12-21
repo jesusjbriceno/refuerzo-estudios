@@ -6,7 +6,8 @@ import {dirname,join} from 'node:path'
 import {execFileSync} from 'node:child_process'
 import {construirInventario,generarSw} from '../scripts/distribuir.mjs'
 import registro from '../comun/materias.js'
-import mapa from '../comun/aula.js'
+import {dirCentro} from '../scripts/centro.mjs'
+import {cargarCentro} from '../scripts/esquemas.mjs'
 
 const escapar=texto=>texto.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')
 
@@ -57,8 +58,10 @@ test('distribuir genera sw.js con inventario completo y nombre estable',()=>{
     }
     for(const vista of readdirSync('vistas').filter(nombre=>nombre.endsWith('.webp')))
       assert.ok(nucleo.has('vistas/'+vista),'núcleo: vistas/'+vista)
-    for(const pared of new Set(Object.values(mapa.aula.paredes)))
-      assert.ok(nucleo.has(pared),'núcleo: '+pared)
+    const {navegacion}=cargarCentro(dirCentro)
+    for(const sala of navegacion.salas)
+      for(const fondo of new Set(Object.values(sala.fondos)))
+        assert.ok(nucleo.has(fondo),'núcleo: '+fondo)
     for(const ruta of inventario.nucleo){
       if(ruta==='ayuda/index.html')continue // la genera Astro después de distribuir
       assert.ok(existsSync(join(destino,ruta)),'núcleo existente: '+ruta)

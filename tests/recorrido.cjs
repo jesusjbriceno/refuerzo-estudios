@@ -30,14 +30,14 @@ async function caracterizar(p,raiz){
       return {texto:(b.querySelector('span')??b).textContent,titulo:b.title||null,activo:!b.disabled}
     }
     const destino=r=>r.destino?r.destino.nodo+'-'+r.destino.rumbo:'bloqueado'
+    const plano=JSON.parse(document.getElementById('plano').textContent)
     const datos={inicio:e.inicio,nodos:{},poses:{}}
     history.replaceState(null,'',location.pathname)
-    for(const [id,n] of Object.entries(nodos)){
+    for(const [id,n] of Object.entries(plano.motor.nodos)){
       datos.nodos[id]={nombre:n.nombre,xy:n.xy,salidas:n.salidas,bloqueos:n.bloqueos,
-        vistas:Object.fromEntries(Object.entries(n.vistas).map(([h,u])=>[h,relativa(u)]))}
+        vistas:Object.fromEntries(Object.entries(n.vistas).map(([h,u])=>[h,relativa(new URL(u,base).href)]))}
       for(const rumbo of [0,90,180,270]){
         const pose={nodo:id,rumbo}
-        // Hoy la estantería solo se visita mirando al norte; el resto de rumbos falla en show().
         try{show(pose)}catch(error){datos.poses[id+'-'+rumbo]={fallo:error.message};continue}
         datos.poses[id+'-'+rumbo]={
           zona:document.getElementById('info').textContent,

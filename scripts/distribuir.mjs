@@ -1,5 +1,6 @@
-import mapa from '../comun/aula.js'
 import registro from '../comun/materias.js'
+import {cargarCentro,planoCentro,incrustarPlano,incrustarCatalogo} from './esquemas.mjs'
+import {dirCentro} from './centro.mjs'
 import {plantilla,pagina,paginas as otras,pieSitio} from './plantilla.mjs'
 import {createHash} from 'node:crypto'
 import {copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync} from 'node:fs'
@@ -84,18 +85,25 @@ if(privacidad.includes('{{')) throw Error('Quedan marcadores sin sustituir en la
 mkdirSync(destino,{recursive:true})
 if(readdirSync(destino).length) throw Error('Usa un directorio de salida vacío para evitar archivos residuales')
 mkdirSync(join(destino,'vistas'),{recursive:true})
-const views=['0','uno','dos','1','salida','patio'].flatMap(id=>[0,90,180,270].map(h=>'vistas/Vista-'+id+'-'+h+'.webp'))
-const {aula,validarPines}=mapa
+const datosCentro=cargarCentro(dirCentro)
+const plano=planoCentro(datosCentro)
+const rutaArchivo=url=>url.split('?')[0].replaceAll('\\','/')
+const vistasPlano=[...new Set([
+  ...Object.values(plano.motor.nodos).flatMap(nodo=>[
+    ...Object.values(nodo.vistas??{}),
+    ...Object.values(nodo.intermedias??{})
+  ]),
+  ...plano.salas.flatMap(sala=>Object.values(sala.fondos))
+].map(rutaArchivo))]
 const {materias,entregas}=registro
-validarPines(materias)
 const paginas=new Map(entregas.map(m=>[normalize(m.href),m]))
 const bases=new Map(otras.map(([ruta,base])=>[normalize(ruta),base]))
 const files=[
   ...entregas.flatMap(m=>[normalize(m.href),...m.recursos.map(name=>join(dirname(m.href),name))]),
   ...bases.keys(),'comun/documento.css',
-  'comun/controles.css','comun/aula.js','comun/compatibilidad.js','comun/materias.js','comun/progreso.js','comun/cuaderno.js','comun/sinconexion.js',
-  ...views,'recorrido.js','instituto.css','logo.webp','favicon.svg','movil.css','motor.js',
-  'pasillo-anime.jpg',...new Set(Object.values(aula.paredes)),
+  'comun/controles.css','comun/compatibilidad.js','comun/materias.js','comun/progreso.js','comun/cuaderno.js','comun/sinconexion.js',
+  ...vistasPlano,'recorrido.js','instituto.css','logo.webp','favicon.svg','movil.css','motor.js',
+  'pasillo-anime.jpg',
   'LICENSE','LICENSE-CONTENT.md','NOTICE','VERSION'
 ]
 for(const file of files)mkdirSync(join(destino,dirname(file)),{recursive:true})
@@ -123,6 +131,7 @@ for(const file of files.filter(f=>f.endsWith('.html'))){
   const fuente=readFileSync(file,'utf8')
   const html=versionar(materia?plantilla(materia,fuente):pagina(fuente,bases.get(file)),file)
   let salida=html
+  if(file==='index.html')salida=incrustarPlano(incrustarCatalogo(salida,datosCentro),plano)
   if(materia?.datos){
     // Al abrir el ZIP con file:// el navegador puede bloquear fetch de JSON.
     const bloques=materia.datos.map(id=>{
@@ -144,13 +153,14 @@ salidas.set('privacidad/index.html','privacidad/index.html')
 const salidaDe=ruta=>salidas.get(aPosix(normalize(ruta)))??aPosix(normalize(ruta))
 const unicos=lista=>[...new Set(lista)]
 const comunAssets=files.filter(f=>/^comun\/.*\.(css|js)$/.test(aPosix(normalize(f))))
+const fuentesCss=[...readFileSync('comun/controles.css','utf8').matchAll(/url\(["']?([^"')]+)["']?\)/g)]
+  .map(([,ruta])=>normalize(join('comun',ruta))).filter(ruta=>!/^[a-z]+:/i.test(ruta))
 const nucleo=unicos([
   'index.html','recorrido.js','motor.js',
   ...comunAssets,
   'instituto.css','movil.css','logo.webp','favicon.svg',
-  '4-eso/filosofia/primer-trimestre/Kalam-Regular.ttf',
-  ...views,
-  ...Object.values(aula.paredes),
+  ...fuentesCss,
+  ...vistasPlano,
   'pasillo-anime.jpg',
   'ayuda/index.html','privacidad/index.html'
 ].map(salidaDe))

@@ -4,7 +4,7 @@ import {mkdtempSync,readFileSync,readdirSync,rmSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {generarErrores} from '../scripts/errores.mjs'
-import centro from '../centro.json' with {type:'json'}
+import {centro} from '../scripts/centro.mjs'
 
 test('Las páginas de error son genéricas y no dependen de ningún curso',()=>{
   const destino=mkdtempSync(join(tmpdir(),'errores-'))

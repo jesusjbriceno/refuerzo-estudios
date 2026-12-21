@@ -1,0 +1,304 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {readFileSync,copyFileSync,mkdirSync,mkdtempSync,rmSync,symlinkSync,writeFileSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {dirname,join} from 'node:path'
+import {fileURLToPath} from 'node:url'
+import {createRequire} from 'node:module'
+import {runInNewContext} from 'node:vm'
+import {spawnSync} from 'node:child_process'
+import {dirCentro} from '../scripts/centro.mjs'
+import {cargarCentro,aMotor,validarCentro,esquemaDatosCentro,planoCentro} from '../scripts/esquemas.mjs'
+
+const require=createRequire(import.meta.url)
+const raiz=dirname(dirname(fileURLToPath(import.meta.url)))
+const registro=require('../comun/materias.js')
+const compat=require('../comun/compatibilidad.js')
+const {resolver,seleccionar,preparar}=runInNewContext(
+  readFileSync(join(raiz,'motor.js'),'utf8')+'\n;({resolver, seleccionar, preparar})',{URL})
+
+const datos=cargarCentro(dirCentro)
+const {navegacion,interacciones,catalogo,planes}=datos
+const esperado=JSON.parse(readFileSync(join(raiz,'tests/recorrido.esperado.json'),'utf8'))
+
+function errorDe(mutador){
+  const copia=structuredClone(datos)
+  mutador(copia)
+  let error
+  try{validarCentro(copia)}catch(e){error=e}
+  assert.ok(error,'La validación debía fallar')
+  return error.message
+}
+
+test('cargarCentro valida y carga el centro camino-de-clase',()=>{
+  assert.equal(datos.centro.nombre,'Camino de Clase')
+  assert.equal(catalogo.materias.length,4)
+  assert.deepEqual(Object.keys(planes).sort(),['4-eso/fisica','4-eso/matematicas-b'])
+  assert.equal(esquemaDatosCentro.safeParse(datos).success,true)
+})
+
+test('aMotor reproduce el plano y el inicio de la caracterización',()=>{
+  const motor=aMotor(navegacion)
+  assert.deepEqual(motor.inicio,esperado.inicio)
+  assert.deepEqual(motor.nodos,esperado.nodos)
+  const preparado=preparar(aMotor(navegacion),'https://example.org/')
+  assert.ok(preparado)
+  const destino=resolver(preparado,motor.inicio,'avanzar').destino
+  assert.equal(destino.nodo,'uno')
+  assert.equal(destino.rumbo,90)
+})
+
+test('alias y puestos reproducen los enlaces directos',()=>{
+  const enlaces={'(sin enlace)':navegacion.inicio.nodo+'-'+navegacion.inicio.rumbo}
+  for(const [fragmento,nodo] of Object.entries(navegacion.alias)) enlaces['#'+fragmento]=nodo+'-0'
+  for(const m of catalogo.materias){
+    const puesto=interacciones.puestos.find(p=>p.materia===m.curso+'/'+m.id)
+    assert.ok(puesto,'puesto de '+m.id)
+    m.entregas.forEach((entrega,i)=>{
+      const hash=i?m.hash+'-'+entrega.trimestre:m.hash
+      enlaces['#'+hash]=puesto.nodo+'-'+puesto.rumbo
+    })
+  }
+  assert.deepEqual(enlaces,esperado.enlaces)
+})
+
+test('cada pose reproduce etiquetas de paso, retroceso y zonas exteriores',()=>{
+  const nodos=new Map(navegacion.nodos.map(n=>[n.id,n]))
+  const cardinales=['Norte','Este','Sur','Oeste']
+  for(const [clave,pose] of Object.entries(esperado.poses)){
+    if(pose.fallo)continue
+    const [id,rumboTexto]=clave.split('-')
+    const h=Number(rumboTexto)
+    const nodo=nodos.get(id)
+    if(!nodo.sala){
+      const zona=(nodo.zona??nodo.nombre)+' · '+cardinales[h/90]
+      assert.equal(pose.zona,zona,clave+' zona')
+    }
+    const salida=nodo.salidas[String((h+180)%360)]
+    const activo=!!salida&&salida.atras!==false
+    assert.equal(pose.botones.back.activo,activo,clave+' retroceso activo')
+    if(activo)assert.equal(pose.botones.back.texto,salida.atras??'Retroceder',clave+' texto retroceso')
+    const siguiente=nodo.salidas[String(h)]
+    const puestoAqui=interacciones.puestos.some(p=>p.nodo===id&&p.rumbo===h)
+    if(pose.botones.go.activo&&!puestoAqui&&siguiente&&!nodos.get(siguiente.a).estante)
+      assert.equal(pose.botones.go.texto,siguiente.etiqueta??'Avanzar por el pasillo',clave+' texto avance')
+  }
+})
+
+test('catálogo y puestos reconstruyen el registro actual',()=>{
+  assert.equal(registro.materias.length,catalogo.materias.length)
+  const campos=['curso','id','nombre','marca','descripcion','hash','accion','nodo','rumbo','pin','pared','atajo','datos','recursos','logo']
+  for(const actual of registro.materias){
+    const materia=catalogo.materias.find(m=>m.curso===actual.curso&&m.id===actual.id)
+    assert.ok(materia,'materia '+actual.id)
+    const puesto=interacciones.puestos.find(p=>p.materia===materia.curso+'/'+materia.id)
+    assert.ok(puesto,'puesto '+actual.id)
+    const entrega=materia.entregas[0]
+    const recombinada={
+      curso:materia.curso,id:materia.id,nombre:materia.nombre,marca:materia.marca,
+      descripcion:entrega.descripcion??materia.descripcion,hash:materia.hash,
+      accion:puesto.accion,nodo:puesto.nodo,rumbo:puesto.rumbo,pin:puesto.pin,
+      pared:puesto.pared,atajo:puesto.atajo,datos:entrega.datos,recursos:entrega.recursos,
+      logo:materia.logo,orden:puesto.orden
+    }
+    for(const campo of campos)assert.deepEqual(recombinada[campo],actual[campo],actual.id+' '+campo)
+    assert.deepEqual(recombinada.orden,actual.orden,actual.id+' orden')
+    assert.equal(materia.entregas.length,actual.entregas.length,actual.id+' entregas')
+    materia.entregas.forEach((e,i)=>{
+      const hash=i?materia.hash+'-'+e.trimestre:materia.hash
+      const href=[materia.curso,materia.id,e.trimestre,'index.html'].join('/')
+      const a=actual.entregas[i]
+      assert.equal(hash,a.hash,actual.id+' hash '+i)
+      assert.equal(href,a.href,actual.id+' href '+i)
+      assert.equal(['caminodeclase',materia.curso,materia.id,e.trimestre,'v2'].join(':'),
+        ['caminodeclase',a.curso,a.id,a.trimestre,'v2'].join(':'),actual.id+' clave '+i)
+      assert.deepEqual(e.recursos,a.recursos,actual.id+' recursos '+i)
+      assert.deepEqual(e.datos,a.datos,actual.id+' datos '+i)
+      assert.equal(e.descripcion??materia.descripcion,a.descripcion,actual.id+' descripcion '+i)
+    })
+  }
+})
+
+test('los periodos coinciden con los definidos en el catálogo',()=>{
+  const copia=structuredClone(catalogo)
+  const base=copia.materias[0]
+  base.entregas.push(
+    {trimestre:'segundo-trimestre',recursos:[]},
+    {trimestre:'tercer-trimestre',recursos:[]}
+  )
+  const [conTrimestres]=registro.prepararMaterias(copia,interacciones.puestos)
+  const esperados=conTrimestres.entregas.map(e=>({id:e.trimestre,nombre:e.periodo,abreviatura:e.abreviatura}))
+  assert.deepEqual(catalogo.periodos,esperados)
+})
+
+test('la compatibilidad del catálogo usa los adaptadores genéricos',()=>{
+  const porId=id=>catalogo.materias.find(m=>m.id===id).compatibilidad
+  const fisica=porId('fisica')
+  assert.equal(fisica.tipo,'indices')
+  const indices=compat.indices(fisica)
+  assert.deepEqual(indices.claves,fisica.claves)
+  assert.equal(fisica.orden.length,7)
+  for(let i=0;i<fisica.orden.length;i++){
+    const r=indices.migrar({last:i,results:{[i]:true}})
+    assert.equal(r.last,fisica.orden[i])
+    assert.deepEqual(r.results,{[fisica.orden[i]]:true})
+  }
+  const filosofia=porId('filosofia')
+  assert.equal(filosofia.tipo,'lista')
+  const lista=compat.lista(filosofia)
+  assert.deepEqual(lista.claves,filosofia.claves)
+  assert.equal(porId('matematicas-b').tipo,'niveles')
+  assert.equal(typeof compat.niveles().normalizar,'function')
+})
+
+test('próximas, pines y etiquetas de salida llegan al plano del recorrido',()=>{
+  const plano=planoCentro(datos)
+  assert.deepEqual(plano.motor,aMotor(navegacion))
+  assert.deepEqual(plano.proximas,interacciones.proximas)
+  assert.deepEqual(plano.pines,interacciones.pines)
+  assert.deepEqual(plano.pines,[
+    {nodo:'uno',rumbo:90,pin:[15,48],texto:'Hacia 4.º ESO',accion:'girarIzq'},
+    {nodo:'uno',rumbo:0,pin:[12,48],texto:'Girar al patio',accion:'girarIzq'},
+    {nodo:'uno',rumbo:180,pin:[82,48],texto:'Girar al patio',accion:'girarDer'}
+  ])
+  assert.equal(plano.nodos.salida.atras,'Entrar en Secundaria')
+  assert.equal(plano.nodos['2'].salidas['90'].atras,false)
+  assert.equal(plano.nodos['2'].salidas['180'].etiqueta,'Salir del aula')
+  assert.deepEqual(plano.salas,navegacion.salas)
+  assert.deepEqual(plano.alias,navegacion.alias)
+})
+
+test('Las formas inválidas de cada archivo nombran la ruta en español',()=>{
+  assert.match(errorDe(d=>{d.centro.nombre=123}),/centro\.nombre: .*(texto|número)/i)
+  assert.match(errorDe(d=>{delete d.navegacion.nodos[0].nombre}),/navegacion\.nodos\.0\.nombre: /)
+  assert.match(errorDe(d=>{d.navegacion.nodos[0].salidas['45']={a:'uno'}}),
+    /navegacion\.nodos\.0\.salidas\.45: /)
+  assert.match(errorDe(d=>{delete d.interacciones.puestos[0].accion}),/interacciones\.puestos\.0\.accion: /)
+  assert.match(errorDe(d=>{d.catalogo.materias[0].logo='sí'}),/catalogo\.materias\.0\.logo: /)
+  assert.match(errorDe(d=>{delete d.planes['4-eso/fisica'].periodos}),/planes\.4-eso\/fisica\.periodos: /)
+})
+
+test('Rechaza inicio y alias con nodos inexistentes',()=>{
+  assert.match(errorDe(d=>{d.navegacion.inicio.nodo='fantasma'}),/navegacion\.inicio\.nodo: .*fantasma/)
+  assert.match(errorDe(d=>{d.navegacion.alias.aula='fantasma'}),/navegacion\.alias\.aula: .*fantasma/)
+})
+
+test('Rechaza salidas a nodos inexistentes o con rumbo incoherente',()=>{
+  assert.match(errorDe(d=>{d.navegacion.nodos.find(n=>n.id==='salida').salidas['90'].a='fantasma'}),
+    /navegacion\.nodos\.\d+\.salidas\.90\.a: .*fantasma/)
+  assert.match(errorDe(d=>{d.navegacion.nodos.find(n=>n.id==='salida').salidas['180']={a:'uno'}}),
+    /navegacion\.nodos\.\d+\.salidas\.180: .*(dirección|rumbo)/i)
+})
+
+test('Rechaza salas, entradas y nodos de sala incoherentes',()=>{
+  assert.match(errorDe(d=>{d.navegacion.salas[0].entrada='fantasma'}),
+    /navegacion\.salas\.0\.entrada: .*fantasma/)
+  assert.match(errorDe(d=>{d.navegacion.nodos.find(n=>n.id==='2').sala='otra'}),
+    /navegacion\.salas\.0\.entrada: .*no pertenece/)
+  assert.match(errorDe(d=>{d.navegacion.nodos.find(n=>n.id==='3').sala='fantasma'}),
+    /navegacion\.nodos\.\d+\.sala: .*fantasma/)
+})
+
+test('Rechaza nodos fuera de sala sin las cuatro vistas',()=>{
+  assert.match(errorDe(d=>{delete d.navegacion.nodos.find(n=>n.id==='0').vistas}),
+    /navegacion\.nodos\.\d+\.vistas: /)
+  assert.match(errorDe(d=>{delete d.navegacion.nodos.find(n=>n.id==='0').vistas['90']}),
+    /navegacion\.nodos\.\d+\.vistas\.90: /)
+})
+
+test('Rechaza puestos con materia o nodo inexistentes y acciones repetidas',()=>{
+  assert.match(errorDe(d=>{d.interacciones.puestos[0].materia='4-eso/inexistente'}),
+    /interacciones\.puestos\.0\.materia: .*4-eso\/inexistente/)
+  assert.match(errorDe(d=>{d.interacciones.puestos[0].nodo='fantasma'}),
+    /interacciones\.puestos\.0\.nodo: .*fantasma/)
+  assert.match(errorDe(d=>{d.interacciones.puestos[1].accion=d.interacciones.puestos[0].accion}),
+    /interacciones\.puestos\.1\.accion: .*fisica/)
+})
+
+test('Rechaza hashes repetidos incluso derivados por trimestre',()=>{
+  const msg=errorDe(d=>{
+    const fisica=d.catalogo.materias.find(m=>m.id==='fisica')
+    fisica.entregas.push({trimestre:'segundo-trimestre',recursos:[]})
+    d.catalogo.materias.push({
+      curso:'4-eso',id:'extra',nombre:'Extra',marca:'Ext.',descripcion:'Extra.',
+      hash:'fisica-segundo-trimestre',entregas:[{trimestre:'primer-trimestre',recursos:[]}]
+    })
+  })
+  assert.match(msg,/catalogo\.materias\.\d+\.(entregas\.\d+|hash): .*fisica-segundo-trimestre/)
+})
+
+test('Rechaza materias repetidas, cursos y trimestres inexistentes',()=>{
+  assert.match(errorDe(d=>{d.catalogo.materias.push(structuredClone(d.catalogo.materias[0]))}),
+    /catalogo\.materias\.\d+\.id: .*4-eso\/fisica/)
+  assert.match(errorDe(d=>{d.catalogo.materias[0].entregas[0].trimestre='cuarto-trimestre'}),
+    /catalogo\.materias\.0\.entregas\.0\.trimestre: .*cuarto-trimestre/)
+  assert.match(errorDe(d=>{d.catalogo.materias[0].curso='3-eso'}),
+    /catalogo\.materias\.0\.curso: .*3-eso/)
+})
+
+test('Rechaza pines demasiado próximos y reservas del aula',()=>{
+  assert.match(errorDe(d=>{
+    d.interacciones.puestos.find(p=>p.materia.endsWith('/matematicas-b')).pin=[52,52]
+  }),/interacciones\.puestos\.\d+\.pin: .*demasiado próximos en 2-0/)
+  assert.match(errorDe(d=>{
+    d.interacciones.puestos.find(p=>p.materia.endsWith('/fisica')).atajo=[76,51]
+  }),/interacciones\.puestos\.\d+\.pin: .*demasiado próximos en 2-0: Física y Matemáticas B/)
+  assert.match(errorDe(d=>{
+    const p=d.interacciones.puestos.find(p=>p.materia.endsWith('/filosofia'))
+    p.nodo='ciencias';p.rumbo=90;p.pin=[52,56]
+  }),/interacciones\.puestos\.\d+\.pin: .*demasiado próximos en ciencias-90: Biología y Geología y Filosofía/)
+  assert.match(errorDe(d=>{
+    d.interacciones.puestos.find(p=>p.materia.endsWith('/filosofia')).atajo=[50,51]
+  }),/interacciones\.puestos\.\d+\.atajo: .*demasiado próximos en 2-0: Física y Filosofía/)
+  assert.match(errorDe(d=>{d.interacciones.proximas[0].pin=[52,51]}),
+    /interacciones\.proximas\.0\.pin: .*demasiado próximos en 2-0: Física y Lengua/)
+  const copia=structuredClone(datos)
+  copia.interacciones.proximas[0].id='fisica'
+  copia.interacciones.proximas[0].pin=[52,51]
+  assert.doesNotThrow(()=>validarCentro(copia))
+})
+
+test('Rechaza planes incoherentes con su materia o con periodos desconocidos',()=>{
+  assert.match(errorDe(d=>{d.planes['4-eso/fisica'].asignatura='matematicas-b'}),
+    /planes\.4-eso\/fisica\.asignatura: .*(matematicas-b|fisica)/)
+  assert.match(errorDe(d=>{d.planes['4-eso/fisica'].curso='3-eso'}),
+    /planes\.4-eso\/fisica\.curso: /)
+  assert.match(errorDe(d=>{d.planes['4-eso/fisica'].periodos[0].id='cuarto-trimestre'}),
+    /planes\.4-eso\/fisica\.periodos\.0\.id: .*cuarto-trimestre/)
+  assert.match(errorDe(d=>{delete d.planes['4-eso/fisica']}),
+    /catalogo\.materias\.\d+\.plan: /)
+})
+
+test('Astro rechaza al sincronizar un centro inválido',()=>{
+  const tmp=mkdtempSync(join(tmpdir(),'centro-invalido-'))
+  try{
+    const archivos=['package.json','astro.config.mjs',
+      'scripts/centro.mjs','scripts/esquemas.mjs','src/content.config.ts',
+      '4-eso/fisica/plan.json','4-eso/matematicas-b/plan.json']
+    for(const rel of archivos){
+      mkdirSync(dirname(join(tmp,rel)),{recursive:true})
+      copyFileSync(join(raiz,rel),join(tmp,rel))
+    }
+    mkdirSync(join(tmp,'centros/camino-de-clase'),{recursive:true})
+    for(const f of ['centro.json','navegacion.json','interacciones.json','catalogo.json'])
+      copyFileSync(join(raiz,'centros/camino-de-clase',f),join(tmp,'centros/camino-de-clase',f))
+    symlinkSync(join(raiz,'node_modules'),join(tmp,'node_modules'),'dir')
+    mkdirSync(join(tmp,'centros/invalido'),{recursive:true})
+    for(const f of ['centro.json','navegacion.json','interacciones.json','catalogo.json'])
+      copyFileSync(join(tmp,'centros/camino-de-clase',f),join(tmp,'centros/invalido',f))
+    const rutaNavegacion=join(tmp,'centros/invalido/navegacion.json')
+    const n=JSON.parse(readFileSync(rutaNavegacion,'utf8'))
+    n.inicio.nodo='fantasma'
+    writeFileSync(rutaNavegacion,JSON.stringify(n,null,2)+'\n')
+    const bin=join(raiz,'node_modules/astro/bin/astro.mjs')
+    const r=spawnSync(process.execPath,[bin,'sync'],{
+      cwd:tmp,encoding:'utf8',env:{...process.env,CENTRO:'invalido',ASTRO_TELEMETRY_DISABLED:'1'}
+    })
+    const salida=(r.stdout??'')+(r.stderr??'')
+    assert.notEqual(r.status,0,'astro sync debe fallar con el centro inválido\n'+salida)
+    assert.match(salida,/navegacion\.inicio\.nodo/)
+    assert.match(salida,/fantasma/)
+  }finally{
+    rmSync(tmp,{recursive:true,force:true})
+  }
+})

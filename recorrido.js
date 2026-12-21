@@ -1,43 +1,29 @@
 const el=id=>document.getElementById(id)
-const rumbos=[0,90,180,270]
-function punto(nombre,x,y,salidas,bloqueos={}){
-  return {nombre,xy:[x,y],salidas,bloqueos}
-}
-const pendientes=validarPines(materias)
-const lista=new Intl.ListFormat('es')
-const cursoAula=materias[0].cursoNombre
-const cursoCorto=cursoAula.replace(' de ',' ')
-const nombreEstante=nodo=>lista.format(materias.filter(m=>m.nodo===nodo).map(m=>m.nombre))
-const nodos={
-  0:punto('Secundaria',0,0,{0:'uno'},{90:'Bachillerato · En obras',180:'Primaria · Suelo mojado'}),
-  uno:punto('1.º ESO · Patio',0,1,{0:'dos',180:'0',270:'salida'},{90:'1.º ESO · Aula cerrada'}),
-  dos:punto('2.º ESO',0,2,{0:'1',180:'uno'},{90:'2.º ESO · Aula cerrada'}),
-  1:punto('3.º y 4.º ESO',0,3,{0:aula.entrada,180:'dos'},{90:'3.º ESO · Aula cerrada'}),
-  salida:punto('Entrada al patio',-1,1,{90:'uno',270:'patio'}),
-  patio:punto('Patio',-2,1,{90:'salida'}),
-  ...Object.fromEntries(Object.entries(aula.posiciones).map(([id,v])=>{
-    const nombre=id===aula.entrada?'Dentro de '+cursoCorto:
-      (v.estante?'Estantería · ':'')+nombreEstante(id)
-    return [id,punto(nombre,...v.xy,v.salidas)]
-  }))
-}
-const interior=id=>Object.hasOwn(aula.posiciones,id)
-for(const [id,n] of Object.entries(nodos)){
-  n.vistas=Object.fromEntries(rumbos.map(h=>[h,interior(id)?aula.paredes[h]:'vistas/Vista-'+id+'-'+h+'.webp?v=2']))
-}
-const e=preparar({version:1,titulo:'Camino de Clase',inicio:{nodo:'salida',rumbo:90},nodos},location.href)
+const plano=JSON.parse(el('plano').textContent)
+const e=preparar(plano.motor,location.href)
+const salas=new Map(plano.salas.map(sala=>[sala.id,sala]))
+const meta=id=>plano.nodos[id]??{}
+const salaDe=id=>salas.get(meta(id).sala)
+const interior=id=>!!salaDe(id)
+const enEstante=id=>!!meta(id).estante
+const nombresRumbo=['Norte','Este','Sur','Oeste']
+const aliasDe=nodo=>Object.entries(plano.alias).find(([,destino])=>destino===nodo)?.[0]
+const aliasSala=aliasDe(plano.salas[0]?.entrada)
+const entradaPrincipal=plano.salas[0]?.entrada
+const pendientes=plano.proximas.filter(p=>!materias.some(m=>m.id===p.id||m.nombre===p.nombre||
+  [m.atajo,m.nodo===entradaPrincipal&&m.rumbo===0&&m.pin].some(x=>x&&x.join()===p.pin.join())))
 function start(){
   const m=entregas.find(m=>'#'+m.hash===location.hash)
   if(m)return {nodo:m.nodo,rumbo:m.rumbo}
-  const nodo=({'#pasillo':'0','#aula':aula.entrada})[location.hash]
-  return nodo?{nodo,rumbo:0}:{...e.inicio}
+  const alias=Object.entries(plano.alias).find(([clave])=>'#'+clave===location.hash)
+  return alias?{nodo:alias[1],rumbo:0}:{...e.inicio}
 }
 function disponibles(p){
   return materias.filter(m=>m.nodo===p.nodo&&m.rumbo===p.rumbo)
 }
 function estantes(p){
-  if(!aula.posiciones[p.nodo]?.estante)return []
-  return disponibles(p).sort((a,b)=>(a.centro??a.pin[0])-(b.centro??b.pin[0]))
+  if(!enEstante(p.nodo))return []
+  return disponibles(p).sort((a,b)=>(a.orden??a.pin[0])-(b.orden??b.pin[0]))
 }
 function vecino(p,paso){
   const fila=estantes(p)
@@ -59,15 +45,6 @@ function notice(label){
   el('msg').textContent=label
   timer=setTimeout(()=>el('msg').textContent='',2400)
 }
-function etiqueta(id,destino){
-  if(id===aula.entrada&&destino==='1')return 'Salir del aula'
-  if(destino===aula.entrada)return interior(id)?'Volver al aula':'Entrar en '+cursoAula
-  if(interior(destino))return aula.posiciones[destino].estante?'Ir a la estantería':'Acercarse a '+nodos[destino].nombre
-  if(destino==='salida')return id==='patio'?'Volver al instituto':'Salir al patio'
-  if(destino==='patio')return 'Avanzar por el patio'
-  if(id==='salida')return 'Entrar en Secundaria'
-  return 'Avanzar por el pasillo'
-}
 function pin(x,y,label,action){
   const button=document.createElement('button')
   button.className='pin'+(action?'':' muted')
@@ -80,30 +57,32 @@ function pin(x,y,label,action){
   el('pins').append(button)
 }
 function show(p){
-  const {nodo:id,rumbo:h}=p,n=nodos[id]
+  const {nodo:id,rumbo:h}=p,n=e.nodos[id],m0=meta(id),sala=salaDe(id)
   el('photo').src=seleccionar(e,pose,p).destino
   pose=p
   const materia=principal(p)
-  const cerca=!!aula.posiciones[id]?.estante
+  const cerca=enEstante(id)&&!!materia
   document.body.toggleAttribute('data-estante',cerca)
-  const x=cerca?materia.centro??materia.pin[0]:50
-  const escala=aula.posiciones[id]?.escala??1
+  const x=cerca?materia.orden??materia.pin[0]:50
+  const escala=enEstante(id)&&!cerca?1:m0.escala??1
   el('photo').style.translate=cerca?((50-x)*escala)+'% '+(15.6*escala)+'%':'none'
   el('photo').style.scale=escala
-  if(id!=='salida'||h!==90)el('teclas').hidden=true
+  el('teclas').hidden=id!==e.inicio.nodo||h!==e.inicio.rumbo
   const lateral=interior(id)&&h===90
   const izquierda=interior(id)&&h===270
   const pared=interior(id)&&materias.find(m=>m.pared&&m.rumbo===h)
-  const zona=cerca?'Estantería · '+materia.nombre:pared?cursoCorto+' · '+pared.nombre:(id==='salida'?'Puerta del patio':n.nombre)+(interior(id)?'':' · '+['Norte','Este','Sur','Oeste'][h/90])
+  const zona=cerca?'Estantería · '+materia.nombre:pared?sala.nombre+' · '+pared.nombre:(m0.zona??n.nombre)+(interior(id)?'':' · '+nombresRumbo[h/90])
   el('info').textContent=zona
   document.body.dataset.vista=id+'-'+h
-  const next=n.salidas[h],prev=n.salidas[(h+180)%360]
-  const label=aula.posiciones[next]?.estante?'Acercarse a '+principal({nodo:next,rumbo:h}).nombre:materia?'Repaso de '+(materia.pared||materia.nombre):next?etiqueta(id,next):n.bloqueos[h]||'Sin paso'
+  const next=n.salidas[h],revDir=(h+180)%360,prev=n.salidas[revDir]
+  const salida=m0.salidas[h],reves=m0.salidas[revDir]
+  const estanteDestino=next&&enEstante(next)
+  const label=estanteDestino?'Acercarse a '+principal({nodo:next,rumbo:h}).nombre:materia?'Repaso de '+(materia.pared||materia.nombre):next?salida?.etiqueta??'Avanzar por el pasillo':n.bloqueos[h]||'Sin paso'
   el('photo').alt=zona+'. '+label
   el('go').innerHTML=arrow+'<span>'+label+'</span>'
   el('go').disabled=!materia&&!next
-  el('back').disabled=id===aula.entrada&&(lateral||izquierda)||!prev||prev===aula.entrada&&id==='1'
-  const back=id==='salida'&&h===90?'Volver al patio':interior(id)||prev==='salida'||prev==='patio'||id==='salida'?etiqueta(id,prev):'Retroceder'
+  el('back').disabled=!prev||reves?.atras===false
+  const back=reves?(typeof reves.atras==='string'?reves.atras:sala?(reves.etiqueta??'Avanzar por el pasillo'):'Retroceder'):(m0.atras??(sala?'Avanzar por el pasillo':'Retroceder'))
   el('back').innerHTML=arrow+'<span>'+back+'</span>'
   for(const [boton,paso,giro] of [['left',-1,'izquierda'],['right',1,'derecha']]){
     const b=el(boton),otra=cerca&&vecino(p,paso)
@@ -131,11 +110,10 @@ function show(p){
     }
   }
   for(const m of disponibles(p))pin(...m.pin,m.nombre,m.accion)
-  if(!materia&&!el('go').disabled&&!aula.posiciones[next]?.estante)pin(50,id===aula.entrada?56:68,label,'avanzar')
-  if(id==='uno'&&h===90)pin(15,48,'Hacia '+cursoCorto,'girarIzq')
-  if(id==='uno'&&h%180===0)pin(h===0?12:82,48,'Girar al patio',h===0?'girarIzq':'girarDer')
-  if(id===aula.entrada&&h===0){
-
+  if(!materia&&!el('go').disabled&&!estanteDestino)pin(50,id===sala?.entrada?56:68,label,'avanzar')
+  for(const nav of plano.pines.filter(nav=>nav.nodo===id&&nav.rumbo===h))
+    pin(...nav.pin,nav.texto,nav.accion)
+  if(id===sala?.entrada&&h===0){
     for(const m of pendientes)pin(...m.pin,m.nombre+' · Próximamente')
     for(const m of estantes({nodo:next,rumbo:h}))pin(...(m.atajo??m.pin),m.nombre,m.accion)
   }
@@ -148,24 +126,25 @@ async function move(action){
   if(busy)return
   if(action==='retroceder'&&el('back').disabled)return
   const elegida=principal(pose)
-  const cerca=aula.posiciones[pose.nodo]?.estante
+  const cerca=enEstante(pose.nodo)&&!!elegida
   if(cerca&&action.startsWith('girar')){
     const otra=vecino(pose,action==='girarIzq'?-1:1)
     if(otra)enfocar(otra)
     return
   }
   if(!cerca){
-    const objetivo=materias.find(m=>m.accion===action&&aula.posiciones[m.nodo]?.estante)
+    const objetivo=materias.find(m=>m.accion===action&&enEstante(m.nodo))
     if(objetivo)return enfocar(objetivo)
   }
   const destino=action==='avanzar'||action===elegida?.accion?elegida:materias.find(m=>m.accion===action)
   if(destino){location.href=destino.href;return}
   const turn=action.startsWith('girar')
-  const classroomTurn=turn&&interior(pose.nodo)
+  const sala=salaDe(pose.nodo)
+  const classroomTurn=turn&&!!sala
   if(classroomTurn&&pose.rumbo===(action==='girarDer'?90:270))return
   const r=resolver(e,pose,action)
   // Al cambiar de pared desde un primer plano, recuperar la vista general.
-  if(classroomTurn)r.destino.nodo=aula.entrada
+  if(classroomTurn&&r.destino)r.destino.nodo=sala.entrada
   if(!r.destino)return
   busy=true
   try{
@@ -177,7 +156,10 @@ async function move(action){
     const ms=matchMedia('(prefers-reduced-motion: reduce)').matches?0:classroomTurn?190:115
     const frame={opacity:.38,transform:turn?'translateX('+dx+') scale(1.17)':action==='retroceder'?'scale(.97)':'scale(1.12)'}
     if(ms)await el('photo').animate([{},frame],ms).finished
-    if(cerca&&action==='retroceder')history.replaceState(null,'','#aula')
+    if(cerca&&action==='retroceder'){
+      const alias=aliasDe(sala?.entrada)
+      history.replaceState(null,'',alias?'#'+alias:location.pathname+location.search)
+    }
     show(r.destino)
     if(ms)await el('photo').animate([classroomTurn?{opacity:.55,transform:'translateX('+(action==='girarIzq'?'-8%':'8%')+') scale(1.17)'}:{opacity:.55}, {opacity:1}],ms).finished
   }catch{notice('No se ha podido abrir la escena.')}
@@ -189,7 +171,8 @@ for(const [id,action] of Object.entries({left:'girarIzq',right:'girarDer',go:'av
 
 const menu=el('menu')
 const cursos=Object.values(Object.groupBy(materias,m=>m.curso)).map(grupo=>({
-  nombre:grupo[0].cursoNombre,marca:grupo[0].cursoNombre.split(' ')[0],escena:'#aula',
+  nombre:grupo[0].cursoNombre,marca:grupo[0].cursoNombre.split(' ')[0],
+  escena:aliasSala?'#'+aliasSala:undefined,
   hijos:grupo.map(m=>({nombre:m.nombre,marca:m.marca,escena:'#'+m.hash,
     hijos:m.entregas.map(t=>({nombre:t.periodo,marca:t.abreviatura,href:t.href}))}))
 }))
