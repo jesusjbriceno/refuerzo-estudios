@@ -84,11 +84,10 @@ test('Las actividades apaisadas piden pantalla horizontal y ninguna materia trae
     const apaisadas=datos.actividades.filter(a=>a.apaisado)
     if(m.id==='fisica'){
       assert.equal(apaisadas.length,datos.actividades.length,m.href)
-    }else if(['matematicas-b','biologia','filosofia'].includes(m.id)){
+    }else if(['matematicas-b','biologia','filosofia','lengua'].includes(m.id)){
       assert.equal(apaisadas.length,0,m.href)
     }else{
-      // API: la declaración apaisado de materia.json es la fuente del aviso del núcleo.
-      assert.ok(apaisadas.every(a=>datos.actividades.some(x=>x.id===a.id)),m.href)
+      assert.fail(m.href+': falta fijar aquí qué actividades de la materia son apaisadas')
     }
     assert.ok(!readFileSync(join(carpeta(m),'cuerpo.html'),'utf8').includes('class="giro"'),m.href+' trae su propio aviso')
     assert.ok(!readFileSync(join(carpeta(m),'cabecera.html'),'utf8').includes('movil.css'),m.href+' enlaza movil.css')

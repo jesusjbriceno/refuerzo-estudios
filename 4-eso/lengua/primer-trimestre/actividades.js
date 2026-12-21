@@ -82,11 +82,11 @@ Materia.iniciar = function (escenario, contexto) {
       marcar(-1)
       if (!ronda.length) {
         aprobar()
-        panel.innerHTML = '<h2>'+puntos+' de 9 a la primera</h2>Has identificado las nueve firmas. Vuelve a las fichas para repasar las obras.'
+        panel.innerHTML = '<h2>'+puntos+' de '+autores.length+' a la primera</h2>Has identificado todas las firmas. Vuelve a las fichas para repasar las obras.'
         modo.focus()
         return
       }
-      panel.innerHTML = '<small>PISTA '+(10-ronda.length)+' / 9 · RECREACIÓN</small><h2>¿Quién firma?</h2><blockquote>'+autores[ronda[0]][6]+'</blockquote><p>Elige un autor de la galería.</p>'
+      panel.innerHTML = '<small>PISTA '+(autores.length+1-ronda.length)+' / '+autores.length+' · RECREACIÓN</small><h2>¿Quién firma?</h2><blockquote>'+autores[ronda[0]][6]+'</blockquote><p>Elige un autor de la galería.</p>'
       nav.firstChild.focus()
     }
     modo.onclick = () => {
@@ -102,7 +102,7 @@ Materia.iniciar = function (escenario, contexto) {
       modo.textContent = 'Volver a las fichas'
       puntos = 0
       ronda = autores.map((_,i)=>i)
-      for(let i=8;i>0;i--) {
+      for(let i=ronda.length-1;i>0;i--) {
         const j = Math.floor(Math.random()*(i+1))
         ;[ronda[i],ronda[j]] = [ronda[j],ronda[i]]
       }

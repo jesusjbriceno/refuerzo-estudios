@@ -1,6 +1,6 @@
 # Lengua de 4.º ESO · Primera evaluación
 
-Entrega con la API de la materia (T6, `Materia.iniciar`). La carpeta de contenido es `4-eso/lengua/primer-trimestre/`. No incluye cambios de catálogo, estantería ni núcleo: el registro de la materia está en el catálogo del centro y la prueba del escenario en `tests/lengua.cjs`.
+Entrega con la API de la materia (T6, `Materia.iniciar`). La carpeta de contenido es `4-eso/lengua/primer-trimestre/`. La integración registró la materia en el catálogo del centro, le dio un puesto en la estantería del aula (nodo `3`, junto a Física y Matemáticas B) y añadió la prueba del escenario `tests/lengua.cjs` a la CI.
 
 En la entrega del catálogo se necesitan estos campos, además de los datos de ubicación del centro. Los JSON de datos se listan también en `recursos`, como exige el contrato:
 
