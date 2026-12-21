@@ -2,6 +2,8 @@
 
 ## [No publicado]
 
+- El recorrido lee el plano del centro incrustado en `index.html`: el motor, las salas y sus fondos, las salidas con sus etiquetas y retrocesos, las zonas, los pines y las próximas salen de `centros/<id>/` al compilar. `comun/aula.js` deja de guardar geometría y se retira del núcleo; las vistas y fondos de la distribución también se derivan del plano.
+- Corregido: la estantería con rumbo 90, 180 o 270 se muestra como una pose interior normal, sin lanzar el error de `show()` al no haber materia en esa vista.
 - La identidad del centro vive en `centros/camino-de-clase/centro.json` y en general en `centros/<id>/centro.json`. La variable `CENTRO` elige el centro al compilar (`camino-de-clase` por defecto); un identificador inválido o un centro inexistente detienen la compilación con un error claro.
 - Los datos de cada centro se separan en `centros/<id>/navegacion.json`, `interacciones.json` y `catalogo.json`, equivalentes al recorrido y al registro actuales. [scripts/esquemas.mjs](scripts/esquemas.mjs) los valida junto con `centro.json` y los planes didácticos; `npm run build` rechaza datos inválidos o incoherentes con un mensaje en español que indica la ruta.
 

@@ -8,7 +8,7 @@ El proyecto es un centro virtual de refuerzo de estudios. Hoy incluye el primer 
 
 El **núcleo** es común a todos los centros:
 
-- El recorrido y el motor: [recorrido.js](../recorrido.js), [motor.js](../motor.js), [aula.js](../comun/aula.js) y [cuaderno.js](../comun/cuaderno.js).
+- El recorrido y el motor: [recorrido.js](../recorrido.js), [motor.js](../motor.js) y [cuaderno.js](../comun/cuaderno.js). El recorrido lee el plano compilado e incrustado en `index.html`; la geometría del aula vive en los datos del centro y `comun/aula.js` se ha retirado.
 - Las plantillas y el pie: [plantilla.mjs](../scripts/plantilla.mjs). La constante `ORIGEN` guarda el nombre y el repositorio del proyecto original.
 - El progreso y la compatibilidad: [progreso.js](../comun/progreso.js), [cuaderno.js](../comun/cuaderno.js) y [compatibilidad.js](../comun/compatibilidad.js).
 - El empaquetado y las comprobaciones: [distribuir.mjs](../scripts/distribuir.mjs), [Dockerfile](../Dockerfile) y las pruebas.
@@ -35,7 +35,7 @@ Cada centro describe sus datos en `centros/<id>/` con cuatro archivos JSON:
 - [interacciones.json](../centros/camino-de-clase/interacciones.json): dónde se sitúa cada materia en el espacio, los puestos próximos y los pines de navegación.
 - [catalogo.json](../centros/camino-de-clase/catalogo.json): cursos, periodos y materias (datos académicos, entregas y compatibilidad del progreso). Los planes didácticos viven junto al contenido, en `4-eso/<materia>/plan.json`, y el catálogo los referencia.
 
-El núcleo (`recorrido.js`, `motor.js`, `comun/*` y `scripts/*`) no contiene datos de un centro concreto: los esquemas y el adaptador están en [scripts/esquemas.mjs](../scripts/esquemas.mjs), y `src/content.config.ts` los carga como colección de Astro. `npm run build` rechaza con un mensaje en español que nombra la ruta cualquier dato inválido o incoherente del centro seleccionado. La migración del recorrido y del catálogo para que lean estos archivos está en curso.
+El núcleo (`recorrido.js`, `motor.js`, `comun/*` y `scripts/*`) no contiene datos de un centro concreto: los esquemas y el adaptador están en [scripts/esquemas.mjs](../scripts/esquemas.mjs), y `src/content.config.ts` los carga como colección de Astro. `scripts/distribuir.mjs` usa `cargarCentro(dirCentro)` y `planoCentro` para incrustar en `index.html`, dentro de `<script type="application/json" id="plano">`, el motor de `aMotor(navegacion)`, las salas y sus fondos, las salidas con sus etiquetas y retrocesos, las zonas, los pines de navegación y las próximas. El plano escapa `<` y funciona desde `file://` sin `fetch`. `npm run build` rechaza con un mensaje en español que nombra la ruta cualquier dato inválido o incoherente del centro seleccionado. El catálogo académico de `comun/materias.js` sigue pendiente de T5.
 
 ## Compilación con Astro (en transición)
 
@@ -109,7 +109,7 @@ El [catálogo](../catalogo.mjs) valida los planes didácticos. El registro descr
 
 El cuaderno agrupa las materias por curso. Para añadir un segundo trimestre a la misma materia, añade una entrada a otrosTrimestres con trimestre, recursos y, si hacen falta, datos y adaptador. La página vive en la carpeta del periodo. El primer trimestre mantiene su fragmento histórico. Los demás añaden el nombre del periodo al fragmento. Los adaptadores antiguos solo se declaran en la entrega original.
 
-El [plano del aula](../comun/aula.js) contiene las posiciones, imágenes y escalas. El registro valida la separación entre pines de contenido y retira el anuncio de Lengua al ocupar su lugar. Comprueba visualmente los rótulos en móvil. Registrar un curso permite agrupar sus entregas en el cuaderno. Para representar un aula física distinta hay que ampliar también el plano y el pasillo.
+El plano de las salas vive en `centros/<id>/navegacion.json` e `interacciones.json`, y el recorrido lo lee incrustado en la página. Los esquemas validan al compilar la separación entre pines de contenido y retiran el anuncio de Lengua al ocupar su lugar. Comprueba visualmente los rótulos en móvil. Registrar un curso permite agrupar sus entregas en el cuaderno. Para representar un aula física distinta basta con cambiar los datos del centro; el núcleo no guarda nodos, etiquetas de paso ni alias.
 
 ## Progreso y compatibilidad
 

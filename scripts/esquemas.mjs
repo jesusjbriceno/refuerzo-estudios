@@ -50,6 +50,7 @@ export const esquemaNavegacion=z.object({
     id:texto,
     nombre:texto,
     zona:texto.optional(),
+    atras:texto.optional(),
     xy:z.tuple([z.number(),z.number()]),
     sala:texto.optional(),
     vistas:tabla(texto,cardinales,'Vista').optional(),
@@ -344,6 +345,42 @@ export function cargarCentro(dir){
     }
   }
   return validarCentro({centro,navegacion,interacciones,catalogo,planes})
+}
+
+export function planoCentro({navegacion,interacciones}){
+  const motor=aMotor(navegacion)
+  const nodos={}
+  for(const nodo of navegacion.nodos){
+    const salidas={}
+    for(const [h,salida] of Object.entries(nodo.salidas)){
+      const etiquetas={}
+      if(salida.etiqueta!==undefined)etiquetas.etiqueta=salida.etiqueta
+      if(salida.atras!==undefined)etiquetas.atras=salida.atras
+      salidas[h]=etiquetas
+    }
+    const meta={salidas}
+    if(nodo.zona!==undefined)meta.zona=nodo.zona
+    if(nodo.sala!==undefined)meta.sala=nodo.sala
+    if(nodo.estante!==undefined)meta.estante=nodo.estante
+    if(nodo.escala!==undefined)meta.escala=nodo.escala
+    if(nodo.atras!==undefined)meta.atras=nodo.atras
+    nodos[nodo.id]=meta
+  }
+  return {
+    motor,
+    salas:navegacion.salas.map(sala=>({...sala,fondos:{...sala.fondos}})),
+    alias:{...navegacion.alias},
+    nodos,
+    pines:interacciones.pines.map(p=>({...p,pin:[...p.pin]})),
+    proximas:interacciones.proximas.map(p=>({...p,pin:[...p.pin]}))
+  }
+}
+
+export function incrustarPlano(html,plano){
+  const patron=/<script type="application\/json" id="plano">[\s\S]*?<\/script>/
+  if(!patron.test(html))throw new Error('index.html necesita el bloque <script type="application/json" id="plano">')
+  return html.replace(patron,()=>'<script type="application/json" id="plano">'+
+    JSON.stringify(plano).replaceAll('<','\\u003c')+'</script>')
 }
 
 export function aMotor(navegacion){

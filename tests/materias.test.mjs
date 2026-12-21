@@ -35,7 +35,6 @@ for(const m of entregas)test(m.nombre+' comparte plantilla y declara sus recurso
   }
 })
 
-import mapa from '../comun/aula.js'
 import {Progreso,Retos} from '../comun/progreso.js'
 test('La plantilla rechaza marcadores duplicados, ausentes o cruzados',()=>{
   const m=materias[0],html=readFileSync(m.href,'utf8')
@@ -44,11 +43,6 @@ test('La plantilla rechaza marcadores duplicados, ausentes o cruzados',()=>{
     html.replace('<!-- /meta -->',''),
     html.replace('<!-- /meta -->','<!-- volver -->').replace('<header><!-- volver -->','<header><!-- /meta -->')
   ])assert.throws(()=>plantilla(m,cambio),/marcadores/)
-})
-test('Una quinta materia ocupa su plaza y se detectan pines en conflicto',()=>{
-  const lengua={id:'lengua',nombre:'Lengua',nodo:'3',rumbo:0,pin:[24,44],atajo:[24,51]}
-  assert.equal(mapa.validarPines([...materias,lengua]).length,0)
-  assert.throws(()=>mapa.validarPines([...materias,{...lengua,atajo:[45,44]}]),/Pines/)
 })
 test('El segundo trimestre y un curso distinto no heredan claves ni migraciones de Física T1',()=>{
   const fisica=materias.find(m=>m.id==='fisica')

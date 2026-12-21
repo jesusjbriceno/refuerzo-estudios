@@ -8,12 +8,11 @@ import {createRequire} from 'node:module'
 import {runInNewContext} from 'node:vm'
 import {spawnSync} from 'node:child_process'
 import {dirCentro} from '../scripts/centro.mjs'
-import {cargarCentro,aMotor,validarCentro,esquemaDatosCentro} from '../scripts/esquemas.mjs'
+import {cargarCentro,aMotor,validarCentro,esquemaDatosCentro,planoCentro} from '../scripts/esquemas.mjs'
 
 const require=createRequire(import.meta.url)
 const raiz=dirname(dirname(fileURLToPath(import.meta.url)))
 const registro=require('../comun/materias.js')
-const mapa=require('../comun/aula.js')
 const compat=require('../comun/compatibilidad.js')
 const {resolver,seleccionar,preparar}=runInNewContext(
   readFileSync(join(raiz,'motor.js'),'utf8')+'\n;({resolver, seleccionar, preparar})',{URL})
@@ -148,13 +147,21 @@ test('la compatibilidad del catálogo coincide con comun/compatibilidad.js',()=>
   assert.equal(typeof compat.talleres.normalizar,'function')
 })
 
-test('próximas y pines de navegación coinciden con el aula y el recorrido actuales',()=>{
-  assert.deepEqual(interacciones.proximas,mapa.aula.proximas)
-  assert.deepEqual(interacciones.pines,[
+test('próximas, pines y etiquetas de salida llegan al plano del recorrido',()=>{
+  const plano=planoCentro(datos)
+  assert.deepEqual(plano.motor,aMotor(navegacion))
+  assert.deepEqual(plano.proximas,interacciones.proximas)
+  assert.deepEqual(plano.pines,interacciones.pines)
+  assert.deepEqual(plano.pines,[
     {nodo:'uno',rumbo:90,pin:[15,48],texto:'Hacia 4.º ESO',accion:'girarIzq'},
     {nodo:'uno',rumbo:0,pin:[12,48],texto:'Girar al patio',accion:'girarIzq'},
     {nodo:'uno',rumbo:180,pin:[82,48],texto:'Girar al patio',accion:'girarDer'}
   ])
+  assert.equal(plano.nodos.salida.atras,'Entrar en Secundaria')
+  assert.equal(plano.nodos['2'].salidas['90'].atras,false)
+  assert.equal(plano.nodos['2'].salidas['180'].etiqueta,'Salir del aula')
+  assert.deepEqual(plano.salas,navegacion.salas)
+  assert.deepEqual(plano.alias,navegacion.alias)
 })
 
 test('Las formas inválidas de cada archivo nombran la ruta en español',()=>{

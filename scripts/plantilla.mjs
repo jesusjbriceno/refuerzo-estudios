@@ -1,7 +1,8 @@
 import {createHash} from 'node:crypto'
 import {readFileSync,writeFileSync} from 'node:fs'
 import registro from '../comun/materias.js'
-import {centro} from './centro.mjs'
+import {centro,dirCentro} from './centro.mjs'
+import {cargarCentro,planoCentro,incrustarPlano} from './esquemas.mjs'
 
 const {entregas}=registro
 // Núcleo: el proyecto del que parte cualquier centro. Cada fork cambia centros/<id>/centro.json, no esto.
@@ -81,6 +82,10 @@ ${pieSitio(base)}`
 }
 if(process.argv.includes('--actualizar')){
   const cambios=entregas.map(m=>[m.href,plantilla(m,readFileSync(m.href,'utf8'))])
-  for(const [ruta,base] of paginas)cambios.push([ruta,pagina(readFileSync(ruta,'utf8'),base)])
+  for(const [ruta,base] of paginas){
+    let html=pagina(readFileSync(ruta,'utf8'),base)
+    if(ruta==='index.html')html=incrustarPlano(html,planoCentro(cargarCentro(dirCentro)))
+    cambios.push([ruta,html])
+  }
   for(const [ruta,html] of cambios)writeFileSync(ruta,html)
 }
