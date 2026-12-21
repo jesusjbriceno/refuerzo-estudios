@@ -1,4 +1,5 @@
 // Instantánea de {materias,entregas} de comun/materias.js en 4840a8d.
+// Actualizada en T8: Filosofía en su primer plano (filosofia/270) y atajos de pared de Biología y Filosofía.
 // Se omiten las funciones de adaptador. El campo antiguo centro se correlaciona con orden en la prueba.
 module.exports = {
   "materias": [
@@ -165,6 +166,10 @@ module.exports = {
         56
       ],
       "pared": "Biología",
+      "atajo": [
+        92,
+        50
+      ],
       "descripcion": "Investiga la célula, el ADN y la herencia en ocho experimentos interactivos.",
       "recursos": [
         "laboratorio.js",
@@ -190,6 +195,10 @@ module.exports = {
             56
           ],
           "pared": "Biología",
+          "atajo": [
+            92,
+            50
+          ],
           "descripcion": "Investiga la célula, el ADN y la herencia en ocho experimentos interactivos.",
           "recursos": [
             "laboratorio.js",
@@ -215,13 +224,17 @@ module.exports = {
       "marca": "Fil.",
       "hash": "filosofia",
       "accion": "filo",
-      "nodo": "2",
+      "nodo": "filosofia",
       "rumbo": 270,
       "pin": [
         50,
         56
       ],
       "pared": "Filosofía",
+      "atajo": [
+        8,
+        50
+      ],
       "descripcion": "Viaja por las épocas, participa en el café filosófico y practica con un simulacro de examen.",
       "datos": [
         "cafe",
@@ -258,13 +271,17 @@ module.exports = {
           "marca": "Fil.",
           "hash": "filosofia",
           "accion": "filo",
-          "nodo": "2",
+          "nodo": "filosofia",
           "rumbo": 270,
           "pin": [
             50,
             56
           ],
           "pared": "Filosofía",
+          "atajo": [
+            8,
+            50
+          ],
           "descripcion": "Viaja por las épocas, participa en el café filosófico y practica con un simulacro de examen.",
           "datos": [
             "cafe",
@@ -379,6 +396,10 @@ module.exports = {
         56
       ],
       "pared": "Biología",
+      "atajo": [
+        92,
+        50
+      ],
       "descripcion": "Investiga la célula, el ADN y la herencia en ocho experimentos interactivos.",
       "recursos": [
         "laboratorio.js",
@@ -402,13 +423,17 @@ module.exports = {
       "marca": "Fil.",
       "hash": "filosofia",
       "accion": "filo",
-      "nodo": "2",
+      "nodo": "filosofia",
       "rumbo": 270,
       "pin": [
         50,
         56
       ],
       "pared": "Filosofía",
+      "atajo": [
+        8,
+        50
+      ],
       "descripcion": "Viaja por las épocas, participa en el café filosófico y practica con un simulacro de examen.",
       "datos": [
         "cafe",

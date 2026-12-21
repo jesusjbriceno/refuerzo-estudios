@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440, initial-scale=1">
+<title>03 · Marco de cuaderno · Marco de materia</title>
+<style>
+:root{
+  --ink:#091435;
+  --papel:#fff8e4;
+  --papel-claro:#fffdf1;
+  --papel-alto:#fff8e6;
+  --sol:#ffda00;
+  --sol-hover:#ffe762;
+  --mint:#17dfdc;
+  --foco:#075662;
+  --tinta-clara:#d9e1ef;
+  --aula-1:#161134;
+  --aula-2:#101730;
+  --fuente:system-ui,sans-serif;
+  --mono:monospace;
+}
+*{box-sizing:border-box}
+html,body{width:1440px;height:900px;margin:0;overflow:hidden}
+body{
+  color:var(--ink);font-family:var(--fuente);
+  background:
+    radial-gradient(circle at 14% 8%,var(--aula-1) 0,transparent 40%),
+    radial-gradient(circle at 88% 8%,var(--aula-2) 0,transparent 42%),
+    radial-gradient(#253255 1px,transparent 1px) 0 0/6px 6px,
+    var(--ink);
+}
+button,a,input{font-family:inherit}
+a{text-decoration:none}
+.board{width:1440px;height:900px;padding:14px 18px 16px;display:grid;grid-template-rows:auto 1fr auto;gap:10px}
+.cab{display:flex;align-items:center;justify-content:space-between;gap:20px;color:var(--papel-alto)}
+.titulo-dir{display:flex;align-items:baseline;gap:10px;white-space:nowrap}
+.num{font:italic 950 26px/1 var(--fuente);color:var(--sol);text-shadow:2px 2px var(--ink)}
+.titulo-dir h1{margin:0;font:italic 950 26px/1.05 var(--fuente);letter-spacing:-.045em}
+.titulo-dir small{font-size:10.5px;color:var(--tinta-clara)}
+.compromiso{margin:0;max-width:800px;font-size:11px;line-height:1.45;color:var(--tinta-clara);text-align:right}
+.compromiso b{color:var(--sol)}
+.acentos{display:inline-flex;gap:9px;margin-left:10px;font-family:var(--mono);font-size:9.5px;color:var(--papel-alto);vertical-align:1px}
+.acentos i{display:inline-block;width:9px;height:9px;border-radius:50%;border:2px solid var(--ink);background:var(--c);margin-right:3px;vertical-align:-1px}
+
+.marcos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;min-height:0}
+.pagina{
+  --acento:#17dfdc;
+  min-height:0;overflow:hidden;display:flex;flex-direction:column;
+  border:3px solid var(--ink);border-radius:4px;box-shadow:6px 6px var(--ink);
+  background:
+    repeating-linear-gradient(0deg,transparent 0 21px,color-mix(in srgb,var(--ink) 5%,transparent) 21px 22px),
+    color-mix(in srgb,var(--acento) 12%,var(--papel));
+}
+.pagina.filo{--acento:#ffda00}
+.pagina.mates{--acento:#ffa7be}
+
+/* Línea de título, marco y pestaña lateral */
+.linea{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-shrink:0;
+  padding:7px 9px;border-bottom:2px solid var(--ink);
+  background:color-mix(in srgb,var(--acento) 16%,var(--papel-alto));
+}
+.titulo-linea{min-width:0;text-align:right}
+.migas{margin:0;font:700 8px/1.2 var(--fuente);letter-spacing:0;color:color-mix(in srgb,var(--ink) 74%,transparent);white-space:nowrap}
+.nombre{margin:1px 0 0;font:italic 950 20px/1.02 var(--fuente);letter-spacing:-.045em;white-space:nowrap}
+.punto{display:inline-block;width:8px;height:8px;margin-left:3px;background:var(--acento);border:2px solid var(--ink);border-radius:1px;vertical-align:2px}
+.marco-wrap{position:relative;flex:1;min-height:0;margin:7px 21px 8px 9px;display:flex}
+.marco{
+  flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;overflow:hidden;
+  border:2px solid var(--ink);border-radius:4px;box-shadow:3px 3px var(--ink);background:var(--ink);
+}
+.pestana{
+  position:absolute;right:-20px;top:20px;z-index:2;width:20px;padding:8px 2px;
+  writing-mode:vertical-rl;text-orientation:mixed;display:flex;align-items:center;justify-content:center;
+  font:800 8px/1 var(--fuente);letter-spacing:.02em;color:var(--ink);
+  background:var(--acento);border:2px solid var(--ink);border-radius:0 4px 4px 0;
+  box-shadow:2px 2px var(--ink);cursor:pointer;white-space:nowrap;
+}
+.pestana:hover{background:var(--sol-hover)}
+.cierre{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 9px;
+  flex-shrink:0;border-top:2px solid var(--ink);
+  background:color-mix(in srgb,var(--acento) 14%,var(--papel));
+}
+.identidad{margin:0;font:700 9px/1.3 var(--fuente);color:var(--ink)}
+.identidad b{font-style:italic;font-weight:900}
+
+/* Controles base */
+.volver{
+  display:inline-flex;align-items:center;justify-content:center;min-height:26px;padding:5px 7px;
+  font:italic 900 8.5px/1.15 var(--fuente);color:var(--ink);background:var(--papel-alto);
+  border:2px solid var(--ink);border-radius:4px;box-shadow:2px 2px var(--ink);
+  cursor:pointer;transform:skew(-6deg);white-space:nowrap;flex-shrink:0;
+}
+.volver span{display:inline-block;transform:skew(6deg)}
+.volver:hover{background:var(--sol-hover)}
+.chip{
+  display:inline-flex;align-items:center;gap:4px;min-height:26px;padding:4px 5px;
+  border:2px solid var(--ink);border-radius:4px;background:var(--papel);
+  box-shadow:2px 2px var(--ink);font:800 8.5px/1 var(--fuente);color:var(--ink);
+  cursor:pointer;white-space:nowrap;flex-shrink:0;
+}
+.chip:hover{background:var(--sol-hover)}
+.barra{display:inline-block;width:24px;height:7px;border:2px solid var(--ink);border-radius:2px;background:var(--papel-claro);overflow:hidden;flex-shrink:0}
+.barra i{display:block;height:100%;background:var(--acento)}
+.volver:focus-visible,.btn:focus-visible,.pestana:focus-visible{outline:3px solid var(--foco);outline-offset:3px}
+
+/* Escena dentro del marco */
+.escena{
+  flex:1;min-height:0;overflow:hidden;padding:9px;display:flex;flex-direction:column;
+  color:var(--papel-alto);
+  background:
+    radial-gradient(ellipse at 82% 0%,color-mix(in srgb,var(--acento) 34%,transparent) 0%,transparent 46%),
+    radial-gradient(ellipse at 0% 100%,color-mix(in srgb,var(--acento) 18%,transparent) 0%,transparent 42%),
+    linear-gradient(160deg,var(--aula-1),var(--ink) 55%,var(--aula-2));
+}
+.exp{flex:1;min-height:0;display:flex;flex-direction:column;gap:7px}
+.tag{display:inline-block;font:800 7px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--acento)}
+
+/* Física */
+.exp-fisica{justify-content:space-between}
+.salas{display:flex;flex-wrap:wrap;gap:3px}
+.sala{font:800 8px/1.1 var(--fuente);padding:3px 5px;border:1.5px solid color-mix(in srgb,var(--papel-alto) 40%,transparent);border-radius:3px;color:var(--papel-alto);white-space:nowrap}
+.sala[aria-current="true"]{background:var(--acento);color:var(--ink);border-color:var(--ink);font-style:italic}
+.sala.ok{color:var(--acento);border-color:color-mix(in srgb,var(--acento) 55%,transparent)}
+.lab{display:grid;grid-template-columns:1.02fr .98fr;gap:6px;min-height:0;flex:1}
+.panel{background:#0a122d;border:1.5px solid color-mix(in srgb,var(--acento) 42%,var(--ink));border-radius:4px;padding:6px;min-width:0}
+.escena-f{display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+.escena-f svg{width:100%;flex:1;min-height:70px;height:auto;display:block}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.stats span{font-size:7px;line-height:1.2;color:var(--tinta-clara)}
+.stats b{display:block;font:800 9px/1.15 var(--fuente);color:var(--papel-alto)}
+.sliders{display:flex;flex-direction:column;justify-content:center;gap:9px}
+.sliders h3{margin:1px 0 2px;font:italic 900 12px/1.1 var(--fuente);letter-spacing:-.02em}
+.control label{display:flex;justify-content:space-between;gap:4px;font:700 8.5px/1.2 var(--fuente);color:var(--tinta-clara)}
+.control b{color:var(--papel-alto)}
+.pista{margin-top:5px;height:8px;border:1.5px solid color-mix(in srgb,var(--papel-alto) 50%,transparent);border-radius:3px;position:relative;background:#101730}
+.pista i{position:absolute;left:-1px;top:-1px;bottom:-1px;background:var(--acento);border-radius:2px;border:1.5px solid var(--ink)}
+.pista u{position:absolute;top:50%;width:10px;height:10px;border-radius:50%;background:var(--papel-alto);border:1.5px solid var(--ink);transform:translate(-50%,-50%)}
+.reto{background:color-mix(in srgb,var(--acento) 15%,var(--papel-alto));border:2px solid var(--ink);border-radius:4px;box-shadow:2px 2px var(--ink);padding:7px 8px;color:var(--ink);flex-shrink:0}
+.reto .tag{color:var(--foco)}
+.reto p{margin:3px 0 5px;font:800 10px/1.25 var(--fuente)}
+.opts{display:flex;flex-wrap:wrap;gap:4px}
+.opt{font:800 8px/1.1 var(--fuente);padding:4px 6px;border:1.5px solid var(--ink);border-radius:3px;background:var(--papel-claro);white-space:nowrap;color:var(--ink)}
+
+/* Filosofía */
+.exp-filo{display:flex;flex-direction:column;justify-content:center}
+.tablet{flex:0 1 auto;min-height:0;max-height:100%;display:flex;flex-direction:column;gap:8px;padding:9px 10px;border-radius:16px;border:2px solid color-mix(in srgb,var(--acento) 30%,#091435);background:radial-gradient(ellipse at 72% 0%,#193946 0%,#101730 60%,#0a122d 100%);box-shadow:0 0 0 4px #101730,0 8px 14px #060e21aa;color:var(--papel-alto);overflow:hidden}
+.tablet-bar{display:flex;justify-content:space-between;align-items:center;font:700 7.5px/1 var(--fuente);color:var(--tinta-clara);letter-spacing:.04em;flex-shrink:0}
+.tablet-bar time{font-family:var(--mono)}
+.tablet-title{margin:0;font:italic 700 19px/1.05 Georgia,serif;letter-spacing:-.03em;color:#fff9e8;text-shadow:1px 2px #101930;flex-shrink:0}
+.timeline-wrap{position:relative;flex-shrink:0}
+.timeline{display:flex;gap:3px;overflow:hidden}
+.epoca{flex:0 0 71px;display:flex;flex-direction:column;gap:2px;padding:4px;border-radius:7px;background:#fff9e8;color:#112039;border:2px solid #101930;box-shadow:2px 2px #101930}
+.epoca .fig{height:40px;border-radius:5px;border:1.5px solid #091435;position:relative;overflow:hidden;background:linear-gradient(180deg,#ffda00 0 38%,#83dfca 38% 100%)}
+.epoca:nth-child(2) .fig{background:linear-gradient(180deg,#bdb2ff 0 42%,#112238 42% 100%)}
+.epoca:nth-child(3) .fig{background:linear-gradient(180deg,#ffc775 0 34%,#091435 34% 100%)}
+.epoca:nth-child(4) .fig{background:linear-gradient(180deg,#92d8ff 0 40%,#17233a 40% 100%)}
+.epoca .fig::after{content:"";position:absolute;left:8px;top:7px;width:12px;height:12px;border-radius:50%;background:#fff9e8;border:1.5px solid #091435}
+.epoca .fecha{font:800 6.5px/1.2 var(--fuente);letter-spacing:.03em;text-transform:uppercase;color:#17233a}
+.epoca .tit{font:700 7.5px/1.18 var(--fuente)}
+.epoca.ok .fecha{color:#075662}
+.cafe{flex:0 0 auto;display:grid;grid-template-columns:auto 1fr;gap:8px;padding:9px 10px;border-radius:8px;background:#fff9e8;color:#112039;border:2px solid #101930;box-shadow:2px 2px #101930;overflow:hidden}
+.avatares{display:flex;flex-direction:column;gap:4px;align-items:center}
+.avatar{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:italic 700 11px Georgia,serif;border:2px solid #101930;background:#ffdf60;color:#112039}
+.avatar:nth-child(2){background:#83dfca}
+.avatar:nth-child(3){background:#bdb2ff}
+.cafe-txt{min-width:0;display:flex;flex-direction:column;justify-content:flex-start;gap:7px}
+.cafe small{font:800 7px/1 var(--fuente);letter-spacing:.06em;text-transform:uppercase;color:#17233a}
+.cafe p{margin:2px 0 0;font:italic 700 11px/1.5 Georgia,serif}
+.respuestas{display:flex;flex-direction:column;gap:3px}
+.resp{font:700 8px/1.15 var(--fuente);padding:4px 6px;border:1.5px solid #101930;border-radius:5px;background:#e5f6ef}
+.simulacro{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:7px;background:#fff9e8;color:#112039;border:2px solid #101930;box-shadow:2px 2px #101930;flex-shrink:0}
+.simulacro b{font:800 9px/1.2 var(--fuente)}
+.simulacro small{display:block;font:700 7.5px/1.2 var(--fuente);color:#17233a}
+.simulacro span{font:800 8.5px/1 var(--fuente);padding:4px 7px;border:2px solid #101930;border-radius:5px;background:#ffdf60;white-space:nowrap}
+
+/* Matemáticas B */
+.exp-mates{gap:6px}
+.talleres{display:flex;flex-wrap:wrap;gap:3px}
+.taller{font:800 8px/1.1 var(--fuente);padding:3px 5px;border:1.5px solid color-mix(in srgb,var(--papel-alto) 40%,transparent);border-radius:3px;color:var(--papel-alto);white-space:nowrap}
+.taller[aria-current="true"]{background:var(--acento);color:var(--ink);border-color:var(--ink);font-style:italic}
+.modos{display:flex;gap:4px;flex-wrap:wrap}
+.modo{font:800 8px/1.1 var(--fuente);padding:5px 7px;border:2px solid var(--ink);border-radius:4px;background:color-mix(in srgb,var(--acento) 18%,var(--papel-alto));color:var(--ink);box-shadow:2px 2px var(--ink);white-space:nowrap}
+.modo[aria-pressed="true"]{background:var(--acento);font-style:italic}
+.mesa{flex:1;min-height:0;display:grid;grid-template-columns:1.04fr .96fr;gap:6px}
+.pizarra,.turno{display:flex;flex-direction:column;justify-content:space-between;gap:5px;padding:8px;border-radius:4px;border:2px solid var(--ink);box-shadow:2px 2px var(--ink);color:var(--ink);min-width:0;overflow:hidden}
+.pizarra{background:#fffdf1}
+.turno{background:var(--papel-claro)}
+.pizarra .tag,.turno .tag{color:var(--foco)}
+.pizarra h3,.turno h3{margin:0;font:italic 900 11px/1.15 var(--fuente);letter-spacing:-.01em}
+.formula{margin:0;padding:6px;border:1.5px solid var(--ink);border-radius:3px;background:#f6f5ef;font:700 12.5px/1.35 var(--mono);text-align:center}
+.tabla{width:100%;border-collapse:collapse;font:700 8px/1.2 var(--mono)}
+.tabla td{border:1px solid color-mix(in srgb,var(--ink) 35%,transparent);padding:3px;text-align:center}
+.raiz{font:700 8.5px/1.2 var(--fuente)}
+.raiz b{font-family:var(--mono)}
+.slider-papel{margin-top:3px;height:7px;border:1.5px solid var(--ink);border-radius:3px;background:#fff;position:relative}
+.slider-papel i{position:absolute;left:-1px;top:-1px;bottom:-1px;width:42%;background:var(--acento);border-radius:2px;border:1.5px solid var(--ink)}
+.slider-papel u{position:absolute;left:42%;top:50%;width:11px;height:11px;border-radius:50%;background:#fff;border:1.5px solid var(--ink);transform:translate(-50%,-50%)}
+.resto{font:800 9px/1.2 var(--fuente);margin:0}
+.nota-p{margin:0;font:700 8px/1.35 var(--fuente);color:color-mix(in srgb,var(--ink) 78%,transparent)}
+.turno p{margin:0;font:800 10px/1.25 var(--fuente)}
+.turno .opts{flex-direction:column;align-items:stretch}
+.turno .opt{white-space:normal}
+.feedback{margin:0;font:700 8px/1.25 var(--fuente);color:var(--foco)}
+.trail{display:flex;gap:3px;flex-wrap:wrap}
+.trail span{width:19px;height:19px;display:grid;place-items:center;border:1.5px solid var(--ink);border-radius:3px;font:800 7.5px/1 var(--fuente);background:var(--papel)}
+.trail span[aria-current="true"]{background:var(--acento);font-style:italic}
+.pista-btn{align-self:flex-start;font:800 8px/1.1 var(--fuente);padding:4px 7px;border:2px solid var(--ink);border-radius:4px;background:var(--papel-alto);box-shadow:2px 2px var(--ink);color:var(--ink);cursor:pointer}
+
+/* Pie de página */
+.pie{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-shrink:0;padding:5px 9px;background:var(--ink);color:var(--tinta-clara);font-size:7.5px;line-height:1.3}
+.pie span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pie b{color:var(--papel-alto);font-weight:700}
+
+/* Tira de piezas comunes */
+.tira{display:grid;grid-template-columns:356px 1fr;gap:12px;height:128px;min-height:0}
+.pieza .volver{font-size:10px;padding:6px 10px;min-height:30px}
+.pieza,.cuaderno{background:var(--papel-claro);border:2px solid var(--ink);border-radius:4px;box-shadow:3px 3px var(--ink);padding:8px 10px;min-width:0;overflow:hidden}
+.tira-rotulo{display:block;font:800 8px/1.2 var(--fuente);letter-spacing:.07em;text-transform:uppercase;color:color-mix(in srgb,var(--ink) 70%,transparent);margin-bottom:5px}
+.pares{display:flex;flex-direction:column;gap:5px}
+.par{display:flex;align-items:center;gap:7px}
+.par small{width:44px;font:800 7.5px/1 var(--fuente);letter-spacing:.06em;text-transform:uppercase;color:var(--foco)}
+.cuaderno{display:flex;flex-direction:column;gap:5px}
+.cuaderno-cab{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.cuaderno-cab strong{font:italic 950 13px/1 var(--fuente);letter-spacing:-.02em}
+.cuaderno-cab .contador{font:800 9.5px/1 var(--fuente)}
+.cuaderno-cab .nota{font-size:8px;color:color-mix(in srgb,var(--ink) 68%,transparent)}
+.cuaderno-cab .puntos{margin-left:auto;display:inline-flex;gap:3px;align-items:center;font-family:var(--mono);font-size:7.5px;color:color-mix(in srgb,var(--ink) 68%,transparent)}
+.puntos i{width:8px;height:8px;border-radius:50%;border:2px solid var(--ink);display:inline-block;background:var(--c)}
+.cerrar{margin-left:6px;width:20px;height:20px;display:grid;place-items:center;border:2px solid var(--ink);border-radius:4px;font:800 11px/1 var(--fuente);background:var(--papel)}
+.grupos{display:grid;grid-template-columns:1fr 1fr;gap:10px;min-height:0;flex:1}
+.grupo{display:flex;flex-direction:column;gap:4px;min-width:0}
+.grupo--fuera{border-left:2px dashed color-mix(in srgb,var(--ink) 35%,transparent);padding-left:12px}
+.grupo-titulo{font:800 8px/1 var(--fuente);letter-spacing:.07em;text-transform:uppercase;color:color-mix(in srgb,var(--ink) 68%,transparent)}
+.acciones{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:28px;padding:5px 9px;
+  font:italic 900 9.5px/1.15 var(--fuente);color:var(--ink);background:var(--papel-alto);
+  border:2px solid var(--ink);border-radius:4px;box-shadow:2px 2px var(--ink);
+  cursor:pointer;transform:skew(-6deg);white-space:nowrap;
+}
+.btn>span{display:inline-block;transform:skew(6deg)}
+.btn--primary{background:var(--sol)}
+.btn--primary:hover{background:var(--sol-hover)}
+.btn--sec{background:var(--papel-claro);font-style:normal;font-weight:800}
+.btn--texto{transform:none;box-shadow:none;background:transparent;border:0;padding:4px 3px;font:800 9px/1.2 var(--fuente);text-decoration:underline;text-underline-offset:2px;min-height:24px}
+.estado{margin:0;font-size:8px;line-height:1.25;color:color-mix(in srgb,var(--ink) 70%,transparent)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main class="board">
+  <header class="cab">
+    <div class="titulo-dir">
+      <span class="num">03</span>
+      <h1>Marco de cuaderno</h1>
+      <small>en torno a tres experiencias distintas</small>
+    </div>
+    <p class="compromiso"><b>Compromiso:</b> la página es un cuaderno teñido por el acento; la experiencia vive en un marco fino con pestaña lateral «Cuaderno N/M» y el título es una línea fina.
+      <span class="acentos">
+        <span><i style="--c:#17dfdc"></i>Física #17dfdc</span>
+        <span><i style="--c:#ffda00"></i>Filosofía #ffda00</span>
+        <span><i style="--c:#ffa7be"></i>Matemáticas B #ffa7be</span>
+      </span>
+    </p>
+  </header>
+
+  <section class="marcos" aria-label="Tres materias con el mismo envoltorio">
+    <!-- FÍSICA -->
+    <article class="pagina fisica" aria-label="Física · laboratorio de salas">
+      <header class="linea">
+        <a class="volver" href="#estanteria"><span>← Volver a la estantería</span></a>
+        <div class="titulo-linea">
+          <p class="migas">4.º ESO / Física / 1.er trimestre</p>
+          <h2 class="nombre">Física<i class="punto" aria-hidden="true"></i></h2>
+        </div>
+      </header>
+      <div class="marco-wrap">
+        <div class="marco">
+          <div class="escena">
+        <div class="exp exp-fisica">
+          <nav class="salas" aria-label="Salas de Física">
+            <span class="sala" aria-current="true">Órbitas</span>
+            <span class="sala ok">✓ Movimiento</span>
+            <span class="sala ok">✓ Caída libre</span>
+            <span class="sala">Fuerzas</span>
+            <span class="sala">Polea</span>
+            <span class="sala">Muelle</span>
+            <span class="sala">Giro</span>
+          </nav>
+          <div class="lab">
+            <div class="panel escena-f">
+              <svg viewBox="0 0 220 120" role="img" aria-label="Satélite en órbita alrededor de la Tierra">
+                <ellipse cx="110" cy="60" rx="92" ry="40" fill="none" stroke="#92d8ff" stroke-width="1.4" stroke-dasharray="4 5" opacity=".7"/>
+                <circle cx="110" cy="60" r="19" fill="#10233f" stroke="#92d8ff" stroke-width="1.5"/>
+                <path d="M94 52c8-6 20-6 30 0M92 66c8 5 24 5 34 0" stroke="#72ebc3" stroke-width="1.6" fill="none" opacity=".8"/>
+                <line x1="110" y1="60" x2="200" y2="60" stroke="#ffda00" stroke-width="2"/>
+                <circle cx="200" cy="60" r="5" fill="#17dfdc" stroke="#091435" stroke-width="1.5"/>
+                <text x="110" y="112" text-anchor="middle" fill="#d9e1ef" font-size="8" font-family="system-ui">r = 6371 + 400 km</text>
+              </svg>
+              <div class="stats">
+                <span>Velocidad<b>7,67 km/s</b></span>
+                <span>Periodo<b>92,4 min</b></span>
+                <span>Peso<b>522 N</b></span>
+              </div>
+            </div>
+            <aside class="panel sliders" aria-label="Panel de controles">
+              <span class="tag">Experimento</span>
+              <h3>¿Más alto, más rápido?</h3>
+              <div class="control">
+                <label>Altura <b>400 km</b></label>
+                <div class="pista" aria-hidden="true"><i style="width:8%"></i><u style="left:8%"></u></div>
+              </div>
+              <div class="control">
+                <label>Masa del astronauta <b>60 kg</b></label>
+                <div class="pista" aria-hidden="true"><i style="width:33%"></i><u style="left:33%"></u></div>
+              </div>
+            </aside>
+          </div>
+          <div class="reto">
+            <span class="tag">Reto de sala</span>
+            <p>Si duplicas la distancia al centro, ¿qué ocurre con g?</p>
+            <div class="opts">
+              <span class="opt">Se reduce a la mitad</span>
+              <span class="opt">Se divide entre cuatro</span>
+              <span class="opt">Se duplica</span>
+            </div>
+          </div>
+        </div>
+          </div>
+        </div>
+        <button class="pestana" type="button" aria-label="Cuaderno 3/7: abrir la hoja con el progreso y las acciones de guardado">Cuaderno 3/7</button>
+      </div>
+      <footer class="cierre">
+        <p class="identidad"><b>Física</b> · 4.º ESO · 1.er trimestre</p>
+        <a class="volver" href="#estanteria"><span>← Volver a la estantería</span></a>
+      </footer>
+      <div class="pie"><span>© 2026 Camino de Clase</span><span>Autoría · Ayuda · Privacidad · GitHub · <b>Apache 2.0</b> · <b>CC BY 4.0</b></span></div>
+    </article>
+
+    <!-- FILOSOFÍA -->
+    <article class="pagina filo" aria-label="Filosofía · tableta con línea de tiempo">
+      <header class="linea">
+        <a class="volver" href="#estanteria"><span>← Volver a la estantería</span></a>
+        <div class="titulo-linea">
+          <p class="migas">4.º ESO / Filosofía / 1.er trimestre</p>
+          <h2 class="nombre">Filosofía<i class="punto" aria-hidden="true"></i></h2>
+        </div>
+      </header>
+      <div class="marco-wrap">
+        <div class="marco">
+          <div class="escena">
+        <div class="exp exp-filo">
+          <div class="tablet">
+            <div class="tablet-bar"><span>4.º ESO / 1.er trimestre</span><time>10:42</time></div>
+            <h3 class="tablet-title">Filosofía en el tiempo</h3>
+            <div class="timeline-wrap">
+              <div class="timeline" aria-label="Línea de tiempo de épocas">
+                <article class="epoca ok"><div class="fig"></div><span class="fecha">✓ Siglo VI a. C.</span><span class="tit">El puerto de Mileto</span></article>
+                <article class="epoca"><div class="fig"></div><span class="fecha">Siglo XIX</span><span class="tit">La tormenta de Comte</span></article>
+                <article class="epoca"><div class="fig"></div><span class="fecha">Siglos XIX y XX</span><span class="tit">El café de la sospecha</span></article>
+                <article class="epoca"><div class="fig"></div><span class="fecha">Hoy · Redes</span><span class="tit">Detective de bulos</span></article>
+                <article class="epoca"><div class="fig"></div><span class="fecha">Hoy · Instituto</span><span class="tit">El consejo escolar</span></article>
+              </div>
+            </div>
+            <article class="cafe">
+              <div class="avatares" aria-label="Marx, Nietzsche y Freud">
+                <span class="avatar" title="Marx">M</span>
+                <span class="avatar" title="Nietzsche">N</span>
+                <span class="avatar" title="Freud">F</span>
+              </div>
+              <div class="cafe-txt">
+                <div>
+                  <small>El café de la sospecha · Marx</small>
+                  <p>«Fabricas guitarras. Ahora aprietas el mismo tornillo mil veces al día y nunca ves la guitarra terminada. Cobras más. <b>¿Has perdido algo?</b>»</p>
+                </div>
+                <div class="respuestas">
+                  <span class="resp">No, si gano más.</span>
+                  <span class="resp">Sí, ya no siento que la guitarra sea mía.</span>
+                </div>
+              </div>
+            </article>
+            <div class="simulacro">
+              <div><b>Simulacro de examen</b><small>10 preguntas tipo test · 12 min</small></div>
+              <span>Empezar</span>
+            </div>
+          </div>
+        </div>
+          </div>
+        </div>
+        <button class="pestana" type="button" aria-label="Cuaderno 2/5: abrir la hoja con el progreso y las acciones de guardado">Cuaderno 2/5</button>
+      </div>
+      <footer class="cierre">
+        <p class="identidad"><b>Filosofía</b> · 4.º ESO · 1.er trimestre</p>
+        <a class="volver" href="#estanteria"><span>← Volver a la estantería</span></a>
+      </footer>
+      <div class="pie"><span>© 2026 Camino de Clase</span><span>Autoría · Ayuda · Privacidad · GitHub · <b>Apache 2.0</b> · <b>CC BY 4.0</b></span></div>
+    </article>
+
+    <!-- MATEMÁTICAS B -->
+    <article class="pagina mates" aria-label="Matemáticas B · talleres con modos">
+      <header class="linea">
+        <a class="volver" href="#estanteria"><span>← Volver a la estantería</span></a>
+        <div class="titulo-linea">
+          <p class="migas">4.º ESO / Matemáticas B / 1.er trimestre</p>
+          <h2 class="nombre">Matemáticas B<i class="punto" aria-hidden="true"></i></h2>
+        </div>
+      </header>
+      <div class="marco-wrap">
+        <div class="marco">
+          <div class="escena">
+        <div class="exp exp-mates">
+          <nav class="talleres" aria-label="Talleres de Matemáticas B">
+            <span class="taller" aria-current="true">Ruffini</span>
+            <span class="taller">Potencias</span>
+            <span class="taller">Fracciones</span>
+            <span class="taller">Ecuaciones</span>
+            <span class="taller">Logaritmos</span>
+            <span class="taller">Interés</span>
+          </nav>
+          <div class="modos" role="group" aria-label="Modo de práctica">
+            <span class="modo" aria-pressed="true">Explorar</span>
+            <span class="modo">Practicar paso a paso</span>
+            <span class="modo">★ Desafío final</span>
+          </div>
+          <div class="mesa">
+            <article class="pizarra">
+              <span class="tag">Teoría y ejemplo resuelto</span>
+              <h3>Ruffini · Encuentra un factor</h3>
+              <p class="formula">x³ − 2x² − 5x + 6</p>
+              <table class="tabla" aria-label="División por Ruffini para a = 0">
+                <tr><td></td><td>1</td><td>−2</td><td>−5</td><td>6</td></tr>
+                <tr><td>0</td><td></td><td>0</td><td>0</td><td>0</td></tr>
+                <tr><td></td><td>1</td><td>−2</td><td>−5</td><td>6</td></tr>
+              </table>
+              <div class="raiz">Raíz candidata <b>a = 0</b>
+                <div class="slider-papel" aria-hidden="true"><i></i><u></u></div>
+              </div>
+              <p class="nota-p">Baja el 1. Multiplica por a y suma el siguiente coeficiente. Si el resto es 0, has encontrado un factor.</p>
+              <p class="resto">Resto = 6</p>
+            </article>
+            <aside class="turno">
+              <span class="tag">Tu turno</span>
+              <p>Si P(−2) = 0, ¿qué factor tienes?</p>
+              <div class="opts">
+                <span class="opt">x − 2</span>
+                <span class="opt">x + 2</span>
+                <span class="opt">x² + 2</span>
+              </div>
+              <div class="trail" aria-label="Avance del taller">
+                <span aria-current="true">1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span>
+              </div>
+              <button class="pista-btn" type="button">Dame una pista</button>
+              <p class="feedback" role="status">Elige una opción para comprobar.</p>
+            </aside>
+          </div>
+        </div>
+          </div>
+        </div>
+        <button class="pestana" type="button" aria-label="Cuaderno 2/6: abrir la hoja con el progreso y las acciones de guardado">Cuaderno 2/6</button>
+      </div>
+      <footer class="cierre">
+        <p class="identidad"><b>Matemáticas B</b> · 4.º ESO · 1.er trimestre</p>
+        <a class="volver" href="#estanteria"><span>← Volver a la estantería</span></a>
+      </footer>
+      <div class="pie"><span>© 2026 Camino de Clase</span><span>Autoría · Ayuda · Privacidad · GitHub · <b>Apache 2.0</b> · <b>CC BY 4.0</b></span></div>
+    </article>
+  </section>
+
+  <section class="tira" aria-label="Piezas comunes del envoltorio">
+    <div class="pieza">
+      <span class="tira-rotulo">Volver a la estantería · mismo botón arriba y en el cierre</span>
+      <div class="pares">
+        <div class="par"><small>Arriba</small><a class="volver" href="#estanteria"><span>← Volver a la estantería</span></a></div>
+        <div class="par"><small>Cierre</small><a class="volver" href="#estanteria"><span>← Volver a la estantería</span></a></div>
+      </div>
+      <p class="estado" style="margin-top:5px">Mismo tamaño, borde, radio, sombra y anillo de foco en las tres materias.</p>
+    </div>
+    <div class="cuaderno">
+      <header class="cuaderno-cab">
+        <strong>Hoja lateral abierta</strong>
+        <span class="contador">3 de 7 salas <span class="barra" aria-hidden="true"><i style="width:43%;background:var(--mint)"></i></span></span>
+        <span class="nota">al pulsar la pestaña «Cuaderno 3/7»</span>
+        <span class="puntos">acento de la materia <i style="--c:#17dfdc"></i><i style="--c:#ffda00"></i><i style="--c:#ffa7be"></i></span>
+        <span class="cerrar" aria-hidden="true">×</span>
+      </header>
+      <div class="grupos">
+        <div class="grupo">
+          <span class="grupo-titulo">En este dispositivo</span>
+          <div class="acciones">
+            <button class="btn btn--primary" type="button"><span>Guardar mi progreso</span></button>
+            <button class="btn btn--texto" type="button">Recuperar</button>
+            <button class="btn btn--texto" type="button">Borrar</button>
+          </div>
+          <p class="estado" role="status">Guardado hoy a las 10:42 en este navegador.</p>
+        </div>
+        <div class="grupo grupo--fuera">
+          <span class="grupo-titulo">Sin conexión</span>
+          <div class="acciones">
+            <button class="btn btn--sec" type="button"><span>Llevarme la materia para estudiar sin conexión</span></button>
+          </div>
+          <p class="estado">Copia local para abrir sin red; se actualiza al guardar.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

@@ -111,6 +111,61 @@ export const esquemaCatalogo=z.object({
   }))
 })
 
+export const esquemaMateria=z.object({
+  actividades:z.array(z.object({
+    id:texto,
+    titulo:texto,
+    tipo:texto,
+    apaisado:z.boolean().optional()
+  })).min(1),
+  acento:z.string().regex(/^#[0-9a-fA-F]{6}$/,'El acento debe tener la forma #rrggbb').optional()
+}).superRefine((materia,ctx)=>{
+  const vistos=new Set()
+  materia.actividades.forEach((actividad,i)=>{
+    if(vistos.has(actividad.id))
+      ctx.addIssue({code:'custom',path:['actividades',i,'id'],message:'id repetido: '+actividad.id})
+    else vistos.add(actividad.id)
+  })
+})
+
+export function validarMateria(datos,descripcion='materia.json'){
+  const resultado=esquemaMateria.safeParse(datos)
+  if(!resultado.success){
+    const issues=resultado.error.issues.map(issue=>{
+      const ruta=issue.path.length?issue.path.join('.'):'(raíz)'
+      return ruta+': '+issue.message
+    })
+    throw new Error('Manifiesto de materia inválido ('+descripcion+'):\n'+issues.join('\n'))
+  }
+  return resultado.data
+}
+
+export function validarPlantillas(cuerpo,materia,descripcion='cuerpo.html'){
+  const ids=new Set(materia.actividades.map(actividad=>actividad.id))
+  let escenarios=0
+  for(const [,atributos] of String(cuerpo).matchAll(/<template\b([^>]*)>/gi)){
+    if(/\bdata-escenario(?=[\s/]|$)/i.test(atributos))escenarios++
+    const coincide=atributos.match(/\bdata-actividad\s*=\s*(?:"([^"]*)"|'([^']*)')/i)
+    if(coincide){
+      const id=coincide[1]??coincide[2]
+      if(!ids.has(id))
+        throw Error('Plantilla de actividad sin actividad en materia.json ('+descripcion+'): '+id)
+    }
+  }
+  if(escenarios>1)
+    throw Error('El cuerpo solo puede declarar un <template data-escenario> ('+descripcion+'): hay '+escenarios)
+}
+
+export function cargarMateria(dir){
+  const ruta=join(resolve(dir),'materia.json')
+  const datos=leerJson(ruta,'el manifiesto de materia')
+  const materia=validarMateria(datos,ruta)
+  const cuerpo=join(resolve(dir),'cuerpo.html')
+  if(existsSync(cuerpo))
+    validarPlantillas(readFileSync(cuerpo,'utf8').replaceAll('\r\n','\n'),materia,cuerpo)
+  return materia
+}
+
 export const esquemaPlan=z.object({
   curso:texto,
   asignatura:texto,
@@ -269,6 +324,13 @@ export const esquemaDatosCentro=z.object({
     const nombre=materia?.nombre??puesto.materia
     const sala=nodo.sala?salasPorId.get(nodo.sala):undefined
     const entrada=sala?.entrada??entradaPrincipal
+    if(sala){
+      const nodoEntrada=nodosPorId.get(sala.entrada)
+      if(nodo.id!==sala.entrada&&!Object.values(nodoEntrada?.salidas??{}).some(salida=>salida.a===nodo.id))
+        fallo(['interacciones','puestos',i,'nodo'],'la materia «'+nombre+'» necesita un primer plano al que se llegue desde la entrada de la sala «'+sala.id+'» en un solo paso')
+      if(puesto.pared&&!puesto.atajo)
+        fallo(['interacciones','puestos',i,'atajo'],'la materia de pared «'+nombre+'» necesita atajo para su pin en la entrada del aula')
+    }
     if(nodo.estante){
       if(entrada)reservar(entrada+'-0',puesto.atajo??puesto.pin,nombre,['interacciones','puestos',i,'pin'])
       return

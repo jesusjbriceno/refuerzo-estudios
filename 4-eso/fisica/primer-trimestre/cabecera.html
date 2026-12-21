@@ -1,19 +1,71 @@
-<link rel="stylesheet" href="../../../movil.css">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#17233a;font:16px/1.5 system-ui}main,header{width:min(1200px,93%);margin:auto}header,section,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding:21px 0;border-bottom:1px solid #ccd1d2}strong{font-size:23px;letter-spacing:-1px}small,label{font-weight:650}h1{font-size:clamp(35px,5vw,68px);letter-spacing:-.06em;line-height:1;margin:29px 0 12px}h2{font-size:28px;line-height:1.15;letter-spacing:-1px;margin:10px 0}p{margin:10px 0 18px}button,input{font:inherit;cursor:pointer;accent-color:#5142d6}button{border:1px solid #cbd0d5;background:transparent;color:inherit;padding:9px 15px;border-radius:30px;font-weight:600;font-size:14px}button:hover{border-color:#6053ed}button[aria-pressed=true],.go{background:#4637c9;color:white;border-color:transparent}nav{justify-content:start;flex-wrap:wrap;gap:7px;margin:20px 0}section{align-items:stretch;background:white;border-radius:25px;overflow:hidden;box-shadow:0 6px 25px #2026440c;gap:0}article{width:64%;background:radial-gradient(ellipse at 38% 45%,#203967,#0a122d 75%);color:white;display:flex;flex-direction:column;justify-content:space-between;padding:18px}aside{width:36%;padding:26px}svg{width:100%;display:block}input{width:100%;margin:12px 0 19px}output,b{color:#493cc8}article small,.tag{font: bold 12px monospace;letter-spacing:1.5px;color:#88f5db}.tag{color:#5142d6}article .row{flex-wrap:wrap}#stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#stats div{padding:10px;background:#ffffff0e;border-radius:12px;color:#b9c9e7;font-size:13px}#stats span{display:block;color:white;font-size:clamp(14px,1.5vw,21px);font-weight:650}#math{background:#efefff;padding:14px;border-radius:14px;font:600 15px/1.8 monospace}details{margin-top:14px;font-size:15px}summary{cursor:pointer;font-weight:bold}#quiz{padding:23px 28px;background:#def6e9;border-radius:22px;margin-top:18px}#quiz button{margin:4px;background:white}#quiz button[aria-pressed=true]{background:#143c39}#answer{font-weight:600;margin-top:9px}
-@media(max-width:800px){section{display:block}aside,article{width:100%;padding:16px}header{font-size:13px}nav button{padding:7px 10px}#stats div{padding:6px}#quiz{padding:18px}strong{font-size:19px}}
+*{box-sizing:border-box}
+.escena-materia{color:#17233a;font:16px/1.5 system-ui}
+.escena-materia main{width:min(1200px,93%);margin:auto}
+.escena-materia header,.escena-materia section,.escena-materia .row,.escena-materia nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.escena-materia header{padding:21px 0;border-bottom:1px solid #ccd1d2}
+.escena-materia strong{font-size:23px;letter-spacing:-1px}
+.escena-materia small,.escena-materia label{font-weight:650}
+.escena-materia h1{font-size:clamp(35px,5vw,68px);letter-spacing:-.06em;line-height:1;margin:29px 0 12px}
+.escena-materia h2{font-size:28px;line-height:1.15;letter-spacing:-1px;margin:10px 0}
+.escena-materia p{margin:10px 0 18px}
+.escena-materia button,.escena-materia input{font:inherit;cursor:pointer;accent-color:#5142d6}
+.escena-materia button{border:1px solid #cbd0d5;background:transparent;color:inherit;padding:9px 15px;border-radius:30px;font-weight:600;font-size:14px}
+.escena-materia button:hover{border-color:#6053ed}
+.escena-materia button[aria-pressed=true],.escena-materia .go{background:#4637c9;color:white;border-color:transparent}
+.escena-materia nav{justify-content:start;flex-wrap:wrap;gap:7px;margin:20px 0}
+.escena-materia section{align-items:stretch;background:white;border-radius:25px;overflow:hidden;box-shadow:0 6px 25px #2026440c;gap:0}
+.escena-materia article{width:64%;background:radial-gradient(ellipse at 38% 45%,#203967,#0a122d 75%);color:white;display:flex;flex-direction:column;justify-content:space-between;padding:18px}
+.escena-materia aside{width:36%;padding:26px}
+.escena-materia svg{width:100%;display:block}
+.escena-materia input{width:100%;margin:12px 0 19px}
+.escena-materia output,.escena-materia b{color:#493cc8}
+.escena-materia article small,.escena-materia .tag{font: bold 12px monospace;letter-spacing:1.5px;color:#88f5db}
+.escena-materia .tag{color:#5142d6}
+.escena-materia article .row{flex-wrap:wrap}
+.escena-materia #stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.escena-materia #stats div{padding:10px;background:#ffffff0e;border-radius:12px;color:#b9c9e7;font-size:13px}
+.escena-materia #stats span{display:block;color:white;font-size:clamp(14px,1.5vw,21px);font-weight:650}
+.escena-materia #math{background:#efefff;padding:14px;border-radius:14px;font:600 15px/1.8 monospace}
+.escena-materia details{margin-top:14px;font-size:15px}
+.escena-materia summary{cursor:pointer;font-weight:bold}
+.escena-materia #quiz{padding:23px 28px;background:#def6e9;border-radius:22px;margin-top:18px}
+.escena-materia #quiz button{margin:4px;background:white}
+.escena-materia #quiz button[aria-pressed=true]{background:#143c39}
+.escena-materia #answer{font-weight:600;margin-top:9px}
+@media(max-width:800px){
+ .escena-materia section{display:block}
+ .escena-materia aside,.escena-materia article{width:100%;padding:16px}
+ .escena-materia header{font-size:13px}
+ .escena-materia nav button{padding:7px 10px}
+ .escena-materia #stats div{padding:6px}
+ .escena-materia #quiz{padding:18px}
+ .escena-materia strong{font-size:19px}
+}
 
-body{background:linear-gradient(#142734 0 310px,transparent 310px),repeating-linear-gradient(#f7f4e9 0 29px,#e6e5db 29px 30px)}
-header,main{color:#fff8e6}header a{color:#ffc457;font-size:19px;font-weight:800;text-decoration:none}
-section,#quiz,#lesson{color:#162e38}nav button{background:#fffaf0;color:#142734;border:none}nav button[aria-pressed=true]{background:#ffbf40;color:#152733}
-#lesson{display:grid;grid-template-columns:1fr 1fr;gap:25px;padding:clamp(18px,3vw,40px);background:#fffdfa;border-radius:4px 24px 24px 4px;box-shadow:inset 7px 0 #f1ab27,0 5px 25px #0e292c17;margin:25px 0}
-#lesson h2{font-size:clamp(23px,2.4vw,36px)}#lesson p,#lesson li{line-height:1.65}#lesson li{margin:11px 0}#lesson li::marker{font-weight:bold;color:#187368}
-.paper{background:repeating-linear-gradient(#eaf6ef 0 29px,#d8ede4 29px 30px);padding:22px;border-radius:15px}.paper ol{padding-left:22px}.try{grid-column:1/-1;background:#fff0c8;padding:15px;border-radius:10px}
-.tag,b,output{color:#11685d}input{accent-color:#147d72}#math{background:#e5f6ef}article{background:radial-gradient(ellipse at 38% 45%,#254859,#101f29 75%)}#quiz{background:#ffedbb}
-@media(max-width:800px){#lesson{grid-template-columns:1fr;gap:14px}header small{max-width:48%}nav{background:#142734;padding:10px;border-radius:18px}header a{font-size:16px}.paper{padding:14px}}
-#progress{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px;padding:14px;background:#193946;color:white;border-radius:14px}
-#progress progress{accent-color:#ffc34e;max-width:100%}
-#erase{margin-left:auto;background:transparent;color:white;text-decoration:underline}
-#next{margin-top:12px;background:#ffbf40;color:#142734}
+.escena-materia header,.escena-materia main{color:#fff8e6}
+.escena-materia section,.escena-materia #quiz,.escena-materia #lesson{color:#162e38}
+.escena-materia nav button{background:#fffaf0;color:#142734;border:none}
+.escena-materia nav button[aria-pressed=true]{background:#ffbf40;color:#152733}
+.escena-materia #lesson{display:grid;grid-template-columns:1fr 1fr;gap:25px;padding:clamp(18px,3vw,40px);background:#fffdfa;border-radius:4px 24px 24px 4px;box-shadow:inset 7px 0 #f1ab27,0 5px 25px #0e292c17;margin:25px 0}
+.escena-materia #lesson h2{font-size:clamp(23px,2.4vw,36px)}
+.escena-materia #lesson p,.escena-materia #lesson li{line-height:1.65}
+.escena-materia #lesson li{margin:11px 0}
+.escena-materia #lesson li::marker{font-weight:bold;color:#187368}
+.escena-materia .paper{background:repeating-linear-gradient(#eaf6ef 0 29px,#d8ede4 29px 30px);padding:22px;border-radius:15px}
+.escena-materia .paper ol{padding-left:22px}
+.escena-materia .try{grid-column:1/-1;background:#fff0c8;padding:15px;border-radius:10px}
+.escena-materia .tag,.escena-materia b,.escena-materia output{color:#11685d}
+.escena-materia input{accent-color:#147d72}
+.escena-materia #math{background:#e5f6ef}
+.escena-materia article{background:radial-gradient(ellipse at 38% 45%,#254859,#101f29 75%)}
+.escena-materia #quiz{background:#ffedbb}
+@media(max-width:800px){
+ .escena-materia #lesson{grid-template-columns:1fr;gap:14px}
+ .escena-materia nav{background:#142734;padding:10px;border-radius:18px}
+ .escena-materia .paper{padding:14px}
+}
+.escena-materia #next{margin-top:12px;background:#ffbf40;color:#142734}
 [hidden]{display:none!important}
-</style><link rel="stylesheet" href="manga.css">
+</style>
+<link rel="stylesheet" href="manga.css">

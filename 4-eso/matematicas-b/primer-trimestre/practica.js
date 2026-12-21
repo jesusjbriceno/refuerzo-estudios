@@ -228,7 +228,6 @@ function switchMode(next){
   if(mode==='explore')topic=Array.from(nav.children).findIndex(b=>b.getAttribute('aria-pressed')==='true')
   if(mode==='final'&&next==='explore')openLesson(topic)
   mode=next
-  $('score').hidden=mode!=='explore'
   $('intro').hidden=mode!=='explore'
   $('work').hidden=mode==='explore'
   for(const id of ['explore','train','final'])$(id).setAttribute('aria-pressed',mode===id)

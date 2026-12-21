@@ -2,6 +2,7 @@ import {createHash} from 'node:crypto'
 import {readFileSync} from 'node:fs'
 import {basename,dirname,join,normalize} from 'node:path'
 import {centro} from './centro.mjs'
+import {cargarMateria,validarPlantillas} from './esquemas.mjs'
 
 // Núcleo: el proyecto del que parte cualquier centro. Cada fork cambia centros/<id>/centro.json, no esto.
 const ORIGEN={nombre:'Camino de Clase',repositorio:'https://github.com/jesusjbriceno/refuerzo-estudios'}
@@ -29,18 +30,74 @@ export function baseMateria(m){
 }
 
 export function volverMateria(m,base=baseMateria(m)){
-  return `<a class="volver" href="${base}index.html#${m.hash}">${m.logo
-    ? '<span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg>Volver a la estantería</span><img src="'+base+'logo.webp?v='+versionLogo+'" alt="Camino de Clase" width="960" height="320">'
-    : '← Estantería'}</a>`
+  return `<a class="volver" href="${base}index.html#${m.hash}"><span>← Volver a la estantería</span></a>`
 }
 
 export function cierreMateria(m,base=baseMateria(m)){
   return `<div class="cierre-materia">
 <p>${[m.nombre,m.cursoNombre,m.periodo].join(' · ')}</p>
-<a class="regreso" href="${base}index.html#${m.hash}">Volver a la estantería</a>
-<button type="button" class="guardar-materia" hidden>Guardar para estudiar sin conexión</button>
-<span class="estado-guardado" role="status" aria-live="polite"></span>
+${volverMateria(m,base)}
 </div>`
+}
+
+function pluralTipo(texto){
+  const t=String(texto).trim().toLocaleLowerCase('es')
+  if(/[aeiouáéíóú]$/.test(t))return t+'s'
+  if(/z$/.test(t))return t.slice(0,-1)+'ces'
+  return t+'es'
+}
+
+function unidadMateria(materia){
+  const tipos=materia.actividades.map(a=>a.tipo)
+  return tipos.every(t=>t===tipos[0])?pluralTipo(tipos[0]):'actividades'
+}
+
+function pestanaCuaderno(materia){
+  const total=materia.actividades.length
+  return `<button type="button" class="pestana-cuaderno" aria-label="Cuaderno 0/${total}: abrir la hoja con el progreso y las acciones de guardado">Cuaderno 0/${total}</button>`
+}
+
+function avisoGiro(materia){
+  if(!materia.actividades.some(a=>a.apaisado))return ''
+  return `<aside class="giro"><div><strong>Gira el móvil</strong><p>Para explorar Camino de Clase, coloca la pantalla en horizontal.</p></div></aside>
+`
+}
+
+function hojaCuaderno(m,materia,base){
+  const total=materia.actividades.length
+  const unidad=unidadMateria(materia)
+  const acento=materia.acento??'#17dfdc'
+  return `<dialog class="hoja-cuaderno" id="hoja-cuaderno" aria-labelledby="hoja-cuaderno-titulo">
+<header class="hoja-cabecera">
+<h2 id="hoja-cuaderno-titulo">Cuaderno</h2>
+<p class="hoja-contador" id="cuaderno-contador" role="status">0 de ${total} ${unidad}</p>
+<div class="barra-cuaderno" id="cuaderno-progreso" role="progressbar" aria-label="Progreso de ${m.nombre}" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="0" style="--acento:${acento}"><i></i></div>
+<button type="button" class="cerrar-hoja" data-cerrar-cuaderno aria-label="Cerrar el cuaderno">×</button>
+</header>
+<div class="hoja-grupos">
+<section class="hoja-grupo" aria-labelledby="grupo-dispositivo">
+<h3 id="grupo-dispositivo">En este dispositivo</h3>
+<div data-cuaderno aria-label="Progreso" role="group">
+<button type="button" id="review" class="btn-cuaderno btn-texto" hidden></button>
+<button type="button" id="save" class="btn-cuaderno btn-primario"><span>Guardar mi progreso</span></button>
+<button type="button" id="resume" class="btn-cuaderno btn-texto">Recuperar</button>
+<button type="button" id="erase" class="btn-cuaderno btn-texto">Borrar</button>
+<p id="storage" class="estado-cuaderno" role="status">Sin guardar. El progreso es local y lo comparte quien use este perfil.</p>
+<a class="privacidad-cuaderno" href="${base}privacidad/index.html" target="_blank" rel="noopener noreferrer" aria-label="Privacidad (se abre en otra pestaña)">Privacidad ↗</a>
+</div>
+</section>
+<section class="hoja-grupo hoja-grupo--fuera" aria-labelledby="grupo-sinconexion">
+<h3 id="grupo-sinconexion">Sin conexión</h3>
+<button type="button" class="btn-cuaderno btn-secundario guardar-materia" hidden><span>Llevarme la materia para estudiar sin conexión</span></button>
+<span class="estado-guardado" role="status" aria-live="polite"></span>
+</section>
+</div>
+</dialog>`
+}
+
+function bloqueMateria(materia){
+  return '<script type="application/json" id="materia">'+
+    JSON.stringify(materia).replaceAll('<','\\u003c')+'</script>'
 }
 
 export function bloquesDatosMateria(m){
@@ -63,31 +120,66 @@ function cierreEscena(html){
   while((encontrado=patron.exec(html))){
     if(/^<div\b/i.test(encontrado[0]))profundidad++
     else if(/^<\/div/i.test(encontrado[0])&&--profundidad===0)
-      return {inicio:encontrado.index,fin:encontrado.index+encontrado[0].length}
+      return {inicio,fin:encontrado.index+encontrado[0].length}
   }
   throw Error('Falta el cierre de <div class="escena-materia">')
 }
 
-// El cuerpo de la materia llega sin cromo del centro: el layout añade el enlace
-// de volver, los créditos y el pie en sus posiciones de siempre.
-export function cuerpoMateria(m,cuerpo,{datos=bloquesDatosMateria(m)}={}){
+function cuerpoPlantillas(html,m){
+  const resto=html
+    .replace(/<!--[\s\S]*?-->/g,'')
+    .replace(/<template\b[^>]*>[\s\S]*?<\/template\s*>/gi,'')
+    .replace(/<script\b[^>]*\bsrc\s*=\s*(?:"[^"]*"|'[^']*')[^>]*>\s*<\/script\s*>/gi,'')
+  if(resto.trim())
+    throw Error(m.href+': el cuerpo necesita un único <div class="escena-materia"> o solo plantillas <template> y scripts con src')
+}
+
+// El cuerpo de la materia llega sin cromo del centro: el núcleo envuelve la
+// experiencia con la cabecera, el marco, la hoja del cuaderno, el cierre y el pie.
+export function cuerpoMateria(m,cuerpo,{datos=bloquesDatosMateria(m),materia=cargarMateria(dirname(m.href))}={}){
   if(/class="volver"/.test(cuerpo))throw Error(m.href+': el cuerpo ya incluye el enlace de volver')
   if(/class="cierre-materia"/.test(cuerpo)||/class="pie-sitio"/.test(cuerpo))
     throw Error(m.href+': el cuerpo ya incluye créditos o pie de sitio')
-  const cabecera=/<header\b[^>]*>/i
-  if(!cabecera.test(cuerpo))throw Error(m.href+': el cuerpo necesita un <header>')
-  let html=cuerpo.replace(cabecera,coincidencia=>coincidencia+volverMateria(m))
-  const pos=cierreEscena(html)
-  const antes=html.slice(0,pos.inicio)
-  const etiqueta=html.slice(pos.inicio,pos.fin)
-  let despues=html.slice(pos.fin)
-  if(datos){
+  validarPlantillas(cuerpo,materia,m.href)
+  let etiqueta='',despues
+  if(cuerpo.includes('<div class="escena-materia">')){
+    const pos=cierreEscena(cuerpo)
+    const antes=cuerpo.slice(0,pos.inicio)
+    etiqueta=cuerpo.slice(pos.inicio,pos.fin)
+    despues=cuerpo.slice(pos.fin)
+    if(antes.replace(/<!--[\s\S]*?-->/g,'').trim())
+      throw Error(m.href+': el cuerpo tiene marcado fuera de <div class="escena-materia">')
+  }else{
+    cuerpoPlantillas(cuerpo,m)
+    despues=cuerpo
+  }
+  const extras=[bloqueMateria(materia),datos].filter(Boolean).join('\n')
+  if(extras){
     const script=despues.search(/<script\b/i)
     despues=script<0
-      ? despues+'\n'+datos+'\n'
-      : despues.slice(0,script)+datos+'\n'+despues.slice(script)
+      ? despues+'\n'+extras+'\n'
+      : despues.slice(0,script)+extras+'\n'+despues.slice(script)
   }
-  return antes+cierreMateria(m)+'\n'+etiqueta+'\n'+pieSitio(baseMateria(m))+'\n'+despues
+  const base=baseMateria(m)
+  const migas=[m.cursoNombre,m.nombre,m.periodo].join(' / ')
+  return avisoGiro(materia)+`<header class="cabecera-materia">
+${volverMateria(m,base)}
+<div class="titulo-materia">
+<p class="migas">${migas}</p>
+<h1 class="nombre-materia">${m.nombre}<i class="punto-acento" aria-hidden="true"></i></h1>
+</div>
+</header>
+<div class="marco-materia">
+<div class="escenario">
+${etiqueta}
+</div>
+${pestanaCuaderno(materia)}
+${hojaCuaderno(m,materia,base)}
+</div>
+<p class="anuncios-materia" id="anuncios-materia" role="status" aria-live="polite" aria-atomic="true"></p>
+${cierreMateria(m,base)}
+${pieSitio(base)}
+${despues}`
 }
 
 export function nombreRecurso(ruta){

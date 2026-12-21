@@ -42,3 +42,30 @@ test('Cambiar solo los datos de privacidad cambia la versión de sw.js',async()=
     assert.notEqual(sw('uno@example.org'),sw('otro@example.org'))
   }finally{rmSync(tmp,{recursive:true,force:true})}
 })
+
+test('Todos los enlaces y recursos relativos de dist apuntan a archivos que existen',async()=>{
+  const {readFileSync,readdirSync,statSync}=await import('node:fs')
+  const {dirname,resolve,relative}=await import('node:path')
+  const tmp=copiarProyecto()
+  try{
+    construir(tmp)
+    const dist=join(tmp,'dist'),rotos=[];let revisadas=0
+    const recorrer=dir=>readdirSync(dir).flatMap(n=>{const r=join(dir,n);return statSync(r).isDirectory()?recorrer(r):[r]})
+    for(const archivo of recorrer(dist).filter(r=>/\.(html|css)$/.test(r))){
+      const texto=readFileSync(archivo,'utf8')
+      const refs=[...texto.matchAll(/(?:href|src)="([^"]+)"|url\((?!['"]?data:)['"]?([^'")]+)['"]?\)/g)].map(m=>m[1]??m[2])
+      for(const ref of refs){
+        if(/^(?:[a-z]+:|#|\/\/)/i.test(ref))continue
+        const limpio=decodeURIComponent(ref.split(/[?#]/)[0])
+        if(!limpio)continue
+        revisadas++
+        const destino=limpio.startsWith('/')?join(dist,limpio):resolve(dirname(archivo),limpio)
+        let ok=existsSync(destino)
+        if(ok&&statSync(destino).isDirectory())ok=existsSync(join(destino,'index.html'))
+        if(!ok)rotos.push(relative(dist,archivo)+' → '+ref)
+      }
+    }
+    assert.ok(revisadas>100,'revisa '+revisadas+' referencias')
+    assert.deepEqual(rotos,[])
+  }finally{rmSync(tmp,{recursive:true,force:true})}
+})

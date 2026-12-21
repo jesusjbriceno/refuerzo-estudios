@@ -1,6 +1,13 @@
+function volverLinea(){
+  const control=document.createElement('a')
+  control.className='volver-experiencia'
+  control.href='#inicio'
+  control.textContent='← Volver a la línea del tiempo'
+  const destino=document.querySelector('.escena-materia main')||main
+  destino.append(control)
+  return control
+}
 function ruta({done,complete,home,mesas}) {
-  const back = document.querySelector('header a')
-  const shelf = back.href
   function picture(parent,stop){
     const pic=element(parent,'div','')
     pic.className='scene scene'+stop.imagen
@@ -44,6 +51,7 @@ function ruta({done,complete,home,mesas}) {
   }
   function page(stop,label){
     main.replaceChildren()
+    volverLinea()
     const card=element(main,'article','')
     picture(card,stop)
     const panel=element(card,'div','')
@@ -115,12 +123,10 @@ function ruta({done,complete,home,mesas}) {
     const id=location.hash.slice(1)
     const stop=paradas.find(s=>s.inicio===id)
     const inside=stop||id==='reflexion'||id==='examen'
-    back.href=inside?'#inicio':shelf
-    back.textContent=inside?'← Tablet':'← Estantería'
-    document.body.classList.toggle('mapa',!inside)
+    document.querySelector('.escena-materia').classList.toggle('mapa',!inside)
     main.replaceChildren()
     if(!inside)return timeline()
-    if(id==='examen')return examen()
+    if(id==='examen'){volverLinea();return examen()}
     if(id==='cafe')return home()
     if(stop)return challenge(stop)
     const panel=page({imagen:1,titulo:'¿Más ciencia, más justicia?'},'REFLEXIÓN · 2 PUNTOS')

@@ -1,62 +1,38 @@
 :root{--ink:#091435;--sun:#ffda00;--mint:#17dfdc}
-body{background:linear-gradient(115deg,#16113466,transparent 58%),url(../../../aula-anime.jpg) center/cover fixed}
-main{color:var(--ink);background:#fff8e6;border:3px solid;padding:clamp(12px,3vw,36px);margin-bottom:5vh;box-shadow:7px 7px var(--ink)}
-header{border:none}
-header a,header small,button,.experiment,.tag{font-weight:900;font-style:italic;border:2px solid var(--ink);border-radius:3px;color:var(--ink);background:#fff9eb;box-shadow:3px 3px var(--ink);padding:8px 13px}
-header a,.experiment,#next,nav button[aria-pressed=true]{background:var(--sun)}
-header a,.experiment,.tag{display:inline-block;transform:skew(-7deg);text-decoration:none}
-h1,h2{font-style:italic;font-weight:950;letter-spacing:-.045em}
-h1{margin-top:0}
-#progress,article{background:var(--ink);border-radius:0}
-#progress button{box-shadow:none}
-nav{gap:10px}
-nav button{border:2px solid var(--ink)}
-button:hover,nav button:hover,#quiz button:hover,.experiment:hover{background:var(--mint);color:var(--ink)}
-#lesson,section,#quiz{border:3px solid var(--ink);border-radius:3px;box-shadow:5px 5px var(--ink)}
-#lesson{background:linear-gradient(#81abcd25 1px,transparent 1px),linear-gradient(90deg,#81abcd25 1px,transparent 1px),#fffdf3;background-size:22px 22px}
-.tag{background:var(--mint);margin-bottom:8px}
-.paper{background:#fffdf1;border:2px dashed #14244366;border-radius:0}
-.experiment{grid-column:1/-1;justify-self:end;font-size:21px}
-#scene{margin:18px 0;border:2px solid #fff9e6;background:radial-gradient(ellipse,#163569 0%,transparent 72%),radial-gradient(#91a8f333 1px,transparent 1.5px) 0 0/6px 6px,linear-gradient(135deg,#402368,#071232 72%)}
-#scene text{font-weight:850;font-style:italic;paint-order:stroke;stroke-width:4px;stroke:var(--ink)}
-#stats div{border-radius:0;border-bottom:3px solid var(--mint)}
-#stats span{color:var(--sun)}
-#quiz button[aria-pressed=true]{color:white}
-#lab{scroll-margin:12px}
-article .row>div{display:flex;flex-wrap:wrap;gap:7px}
-article button{padding:7px 10px;font-size:13px}
-article button[aria-pressed=true]{background:var(--sun);color:var(--ink)}
+.escena-materia main{color:var(--ink);background:#fff8e6;border:3px solid;padding:clamp(12px,3vw,36px);margin-bottom:5vh;box-shadow:7px 7px var(--ink)}
+.escena-materia button,.escena-materia .experiment,.escena-materia .tag{font-weight:900;font-style:italic;border:2px solid var(--ink);border-radius:3px;color:var(--ink);background:#fff9eb;box-shadow:3px 3px var(--ink);padding:8px 13px}
+.escena-materia .experiment,.escena-materia #next,.escena-materia nav button[aria-pressed=true]{background:var(--sun)}
+.escena-materia .experiment,.escena-materia .tag{display:inline-block;transform:skew(-7deg);text-decoration:none}
+.escena-materia h1,.escena-materia h2{font-style:italic;font-weight:950;letter-spacing:-.045em}
+.escena-materia h1{margin-top:0}
+.escena-materia article{background:var(--ink);border-radius:0}
+.escena-materia nav{gap:10px}
+.escena-materia nav button{border:2px solid var(--ink)}
+.escena-materia button:hover,.escena-materia nav button:hover,.escena-materia #quiz button:hover,.escena-materia .experiment:hover{background:var(--mint);color:var(--ink)}
+.escena-materia #lesson,.escena-materia section,.escena-materia #quiz{border:3px solid var(--ink);border-radius:3px;box-shadow:5px 5px var(--ink)}
+.escena-materia #lesson{background:linear-gradient(#81abcd25 1px,transparent 1px),linear-gradient(90deg,#81abcd25 1px,transparent 1px),#fffdf3;background-size:22px 22px}
+.escena-materia .tag{background:var(--mint);margin-bottom:8px}
+.escena-materia .paper{background:#fffdf1;border:2px dashed #14244366;border-radius:0}
+.escena-materia .experiment{grid-column:1/-1;justify-self:end;font-size:21px}
+.escena-materia #scene{margin:18px 0;border:2px solid #fff9e6;background:radial-gradient(ellipse,#163569 0%,transparent 72%),radial-gradient(#91a8f333 1px,transparent 1.5px) 0 0/6px 6px,linear-gradient(135deg,#402368,#071232 72%)}
+.escena-materia #scene text{font-weight:850;font-style:italic;paint-order:stroke;stroke-width:4px;stroke:var(--ink)}
+.escena-materia #stats div{border-radius:0;border-bottom:3px solid var(--mint)}
+.escena-materia #stats span{color:var(--sun)}
+.escena-materia #quiz button[aria-pressed=true]{color:white}
+.escena-materia #lab{scroll-margin:12px}
+.escena-materia article .row>div{display:flex;flex-wrap:wrap;gap:7px}
+.escena-materia article button{padding:7px 10px;font-size:13px}
+.escena-materia article button[aria-pressed=true]{background:var(--sun);color:var(--ink)}
 @media(max-width:500px){
- article .row>div{display:grid;grid-template-columns:1fr 1fr;width:100%}
- article button{padding:7px 2px}
- #scene text{font-size:23px}
+ .escena-materia article .row>div{display:grid;grid-template-columns:1fr 1fr;width:100%}
+ .escena-materia article button{padding:7px 2px}
+ .escena-materia #scene text{font-size:23px}
 }
 @media(max-width:650px){
- header a,header small{font-size:13px;padding:6px}
- main{width:98%}
- #lesson{padding:14px;gap:15px}
- article{padding:9px}
- #stats div{font-size:11px;overflow-wrap:anywhere;padding:4px}
- #stats span{font-size:13px}
- #progress{gap:6px}
- #erase{margin:0}
+ .escena-materia main{width:98%}
+ .escena-materia #lesson{padding:14px;gap:15px}
+ .escena-materia article{padding:9px}
+ .escena-materia #stats div{font-size:11px;overflow-wrap:anywhere;padding:4px}
+ .escena-materia #stats span{font-size:13px}
 }
-
-#reading{color:#8ef7df;font-weight:700;font-size:14px;margin:0 0 10px}
-
-header .volver{display:flex;align-items:center;gap:7px;transform:none;padding:0;background:transparent;border:0;box-shadow:none}
-.volver img{width:min(37vw,255px);height:auto}
-.volver span{display:flex;align-items:center;gap:8px;background:var(--sun);color:var(--ink);border:2px solid;border-radius:6px;font:900 italic 15px system-ui;padding:10px;white-space:nowrap;box-shadow:3px 3px var(--ink)}
-.volver svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
-@media(max-height:520px){
- header .volver img{width:140px}
- header small{font-size:12px}
- header{padding:6px 2vw}
- .volver span{font-size:13px}
-}
-@media(max-width:680px){header .volver img{display:none}}
-.volver:hover span{background:var(--mint)}
-@media(max-width:480px){header small{max-width:42%;line-height:1.2}}
-
-.cierre-materia p{display:inline-block;background:#091435;color:#fff8e6;padding:5px 10px}
-.cierre-materia a.regreso{display:block;width:fit-content}
+.escena-materia #reading{color:#8ef7df;font-weight:700;font-size:14px;margin:0 0 10px}

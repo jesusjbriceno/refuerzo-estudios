@@ -5,7 +5,7 @@ import {dirname, resolve} from 'node:path'
 import {runInNewContext} from 'node:vm'
 import {catalogo} from '../catalogo.mjs'
 import registro from '../comun/materias.js'
-import {volverMateria} from '../scripts/plantilla.mjs'
+import {cuerpoMateria,versionLogo} from '../scripts/plantilla.mjs'
 
 const read = file => readFileSync(file, 'utf8')
 const {resolver, seleccionar, preparar} = runInNewContext(read('motor.js')+'\n;({resolver, seleccionar, preparar})',{URL})
@@ -63,15 +63,15 @@ test('la política de privacidad se rellena en la compilación desde .env.prod',
   assert.match(read('.gitignore'),/^!\.env\.example$/m)
   assert.match(read('.dockerignore'),/\*\*\/\.env\.\*/)
   assert.match(read('src/pages/index.astro'),/pieSitio\(''\)/)
-  assert.match(read('4-eso/fisica/primer-trimestre/cuerpo.html'),/href="\.\.\/\.\.\/\.\.\/privacidad\/index\.html"/)
+  const fisica=registro.entregas.find(m=>m.id==='fisica')
+  assert.match(cuerpoMateria(fisica,read('4-eso/fisica/primer-trimestre/cuerpo.html')),/href="\.\.\/\.\.\/\.\.\/privacidad\/index\.html"/)
 })
 
-test('las dos entradas versionan el logo con su identificador de contenido',async()=>{
+test('la portada versiona el logo y las materias usan el volver del núcleo',async()=>{
   const {createHash}=await import('node:crypto')
   const bytes=readFileSync('logo.webp')
   const id=createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex').slice(0,8)
   assert.match(read('src/pages/index.astro'),/versionLogo/)
+  assert.equal(versionLogo,id)
   assert.equal(existsSync('index.html'),false,'la portada ya no es una fuente HTML')
-  for(const m of registro.entregas.filter(m=>m.logo))
-    assert.ok(volverMateria(m).includes('logo.webp?v='+id+'"'),m.href)
 })

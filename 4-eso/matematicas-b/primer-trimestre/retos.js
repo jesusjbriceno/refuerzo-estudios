@@ -75,7 +75,6 @@ const retos=new Retos(lessons.map(l=>l.id))
 const progreso=new Progreso(entregaActual,retos)
 const control=$('control'), nav=document.querySelector('nav')
 function score(){
-  $('score').textContent=retos.aciertos+' / '+lessons.length+' retos'
   Array.from(nav.children).forEach((b,i)=>b.textContent=(retos.has(lessons[i].id)?'✓ ':i+1+' · ')+lessons[i].name)
 }
 function openLesson(i){

@@ -15,7 +15,8 @@ async function examen(){
   catch { shell.textContent='No se ha podido abrir el examen. Recarga la página.';return }
   if(!shell.isConnected)return
   const notes=document.querySelector('#notes')
-  const back=document.querySelector('header a')
+  const back=document.querySelector('.volver-experiencia')
+  const salir=document.querySelector('.cabecera-materia .volver')
   function intro(){
     shell.replaceChildren()
     element(shell,'small','FILOSOFÍA · PRIMER TRIMESTRE')
@@ -102,11 +103,13 @@ async function examen(){
       notes.hidden=false
       window.removeEventListener('hashchange',cleanup)
       window.removeEventListener('beforeunload',warn)
-      back.removeEventListener('click',leave)
+      back?.removeEventListener('click',leave)
+      salir?.removeEventListener('click',leave)
     }
     function warn(e){e.preventDefault();e.returnValue=true}
     function leave(e){if(!confirm('¿Salir y descartar este intento?'))e.preventDefault()}
-    back.addEventListener('click',leave)
+    back?.addEventListener('click',leave)
+    salir?.addEventListener('click',leave)
     window.addEventListener('beforeunload',warn)
     window.addEventListener('hashchange',cleanup)
     if(timed)timer=setInterval(()=>{

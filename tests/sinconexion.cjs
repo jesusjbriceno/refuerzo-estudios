@@ -4,6 +4,18 @@ const http=require('node:http')
 const fs=require('node:fs')
 const path=require('node:path')
 const {pathToFileURL}=require('node:url')
+async function abrirCuaderno(page){
+  const abierta=await page.locator('#hoja-cuaderno').evaluate(d=>d.open)
+  if(!abierta)await page.click('.pestana-cuaderno')
+  await page.waitForFunction(()=>document.getElementById('hoja-cuaderno')?.open)
+}
+async function cerrarCuaderno(page){
+  const abierta=await page.locator('#hoja-cuaderno').evaluate(d=>d.open)
+  if(abierta){
+    await page.keyboard.press('Escape')
+    await page.waitForFunction(()=>!document.getElementById('hoja-cuaderno')?.open)
+  }
+}
 
 const TIPOS={
   '.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8',
@@ -87,12 +99,14 @@ async function comprobar(browser){
 
     // Física: pulsar el botón guarda la materia completa.
     await page.goto(srv.base+'4-eso/fisica/primer-trimestre/index.html',{waitUntil:'load'})
-    await page.waitForSelector('h1')
+    await page.waitForSelector('.nombre-materia')
+    await abrirCuaderno(page)
     const boton=page.locator('.guardar-materia')
     await boton.waitFor({state:'visible'})
     await boton.click()
     await page.locator('.guardar-materia').filter({hasText:'Disponible sin conexión ✓'}).waitFor({timeout:15000})
     assert.ok((await page.locator('.estado-guardado').innerText()).length>0)
+    await cerrarCuaderno(page)
     const guardado=await page.evaluate(async()=>{
       const c=await caches.open('caminodeclase-materias')
       return (await c.keys()).map(r=>r.url)
@@ -129,7 +143,7 @@ async function comprobar(browser){
     let inicio=Date.now()
     await page.reload({waitUntil:'load'})
     let tardanza=Date.now()-inicio
-    assert.match(await page.innerText('h1'),/Física/)
+    assert.match(await page.innerText('.nombre-materia'),/Física/)
     assert.ok(tardanza>=3000&&tardanza<6500,'Física con red colgada: '+tardanza+' ms')
     inicio=Date.now()
     await page.goto(srv.base+'index.html',{waitUntil:'load'})
@@ -142,8 +156,10 @@ async function comprobar(browser){
     await page.goto(srv.base+'index.html',{waitUntil:'load'})
     await page.waitForSelector('body[data-vista]')
     await page.goto(srv.base+'4-eso/fisica/primer-trimestre/index.html',{waitUntil:'load'})
-    assert.match(await page.innerText('h1'),/Física/)
+    assert.match(await page.innerText('.nombre-materia'),/Física/)
+    await abrirCuaderno(page)
     await page.locator('.guardar-materia').filter({hasText:'Disponible sin conexión ✓'}).waitFor({timeout:8000})
+    await cerrarCuaderno(page)
 
     // Una página nunca visitada ni guardada no debe mostrar otra página.
     const nueva=await contexto.newPage()
@@ -177,7 +193,8 @@ async function comprobar(browser){
     })
     assert.equal(registros,0,'file:// no registra service worker')
     await archivo.goto(pathToFileURL(path.join(raiz,'4-eso/fisica/primer-trimestre/index.html')).href,{waitUntil:'load'})
-    assert.match(await archivo.innerText('h1'),/Física/)
+    assert.match(await archivo.innerText('.nombre-materia'),/Física/)
+    await abrirCuaderno(archivo)
     assert.ok(await archivo.locator('.guardar-materia').isHidden(),'botón oculto en file://')
     await contextoArchivo.close()
     assert.deepEqual(errores,[])

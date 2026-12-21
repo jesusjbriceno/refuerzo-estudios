@@ -1,4 +1,4 @@
-// Registro del service worker y botón «Guardar para estudiar sin conexión».
+// Registro del service worker y botón «Llevarme la materia para estudiar sin conexión».
 // En file:// no se hace nada: el ZIP sigue funcionando igual que antes.
 (function () {
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
@@ -65,6 +65,13 @@
   function iniciar() {
     const boton = document.querySelector('.guardar-materia');
     const estado = document.querySelector('.estado-guardado');
+    const etiqueta = 'Llevarme la materia para estudiar sin conexión';
+    const ponerBoton = texto => {
+      if (!boton) return;
+      const span = boton.querySelector('span');
+      if (span) span.textContent = texto;
+      else boton.textContent = texto;
+    };
     const ponerEstado = texto => {
       if (estado) estado.textContent = texto;
     };
@@ -82,7 +89,7 @@
       boton.hidden = false;
       if (!href) return;
       pedir({tipo: 'estado-materia', href}).then(datos => {
-        if (datos && datos.guardada) boton.textContent = 'Disponible sin conexión ✓';
+        if (datos && datos.guardada) ponerBoton('Disponible sin conexión ✓');
       }).catch(() => {});
     };
     // Sin red, register() falla al buscar un sw.js nuevo aunque ya haya uno activo:
@@ -98,22 +105,22 @@
     boton.addEventListener('click', () => {
       if (boton.disabled) return;
       boton.disabled = true;
-      boton.textContent = 'Guardando…';
+      ponerBoton('Guardando…');
       ponerEstado('Guardando…');
       pedir({tipo: 'guardar-materia', href}, datos => {
         if (datos && datos.total) ponerEstado('Guardando… ' + datos.hechos + ' de ' + datos.total);
       }).then(datos => {
         boton.disabled = false;
         if (datos && datos.ok) {
-          boton.textContent = 'Disponible sin conexión ✓';
+          ponerBoton('Disponible sin conexión ✓');
           ponerEstado('La materia está guardada para estudiar sin conexión.');
         } else {
-          boton.textContent = 'Guardar para estudiar sin conexión';
+          ponerBoton(etiqueta);
           ponerEstado('No se ha podido guardar. Inténtalo con conexión.');
         }
       }).catch(() => {
         boton.disabled = false;
-        boton.textContent = 'Guardar para estudiar sin conexión';
+        ponerBoton(etiqueta);
         ponerEstado('No se ha podido guardar. Inténtalo con conexión.');
       });
     });

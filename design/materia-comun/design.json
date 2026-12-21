@@ -1,0 +1,35 @@
+{
+  "title": "Materia común: un cromo para todas las materias",
+  "brief": "Un hilo conductor visual entre materias de Camino de Clase: cabecera, volver a la estantería, navegación de actividades, cuaderno de progreso y copia sin conexión, cierre, pie, aviso de girar y acento por materia, sin uniformar las actividades.",
+  "feature": "odd/tasks/materias-coherencia.md",
+  "artboards": [
+    {
+      "file": "01-barra-superior.html",
+      "title": "Barra superior",
+      "tradeoff": "Jerarquía horizontal familiar y fácil de escanear; la barra fija y las pestañas consumen alto visible y obligan a desplazar cuando hay muchas actividades.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "02-indice-lateral.html",
+      "title": "Índice lateral",
+      "tradeoff": "Índice y progreso siempre a la vista mientras trabajas; roba ancho al contenido y en móvil exige un cajón que oculta la navegación.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "03-paso-a-paso.html",
+      "title": "Paso a paso",
+      "tradeoff": "Máxima concentración en una actividad y avance muy claro; requiere abrir el índice para saltar y añade un clic por paso.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "01-barra-superior-movil.html",
+      "title": "Barra superior · móvil 390 px",
+      "tradeoff": "Prueba de adaptación de la dirección 01: los mismos controles pasan a una columna y el AvisoGiro sustituye la página en vertical táctil; la página se alarga y las pestañas exigen deslizamiento horizontal.",
+      "width": 390,
+      "height": 1480
+    }
+  ]
+}

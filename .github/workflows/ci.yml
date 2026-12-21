@@ -39,6 +39,8 @@ jobs:
           node tests/navegador.cjs --dist
           node tests/biologia.cjs --dist
           node tests/compatibilidad.cjs
+          node tests/acceso.cjs
+          node tests/materia-api.cjs
       - name: Validar el sitio servido
         run: |
           docker build -t caminodeclase:prueba \
@@ -56,7 +58,7 @@ jobs:
           done
           aviso=$(curl -fsS "$base/privacidad/")
           if grep -q '{{' <<< "$aviso"; then exit 1; fi
-          for ruta in Dockerfile DESPLIEGUE.privado.md tests/navegador.cjs docs/img/aula.jpg .git/config src/pages/privacidad/index.astro; do
+          for ruta in Dockerfile DESPLIEGUE.privado.md tests/navegador.cjs docs/img/aula.jpg .git/config src/pages/privacidad/index.astro 4-eso/fisica/primer-trimestre/cuerpo.html 4-eso/fisica/primer-trimestre/cabecera.html 4-eso/fisica/primer-trimestre/materia.json; do
             test "$(curl -sS -o /dev/null -w '%{http_code}' "$base/$ruta")" = 404
           done
       - name: Preparar la distribución estática

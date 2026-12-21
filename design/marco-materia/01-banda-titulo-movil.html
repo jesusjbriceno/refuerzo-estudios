@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390, initial-scale=1">
+<title>01 · Banda de título · móvil 390 px · Marco de materia</title>
+<style>
+:root{
+  --ink:#091435;
+  --papel:#fff8e4;
+  --papel-claro:#fffdf1;
+  --papel-alto:#fff8e6;
+  --sol:#ffda00;
+  --sol-hover:#ffe762;
+  --mint:#17dfdc;
+  --foco:#075662;
+  --tinta-clara:#d9e1ef;
+  --aula-1:#161134;
+  --aula-2:#101730;
+  --fuente:system-ui,sans-serif;
+  --mono:monospace;
+}
+*{box-sizing:border-box}
+html,body{width:390px;margin:0;padding:0}
+body{
+  color:var(--ink);font-family:var(--fuente);overflow-x:hidden;
+  background:
+    radial-gradient(circle at 14% 5%,var(--aula-1) 0,transparent 42%),
+    radial-gradient(circle at 88% 6%,var(--aula-2) 0,transparent 42%),
+    radial-gradient(#253255 1px,transparent 1px) 0 0/6px 6px,
+    var(--ink);
+}
+button,a{font-family:inherit}
+a{text-decoration:none}
+.board{width:390px;padding:10px 8px 14px;display:grid;gap:9px}
+.cab{color:var(--papel-alto);padding:0 2px}
+.cab .fila{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.cab .num{font:italic 950 20px/1 var(--fuente);color:var(--sol);text-shadow:2px 2px var(--ink)}
+.cab h1{margin:0;font:italic 950 20px/1.05 var(--fuente);letter-spacing:-.045em}
+.cab p{margin:4px 0 0;font-size:10.5px;line-height:1.4;color:var(--tinta-clara)}
+.cab p b{color:var(--sol)}
+.rotulo-estado{display:flex;justify-content:space-between;align-items:center;padding:0 2px;font-size:9.5px;color:var(--tinta-clara)}
+.rotulo-estado b{font:italic 900 11.5px/1 var(--fuente);color:var(--papel-alto)}
+.rotulo-estado span{font-family:var(--mono);font-size:9px}
+
+.pagina{
+  --acento:#ffa7be;
+  position:relative;display:flex;flex-direction:column;overflow:hidden;
+  border:3px solid var(--ink);border-radius:4px;box-shadow:5px 5px var(--ink);background:var(--ink);
+}
+.banda{display:grid;gap:5px;padding:8px;flex-shrink:0;background:color-mix(in srgb,var(--acento) 24%,var(--papel-alto))}
+.banda--top{border-bottom:3px solid var(--ink)}
+.banda--cierre{border-top:3px solid var(--ink);justify-items:start}
+.banda-fila{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.migas{margin:0;font:700 8.5px/1.2 var(--fuente);letter-spacing:0;color:color-mix(in srgb,var(--ink) 74%,transparent)}
+.nombre{margin:0;font:italic 950 26px/1.02 var(--fuente);letter-spacing:-.045em}
+.punto{display:inline-block;width:9px;height:9px;margin-left:3px;background:var(--acento);border:2px solid var(--ink);border-radius:1px;vertical-align:3px}
+.identidad{margin:0;font:700 10.5px/1.3 var(--fuente);color:var(--ink)}
+.identidad b{font-style:italic;font-weight:900}
+
+.volver{
+  display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:7px 10px;
+  font:italic 900 10.5px/1.15 var(--fuente);color:var(--ink);background:var(--papel-alto);
+  border:2px solid var(--ink);border-radius:4px;box-shadow:2px 2px var(--ink);
+  cursor:pointer;transform:skew(-6deg);white-space:nowrap;flex-shrink:0;
+}
+.volver span{display:inline-block;transform:skew(6deg)}
+.volver:hover{background:var(--sol-hover)}
+.chip{
+  display:inline-flex;align-items:center;gap:5px;min-height:38px;padding:6px 8px;
+  border:2px solid var(--ink);border-radius:4px;background:var(--papel);
+  box-shadow:2px 2px var(--ink);font:800 10px/1 var(--fuente);color:var(--ink);
+  cursor:pointer;white-space:nowrap;flex-shrink:0;
+}
+.chip:hover{background:var(--sol-hover)}
+.barra{display:inline-block;width:34px;height:8px;border:2px solid var(--ink);border-radius:2px;background:var(--papel-claro);overflow:hidden;flex-shrink:0}
+.barra i{display:block;height:100%;background:var(--acento)}
+.volver:focus-visible,.chip:focus-visible,.btn:focus-visible,.modo:focus-visible,.opt:focus-visible,.pista-btn:focus-visible,.pestana:focus-visible{outline:3px solid var(--foco);outline-offset:3px}
+
+.escena{
+  padding:10px;display:flex;flex-direction:column;color:var(--papel-alto);
+  background:
+    radial-gradient(ellipse at 82% 0%,color-mix(in srgb,var(--acento) 34%,transparent) 0%,transparent 46%),
+    radial-gradient(ellipse at 0% 100%,color-mix(in srgb,var(--acento) 18%,transparent) 0%,transparent 42%),
+    linear-gradient(160deg,var(--aula-1),var(--ink) 55%,var(--aula-2));
+}
+.exp{display:flex;flex-direction:column;gap:8px}
+.tag{display:inline-block;font:800 7.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--acento)}
+.pie{display:flex;flex-wrap:wrap;gap:3px 8px;align-items:center;justify-content:space-between;flex-shrink:0;padding:7px 9px;background:var(--ink);color:var(--tinta-clara);font-size:8.5px;line-height:1.35}
+.pie b{color:var(--papel-alto);font-weight:700}
+
+/* Matemáticas B en móvil */
+.talleres{display:flex;flex-wrap:wrap;gap:4px}
+.taller{font:800 9px/1.1 var(--fuente);padding:4px 7px;border:1.5px solid color-mix(in srgb,var(--papel-alto) 40%,transparent);border-radius:3px;color:var(--papel-alto);white-space:nowrap}
+.taller[aria-current="true"]{background:var(--acento);color:var(--ink);border-color:var(--ink);font-style:italic}
+.modos{display:flex;gap:5px;flex-wrap:wrap}
+.modo{display:inline-flex;align-items:center;min-height:36px;font:800 9px/1.1 var(--fuente);padding:7px 9px;border:2px solid var(--ink);border-radius:4px;background:color-mix(in srgb,var(--acento) 18%,var(--papel-alto));color:var(--ink);box-shadow:2px 2px var(--ink);white-space:nowrap;cursor:pointer}
+.modo[aria-pressed="true"]{background:var(--acento);font-style:italic}
+.mesa{display:flex;flex-direction:column;gap:8px}
+.pizarra,.turno{display:flex;flex-direction:column;gap:7px;padding:10px;border-radius:4px;border:2px solid var(--ink);box-shadow:2px 2px var(--ink);color:var(--ink);min-width:0}
+.pizarra{background:#fffdf1}
+.turno{background:var(--papel-claro)}
+.pizarra .tag,.turno .tag{color:var(--foco)}
+.pizarra h3,.turno h3{margin:0;font:italic 900 12.5px/1.15 var(--fuente)}
+.formula{margin:0;padding:7px;border:1.5px solid var(--ink);border-radius:3px;background:#f6f5ef;font:700 14px/1.35 var(--mono);text-align:center}
+.tabla{width:100%;border-collapse:collapse;font:700 9.5px/1.2 var(--mono)}
+.tabla td{border:1px solid color-mix(in srgb,var(--ink) 35%,transparent);padding:4px 3px;text-align:center}
+.raiz{font:700 10px/1.2 var(--fuente)}
+.raiz b{font-family:var(--mono)}
+.slider-papel{margin-top:5px;height:9px;border:1.5px solid var(--ink);border-radius:3px;background:#fff;position:relative}
+.slider-papel i{position:absolute;left:-1px;top:-1px;bottom:-1px;width:42%;background:var(--acento);border-radius:2px;border:1.5px solid var(--ink)}
+.slider-papel u{position:absolute;left:42%;top:50%;width:14px;height:14px;border-radius:50%;background:#fff;border:1.5px solid var(--ink);transform:translate(-50%,-50%)}
+.nota-p{margin:0;font:700 9.5px/1.4 var(--fuente);color:color-mix(in srgb,var(--ink) 78%,transparent)}
+.resto{font:800 10px/1.2 var(--fuente);margin:0}
+.turno p{margin:0;font:800 12px/1.3 var(--fuente)}
+.turno .opts{display:flex;flex-direction:column;gap:5px}
+.turno .opt{display:flex;align-items:center;min-height:38px;font:800 10px/1.2 var(--fuente);padding:8px 10px;border:1.5px solid var(--ink);border-radius:3px;background:var(--papel);white-space:normal;color:var(--ink);cursor:pointer}
+.trail{display:flex;gap:5px;flex-wrap:wrap}
+.trail span{width:26px;height:26px;display:grid;place-items:center;border:1.5px solid var(--ink);border-radius:3px;font:800 9px/1 var(--fuente);background:var(--papel)}
+.trail span[aria-current="true"]{background:var(--acento);font-style:italic}
+.pista-btn{align-self:flex-start;min-height:36px;font:800 9.5px/1.1 var(--fuente);padding:8px 10px;border:2px solid var(--ink);border-radius:4px;background:var(--papel-alto);box-shadow:2px 2px var(--ink);color:var(--ink);cursor:pointer}
+.feedback{margin:0;font:700 9px/1.3 var(--fuente);color:var(--foco)}
+
+/* Aviso de giro */
+.aviso-marco{
+  border:3px solid var(--ink);border-radius:4px;box-shadow:5px 5px var(--ink);overflow:hidden;
+  background:#091435;
+  background-image:radial-gradient(#253255 1px,transparent 1px);
+  background-size:6px 6px;
+}
+.aviso-giro{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:34px 26px 30px;text-align:center;color:var(--papel)}
+.aviso-giro .movil{
+  width:78px;height:40px;border:4px solid var(--papel);border-radius:9px;transform:rotate(-12deg);
+  display:grid;place-items:center;background:#10233f;box-shadow:2px 2px var(--ink);margin-bottom:4px;
+}
+.aviso-giro .movil i{display:block;width:22px;height:12px;border-radius:2px;background:var(--sol);border:1.5px solid var(--ink)}
+.aviso-giro strong{font:italic 950 32px/1.1 var(--fuente);color:var(--sol);letter-spacing:-.03em}
+.aviso-giro p{margin:0;font-size:13px;line-height:1.45;max-width:280px}
+.aviso-giro .motivo{font-family:var(--mono);font-size:8.5px;letter-spacing:.04em;color:var(--mint);background:#0a122d;border:1.5px solid color-mix(in srgb,var(--mint) 45%,var(--ink));border-radius:3px;padding:5px 8px}
+.aviso-giro small{font-size:9px;line-height:1.35;color:var(--tinta-clara);max-width:290px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main class="board">
+  <header class="cab">
+    <div class="fila"><span class="num">01</span><h1>Banda de título · móvil 390 px</h1></div>
+    <p><b>Dirección elegida para móvil:</b> la banda se apila en una columna; arriba y en el cierre sigue el mismo «Volver a la estantería». El aviso de giro solo sustituye la página cuando la actividad pide horizontal.</p>
+  </header>
+
+  <div class="rotulo-estado"><b>Portrait · actividad normal</b><span>Matemáticas B · 390 px</span></div>
+  <section class="pagina" aria-label="Matemáticas B en móvil con el envoltorio 01">
+    <header class="banda banda--top">
+      <div class="banda-fila">
+        <a class="volver" href="#estanteria"><span>← Volver a la estantería</span></a>
+        <button class="chip" type="button" aria-label="Abrir el cuaderno: 2 de 6 talleres">
+          2 de 6 talleres <span class="barra" aria-hidden="true"><i style="width:33%"></i></span>
+        </button>
+      </div>
+      <div>
+        <p class="migas">4.º ESO / Matemáticas B / 1.er trimestre</p>
+        <h2 class="nombre">Matemáticas B<i class="punto" aria-hidden="true"></i></h2>
+      </div>
+    </header>
+    <div class="escena">
+      <div class="exp">
+        <nav class="talleres" aria-label="Talleres de Matemáticas B">
+          <span class="taller" aria-current="true">Ruffini</span>
+          <span class="taller">Potencias</span>
+          <span class="taller">Fracciones</span>
+          <span class="taller">Ecuaciones</span>
+          <span class="taller">Logaritmos</span>
+          <span class="taller">Interés</span>
+        </nav>
+        <div class="modos" role="group" aria-label="Modo de práctica">
+          <span class="modo" aria-pressed="true">Explorar</span>
+          <span class="modo">Practicar paso a paso</span>
+          <span class="modo">★ Desafío final</span>
+        </div>
+        <div class="mesa">
+          <article class="pizarra">
+            <span class="tag">Teoría y ejemplo resuelto</span>
+            <h3>Ruffini · Encuentra un factor</h3>
+            <p class="formula">x³ − 2x² − 5x + 6</p>
+            <table class="tabla" aria-label="División por Ruffini para a = 0">
+              <tr><td></td><td>1</td><td>−2</td><td>−5</td><td>6</td></tr>
+              <tr><td>0</td><td></td><td>0</td><td>0</td><td>0</td></tr>
+              <tr><td></td><td>1</td><td>−2</td><td>−5</td><td>6</td></tr>
+            </table>
+            <div class="raiz">Raíz candidata <b>a = 0</b>
+              <div class="slider-papel" aria-hidden="true"><i></i><u></u></div>
+            </div>
+            <p class="nota-p">Baja el 1. Multiplica por a y suma el siguiente coeficiente. Si el resto es 0, has encontrado un factor.</p>
+            <p class="resto">Resto = 6</p>
+          </article>
+          <aside class="turno">
+            <span class="tag">Tu turno</span>
+            <p>Si P(−2) = 0, ¿qué factor tienes?</p>
+            <div class="opts">
+              <span class="opt">x − 2</span>
+              <span class="opt">x + 2</span>
+              <span class="opt">x² + 2</span>
+            </div>
+            <div class="trail" aria-label="Avance del taller">
+              <span aria-current="true">1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span>
+            </div>
+            <button class="pista-btn" type="button">Dame una pista</button>
+            <p class="feedback" role="status">Elige una opción para comprobar.</p>
+          </aside>
+        </div>
+      </div>
+    </div>
+    <footer class="banda banda--cierre">
+      <p class="identidad"><b>Matemáticas B</b> · 4.º ESO · 1.er trimestre</p>
+      <a class="volver" href="#estanteria"><span>← Volver a la estantería</span></a>
+    </footer>
+    <div class="pie"><span>© 2026 Camino de Clase</span><span>Autoría · Ayuda · Privacidad · GitHub · <b>Apache 2.0</b> · <b>CC BY 4.0</b></span></div>
+  </section>
+
+  <div class="rotulo-estado"><b>Actividad con apaisado: true</b><span>Física · Órbitas</span></div>
+  <section class="aviso-marco" aria-label="Aviso de girar el móvil para Física Órbitas">
+    <div class="aviso-giro" role="alert">
+      <div class="movil" aria-hidden="true"><i></i></div>
+      <strong>Gira el móvil</strong>
+      <p>Para explorar Camino de Clase, coloca la pantalla en horizontal.</p>
+      <span class="motivo">Física · Órbitas necesita el panel de controles en horizontal</span>
+      <small>El aviso solo se muestra cuando la actividad declara <b>apaisado: true</b>; el resto de actividades siguen en vertical.</small>
+    </div>
+  </section>
+</main>
+</body>
+</html>

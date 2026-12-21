@@ -70,7 +70,7 @@ const {entregas}=registro
 const files=[
   ...entregas.flatMap(m=>m.recursos.map(name=>join(dirname(m.href),name))),
   'comun/documento.css',
-  'comun/controles.css','comun/compatibilidad.js','comun/materias.js','comun/progreso.js','comun/cuaderno.js','comun/sinconexion.js',
+  'comun/controles.css','comun/compatibilidad.js','comun/materias.js','comun/progreso.js','comun/cuaderno.js','comun/materia.js','comun/sinconexion.js',
   'comun/fuentes/Kalam-Regular.ttf','comun/fuentes/OFL.txt',
   ...vistasPlano,'recorrido.js','instituto.css','logo.webp','favicon.svg','movil.css','motor.js',
   'pasillo-anime.jpg',
@@ -112,7 +112,7 @@ const plantillaSw=readFileSync('scripts/sw.template.js','utf8')
 const datosCentroFuentes=['centro.json','navegacion.json','interacciones.json','catalogo.json'].map(nombre=>join(dirCentro,nombre))
 const leerFuentes=rutas=>rutas.map(ruta=>readFileSync(ruta,'utf8')).join('\0')
 const fuentesMateria=new Map(entregas.map(m=>[aPosix(m.href),leerFuentes([
-  join(dirname(m.href),'cuerpo.html'),join(dirname(m.href),'cabecera.html'),
+  join(dirname(m.href),'cuerpo.html'),join(dirname(m.href),'cabecera.html'),join(dirname(m.href),'materia.json'),
   ...(m.datos??[]).map(id=>join(dirname(m.href),id+'.json')),
   'src/layouts/Materia.astro','src/pages/[...materia]/index.astro',
   'scripts/plantilla.mjs','scripts/esquemas.mjs',

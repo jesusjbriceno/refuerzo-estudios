@@ -98,7 +98,7 @@ La compilación es incremental con Astro. `node scripts/distribuir.mjs --salida 
 
 Para crear tu propio centro virtual, haz un fork y edita [centros/camino-de-clase/centro.json](centros/camino-de-clase/centro.json). El recorrido, el motor, las plantillas, el progreso y el empaquetado son el núcleo común; [docs/arquitectura.md](docs/arquitectura.md) separa el núcleo de lo que personaliza cada centro. Los cuatro archivos JSON que describen un centro (`centro`, `navegacion`, `interacciones` y `catalogo`) y su validación al compilar se explican en [Datos de un centro](docs/arquitectura.md#datos-de-un-centro).
 
-Para añadir una materia o cambiar su curso, trimestre, recursos y compatibilidad edita [centros/camino-de-clase/catalogo.json](centros/camino-de-clase/catalogo.json); para su puesto en el aula (nodo, rumbo, pin, acción y orden de la estantería) edita [centros/camino-de-clase/interacciones.json](centros/camino-de-clase/interacciones.json). [comun/materias.js](comun/materias.js) solo deriva el registro y no se toca.
+Para añadir una materia o cambiar su curso, trimestre, recursos y compatibilidad edita [centros/camino-de-clase/catalogo.json](centros/camino-de-clase/catalogo.json); para su puesto en el aula (nodo, rumbo, pin, acción y orden de la estantería) edita [centros/camino-de-clase/interacciones.json](centros/camino-de-clase/interacciones.json). [comun/materias.js](comun/materias.js) solo deriva el registro y no se toca. El contrato de una materia (archivos, manifiesto propuesto, qué pone el núcleo y cómo generarla con ChatGPT) está en [docs/materias.md](docs/materias.md).
 
 | Archivo | Responsabilidad |
 | --- | --- |

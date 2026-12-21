@@ -119,7 +119,8 @@
       "salidas": {
         "0": {"a": "3", "etiqueta": "Ir a la estantería", "atras": "Ir a la estantería"},
         "90": {"a": "ciencias", "etiqueta": "Acercarse a Biología y Geología", "atras": false},
-        "180": {"a": "1", "etiqueta": "Salir del aula", "atras": "Salir del aula"}
+        "180": {"a": "1", "etiqueta": "Salir del aula", "atras": "Salir del aula"},
+        "270": {"a": "filosofia", "etiqueta": "Acercarse a Filosofía", "atras": false}
       }
     },
     {
@@ -130,6 +131,16 @@
       "escala": 1.65,
       "salidas": {
         "270": {"a": "2", "etiqueta": "Volver al aula", "atras": "Volver al aula"}
+      }
+    },
+    {
+      "id": "filosofia",
+      "nombre": "Filosofía",
+      "xy": [-1, 4],
+      "sala": "aula",
+      "escala": 1.65,
+      "salidas": {
+        "90": {"a": "2", "etiqueta": "Volver al aula", "atras": "Volver al aula"}
       }
     },
     {

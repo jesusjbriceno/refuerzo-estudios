@@ -1,0 +1,7 @@
+{
+  "actividades": [
+    {"id": "uno", "titulo": "Uno", "tipo": "Taller"},
+    {"id": "dos", "titulo": "Dos", "tipo": "Sala", "apaisado": true}
+  ],
+  "acento": "#123456"
+}

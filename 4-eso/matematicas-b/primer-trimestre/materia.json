@@ -1,0 +1,11 @@
+{
+  "actividades": [
+    {"id": "ruffini", "titulo": "Ruffini", "tipo": "Taller"},
+    {"id": "potencias", "titulo": "Potencias", "tipo": "Taller"},
+    {"id": "fracciones", "titulo": "Fracciones", "tipo": "Taller"},
+    {"id": "ecuaciones", "titulo": "Ecuaciones", "tipo": "Taller"},
+    {"id": "logaritmos", "titulo": "Logaritmos", "tipo": "Taller"},
+    {"id": "interes", "titulo": "Interés", "tipo": "Taller"}
+  ],
+  "acento": "#ffa7be"
+}
