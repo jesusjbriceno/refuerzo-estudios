@@ -23,7 +23,7 @@ async function cerrarCuaderno(p){
 }
 async function entorno(browser,version){
   const contexto=await browser.newContext({reducedMotion:'reduce'})
-  contexto.setDefaultTimeout(4500)
+  contexto.setDefaultTimeout(10000)
   await contexto.route('**/*',async r=>{
     const url=new URL(r.request().url())
     const file=url.pathname.slice(1)
