@@ -1,6 +1,7 @@
 import registro from '../comun/materias.js'
 import {cargarCentro,planoCentro} from './esquemas.mjs'
 import {dirCentro} from './centro.mjs'
+import {datosPrivacidad} from './privacidad.mjs'
 import {createHash} from 'node:crypto'
 import {copyFileSync, mkdirSync, readdirSync, readFileSync, writeFileSync} from 'node:fs'
 import {join, dirname, normalize, resolve} from 'node:path'
@@ -34,6 +35,8 @@ export function generarSw(plantilla,inventario){
 
 function main(){
 process.chdir(fileURLToPath(new URL('../',import.meta.url)))
+// Se valida antes de copiar nada ni de lanzar Astro: sin datos no queda una distribución a medias.
+const privacidad=datosPrivacidad()
 const argv=process.argv.slice(2)
 let destino='dist'
 for(let i=0;i<argv.length;i++){
@@ -117,7 +120,8 @@ const fuentesMateria=new Map(entregas.map(m=>[aPosix(m.href),leerFuentes([
 ])]))
 const fuentesPortada=leerFuentes(['src/pages/index.astro','scripts/plantilla.mjs','scripts/esquemas.mjs',...datosCentroFuentes])
 const fuentesAyuda=leerFuentes(['src/pages/ayuda/index.astro','src/layouts/Documento.astro','scripts/plantilla.mjs',...datosCentroFuentes])
-const fuentesPrivacidad=leerFuentes(['src/pages/privacidad/index.astro','scripts/privacidad.mjs','scripts/plantilla.mjs',...datosCentroFuentes])
+// La política publicada depende también de sus datos y su fecha: si cambian, cambia la versión de sw.js.
+const fuentesPrivacidad=leerFuentes(['src/pages/privacidad/index.astro','scripts/privacidad.mjs','scripts/plantilla.mjs',...datosCentroFuentes])+'\0'+JSON.stringify(privacidad)
 const archivos=new Map()
 for(const ruta of new Set([...nucleo,...Object.values(materiasInventario).flat()])){
   if(ruta==='index.html') archivos.set(ruta,fuentesPortada)
