@@ -70,7 +70,7 @@ const {entregas}=registro
 const files=[
   ...entregas.flatMap(m=>m.recursos.map(name=>join(dirname(m.href),name))),
   'comun/documento.css',
-  'comun/controles.css','comun/compatibilidad.js','comun/materias.js','comun/progreso.js','comun/cuaderno.js','comun/sinconexion.js',
+  'comun/controles.css','comun/compatibilidad.js','comun/materias.js','comun/progreso.js','comun/cuaderno.js','comun/materia.js','comun/sinconexion.js',
   'comun/fuentes/Kalam-Regular.ttf','comun/fuentes/OFL.txt',
   ...vistasPlano,'recorrido.js','instituto.css','logo.webp','favicon.svg','movil.css','motor.js',
   'pasillo-anime.jpg',

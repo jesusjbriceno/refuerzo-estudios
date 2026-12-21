@@ -2,7 +2,7 @@ import {createHash} from 'node:crypto'
 import {readFileSync} from 'node:fs'
 import {basename,dirname,join,normalize} from 'node:path'
 import {centro} from './centro.mjs'
-import {cargarMateria} from './esquemas.mjs'
+import {cargarMateria,validarPlantillas} from './esquemas.mjs'
 
 // Núcleo: el proyecto del que parte cualquier centro. Cada fork cambia centros/<id>/centro.json, no esto.
 const ORIGEN={nombre:'Camino de Clase',repositorio:'https://github.com/jesusjbriceno/refuerzo-estudios'}
@@ -125,18 +125,34 @@ function cierreEscena(html){
   throw Error('Falta el cierre de <div class="escena-materia">')
 }
 
+function cuerpoPlantillas(html,m){
+  const resto=html
+    .replace(/<!--[\s\S]*?-->/g,'')
+    .replace(/<template\b[^>]*>[\s\S]*?<\/template\s*>/gi,'')
+    .replace(/<script\b[^>]*\bsrc\s*=\s*(?:"[^"]*"|'[^']*')[^>]*>\s*<\/script\s*>/gi,'')
+  if(resto.trim())
+    throw Error(m.href+': el cuerpo necesita un único <div class="escena-materia"> o solo plantillas <template> y scripts con src')
+}
+
 // El cuerpo de la materia llega sin cromo del centro: el núcleo envuelve la
 // experiencia con la cabecera, el marco, la hoja del cuaderno, el cierre y el pie.
 export function cuerpoMateria(m,cuerpo,{datos=bloquesDatosMateria(m),materia=cargarMateria(dirname(m.href))}={}){
   if(/class="volver"/.test(cuerpo))throw Error(m.href+': el cuerpo ya incluye el enlace de volver')
   if(/class="cierre-materia"/.test(cuerpo)||/class="pie-sitio"/.test(cuerpo))
     throw Error(m.href+': el cuerpo ya incluye créditos o pie de sitio')
-  const pos=cierreEscena(cuerpo)
-  const antes=cuerpo.slice(0,pos.inicio)
-  const etiqueta=cuerpo.slice(pos.inicio,pos.fin)
-  let despues=cuerpo.slice(pos.fin)
-  if(antes.replace(/<!--[\s\S]*?-->/g,'').trim())
-    throw Error(m.href+': el cuerpo tiene marcado fuera de <div class="escena-materia">')
+  validarPlantillas(cuerpo,materia,m.href)
+  let etiqueta='',despues
+  if(cuerpo.includes('<div class="escena-materia">')){
+    const pos=cierreEscena(cuerpo)
+    const antes=cuerpo.slice(0,pos.inicio)
+    etiqueta=cuerpo.slice(pos.inicio,pos.fin)
+    despues=cuerpo.slice(pos.fin)
+    if(antes.replace(/<!--[\s\S]*?-->/g,'').trim())
+      throw Error(m.href+': el cuerpo tiene marcado fuera de <div class="escena-materia">')
+  }else{
+    cuerpoPlantillas(cuerpo,m)
+    despues=cuerpo
+  }
   const extras=[bloqueMateria(materia),datos].filter(Boolean).join('\n')
   if(extras){
     const script=despues.search(/<script\b/i)
@@ -160,6 +176,7 @@ ${etiqueta}
 ${pestanaCuaderno(materia)}
 ${hojaCuaderno(m,materia,base)}
 </div>
+<p class="anuncios-materia" id="anuncios-materia" role="status" aria-live="polite" aria-atomic="true"></p>
 ${cierreMateria(m,base)}
 ${pieSitio(base)}
 ${despues}`

@@ -140,10 +140,30 @@ export function validarMateria(datos,descripcion='materia.json'){
   return resultado.data
 }
 
+export function validarPlantillas(cuerpo,materia,descripcion='cuerpo.html'){
+  const ids=new Set(materia.actividades.map(actividad=>actividad.id))
+  let escenarios=0
+  for(const [,atributos] of String(cuerpo).matchAll(/<template\b([^>]*)>/gi)){
+    if(/\bdata-escenario(?=[\s/]|$)/i.test(atributos))escenarios++
+    const coincide=atributos.match(/\bdata-actividad\s*=\s*(?:"([^"]*)"|'([^']*)')/i)
+    if(coincide){
+      const id=coincide[1]??coincide[2]
+      if(!ids.has(id))
+        throw Error('Plantilla de actividad sin actividad en materia.json ('+descripcion+'): '+id)
+    }
+  }
+  if(escenarios>1)
+    throw Error('El cuerpo solo puede declarar un <template data-escenario> ('+descripcion+'): hay '+escenarios)
+}
+
 export function cargarMateria(dir){
   const ruta=join(resolve(dir),'materia.json')
   const datos=leerJson(ruta,'el manifiesto de materia')
-  return validarMateria(datos,ruta)
+  const materia=validarMateria(datos,ruta)
+  const cuerpo=join(resolve(dir),'cuerpo.html')
+  if(existsSync(cuerpo))
+    validarPlantillas(readFileSync(cuerpo,'utf8').replaceAll('\r\n','\n'),materia,cuerpo)
+  return materia
 }
 
 export const esquemaPlan=z.object({
