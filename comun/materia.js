@@ -88,7 +88,10 @@
     const retos=new Retos(actividades.map(actividad=>actividad.id))
     const progreso=new Progreso(entrega,retos)
     const estado=crearEstado(almacen,claveEstado(entrega),LIMITE_ESTADO,avisar)
-    const persistir=cuaderno(progreso,()=>{},()=>{})
+    // Avisos de cambio de progreso: Recuperar, Borrar y «Repasar fallos» en la hoja del núcleo.
+    const oyentes=new Set()
+    const avisarCambio=()=>{for(const oyente of oyentes)oyente()}
+    const persistir=cuaderno(progreso,avisarCambio,()=>{})
     const contexto={
       actividades,
       datos(nombre){return leerDatos(documento,nombre,entrega)},
@@ -96,6 +99,10 @@
       anunciar(texto){anunciar(documento,texto)},
       leerEstado(){return estado.leer()},
       guardarEstado(dato){return estado.guardar(dato)},
+      alCambiarProgreso(fn){
+        if(typeof fn!=='function')throw Error('Necesita una función para alCambiarProgreso')
+        oyentes.add(fn)
+      },
       marcarAprobada(id,aprobada=true){
         if(!retos.ids.includes(id))throw Error('Actividad desconocida en materia.json: '+id)
         if(typeof aprobada!=='boolean')throw Error('Estado inválido para la actividad: '+id)

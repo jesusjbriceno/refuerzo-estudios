@@ -126,10 +126,16 @@ async function run(){
     await page.reload()
     await page.waitForSelector('.escenario .api-fixture')
     assert.equal(await page.locator('.pestana-cuaderno').textContent(),'Cuaderno 0/2')
+    // T9: la materia puede enterarse de que el estudiante ha recuperado o borrado el progreso.
+    await page.evaluate(()=>{
+      window.__cambios=0
+      window.__contexto.alCambiarProgreso(()=>window.__cambios++)
+    })
     await abrirCuaderno(page)
     await page.click('#resume')
     await page.locator('#storage').filter({hasText:'Guardado automático'}).waitFor()
     assert.equal(await page.locator('.pestana-cuaderno').textContent(),'Cuaderno 1/2')
+    assert.equal(await page.evaluate(()=>window.__cambios),1,'Recuperar avisa a la materia')
     await cerrarCuaderno(page)
 
     page.once('dialog',d=>d.accept())
@@ -138,6 +144,7 @@ async function run(){
     await page.locator('#storage').filter({hasText:'Progreso borrado'}).waitFor()
     assert.equal(await page.locator('.pestana-cuaderno').textContent(),'Cuaderno 0/2')
     assert.equal(await page.evaluate(()=>localStorage.length),0)
+    assert.equal(await page.evaluate(()=>window.__cambios),2,'Borrar avisa a la materia')
     await cerrarCuaderno(page)
 
     assert.equal(await page.evaluate(()=>window.__contexto.guardarEstado({vista:'dos',intentos:2})),true)
