@@ -59,6 +59,19 @@ test('Las fuentes de cada materia son HTML sin cromo del centro',()=>{
   }
 })
 
+// R3-005: los JSON de datos declarados en el catálogo son archivos públicos:
+// se listan en entregas[].recursos y existen en la carpeta de la entrega.
+test('Los datos declarados en el catálogo se listan en los recursos y existen',()=>{
+  const {catalogo}=cargarCentro(dirCentro)
+  for(const materia of catalogo.materias)
+    for(const entrega of materia.entregas)
+      for(const nombre of entrega.datos??[]){
+        const recurso=nombre+'.json'
+        assert.ok(entrega.recursos.includes(recurso),materia.id+'/'+entrega.trimestre+' declara el dato «'+nombre+'» sin listar '+recurso+' en recursos')
+        assert.ok(statSync(join(materia.curso,materia.id,entrega.trimestre,recurso)).isFile(),materia.id+'/'+entrega.trimestre+'/'+recurso)
+      }
+})
+
 test('Los cuerpos no repiten identificadores entre sus plantillas',()=>{
   for(const m of entregas){
     const ids=[...readFileSync(cuerpoDe(m),'utf8').matchAll(/ id="([^"]+)"/g)].map(t=>t[1])

@@ -126,9 +126,11 @@ async function run(){
     await page.reload()
     await page.waitForSelector('.escenario .api-fixture')
     assert.equal(await page.locator('.pestana-cuaderno').textContent(),'Cuaderno 0/2')
-    // T9: la materia puede enterarse de que el estudiante ha recuperado o borrado el progreso.
+    // T9 y T10: la materia puede enterarse de que el estudiante ha recuperado o
+    // borrado el progreso; un oyente que falla no detiene a los demás (R3-001).
     await page.evaluate(()=>{
       window.__cambios=0
+      window.__contexto.alCambiarProgreso(()=>{throw new Error('oyente roto')})
       window.__contexto.alCambiarProgreso(()=>window.__cambios++)
     })
     await abrirCuaderno(page)
@@ -136,7 +138,16 @@ async function run(){
     await page.locator('#storage').filter({hasText:'Guardado automático'}).waitFor()
     assert.equal(await page.locator('.pestana-cuaderno').textContent(),'Cuaderno 1/2')
     assert.equal(await page.evaluate(()=>window.__cambios),1,'Recuperar avisa a la materia')
+
+    // R4-003: con la hoja cerrada, el aviso de autoguardado detenido se ve en la
+    // pestaña «Cuaderno N/M» y lo anuncia la región del envoltorio.
     await cerrarCuaderno(page)
+    await page.evaluate(clave=>window.dispatchEvent(new StorageEvent('storage',{key:clave,newValue:null})),CLAVE_PROGRESO)
+    assert.match(await page.locator('#storage').textContent(),/Otra pestaña borró el progreso/)
+    assert.equal(await page.locator('.pestana-cuaderno.sin-guardar').count(),1,'la pestaña marca «sin guardar»')
+    assert.match(await page.locator('.pestana-cuaderno').getAttribute('aria-label'),/· sin guardar:/)
+    assert.ok(await page.evaluate(()=>getComputedStyle(document.querySelector('.pestana-cuaderno'),'::before').content!=='none'),'punto visible en la pestaña')
+    assert.equal(await page.locator('#anuncios-materia').textContent(),'Otra pestaña borró el progreso. Guardado desactivado.')
 
     page.once('dialog',d=>d.accept())
     await abrirCuaderno(page)
@@ -145,7 +156,34 @@ async function run(){
     assert.equal(await page.locator('.pestana-cuaderno').textContent(),'Cuaderno 0/2')
     assert.equal(await page.evaluate(()=>localStorage.length),0)
     assert.equal(await page.evaluate(()=>window.__cambios),2,'Borrar avisa a la materia')
+    assert.equal(await page.locator('.pestana-cuaderno.sin-guardar').count(),0,'la pestaña deja de marcar «sin guardar» al borrar')
     await cerrarCuaderno(page)
+
+    // R3-002: «Repasar fallos» también avisa a la materia y cierra la hoja (R3-001 de L15).
+    await page.evaluate(()=>window.__contexto.marcarAprobada('dos',false))
+    assert.match(await page.locator('#review').textContent(),/Repasar fallos/)
+    await abrirCuaderno(page)
+    await page.click('#review')
+    await page.waitForFunction(()=>!document.getElementById('hoja-cuaderno')?.open)
+    assert.equal(await page.evaluate(()=>window.__cambios),3,'Repasar fallos avisa a la materia')
+    assert.equal(await page.evaluate(()=>document.activeElement?.classList.contains('pestana-cuaderno')),true,'el foco vuelve a la pestaña')
+
+    // R3-003: alCambiarProgreso exige una función.
+    const errorOyente=await page.evaluate(()=>{
+      try{window.__contexto.alCambiarProgreso(null);return null}catch(e){return e.message}
+    })
+    assert.match(errorOyente||'',/Necesita una función para alCambiarProgreso/)
+
+    // T10: la materia de la API indica la actividad activa para el aviso de girar.
+    assert.ok(await page.evaluate(()=>document.body.classList.contains('apaisado-activo')),'marcar la actividad apaisada activa el aviso')
+    await page.evaluate(()=>window.__contexto.activar('uno'))
+    assert.ok(await page.evaluate(()=>!document.body.classList.contains('apaisado-activo')),'activar «uno» apaga el aviso de girar')
+    await page.evaluate(()=>window.__contexto.activar('dos'))
+    assert.ok(await page.evaluate(()=>document.body.classList.contains('apaisado-activo')),'activar «dos» enciende el aviso de girar')
+    const errorActivar=await page.evaluate(()=>{
+      try{window.__contexto.activar('fantasma');return null}catch(e){return e.message}
+    })
+    assert.match(errorActivar||'',/Actividad desconocida/)
 
     assert.equal(await page.evaluate(()=>window.__contexto.guardarEstado({vista:'dos',intentos:2})),true)
     const sesion=await page.evaluate(()=>Object.fromEntries(Object.entries(sessionStorage)))

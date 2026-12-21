@@ -54,6 +54,12 @@ test('Todos los enlaces y recursos relativos de dist apuntan a archivos que exis
     for(const archivo of recorrer(dist).filter(r=>/\.(html|css)$/.test(r))){
       const texto=readFileSync(archivo,'utf8')
       const refs=[...texto.matchAll(/(?:href|src)="([^"]+)"|url\((?!['"]?data:)['"]?([^'")]+)['"]?\)/g)].map(m=>m[1]??m[2])
+      // srcset y <source srcset> pueden listar varias URL con descriptores: se revisan todas.
+      for(const m of texto.matchAll(/srcset=["']([^"']+)["']/gi))
+        for(const parte of m[1].split(',')){
+          const url=parte.trim().split(/\s+/)[0]
+          if(url)refs.push(url)
+        }
       for(const ref of refs){
         if(/^(?:[a-z]+:|#|\/\/)/i.test(ref))continue
         const limpio=decodeURIComponent(ref.split(/[?#]/)[0])

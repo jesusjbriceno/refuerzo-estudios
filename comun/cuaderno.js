@@ -2,10 +2,10 @@
 // En otros navegadores se sigue comparando la copia actual antes de escribir.
 function almacenamiento(p,aviso,refrescar=()=>{}){
   function error(e){
-    if(e instanceof CambioExterno)aviso('Otra pestaña borró el progreso. Guardado desactivado.')
-    else if(e instanceof CopiaIlegible)aviso('Copia ilegible. Pulsa Guardar para sustituirla o Borrar para descartarla.')
-    else if(e.name==='QuotaExceededError')aviso('No queda espacio para guardar. Puedes seguir practicando.')
-    else aviso('Almacenamiento no disponible. Puedes seguir practicando.')
+    if(e instanceof CambioExterno)aviso('Otra pestaña borró el progreso. Guardado desactivado.',true)
+    else if(e instanceof CopiaIlegible)aviso('Copia ilegible. Pulsa Guardar para sustituirla o Borrar para descartarla.',true)
+    else if(e.name==='QuotaExceededError')aviso('No queda espacio para guardar. Puedes seguir practicando.',true)
+    else aviso('Almacenamiento no disponible. Puedes seguir practicando.',true)
     refrescar()
   }
   window.addEventListener('storage',e=>{
@@ -63,6 +63,12 @@ function unidadMateria(){
   const tipos=actividades.map(a=>a.tipo)
   return tipos.every(t=>t===tipos[0])?pluralTipo(tipos[0]):'actividades'
 }
+function pintarPestana(pestana,aciertos,total){
+  // R4-003: el aviso de autoguardado detenido se ve también con la hoja cerrada.
+  const estado=pestana.classList.contains('sin-guardar')?' · sin guardar':''
+  pestana.textContent='Cuaderno '+aciertos+'/'+total+estado
+  pestana.setAttribute('aria-label','Cuaderno '+aciertos+'/'+total+estado+': abrir la hoja con el progreso y las acciones de guardado')
+}
 function actualizarMarco(progreso,id){
   if(typeof document==='undefined')return
   const total=progreso.retos.ids.length
@@ -77,10 +83,7 @@ function actualizarMarco(progreso,id){
     if(relleno)relleno.style.width=(total?Math.round(aciertos/total*100):0)+'%'
   }
   const pestana=document.querySelector('.pestana-cuaderno')
-  if(pestana){
-    pestana.textContent='Cuaderno '+aciertos+'/'+total
-    pestana.setAttribute('aria-label','Cuaderno '+aciertos+'/'+total+': abrir la hoja con el progreso y las acciones de guardado')
-  }
+  if(pestana)pintarPestana(pestana,aciertos,total)
   if(document.querySelector('.giro')){
     const actividad=manifiestoMateria()?.actividades?.find(a=>a.id===id)
     document.body.classList.toggle('apaisado-activo',!!actividad?.apaisado)
@@ -126,17 +129,39 @@ if(typeof document!=='undefined'){
 function cuaderno(progreso,abrir,refrescar=()=>{},opciones={}){
   const panel=document.querySelector('[data-cuaderno]')
   const repaso=document.getElementById('review')
-  const mensaje=texto=>{
+  const guardado=()=>mensaje('Guardado automático activo en esta página. Al volver, pulsa Recuperar.')
+  // Las alertas de guardado (mensaje con alerta) se marcan en la pestaña y se
+  // anuncian en la región del envoltorio: la hoja puede estar cerrada (R4-003).
+  const mensaje=(texto,alerta=false)=>{
     const nodo=document.getElementById('storage')
     if(nodo)nodo.textContent=texto
+    const pestana=document.querySelector('.pestana-cuaderno')
+    if(pestana){
+      pestana.classList.toggle('sin-guardar',alerta)
+      const conteo=pestana.textContent.match(/^Cuaderno (\d+)\/(\d+)/)
+      if(conteo)pintarPestana(pestana,+conteo[1],+conteo[2])
+    }
+    if(alerta){
+      const anuncio=document.getElementById('anuncios-materia')
+      if(anuncio)anuncio.textContent=texto
+    }
   }
-  const guardado=()=>mensaje('Guardado automático activo en esta página. Al volver, pulsa Recuperar.')
   const local=almacenamiento(progreso,mensaje,refrescar)
   if(panel){
-    if(repaso)repaso.onclick=()=>{
-      const retos=progreso.retos
-      abrir(retos.ids.indexOf(retos.siguiente(null,true)))
-      document.getElementById('question')?.scrollIntoView({block:'center'})
+    if(repaso){
+      // R3-001 de L15: «Repasar fallos» cierra la hoja y devuelve el foco a la
+      // pestaña, también en materias históricas que sustituyen el onclick.
+      repaso.addEventListener('click',()=>{
+        const hoja=document.getElementById('hoja-cuaderno')
+        if(!hoja?.open)return
+        if(typeof hoja.close==='function')hoja.close()
+        else{hoja.removeAttribute('open');document.querySelector('.pestana-cuaderno')?.focus()}
+      })
+      repaso.onclick=()=>{
+        const retos=progreso.retos
+        abrir(retos.ids.indexOf(retos.siguiente(null,true)))
+        document.getElementById('question')?.scrollIntoView({block:'center'})
+      }
     }
     const save=document.getElementById('save')
     if(save)save.onclick=()=>local.ejecutar(()=>{
@@ -167,7 +192,7 @@ function cuaderno(progreso,abrir,refrescar=()=>{},opciones={}){
     })
   }
   actualizarMarco(progreso,progreso.last)
-  return i=>{
+  const persistir=i=>{
     if(panel&&repaso){
       repaso.hidden=!progreso.retos.fallos
       repaso.textContent='Repasar fallos ('+progreso.retos.fallos+')'
@@ -176,4 +201,8 @@ function cuaderno(progreso,abrir,refrescar=()=>{},opciones={}){
     local.visitar(id)
     actualizarMarco(progreso,id??progreso.retos.ids[0])
   }
+  // AvisoGiro: la materia de la API indica la actividad activa con contexto.activar(id);
+  // las históricas lo hacen al llamar a persistir(i) al cambiar de sala.
+  persistir.activar=id=>actualizarMarco(progreso,id)
+  return persistir
 }
