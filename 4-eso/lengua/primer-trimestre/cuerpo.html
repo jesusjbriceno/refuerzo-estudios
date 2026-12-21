@@ -1,0 +1,73 @@
+<template data-escenario>
+  <div class="lengua">
+    <nav class="lengua-salas" aria-label="Espacios de Lengua"></nav>
+    <div class="lengua-espacios"></div>
+  </div>
+</template>
+<template data-actividad="plumas">
+<p class="lengua-meta">Identifica las nueve firmas. Puedes repetir cada intento.</p>
+<button id="modo">Jugar a «¿Quién firma?»</button>
+<section><nav aria-label="Autores"></nav><article aria-live="polite"></article></section>
+
+</template>
+<template data-actividad="carta">
+<p class="lengua-meta">Acierta al menos seis de los ocho fragmentos en una ronda.</p>
+<p>Inés recibe una carta que puede cambiar su futuro. Elige una época y fíjate en qué destaca cada escritor.</p>
+<nav aria-label="Corrientes literarias"></nav>
+<section>
+<article aria-live="polite"></article>
+<aside aria-live="polite"></aside>
+</section>
+<div class="lengua-nota"><span>Las fechas son orientativas. Las corrientes se solapan. Todos los fragmentos son originales.</span><button id="reto">Jugar a identificar textos →</button></div>
+</template>
+<template data-actividad="taller">
+<p class="lengua-meta">Construye y clasifica las doce palabras. Puedes usar pistas.</p>
+
+<section>
+<div>
+<small id="contador"></small>
+<h2 id="pista-taller"></h2>
+<p id="guia">Pulsa las piezas en orden. Para retirar una, vuelve a pulsarla arriba.</p>
+<div id="mesa" aria-label="Palabra en construcción" role="group"></div>
+<div id="banco" aria-label="Piezas disponibles" role="group"></div>
+<button id="verificar">Comprobar palabra</button>
+<button id="ayuda">Pedir pista</button>
+</div>
+<aside>
+<small>CUADERNO DE LÉXICO</small>
+<h2>¿Cómo se ha formado?</h2>
+<div id="tipos"></div>
+<div role="status" id="mensaje"></div>
+<button id="siguiente" hidden>Siguiente reto →</button>
+</aside>
+</section>
+<details open><summary>Guía de piezas</summary>
+<div class="leyenda">
+<p><b class="raiz">Raíz</b> Aporta el significado común a una familia, como <strong>flor</strong> en florista y florero.</p>
+<p><b class="flex">Flexión</b> Indica género, número u otros rasgos gramaticales. Una palabra simple puede llevarla.</p>
+<p><b class="pre">Prefijo</b> Va delante de la base. En rehacer, re- indica repetición.</p>
+<p><b class="suf">Sufijo</b> Va detrás. Puede expresar tamaño o valoración, como en casita, casona y casucha.</p>
+</div>
+</details>
+<details><summary>¿Simple, derivada, compuesta o parasintética?</summary>
+<p><strong>Simple.</strong> Tiene una raíz sin afijos derivativos. El plural de pan sigue siendo una palabra simple.</p>
+<p><strong>Derivada.</strong> Añade un prefijo o un sufijo a una base. Puede acumular ambos en pasos sucesivos.</p>
+<p><strong>Compuesta.</strong> Combina bases. Pueden escribirse juntas, como en sacapuntas, o separadas, como en ojo de buey.</p>
+<p><strong>Parasintética.</strong> En los ejemplos de este taller se añaden a la vez un prefijo y un sufijo. Prueba a retirar cada uno por separado. ¿Existe una palabra intermedia con sentido en esa familia?</p>
+</details>
+</template>
+<template data-actividad="hilos">
+<p class="lengua-meta">Resuelve las quince conexiones de los cinco casos.</p>
+<div id="marcador"></div>
+<h2 id="titulo" tabindex="-1"></h2>
+<p id="instruccion">Elige una tarjeta de la izquierda y después su pareja a la derecha. Puedes cambiar de tarjeta antes de unirlas.</p>
+<div id="tablero">
+<div id="ejemplos" role="group" aria-label="Ejemplos"></div>
+<svg aria-hidden="true" width="100%" height="100%"></svg>
+<div id="conceptos" role="group" aria-label="Conceptos"></div>
+</div>
+<div class="acciones"><p role="status" id="respuesta"></p><button id="pista-hilos">Pedir pista</button><button id="avanzar" hidden>Otro caso →</button></div>
+<details open><summary>Claves del caso</summary><p id="teoria"></p></details>
+<details id="libreta"><summary>Mis conexiones</summary><ol id="lista"></ol></details>
+</template>
+<script src="actividades.js"></script>

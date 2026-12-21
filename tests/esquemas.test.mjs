@@ -32,7 +32,7 @@ function errorDe(mutador){
 
 test('cargarCentro valida y carga el centro camino-de-clase',()=>{
   assert.equal(datos.centro.nombre,'Camino de Clase')
-  assert.equal(catalogo.materias.length,4)
+  assert.equal(catalogo.materias.length,5)
   assert.deepEqual(Object.keys(planes).sort(),['4-eso/fisica','4-eso/matematicas-b'])
   assert.equal(esquemaDatosCentro.safeParse(datos).success,true)
 })
@@ -169,7 +169,7 @@ test('próximas, pines y etiquetas de salida llegan al plano del recorrido',()=>
   assert.deepEqual(plano.salas,navegacion.salas)
   assert.deepEqual(plano.alias,navegacion.alias)
   assert.deepEqual(interacciones.puestos.map(p=>p.atajo),[
-    undefined,undefined,[92,50],[8,50]
+    undefined,undefined,undefined,[92,50],[8,50]
   ])
 })
 
@@ -265,11 +265,13 @@ test('Rechaza pines demasiado próximos y reservas del aula',()=>{
   assert.match(errorDe(d=>{
     d.interacciones.puestos.find(p=>p.materia.endsWith('/filosofia')).atajo=[50,51]
   }),/interacciones\.puestos\.\d+\.atajo: .*demasiado próximos en 2-0: Física y Filosofía/)
-  assert.match(errorDe(d=>{d.interacciones.proximas[0].pin=[52,51]}),
-    /interacciones\.proximas\.0\.pin: .*demasiado próximos en 2-0: Física y Lengua/)
+  // La materia registrada dejó de estar en próximas: la reserva se prueba con una próxima de prueba.
+  assert.match(errorDe(d=>{
+    d.interacciones.proximas.push({id:'quimica',nombre:'Química',pin:[52,51]})
+    d.interacciones.proximas[0].pin=[52,51]
+  }),/interacciones\.proximas\.0\.pin: .*demasiado próximos en 2-0: Física y Química/)
   const copia=structuredClone(datos)
-  copia.interacciones.proximas[0].id='fisica'
-  copia.interacciones.proximas[0].pin=[52,51]
+  copia.interacciones.proximas.push({id:'fisica',nombre:'Física',pin:[52,51]})
   assert.doesNotThrow(()=>validarCentro(copia))
 })
 

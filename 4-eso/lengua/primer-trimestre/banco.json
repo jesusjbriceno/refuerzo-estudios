@@ -1,0 +1,397 @@
+{
+  "plumas": {
+    "autores": [
+      [
+        "Moratín",
+        "Leandro Fernández de Moratín",
+        "Neoclasicismo",
+        "El sí de las niñas",
+        "Teatro",
+        "Doña Francisca debe elegir entre obedecer a su madre y expresar a quién ama. La comedia critica los matrimonios impuestos.",
+        "Mi comedia defiende que las jóvenes puedan elegir marido."
+      ],
+      [
+        "Espronceda",
+        "José de Espronceda",
+        "Romanticismo",
+        "Canción del pirata",
+        "Poesía",
+        "El pirata presume de vivir al margen de las leyes. La libertad individual vale más para él que cualquier riqueza.",
+        "Mi protagonista hace del mar su patria y de la libertad su ley."
+      ],
+      [
+        "Bécquer",
+        "Gustavo Adolfo Bécquer",
+        "Romanticismo tardío",
+        "Rimas y Leyendas",
+        "Lírica y prosa narrativa",
+        "Las Rimas expresan emociones en verso. Las Leyendas cuentan sucesos misteriosos en prosa. El género cambia aunque el autor sea el mismo.",
+        "Escribí versos sobre el amor y también relatos como El monte de las ánimas."
+      ],
+      [
+        "Rosalía",
+        "Rosalía de Castro",
+        "Romanticismo tardío",
+        "Cantares gallegos",
+        "Poesía",
+        "Da voz a quienes dejan Galicia para buscar trabajo. Escribió en gallego y también en castellano, como en En las orillas del Sar.",
+        "En mis Cantares se oye la lengua de Galicia y la nostalgia de quien emigra."
+      ],
+      [
+        "Larra",
+        "Mariano José de Larra",
+        "Romanticismo",
+        "Vuelva usted mañana",
+        "Artículo de costumbres",
+        "La repetición de una excusa convierte un trámite interminable en una crítica irónica a la pereza burocrática.",
+        "Un extranjero quiere resolver unos trámites. Cada visita termina con la misma excusa."
+      ],
+      [
+        "Zorrilla",
+        "José Zorrilla",
+        "Romanticismo",
+        "Don Juan Tenorio",
+        "Drama en verso",
+        "Don Juan desafía las normas. El amor de doña Inés abre la posibilidad de que se arrepienta y se salve.",
+        "En mi drama, doña Inés intercede por un seductor que parecía condenado."
+      ],
+      [
+        "Galdós",
+        "Benito Pérez Galdós",
+        "Realismo",
+        "Fortunata y Jacinta",
+        "Novela",
+        "Dos mujeres de distinta clase social comparten un vínculo con Juan Santa Cruz. Sus historias permiten recorrer el Madrid del siglo XIX.",
+        "Mis dos protagonistas viven en mundos sociales distintos dentro del mismo Madrid. También escribí los Episodios nacionales."
+      ],
+      [
+        "Pardo Bazán",
+        "Emilia Pardo Bazán",
+        "Realismo y Naturalismo",
+        "Los pazos de Ulloa",
+        "Novela",
+        "La violencia del entorno rural gallego influye en los personajes. En La cuestión palpitante, un ensayo, la autora debate las ideas naturalistas.",
+        "En una novela exploro la decadencia de una casa señorial gallega. En un ensayo analizo el Naturalismo."
+      ],
+      [
+        "Clarín",
+        "Leopoldo Alas, «Clarín»",
+        "Realismo",
+        "La Regenta",
+        "Novela",
+        "Vetusta vigila y juzga a Ana Ozores. El narrador revela lo que piensan los vecinos y deja al descubierto su hipocresía.",
+        "Inventé Vetusta para retratar una sociedad de provincias que juzga a Ana Ozores."
+      ]
+    ]
+  },
+  "carta": {
+    "epocas": [
+      [
+        "Siglo XVIII",
+        "Neoclasicismo",
+        "Educar mediante la razón",
+        "INÉS.—Padre, la carta anuncia mi boda. ¿Quién ha dado el sí por mí?\nPADRE.—Yo, que busco tu bien.\nINÉS.—Entonces, ¿por qué no me preguntáis en qué consiste?\nPADRE.—Tienes razón. |Escucharte será mi primer deber.|",
+        "El diálogo corrige una costumbre mediante argumentos. El padre aprende algo y el público también. Esa intención de enseñar se llama didactismo.",
+        "En El sí de las niñas, Moratín cuestiona los matrimonios impuestos. En el teatro neoclásico se busca una sola acción, en un lugar y en un tiempo breve."
+      ],
+      [
+        "Primera mitad del XIX",
+        "Romanticismo",
+        "La naturaleza refleja el yo",
+        "¡Casarme con otro! Apreté la carta contra el pecho. En el acantilado, |el mar se rebelaba conmigo|. Antes dejaría mi nombre grabado en aquellas rocas que pondría mi libertad en manos de un extraño.",
+        "Inés cuenta el conflicto desde su interior. El oleaje expresa su rebeldía. Una tormenta por sí sola no bastaría para identificar la corriente.",
+        "El pirata de Espronceda también defiende su libertad. Más adelante, Bécquer y Rosalía de Castro cultivan una poesía íntima."
+      ],
+      [
+        "Segunda mitad del XIX",
+        "Realismo",
+        "Observar la sociedad",
+        "Inés dejó la carta junto al libro de cuentas. Su madre pensó en los tres meses de alquiler que debían. El novio tenía una mercería en la plaza y, |a juicio de las vecinas|, hasta los andares de un hombre solvente.",
+        "El narrador conoce lo que piensa la madre y recoge la opinión del barrio. La ironía revela cómo el dinero influye en la elección de marido.",
+        "En La Regenta, de Clarín, la mirada de Vetusta condiciona la vida de Ana Ozores. La novela realista busca que el mundo narrado resulte creíble."
+      ],
+      [
+        "Finales del XIX",
+        "Naturalismo",
+        "Investigar qué condiciona la conducta",
+        "Inés leyó la carta a la salida del taller. La tos que padecían también su madre y su abuela empeoraba entre las fibras del algodón. |Cada jornada perdida restaba un plato a la mesa|. Aquella noche aceptó la boda.",
+        "El relato relaciona la decisión con la salud familiar, el ambiente laboral y la necesidad económica. El Naturalismo intensifica la observación realista y examina el peso de la herencia y el medio.",
+        "Pardo Bazán analiza el Naturalismo en el ensayo La cuestión palpitante y explora la influencia del entorno en Los pazos de Ulloa. No todos los autores aceptan un determinismo absoluto."
+      ]
+    ],
+    "casos": [
+      [
+        2,
+        "El alcalde llamaba modesto a su banquete. El tendero, que aún esperaba el pago del anterior, prefirió no opinar.",
+        "La ironía contrapone la imagen pública del alcalde y sus deudas."
+      ],
+      [
+        0,
+        "El juez oyó solo a uno y dictó sentencia. Cuando el otro habló, tuvo que rectificar. Aprende, lector, a escuchar antes de juzgar.",
+        "El desenlace formula una enseñanza racional y explícita."
+      ],
+      [
+        3,
+        "En la mina respiraba el mismo polvo que había enfermado a su padre. A cada ataque de tos bajaba su jornal y aumentaba su dependencia del capataz.",
+        "El ambiente de trabajo provoca una cadena de consecuencias físicas y económicas."
+      ],
+      [
+        1,
+        "¡Que se queden con su ley! En el trueno reconocí la voz que yo no me atrevía a soltar.",
+        "El trueno da voz al deseo de rebelión del protagonista."
+      ],
+      [
+        0,
+        "—¿Por qué desprecias al zapatero? —Porque carece de título. —Pues dale tu título y pídele que te haga unos zapatos con él.",
+        "El diálogo usa el humor para enseñar que el mérito vale más que el rango."
+      ],
+      [
+        1,
+        "Volví a las ruinas de la abadía. Por un instante creí que su sombra me llamaba y deseé quedarme allí, fuera del tiempo.",
+        "El deseo imposible, las ruinas y la aparición sugieren una evasión de la realidad."
+      ],
+      [
+        3,
+        "El médico anotó los temblores que se repetían en la familia. Comparó después los turnos sin descanso y comprobó que las crisis se agravaban tras cada noche en la fábrica.",
+        "La mirada casi experimental relaciona una predisposición familiar con el medio laboral."
+      ],
+      [
+        2,
+        "En la tertulia nadie leía el periódico entero. Bastaba saber qué columna elogiaba el gobernador para opinar con seguridad.",
+        "La escena cotidiana retrata con ironía el conformismo de un grupo social."
+      ]
+    ]
+  },
+  "taller": {
+    "tipos": [
+      "Simple",
+      "Derivada",
+      "Compuesta",
+      "Parasintética"
+    ],
+    "retos": [
+      [
+        "Más de un niño",
+        "niñ:o:s",
+        "raiz flex flex",
+        0,
+        "La raíz es niñ-. Busca la marca de masculino y la de plural.",
+        "La -o marca masculino y la -s, plural. Ninguna crea una palabra nueva.",
+        "ito:a"
+      ],
+      [
+        "Lo contrario de útil",
+        "in:útil",
+        "pre raiz",
+        1,
+        "Busca un prefijo de negación.",
+        "Útil ya existe. Al añadir in- se forma un adjetivo con significado opuesto.",
+        "des:idad"
+      ],
+      [
+        "Utensilio para abrir botellas de vino",
+        "saca:corchos",
+        "base base",
+        2,
+        "Combina una acción con lo que se extrae.",
+        "Se unen dos bases, una verbal y otra nominal. La palabra completa sirve para el singular y el plural.",
+        "abre:latas"
+      ],
+      [
+        "Hacer que alguien se ponga triste",
+        "en:trist:ecer",
+        "pre raiz suf",
+        3,
+        "Parte de triste y busca una terminación verbal.",
+        "Al retirar en- queda «tristecer» y al quitar -ecer queda «entrist». Ninguna sirve de paso intermedio en el análisis escolar de esta palabra.",
+        "des:ura"
+      ],
+      [
+        "Falta de igualdad",
+        "des:igual:dad",
+        "pre raiz suf",
+        1,
+        "Prueba a quitar -dad. ¿Qué adjetivo queda?",
+        "Desigual e igualdad existen. Puedes formar desigual y después añadir -dad. Tener prefijo y sufijo no basta para hablar de parasíntesis.",
+        "in:es"
+      ],
+      [
+        "Varias piezas de pan",
+        "pan:es",
+        "raiz flex",
+        0,
+        "Solo tienes que cambiar el número.",
+        "El plural -es mantiene el significado de pan. En cambio, panadero designa un oficio.",
+        "adero:s"
+      ],
+      [
+        "Tienda en la que se venden libros",
+        "libr:ería",
+        "raiz suf",
+        1,
+        "Busca el sufijo que aparece en papelería.",
+        "El sufijo -ería forma un nombre de establecimiento. Libro, librero y librería pertenecen a la misma familia.",
+        "ero:es"
+      ],
+      [
+        "Objeto que te protege de la lluvia",
+        "para:aguas",
+        "base base",
+        2,
+        "¿Qué hace el objeto y qué detiene?",
+        "Para es aquí una forma de parar. Se une al sustantivo aguas. La primera parte no es un prefijo.",
+        "quita:sol"
+      ],
+      [
+        "Hacer que algo se vuelva más duro",
+        "en:dur:ecer",
+        "pre raiz suf",
+        3,
+        "Compara su formación con entristecer.",
+        "Partimos de duro. Ni «endur» ni «durecer» funcionan como paso intermedio en esta formación.",
+        "re:eza"
+      ],
+      [
+        "Una casa que desprecias por su mal estado",
+        "cas:ucha",
+        "raiz suf",
+        1,
+        "Busca un sufijo despectivo.",
+        "-ucha expresa desprecio. Casita puede indicar tamaño o cariño. La valoración depende también del contexto.",
+        "ita:ona"
+      ],
+      [
+        "Objeto con el que afilas un lápiz",
+        "saca:puntas",
+        "base base",
+        2,
+        "Busca una forma verbal y un nombre en plural.",
+        "Saca y puntas conservan significado léxico. El resultado nombra un objeto.",
+        "corta:papeles"
+      ],
+      [
+        "Hacer que algo se vuelva rojo",
+        "en:roj:ecer",
+        "pre raiz suf",
+        3,
+        "Busca la raíz de rojo y una terminación verbal.",
+        "En- y -ecer se incorporan a la vez. Ni «enroj» ni «rojecer» son pasos intermedios en este análisis.",
+        "des:eza"
+      ]
+    ]
+  },
+  "hilos": {
+    "casos": [
+      [
+        "Palabras vecinas",
+        "Compara el significado en contexto. Dos palabras pueden sustituirse, expresar ideas opuestas o pertenecer a un mismo grupo.",
+        [
+          "Llegó contento / Llegó feliz",
+          "Sinonimia",
+          "¿Cambia mucho el mensaje al sustituir el adjetivo?",
+          "Contento y feliz expresan aquí un estado de ánimo parecido."
+        ],
+        [
+          "Un muro alto / Un muro bajo",
+          "Antonimia",
+          "Imagina los extremos de una escala.",
+          "Alto y bajo indican extremos opuestos de la altura."
+        ],
+        [
+          "Rojo · verde · azul",
+          "Campo semántico",
+          "¿Qué etiqueta pondrías a las tres palabras juntas?",
+          "Son nombres de colores. Comparten un ámbito de significado."
+        ]
+      ],
+      [
+        "Del grupo al detalle",
+        "Lee desde la primera palabra. Un hiperónimo incluye a otras palabras más específicas, sus hipónimos. Los cohipónimos comparten un hiperónimo.",
+        [
+          "Flor respecto a rosa",
+          "Hiperónimo",
+          "¿Toda rosa es una flor? ¿Y al revés?",
+          "Flor es la categoría general que incluye rosa, tulipán y muchas más."
+        ],
+        [
+          "Roble respecto a árbol",
+          "Hipónimo",
+          "Completa «El roble es un tipo de…».",
+          "Roble designa una clase concreta de árbol."
+        ],
+        [
+          "Violín y guitarra entre sí",
+          "Cohipónimos",
+          "Ambos son instrumentos. ¿Alguno incluye al otro?",
+          "Comparten el hiperónimo instrumento musical y ninguno incluye al otro."
+        ]
+      ],
+      [
+        "¿Una palabra o dos?",
+        "La polisemia reúne sentidos relacionados de una palabra. En la homonimia coinciden palabras distintas. Las homógrafas se escriben igual. Las homófonas suenan igual, aunque su escritura puede variar.",
+        [
+          "El ojo de la cara / El ojo de la aguja",
+          "Polisemia",
+          "Piensa en la forma de la abertura.",
+          "El nombre del órgano se extiende por semejanza a la abertura de la aguja."
+        ],
+        [
+          "Sirvió vino / Vino ayer",
+          "Homónimas homógrafas",
+          "Compara las letras. ¿Puedes cambiar la segunda por «llegó»?",
+          "Vino designa una bebida o es una forma del verbo venir. Son palabras distintas con idéntica escritura."
+        ],
+        [
+          "Dijo hola / Rompió una ola",
+          "Homófonas con distinta escritura",
+          "Léelas en voz alta. ¿Se oye la h?",
+          "El saludo y la onda del mar suenan igual, pero solo el saludo lleva h."
+        ]
+      ],
+      [
+        "Lo que se dice y lo que se quiere decir",
+        "La metáfora se basa en un parecido. La metonimia utiliza una relación, como autor y obra. El eufemismo suaviza una expresión que puede resultar incómoda o tabú.",
+        [
+          "Sus ojos son dos luceros",
+          "Metáfora",
+          "¿Qué tienen en común unos ojos y unos luceros?",
+          "El brillo permite identificar los ojos con los luceros."
+        ],
+        [
+          "El museo compró un Velázquez",
+          "Metonimia",
+          "¿Qué compró realmente el museo?",
+          "El apellido del pintor sustituye a una de sus obras."
+        ],
+        [
+          "Su abuelo pasó a mejor vida",
+          "Eufemismo",
+          "¿Qué verbo se evita al hablar de una pérdida?",
+          "La expresión suaviza la referencia a morir."
+        ]
+      ],
+      [
+        "La función da la pista",
+        "El determinante acompaña a un nombre. El pronombre puede ocupar su lugar. Una locución funciona como una sola unidad aunque contenga varias palabras.",
+        [
+          "«El» músico afinó el violín",
+          "Determinante",
+          "¿A qué sustantivo acompaña?",
+          "El es un artículo que determina al sustantivo músico. Se escribe sin tilde."
+        ],
+        [
+          "«Él» afinó el violín",
+          "Pronombre",
+          "¿Quién podría ocupar el lugar de «él»?",
+          "Él puede referirse al músico sin repetir su nombre. Lleva tilde."
+        ],
+        [
+          "Llegó «de punta en blanco»",
+          "Locución adverbial",
+          "Sustituye todo el grupo por «elegantemente».",
+          "Las cuatro palabras juntas explican cómo llegó."
+        ]
+      ]
+    ]
+  }
+}

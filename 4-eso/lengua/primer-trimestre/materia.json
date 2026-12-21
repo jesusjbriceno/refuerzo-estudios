@@ -1,0 +1,24 @@
+{
+  "actividades": [
+    {
+      "id": "plumas",
+      "titulo": "Nueve plumas",
+      "tipo": "Galería"
+    },
+    {
+      "id": "carta",
+      "titulo": "Una carta, cuatro miradas",
+      "tipo": "Lectura"
+    },
+    {
+      "id": "taller",
+      "titulo": "Taller de palabras",
+      "tipo": "Taller"
+    },
+    {
+      "id": "hilos",
+      "titulo": "Hilos de significado",
+      "tipo": "Investigación"
+    }
+  ]
+}
