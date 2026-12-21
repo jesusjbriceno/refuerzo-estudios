@@ -154,3 +154,19 @@ test('prepararMaterias deriva curso, periodos, hash y estante de los datos del c
   assert.equal(materia.entregas.length,1)
   assert.throws(()=>registro.prepararMaterias(catalogo,[]),/puesto/i)
 })
+
+test('un JSON mal escrito en el centro nombra el archivo al cargar el registro en Node',async()=>{
+  const {mkdirSync,copyFileSync,writeFileSync,rmSync}=await import('node:fs')
+  const {spawnSync}=await import('node:child_process')
+  const id='roto-'+process.pid
+  const dir='centros/'+id
+  mkdirSync(dir)
+  try{
+    copyFileSync('centros/camino-de-clase/centro.json',dir+'/centro.json')
+    copyFileSync('centros/camino-de-clase/interacciones.json',dir+'/interacciones.json')
+    writeFileSync(dir+'/catalogo.json','{"cursos":[],}')
+    const r=spawnSync(process.execPath,['-e',"require('./comun/materias.js')"],{env:{...process.env,CENTRO:id},encoding:'utf8'})
+    assert.notEqual(r.status,0)
+    assert.match(r.stderr,new RegExp('JSON inválido en centros/'+id+'/catalogo\\.json'))
+  }finally{rmSync(dir,{recursive:true,force:true})}
+})

@@ -64,11 +64,14 @@ function leerIncrustado(){
 function leerCentro(){
   const {readFileSync}=require('node:fs')
   const {join}=require('node:path')
-  const {dirCentro}=require('../scripts/centro.mjs')
-  return {
-    catalogo:JSON.parse(readFileSync(join(dirCentro,'catalogo.json'),'utf8')),
-    puestos:JSON.parse(readFileSync(join(dirCentro,'interacciones.json'),'utf8')).puestos
+  const {dirCentro,idCentro}=require('../scripts/centro.mjs')
+  // Un JSON mal escrito se nombra antes de llegar al validador del centro.
+  const leer=nombre=>{
+    const texto=readFileSync(join(dirCentro,nombre),'utf8')
+    try{return JSON.parse(texto)}
+    catch(e){throw Error('JSON inválido en centros/'+idCentro+'/'+nombre+': '+e.message)}
   }
+  return {catalogo:leer('catalogo.json'),puestos:leer('interacciones.json').puestos}
 }
 
 const datos=typeof module==='undefined'?leerIncrustado():leerCentro()
