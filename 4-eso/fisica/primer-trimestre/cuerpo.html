@@ -1,12 +1,5 @@
-<aside class="giro"><div><strong>Gira el móvil</strong><p>Para explorar Camino de Clase, coloca la pantalla en horizontal.</p></div></aside>
 <div class="escena-materia">
-<header><small>4.º ESO　/　Física　/　1.er trimestre</small></header>
 <main><h1>Física<span style="color:#ffb723">.</span></h1>Elige un tema para explorar la teoría y ponerla a prueba.
-<div id="progress"><strong id="score" role="status"></strong>
-<progress id="meter" aria-label="Retos superados"></progress>
-<button id="review" hidden>Repasar fallos</button>
-<button id="save">Guardar en este navegador</button><button id="resume">Recuperar progreso</button>
-<small><span id="storage" role="status">Sin guardar. Si guardas, la sala y los aciertos o fallos quedan en este navegador hasta que los borres.</span> <a style="color:inherit" href="../../../privacidad/index.html" target="_blank" rel="noopener noreferrer" aria-label="Privacidad (se abre en otra pestaña)">Privacidad ↗</a></small><button id="erase">Borrar progreso</button></div>
 <nav aria-label="Salas"></nav><div id="lesson"></div><section id="lab"><article><div class="row"><small id="room"></small><div><button id="slow" aria-pressed="false">Cámara lenta</button> <button id="step">Paso</button> <button id="pause">Pausa</button> <button id="reset">Reiniciar</button></div></div>
 <svg viewBox="0 0 640 360" role="img" id="scene"><g id="sky"></g><g id="motion"></g></svg><div id="reading" hidden></div><div id="stats"></div></article>
 <aside><span class="tag">EXPERIMENTA</span><h2 id="title"></h2><p id="desc"></p><div id="controls"></div><div id="math"></div><details><summary>Cómo se calcula</summary><p id="steps"></p></details></aside></section>
@@ -80,9 +73,6 @@ function progress(){
 }
 function pintarMarcador(){
   const passed=retos.aciertos, missed=retos.fallos
-  $('meter').max=rooms.length
-  $('meter').value=passed
-  $('score').textContent=passed+' de '+rooms.length+' retos superados'
   $('review').hidden=!missed
   $('review').textContent='Repasar fallos ('+missed+')'
   document.querySelectorAll('nav button').forEach((b,j)=>{

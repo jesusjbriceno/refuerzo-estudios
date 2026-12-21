@@ -2,7 +2,7 @@
 import {readFileSync} from 'node:fs'
 import {dirname,join} from 'node:path'
 import {centro,baseMateria,nombreRecurso,versionarReferencias,cuerpoMateria} from '../../scripts/plantilla.mjs'
-import {cargarCentro,bloquesCatalogo} from '../../scripts/esquemas.mjs'
+import {cargarCentro,bloquesCatalogo,cargarMateria} from '../../scripts/esquemas.mjs'
 import {dirCentro} from '../../scripts/centro.mjs'
 
 const {m}=Astro.props
@@ -20,7 +20,10 @@ const cuerpo=versionarReferencias(
   readFileSync(rutaCuerpo,'utf8').replaceAll('\r\n','\n'),
   m.href
 )
-const cuerpoFinal=cuerpoMateria(m,cuerpo)
+const materia=cargarMateria(dirname(m.href))
+const avisoGiro=materia.actividades.some(a=>a.apaisado)
+const estiloAcento=materia.acento?`--acento:${materia.acento}`:undefined
+const cuerpoFinal=cuerpoMateria(m,cuerpo,{materia})
 ---
 <!doctype html>
 <html lang="es">
@@ -38,6 +41,7 @@ const cuerpoFinal=cuerpoMateria(m,cuerpo)
 <meta property="og:url" content={url}>
 <meta property="og:image" content={centro.url+'aula-anime.jpg'}>
 <link rel="stylesheet" href={recurso('comun/controles.css')}>
+{avisoGiro&&<link rel="stylesheet" href={base+nombreRecurso('movil.css')}>}
 <Fragment set:html={bloquesCatalogo(datosCentro)} />
 <script is:inline src={recurso('comun/compatibilidad.js')}></script>
 <script is:inline src={recurso('comun/materias.js')} data-entrega={m.href}></script>
@@ -46,7 +50,7 @@ const cuerpoFinal=cuerpoMateria(m,cuerpo)
 <script is:inline src={recurso('comun/sinconexion.js')} data-base={base}></script>
 <Fragment set:html={cabecera} />
 </head>
-<body class="pagina-materia">
+<body class="pagina-materia" style={estiloAcento}>
 <Fragment set:html={cuerpoFinal} />
 </body>
 </html>

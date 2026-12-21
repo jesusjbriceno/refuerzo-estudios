@@ -1,0 +1,13 @@
+{
+  "actividades": [
+    {"id": "mileto", "titulo": "El puerto de Mileto", "tipo": "Época"},
+    {"id": "comte", "titulo": "La tormenta de Comte", "tipo": "Época"},
+    {"id": "redes", "titulo": "Detective de bulos", "tipo": "Época"},
+    {"id": "consejo", "titulo": "El consejo escolar", "tipo": "Época"},
+    {"id": "m", "titulo": "¿Quién manda en la fábrica?", "tipo": "Mesa"},
+    {"id": "n", "titulo": "¿De quién es esa meta?", "tipo": "Mesa"},
+    {"id": "f", "titulo": "¿Quién decide por ti?", "tipo": "Mesa"},
+    {"id": "d", "titulo": "¿Necesito otro móvil?", "tipo": "Mesa"}
+  ],
+  "acento": "#ffda00"
+}

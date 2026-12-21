@@ -111,6 +111,41 @@ export const esquemaCatalogo=z.object({
   }))
 })
 
+export const esquemaMateria=z.object({
+  actividades:z.array(z.object({
+    id:texto,
+    titulo:texto,
+    tipo:texto,
+    apaisado:z.boolean().optional()
+  })).min(1),
+  acento:z.string().regex(/^#[0-9a-fA-F]{6}$/,'El acento debe tener la forma #rrggbb').optional()
+}).superRefine((materia,ctx)=>{
+  const vistos=new Set()
+  materia.actividades.forEach((actividad,i)=>{
+    if(vistos.has(actividad.id))
+      ctx.addIssue({code:'custom',path:['actividades',i,'id'],message:'id repetido: '+actividad.id})
+    else vistos.add(actividad.id)
+  })
+})
+
+export function validarMateria(datos,descripcion='materia.json'){
+  const resultado=esquemaMateria.safeParse(datos)
+  if(!resultado.success){
+    const issues=resultado.error.issues.map(issue=>{
+      const ruta=issue.path.length?issue.path.join('.'):'(raíz)'
+      return ruta+': '+issue.message
+    })
+    throw new Error('Manifiesto de materia inválido ('+descripcion+'):\n'+issues.join('\n'))
+  }
+  return resultado.data
+}
+
+export function cargarMateria(dir){
+  const ruta=join(resolve(dir),'materia.json')
+  const datos=leerJson(ruta,'el manifiesto de materia')
+  return validarMateria(datos,ruta)
+}
+
 export const esquemaPlan=z.object({
   curso:texto,
   asignatura:texto,

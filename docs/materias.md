@@ -1,6 +1,6 @@
 # Contrato de una materia
 
-**Estado: propuesta. Las piezas comunes del núcleo se implementan en T4; hasta entonces las materias actuales no lo cumplen del todo.**
+**Estado: envoltorio común implementado en T4. La API `Materia.iniciar` y el arranque único de la experiencia (T6) siguen pendientes; las cuatro materias actuales conservan sus propios scripts de experiencia dentro del envoltorio.**
 
 Camino de Clase es un centro con áreas (Primaria, Secundaria, Bachillerato y las que se añadan). Cada entrega vive en `<curso>/<materia>/<trimestre>/` y se publica como una página estática. Este documento define qué archivos la componen, qué pinta el núcleo y qué aporta la materia, cómo se registra en un centro y qué reglas debe cumplir el contenido generado fuera del repositorio. El prompt listo para generar una entrega con ChatGPT está en [docs/prompts/materia.md](prompts/materia.md).
 
@@ -8,16 +8,16 @@ El contrato sirve para cualquier centro del repositorio. La generación de otros
 
 ## Estado actual y propuesta
 
-Hoy cada materia guarda `cuerpo.html` y `cabecera.html`. El layout [Materia.astro](../src/layouts/Materia.astro) añade los metadatos, las hojas y los scripts comunes, y [plantilla.mjs](../scripts/plantilla.mjs) inserta el enlace de volver, el cierre, el pie y los datos incrustados. Cada materia escribe todavía su propia cabecera, su navegación y, en algunos casos, su panel de progreso, su aviso de girar el móvil o su botón de volver. [progreso.js](../comun/progreso.js) expone `Retos` y `Progreso`, y [cuaderno.js](../comun/cuaderno.js) enlaza los botones de guardar, recuperar y borrar. [controles.css](../comun/controles.css) solo define la fuente Kalam, `--manuscrita` y algunos estilos del pie y la pestaña del cierre; no hay una paleta común.
+Cada materia guarda `cuerpo.html`, `cabecera.html` y `materia.json`. El layout [Materia.astro](../src/layouts/Materia.astro) añade los metadatos, las hojas y los scripts comunes, y [plantilla.mjs](../scripts/plantilla.mjs) genera el envoltorio: la cabecera en una línea con el volver, el marco con el escenario, la pestaña lateral «Cuaderno N/M» con su hoja, el cierre, el pie, el aviso de giro cuando procede y los datos incrustados. [progreso.js](../comun/progreso.js) expone `Retos` y `Progreso`, y [cuaderno.js](../comun/cuaderno.js) enlaza la hoja del núcleo: «Guardar mi progreso», «Recuperar» y «Borrar». [controles.css](../comun/controles.css) define los tokens comunes, el radio de 4 px, la base de botón, los títulos en `system-ui` itálica 950, el anillo de foco `#075662` y el teñido por `--acento`. Cada materia conserva su experiencia y su navegación interna dentro del escenario, sin cabecera ni panel de progreso propios.
 
-La propuesta de T4 separa el envoltorio de la página de la experiencia de cada materia, sin unificar la estructura interna de las experiencias:
+El envoltorio separa la página de la experiencia de cada materia, sin unificar la estructura interna de las experiencias:
 
 - El núcleo envuelve la página: cabecera, volver a la estantería, panel de cuaderno, guardado sin conexión, cierre, pie, lenguaje visual común y aviso de giro cuando una actividad lo pide.
 - Cada materia conserva su propia experiencia completa dentro del escenario que le da el núcleo, incluida su navegación interna (salas, línea de tiempo, mesas, talleres, laboratorios…). `NavActividades` es un componente opcional para materias que quieran una lista numerada sencilla.
 - Cada materia declara sus actividades en `materia.json` para el progreso y puede fijar un único color de acento.
 - La materia arranca su experiencia una sola vez con `Materia.iniciar(escenario, contexto)`.
 
-Hasta T4, el layout sigue pidiendo un `<header>` en `cuerpo.html` y añadiendo el volver, el cierre y el pie; las materias actuales no cumplen todavía la plantilla propuesta.
+En T4 el envoltorio ya se genera desde el núcleo en las cuatro materias; el arranque único `Materia.iniciar(escenario, contexto)` y las plantillas `data-actividad`/`data-escenario` quedan para T6.
 
 ## Archivos de una entrega
 
@@ -25,7 +25,7 @@ Hasta T4, el layout sigue pidiendo un `<header>` en `cuerpo.html` y añadiendo e
 | --- | --- |
 | `cuerpo.html` | Opcionalmente, bloques `<template data-actividad="<id>">…</template>` con el marcado estático de cada actividad y/o un único `<template data-escenario>…</template>` con el marcado libre de la experiencia, navegación interna incluida; después, las etiquetas `<script src>` propias. Sin `<!doctype>`, `<head>`, cabecera, enlace de volver a la estantería, panel de progreso, guardado sin conexión, cierre ni pie. No lleva ningún otro marcado raíz. El núcleo clona la plantilla `data-escenario` en el escenario antes de llamar a `iniciar`; las plantillas `data-actividad` quedan a disposición de la materia con `contexto.plantilla(id)`. |
 | `cabecera.html` | Solo las hojas de estilo propias de la materia, con `<link rel="stylesheet" href="…">`. Sin etiquetas de `<head>`, `<title>`, metadatos ni estilos del núcleo. |
-| `materia.json` | Manifiesto nuevo con la lista ordenada de actividades, el indicador opcional de orientación por actividad y el color de acento. No existe hoy; se describe abajo. El núcleo lo lee al compilar e incrusta sus datos en la página: no se lista en `entregas[].recursos` ni se sirve como archivo aparte. |
+| `materia.json` | Manifiesto con la lista ordenada de actividades, el indicador opcional de orientación por actividad y el color de acento. Existe en las cuatro entregas actuales; lo valida `esquemaMateria` en [esquemas.mjs](../scripts/esquemas.mjs) al compilar. El núcleo lo incrusta en la página como `<script type="application/json" id="materia">`: no se lista en `entregas[].recursos` ni se sirve como archivo aparte. |
 | JS, CSS, imágenes y JSON de datos | Recursos propios de la materia, en su misma carpeta y con rutas relativas. Los JSON de datos se declaran en `entregas[].datos` del catálogo y el núcleo los incrusta al compilar. |
 
 Un `cuerpo.html` puede declarar plantillas estáticas de actividad, una plantilla libre de escenario o ambas cosas, y después sus scripts propios. Una actividad puede aportar solo plantilla, solo JS o ambas cosas:
@@ -73,11 +73,11 @@ El núcleo lee `materia.json` al compilar e incrusta su contenido en la página,
 
 ## Qué pone el núcleo
 
-Estas piezas son componentes comunes (T3 y T4). Los nombres son los del contrato; hoy sus funciones están repartidas entre [plantilla.mjs](../scripts/plantilla.mjs), [Materia.astro](../src/layouts/Materia.astro), [cuaderno.js](../comun/cuaderno.js) y el marcado de cada materia.
+Estas piezas son componentes comunes implementados en T4. Sus funciones están repartidas entre [plantilla.mjs](../scripts/plantilla.mjs), [Materia.astro](../src/layouts/Materia.astro), [cuaderno.js](../comun/cuaderno.js), [sinconexion.js](../comun/sinconexion.js) y [controles.css](../comun/controles.css); el arranque de la experiencia sigue en los scripts de cada materia hasta T6.
 
 | Pieza | Qué hace | La materia no debe… |
 | --- | --- | --- |
-| `CabeceraMateria` | Muestra el recorrido curso / materia / trimestre, el `<h1>` con el nombre de la materia y el chip de progreso que abre el cuaderno. | Escribir su propia cabecera, `<h1>` ni un contador duplicado. |
+| `CabeceraMateria` | Muestra en una línea el recorrido curso / materia / trimestre, el `<h1>` con el nombre de la materia y el volver a la estantería; la pestaña lateral «Cuaderno N/M» abre la hoja del progreso. | Escribir su propia cabecera, `<h1>` ni un contador duplicado. |
 | `VolverEstanteria` | Ofrece un único control de vuelta a la estantería, con la misma etiqueta («Volver a la estantería») y el mismo aspecto en todas las materias. Arriba y en el cierre es idéntico. | Añadir enlaces de volver a la estantería propios ni cambiar la etiqueta por «← Tablet» u otra. La navegación interna de la experiencia no es un volver a la estantería. |
 | `NavActividades` | Opcional. Se construye desde `materia.json`: lista ordenada, numeración, «✓» cuando la actividad está superada, anterior y siguiente, teclado y foco. | Usarlo si no encaja: la materia puede construir su propia navegación interna (salas, línea de tiempo, mesas, talleres, laboratorios…). Si lo usa, no inventar otra numeración o marca de progreso dentro de él. |
 | `PanelCuaderno` | Reúne «En este dispositivo · Guardar mi progreso», Recuperar y Borrar. | Añadir botones propios de guardar, recuperar o borrar en este dispositivo, ni otro panel de progreso. |
@@ -98,7 +98,7 @@ El núcleo mantiene el `Progreso`, un `Retos` con los ids de `materia.json`, el 
 La API propuesta es de un único montaje de experiencia y se apoya en lo que ya existe:
 
 ```js
-// experiencia.js — propuesta, disponible a partir de T4.
+// experiencia.js — propuesta, disponible a partir de T6.
 // El nombre del objeto global es provisional; T4 lo fija.
 Materia.iniciar = function (escenario, contexto) {
   // El escenario ya trae una copia de <template data-escenario>, si existe.
@@ -113,7 +113,7 @@ Materia.iniciar = function (escenario, contexto) {
 
 | Miembro | Qué hace | Pieza actual en la que se apoya |
 | --- | --- | --- |
-| `iniciar(escenario, contexto)` | Monta una sola vez la experiencia completa dentro del escenario que entrega el núcleo, con su navegación interna. Si hay `<template data-escenario>`, el escenario ya llega relleno con una copia de la plantilla. | Las funciones `openTopic`, `select` y `abrir` de las materias actuales; el núcleo las sustituye por el arranque único de la experiencia. |
+| `iniciar(escenario, contexto)` | Monta una sola vez la experiencia completa dentro del escenario que entrega el núcleo, con su navegación interna. Si hay `<template data-escenario>`, el escenario ya llega relleno con una copia de la plantilla. Pendiente en T6; en T4 las materias conservan sus scripts actuales. | Las funciones `openTopic`, `select` y `abrir` de las materias actuales; el núcleo las sustituye por el arranque único de la experiencia. |
 | `contexto.marcarAprobada(idActividad, aprobada = true)` | Registra si la actividad de `materia.json` está superada y actualiza el chip de progreso; si la materia usa `NavActividades`, también su «✓». | `Retos.responder(id, ok)`, `Retos.corregir(id, elegida, correcta, conservarAcierto)` y `Retos.has(id)`. |
 | `contexto.leerEstado()` y `contexto.guardarEstado(dato)` | Leen y guardan el estado propio de la materia (no de una actividad suelta): puede incluir la sala o la actividad en curso, el nivel, los intentos y los datos internos que la experiencia necesite. El núcleo lo guarda junto al progreso y lo recupera al volver. | El estado de la entrega que hoy guardan las materias repartido por actividad, a través de `Progreso.datos()`, `Progreso.recuperar()` y `Progreso.guardar()`; el adaptador `normalizar` de `compatibilidad` conserva la forma. |
 | `contexto.anunciar(texto)` | Comunica un mensaje breve a lectores de pantalla en la región de estado del núcleo. | Los párrafos con `role="status"` y los mensajes de `cuaderno(progreso, abrir, refrescar)` de [cuaderno.js](../comun/cuaderno.js). |

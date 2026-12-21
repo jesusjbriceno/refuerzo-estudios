@@ -173,7 +173,6 @@ function openTopic(i){
 }
 function update(){
   tabs.forEach((b,j)=>b.textContent=(retos.has(topics[j][0])?'✓ ':'')+topics[j][1])
-  $('score').textContent=retos.aciertos+' / '+topics.length+' retos superados'
 }
 const tabs=topics.map(([,name],i)=>button('topics',name,()=>openTopic(i)))
 openTopic(0)

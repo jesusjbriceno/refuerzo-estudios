@@ -1,0 +1,13 @@
+{
+  "actividades": [
+    {"id": "celula", "titulo": "Célula", "tipo": "Experimento"},
+    {"id": "cariotipo", "titulo": "Cariotipo", "tipo": "Experimento"},
+    {"id": "division", "titulo": "División", "tipo": "Experimento"},
+    {"id": "herencia", "titulo": "Herencia", "tipo": "Experimento"},
+    {"id": "adn", "titulo": "ADN y ARN", "tipo": "Experimento"},
+    {"id": "proteinas", "titulo": "Proteínas", "tipo": "Experimento"},
+    {"id": "mutaciones", "titulo": "Mutaciones", "tipo": "Experimento"},
+    {"id": "biotecnologia", "titulo": "Biotecnología", "tipo": "Experimento"}
+  ],
+  "acento": "#83dfca"
+}

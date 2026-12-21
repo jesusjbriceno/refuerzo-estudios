@@ -7,7 +7,7 @@ import {execFileSync} from 'node:child_process'
 import registro from '../comun/materias.js'
 import {baseMateria,cierreMateria,cuerpoMateria,pieSitio,volverMateria} from '../scripts/plantilla.mjs'
 import {centro,dirCentro} from '../scripts/centro.mjs'
-import {cargarCentro,planoCentro} from '../scripts/esquemas.mjs'
+import {cargarCentro,planoCentro,cargarMateria} from '../scripts/esquemas.mjs'
 
 const {materias,entregas}=registro
 const escapar=texto=>texto.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')
@@ -40,7 +40,7 @@ test('Las fuentes de cada materia son HTML sin cromo del centro',()=>{
     for(const prohibido of ['<!doctype','<html','<body','<!-- meta -->','<!-- /meta -->','<!-- volver -->','<!-- creditos -->','<!-- /creditos -->','<!-- datos-','class="volver"','cierre-materia','pie-sitio','comun/controles.css','comun/compatibilidad.js','comun/materias.js','comun/progreso.js','comun/cuaderno.js','comun/sinconexion.js'])
       assert.ok(!cuerpo.includes(prohibido),m.href+' contiene '+prohibido)
     assert.ok(cuerpo.includes('<div class="escena-materia">'),m.href)
-    assert.ok(cuerpo.includes('<header>'),m.href)
+    assert.ok(!cuerpo.includes('id="progress"')||m.id!=='fisica',m.href)
     const cabecera=readFileSync(join(dirname(m.href),'cabecera.html'),'utf8').replaceAll('\r\n','\n')
     assert.match(cabecera,/rel="stylesheet"/,m.href+' cabecera')
     assert.ok(!cabecera.includes('<body'),m.href+' cabecera sin body')
@@ -63,16 +63,16 @@ test('El layout añade volver, cierre, pie y datos sin tocar el cuerpo',()=>{
     assert.equal((html.match(/<div class="escena-materia">/g)??[]).length,1,m.href)
     for(const id of m.datos??[])
       assert.ok(html.includes('<script type="application/json" id="datos-'+id+'">'),m.href+' datos '+id)
-    assert.ok(html.includes('<header>'+volverMateria(m)),m.href+' volver al inicio del header')
+    assert.ok(html.includes('<header class="cabecera-materia">\n'+volverMateria(m)),m.href+' volver en la cabecera')
   }
 })
 
 test('cuerpoMateria rechaza cromo duplicado o estructura incompleta',()=>{
   const m=materias[0],html=readFileSync(cuerpoDe(m),'utf8')
-  assert.throws(()=>cuerpoMateria(m,html.replace('<header>','<header><a class="volver" href="#">x</a>')),/volver/)
-  assert.throws(()=>cuerpoMateria(m,html.replace('<header>','<header><div class="cierre-materia"></div>')),/créditos|cierre/)
+  assert.throws(()=>cuerpoMateria(m,html.replace('<div class="escena-materia">','<a class="volver" href="#">x</a><div class="escena-materia">')),/volver/)
+  assert.throws(()=>cuerpoMateria(m,html.replace('<div class="escena-materia">','<div class="cierre-materia"></div><div class="escena-materia">')),/créditos|cierre/)
   assert.throws(()=>cuerpoMateria(m,html.replace('<div class="escena-materia">','<div>')),/escena-materia/)
-  assert.throws(()=>cuerpoMateria(m,html.replace(/<header>[\s\S]*?<\/header>/,'')),/header/)
+  assert.throws(()=>cuerpoMateria(m,html.replace('<div class="escena-materia">','<p>fuera</p><div class="escena-materia">')),/marcado fuera/)
 })
 
 import {Progreso,Retos} from '../comun/progreso.js'
@@ -235,6 +235,28 @@ test('Cada entrega del registro se compila en dist en su URL con el layout de ma
       assert.ok(html.includes('<div class="cierre-materia">'),m.href+' cierre')
       assert.ok(!html.includes('/_astro/'),m.href+' sin recursos /_astro/')
       assert.doesNotMatch(html,/<!-- (?:meta|volver|creditos|datos-)/,m.href+' sin marcadores')
+      const manifiesto=cargarMateria(dirname(m.href))
+      assert.ok(html.includes('style="--acento:'+manifiesto.acento+'"'),m.href+' acento')
+      assert.ok(html.includes('<header class="cabecera-materia">'),m.href+' cabecera')
+      assert.ok(html.includes([m.cursoNombre,m.nombre,m.periodo].join(' / ')),m.href+' migas')
+      const volver=(html.match(/<a class="volver" href="[^"]+"><span>← Volver a la estantería<\/span><\/a>/g)??[])
+      assert.equal(volver.length,2,m.href+' volver')
+      assert.equal(new Set(volver).size,1,m.href+' volver idéntico')
+      assert.match(html,new RegExp('class="pestana-cuaderno"[^>]*>Cuaderno 0/'+manifiesto.actividades.length+'</button>'),m.href+' pestaña')
+      assert.ok(html.includes('<dialog class="hoja-cuaderno"'),m.href+' hoja')
+      for(const texto of ['En este dispositivo','Guardar mi progreso','Recuperar','Borrar','Sin conexión','Llevarme la materia para estudiar sin conexión'])
+        assert.ok(html.includes(texto),m.href+' hoja '+texto)
+      assert.ok(html.includes('<script type="application/json" id="materia">'),m.href+' materia')
+      assert.deepEqual(leer('materia'),manifiesto,m.href+' manifiesto incrustado')
+      assert.equal(html.includes('class="giro"'),m.id==='fisica',m.href+' AvisoGiro')
+      assert.equal((html.match(/data-cuaderno/g)??[]).length,1,m.href+' un solo cuaderno')
+      assert.equal((html.match(/class="cabecera-materia"/g)??[]).length,1,m.href+' una cabecera')
+      if(m.id==='fisica'){
+        assert.ok(!html.includes('id="progress"'),'Física sin panel propio')
+        assert.ok(!html.includes('id="meter"'),'Física sin medidor propio')
+        assert.ok(!html.includes('id="score"'),'Física sin marcador propio')
+      }
+      assert.ok(!html.includes('<strong id="score">'),m.href+' sin marcador de cabecera')
     }
   }finally{
     rmSync(tmp,{recursive:true,force:true})

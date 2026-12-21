@@ -1,6 +1,18 @@
 const {chromium}=require('playwright')
 const {pathToFileURL}=require('node:url')
 const assert=require('node:assert/strict')
+async function abrirCuaderno(page){
+ const abierta=await page.locator('#hoja-cuaderno').evaluate(d=>d.open)
+ if(!abierta)await page.click('.pestana-cuaderno')
+ await page.waitForFunction(()=>document.getElementById('hoja-cuaderno')?.open)
+}
+async function cerrarCuaderno(page){
+ const abierta=await page.locator('#hoja-cuaderno').evaluate(d=>d.open)
+ if(abierta){
+  await page.keyboard.press('Escape')
+  await page.waitForFunction(()=>!document.getElementById('hoja-cuaderno')?.open)
+ }
+}
 async function run(){
  const browser=await chromium.launch(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{})
  try{
@@ -40,8 +52,10 @@ async function run(){
    assert.equal(await page.locator('footer a').first().innerText(),'Jesús J. Briceño')
    await page.locator('#answers button').nth(1).click()
    await page.locator('nav button').nth(2).click()
+   await abrirCuaderno(page)
    await page.click('#review')
    assert.equal(await page.locator('nav button').first().getAttribute('aria-pressed'),'true')
+   await cerrarCuaderno(page)
    for(const [i,answer] of [0,1,2,1,2,0,1,2].entries()){
     await page.locator('nav button').nth(i).click()
     for(const b of await page.locator('#controls button').all()){
@@ -52,19 +66,24 @@ async function run(){
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
     await page.locator('#answers button').nth(answer).click()
    }
-   assert.match(await page.locator('#score').innerText(),/8 \/ 8/)
+   assert.equal(await page.locator('.pestana-cuaderno').innerText(),'Cuaderno 8/8')
+   await abrirCuaderno(page)
    await page.click('#save')
    await page.locator('#storage').filter({hasText:'Guardado automático'}).waitFor()
    await page.reload()
-   assert.match(await page.innerText('#score'),/^0 /)
+   assert.equal(await page.locator('.pestana-cuaderno').innerText(),'Cuaderno 0/8')
+   await abrirCuaderno(page)
    await page.click('#resume')
    await page.locator('#storage').filter({hasText:'Guardado automático'}).waitFor()
-   assert.match(await page.innerText('#score'),/^8 /)
+   assert.equal(await page.locator('.pestana-cuaderno').innerText(),'Cuaderno 8/8')
    assert.equal(await page.locator('nav button').last().getAttribute('aria-pressed'),'true')
+   await cerrarCuaderno(page)
    page.once('dialog',d=>d.accept())
+   await abrirCuaderno(page)
    await page.click('#erase')
    await page.locator('#storage').filter({hasText:'Progreso borrado'}).waitFor()
-   assert.match(await page.innerText('#score'),/^0 /)
+   assert.equal(await page.locator('.pestana-cuaderno').innerText(),'Cuaderno 0/8')
+   await cerrarCuaderno(page)
    console.log(width,'OK')
   }
  }finally{await browser.close()}

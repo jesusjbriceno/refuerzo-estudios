@@ -112,7 +112,7 @@ const plantillaSw=readFileSync('scripts/sw.template.js','utf8')
 const datosCentroFuentes=['centro.json','navegacion.json','interacciones.json','catalogo.json'].map(nombre=>join(dirCentro,nombre))
 const leerFuentes=rutas=>rutas.map(ruta=>readFileSync(ruta,'utf8')).join('\0')
 const fuentesMateria=new Map(entregas.map(m=>[aPosix(m.href),leerFuentes([
-  join(dirname(m.href),'cuerpo.html'),join(dirname(m.href),'cabecera.html'),
+  join(dirname(m.href),'cuerpo.html'),join(dirname(m.href),'cabecera.html'),join(dirname(m.href),'materia.json'),
   ...(m.datos??[]).map(id=>join(dirname(m.href),id+'.json')),
   'src/layouts/Materia.astro','src/pages/[...materia]/index.astro',
   'scripts/plantilla.mjs','scripts/esquemas.mjs',

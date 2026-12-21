@@ -1,5 +1,5 @@
-const main = document.querySelector('main')
-const book = document.querySelector('dialog')
+const main = document.querySelector('.escena-materia main')
+const book = document.querySelector('.escena-materia dialog')
 function element(parent, tag, text, click) {
   const el = document.createElement(tag)
   el.textContent = text
@@ -13,26 +13,13 @@ function portrait(parent, row, col = 0) {
 function start({personajes, mesas, nodos}) {
   const done=new Retos([...paradas.filter(p=>p.inicio!=='cafe'),...mesas].map(p=>p.inicio))
   const progreso=new Progreso(entregaActual,done)
-  const save=element(book,'button','',toggle)
-  const aviso=element(book,'small','')
-  aviso.setAttribute('role','status')
-  function update(){
-    save.textContent=progreso.activo?'Borrar progreso guardado':'Guardar progreso en este dispositivo'
-  }
-  const local=almacenamiento(progreso,texto=>aviso.textContent=texto,update)
-  function toggle(){
-    local.ejecutar(()=>{
-      if(progreso.activo)progreso.borrar()
-      else if(!local.guardar())return
-      aviso.textContent=''
-      update()
-    })
-  }
+  let avisoInicial=''
   try{
     const dato=progreso.leer()
     if(dato)progreso.recuperar(dato)
-  }catch{aviso.textContent='No se pudo recuperar el cuaderno.'}
-  update()
+  }catch{avisoInicial='No se pudo recuperar el cuaderno.'}
+  const persistir=cuaderno(progreso,()=>window.dispatchEvent(new HashChangeEvent('hashchange')),()=>{},{conservarAlBorrar:true})
+  if(avisoInicial){const estado=document.getElementById('storage');if(estado)estado.textContent=avisoInicial}
   document.querySelector('#notes').onclick = () => {
     const page = book.querySelector('section')
     page.replaceChildren()
@@ -66,6 +53,7 @@ function start({personajes, mesas, nodos}) {
   }
   function home() {
     main.replaceChildren()
+    volverLinea()
     element(main,'small','FILOSOFÍA  /  4.º ESO')
     element(main,'h1','El café de la sospecha')
     const grid = element(main,'div','')
@@ -84,6 +72,7 @@ function start({personajes, mesas, nodos}) {
   function visit(m,id) {
     const node = nodos[id]
     main.replaceChildren()
+    volverLinea()
     const card = element(main,'article','')
     portrait(card,node.personaje,node.expresion)
     const panel = element(card,'div','')
@@ -101,7 +90,7 @@ function start({personajes, mesas, nodos}) {
   }
   function complete(id){
     done.responder(id,true)
-    local.visitar(id)
+    persistir(done.ids.indexOf(id))
   }
   ruta({done,complete,home,mesas})
 }
