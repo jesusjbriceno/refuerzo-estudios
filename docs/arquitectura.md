@@ -73,7 +73,7 @@ El service worker (`scope` en la raíz del sitio) precarga `nucleo` en `caminode
 
 Lo visitado se guarda en la caché de la versión actual y se renueva al visitar. Lo que el usuario guarda con **Llevarme la materia para estudiar sin conexión** (en la hoja del cuaderno) vive en `caminodeclase-materias`: esa caché no se borra al activar una versión nueva y conserva también los recursos compartidos de la versión en que se guardó, de modo que la materia sigue disponible sin conexión aunque cambie el sitio; al guardarla de nuevo se actualiza. El mensaje `guardar-materia` descarga la lista completa e informa del progreso, y `estado-materia` responde si todos sus archivos están guardados. La versión nueva no llama a `skipWaiting`: espera a que no queden pestañas abiertas con la anterior para no borrar recursos que esas páginas aún pueden pedir.
 
-El registro (`comun/sinconexion.js`) solo se activa con `serviceWorker` disponible y protocolo HTTP o HTTPS; abierto desde `file://`, el ZIP funciona igual que antes y no muestra el botón. La prueba `tests/sinconexion.cjs --dist` cubre la precarga, el guardado, la red colgada, el modo sin conexión y `file://`.
+El registro (`comun/sinconexion.js`) solo se activa con `serviceWorker` disponible y protocolo HTTP o HTTPS; abierto desde `file://`, el ZIP funciona igual que antes y no muestra el botón. La prueba `tests/camino-de-clase/sinconexion.cjs --dist` cubre la precarga, el guardado, la red colgada, el modo sin conexión y `file://`.
 
 ### Procedimiento de emergencia (kill switch)
 
@@ -102,7 +102,7 @@ Con `skipWaiting` la retirada se activa en la siguiente navegación sin esperar 
 
 ## Ejemplo de cambio con alcance pequeño
 
-Para cambiar la pista de frenada, edita la segunda fila de [lecciones.js](../4-eso/fisica/primer-trimestre/lecciones.js). La estructura es `[título, introducción, subtítulo, explicación, ejemplo, pasos, propuesta]`. Separa los pasos con `|`. Si cambias la respuesta del reto, revisa también su índice y explicación en `rooms` y la prueba de repaso en [navegador.cjs](../tests/navegador.cjs).
+Para cambiar la pista de frenada, edita la segunda fila de [lecciones.js](../4-eso/fisica/primer-trimestre/lecciones.js). La estructura es `[título, introducción, subtítulo, explicación, ejemplo, pasos, propuesta]`. Separa los pasos con `|`. Si cambias la respuesta del reto, revisa también su índice y explicación en `rooms` y la prueba de repaso en [navegador.cjs](../tests/camino-de-clase/navegador.cjs).
 
 ## Contrato de una simulación
 

@@ -46,7 +46,6 @@ test('Las fuentes de cada materia son HTML sin cromo del centro',()=>{
       assert.ok(/<template data-(escenario|actividad)/.test(cuerpo),m.href+' experiencia en plantillas')
       assert.ok(cuerpo.includes('<script src='),m.href+' script de la experiencia')
     }else assert.ok(cuerpo.includes('<div class="escena-materia">'),m.href)
-    assert.ok(!cuerpo.includes('id="progress"')||m.id!=='fisica',m.href)
     const cabecera=readFileSync(join(dirname(m.href),'cabecera.html'),'utf8').replaceAll('\r\n','\n')
     assert.match(cabecera,/rel="stylesheet"/,m.href+' cabecera')
     assert.ok(!cabecera.includes('<body'),m.href+' cabecera sin body')
@@ -101,28 +100,6 @@ test('cuerpoMateria rechaza cromo duplicado o estructura incompleta',()=>{
   assert.throws(()=>cuerpoMateria(m,html.replace('<div class="escena-materia">','<p>fuera</p><div class="escena-materia">')),/marcado fuera/)
 })
 
-import {Progreso,Retos} from '../comun/progreso.js'
-test('El segundo trimestre y un curso distinto no heredan claves ni migraciones de Física T1',()=>{
-  const {catalogo:base,interacciones}=cargarCentro(dirCentro)
-  const conTrimestre=structuredClone(base)
-  conTrimestre.materias.find(m=>m.id==='fisica').entregas.push({trimestre:'segundo-trimestre',recursos:[]})
-  const a=registro.prepararMaterias(conTrimestre,interacciones.puestos).find(m=>m.id==='fisica')
-  const otro=structuredClone(base)
-  otro.cursos.push({id:'3-eso',nombre:'3.º de ESO'})
-  const copia=structuredClone(base.materias.find(m=>m.id==='fisica'))
-  copia.curso='3-eso'
-  delete copia.compatibilidad
-  delete copia.plan
-  otro.materias.push(copia)
-  const puestos=structuredClone(interacciones.puestos)
-  puestos.push({...puestos.find(p=>p.materia==='4-eso/fisica'),materia:'3-eso/fisica'})
-  const b=registro.prepararMaterias(otro,puestos).find(m=>m.id==='fisica'&&m.curso==='3-eso')
-  const claves=[...a.entregas,b].map(m=>new Progreso(m,new Retos(['x'])).claves)
-  assert.deepEqual(claves[1],['caminodeclase:4-eso:fisica:segundo-trimestre:v2'])
-  assert.deepEqual(claves[2],['caminodeclase:3-eso:fisica:primer-trimestre:v2'])
-  assert.equal(a.entregas[1].href,'4-eso/fisica/segundo-trimestre/index.html')
-})
-
 test('El instituto comparte el pie del sitio fuera del recorrido',()=>{
   const fuente=readFileSync('src/pages/index.astro','utf8').replaceAll('\r\n','\n')
   assert.match(fuente,/<\/nav><\/div>[\s\S]{0,200}pieSitio\(''\)/)
@@ -136,8 +113,6 @@ test('El pie se construye con los datos del centro y enlaza la ayuda',()=>{
   assert.ok(pie.includes('>'+centro.autoria.nombre+'</a>'))
   assert.ok(pie.includes('<a href="../ayuda/index.html" target="_blank" rel="noopener noreferrer">Ayuda</a>'))
   assert.ok(pie.includes('<a href="'+centro.repositorio+'"'))
-  assert.equal(pie.match(/<a /g).length,6)
-  assert.ok(!pie.includes('Basado en'),'El proyecto original no se cita a sí mismo')
 })
 test('Un fork muestra su centro y conserva la referencia a Camino de Clase',()=>{
   const fork={...centro,nombre:'Aula Abierta',anio:2027,autoria:{nombre:'IES Ejemplo',url:'https://ies.example.org'},repositorio:'https://github.com/ejemplo/aula'}
@@ -164,11 +139,7 @@ test('La ayuda comparte el pie y recoge la información del proyecto',()=>{
   assert.ok(layout.includes("set:html={pieSitio('../')}"))
   assert.ok(existsSync('src/pages/index.astro'))
   assert.equal(existsSync('privacidad/index.template.html'),false)
-  assert.match(html,/Comunidad de Madrid/)
-  assert.match(html,/Modelos ideales y tiempos de animación adaptados/)
-  assert.match(html,/Diálogos ficticios con fines educativos/)
   assert.match(html,/centro\.json/)
-  for(const m of materias)assert.ok(html.includes(m.nombre),m.nombre)
   for(const id of ['proyecto','recorrido','estudiar','contenidos','progreso','sin-acceso','tu-centro','colaborar','licencias'])
     assert.ok(html.includes('id="'+id+'"')&&html.includes('href="#'+id+'"'),id)
 })
@@ -181,7 +152,6 @@ test('La ayuda explica los bloqueos de los días de partido y cómo seguir estud
   assert.match(apartado,/href="https:\/\/hayahora\.futbol\/"/)
   // La descarga sale de centros/<id>/centro.json: un fork enlaza sus propias releases.
   assert.ok(apartado.includes('href={centro.repositorio+\'/releases/latest\'}'))
-  assert.ok(html.includes("import {centro} from '../../../scripts/plantilla.mjs'"))
 })
 
 test('La fuente Kalam vive en el núcleo y no en una materia',()=>{
@@ -229,12 +199,18 @@ test('Cada entrega del registro se compila en dist en su URL con el layout de ma
       assert.ok(!bloque[1].includes('<'),id+' escapa <')
       return JSON.parse(bloque[1])
     }
-    assert.deepEqual(leerDato('catalogo'),catalogo,'portada catálogo')
+    // El texto de ayuda solo se muestra en su página: no viaja en el catálogo incrustado.
+    const incrustado={...catalogo,materias:catalogo.materias.map(({ayuda,...m})=>m)}
+    assert.deepEqual(leerDato('catalogo'),incrustado,'portada catálogo')
     assert.deepEqual(leerDato('puestos'),interacciones.puestos,'portada puestos')
     assert.deepEqual(leerDato('plano'),planoCentro(datos),'portada plano')
     assert.ok(portada.includes(pieSitio('')),'portada pie')
     assert.ok(portada.indexOf('</nav></div>')<portada.indexOf(pieSitio('')),'portada pie tras el recorrido')
     assert.match(portada,/logo\.webp\?v=[0-9a-f]{8}"/,'portada logo versionado')
+    const ayuda=readFileSync(join(tmp,'dist','ayuda','index.html'),'utf8')
+    for(const m of catalogo.materias)assert.ok(ayuda.includes('<p>'+(m.ayuda??m.descripcion)+'</p>'),'ayuda de '+m.nombre)
+    for(const clave of ['referencia','alcance'])if(centro.ayuda?.[clave])assert.ok(ayuda.includes(centro.ayuda[clave]),'ayuda '+clave)
+    assert.equal(ayuda.includes('LaLiga'),centro.ayuda?.bloqueosFutbol===true,'aviso de los días de partido')
     const privada=readFileSync(join(tmp,'dist','privacidad','index.html'),'utf8')
     assert.match(privada,/Privacidad y protección de datos/)
     assert.ok(privada.includes('Prueba, con NIF 00000000T y domicilio en Prueba.'),'privacidad rellenada')
@@ -255,7 +231,7 @@ test('Cada entrega del registro se compila en dist en su URL con el layout de ma
         assert.ok(bloque,id+' en '+m.href)
         return JSON.parse(bloque[1])
       }
-      assert.deepEqual(leer('catalogo'),catalogo,m.href+' catálogo')
+      assert.deepEqual(leer('catalogo'),incrustado,m.href+' catálogo')
       assert.deepEqual(leer('puestos'),interacciones.puestos,m.href+' puestos')
       assert.ok(html.includes('<footer class="pie-sitio">'),m.href+' pie')
       assert.ok(html.includes('<div class="cierre-materia">'),m.href+' cierre')
@@ -274,14 +250,9 @@ test('Cada entrega del registro se compila en dist en su URL con el layout de ma
         assert.ok(html.includes(texto),m.href+' hoja '+texto)
       assert.ok(html.includes('<script type="application/json" id="materia">'),m.href+' materia')
       assert.deepEqual(leer('materia'),manifiesto,m.href+' manifiesto incrustado')
-      assert.equal(html.includes('class="giro"'),m.id==='fisica'||manifiesto.actividades.some(a=>a.apaisado),m.href+' AvisoGiro')
+      assert.equal(html.includes('class="giro"'),manifiesto.actividades.some(a=>a.apaisado),m.href+' AvisoGiro')
       assert.equal((html.match(/data-cuaderno/g)??[]).length,1,m.href+' un solo cuaderno')
       assert.equal((html.match(/class="cabecera-materia"/g)??[]).length,1,m.href+' una cabecera')
-      if(m.id==='fisica'){
-        assert.ok(!html.includes('id="progress"'),'Física sin panel propio')
-        assert.ok(!html.includes('id="meter"'),'Física sin medidor propio')
-        assert.ok(!html.includes('id="score"'),'Física sin marcador propio')
-      }
       assert.ok(!html.includes('<strong id="score">'),m.href+' sin marcador de cabecera')
     }
   }finally{

@@ -2,6 +2,9 @@
 
 ## [No publicado]
 
+- Los textos y las imágenes propios de un centro salen de sus datos y no del núcleo: `centro.json` añade `descripcion` e `imagenes` (obligatorios), `ayuda` y `privacidad` (opcionales), y cada materia del catálogo puede llevar su texto `ayuda`. La ayuda lista las materias del catálogo y el aviso sobre los bloqueos en días de partido solo aparece si el centro lo activa. La atribución «Basado en Camino de Clase» se mantiene.
+- Las pruebas propias de este centro pasan a `tests/camino-de-clase/`; `npm test`, la integración continua y la imagen Docker aceptan otro centro con `CENTRO`.
+- La descripción de la portada incluye Lengua, y la ayuda y la privacidad usan los nombres actuales de los botones del cuaderno.
 - El cartel de Secundaria cuelga en la cabecera del pasillo, visible desde el vestíbulo y al girar a la izquierda tras entrar desde el patio.
 - Se han redibujado once vistas a partir de las cámaras de Blender con el estilo de Secundaria. Las vistas de aproximación y del patio muestran los pasillos de Primaria y Bachillerato tras sus barreras. Se han ajustado las primeras puertas y los rodapiés del modelo de Blender.
 - El modelo editable del instituto (`instituto.blend`, generado con `mapa.py`) incluye las alas de Primaria (seis aulas: El mar, El bosque, Los planetas, Los inventos, El arte y La música) y de Bachillerato (Ciencias y Humanidades), con diez cámaras de revisión. Los accesos siguen cerrados en el vestíbulo y el recorrido de la web no cambia.

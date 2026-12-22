@@ -14,6 +14,7 @@
       "nombre": "Física",
       "marca": "Fís.",
       "descripcion": "Experimenta con siete simulaciones de Física y repasa los errores a tu ritmo.",
+      "ayuda": "Siete experimentos: órbitas, movimiento, caída libre, fuerzas, polea, muelle y giro. Modelos ideales y tiempos de animación adaptados: algunas escalas de espacio y tiempo se ajustan a la pantalla, así que para calcular usa las magnitudes y unidades que indica el laboratorio.",
       "hash": "fisica",
       "logo": true,
       "plan": "4-eso/fisica/plan.json",
@@ -43,6 +44,7 @@
       "nombre": "Matemáticas B",
       "marca": "Mat.",
       "descripcion": "Explora seis talleres de matemáticas con teoría, práctica por niveles y un desafío final.",
+      "ayuda": "Seis talleres con teoría, práctica por niveles y un desafío final. Referencia: Decreto 65/2022 de la Comunidad de Madrid, anexo II, Matemáticas B, bloques A y D, con una secuencia orientativa del centro.",
       "hash": "mates",
       "plan": "4-eso/matematicas-b/plan.json",
       "compatibilidad": {"tipo": "niveles"},
@@ -59,6 +61,7 @@
       "nombre": "Biología y Geología",
       "marca": "Bio.",
       "descripcion": "Investiga la célula, el ADN y la herencia en ocho experimentos interactivos.",
+      "ayuda": "Ocho actividades, desde la célula hasta la biotecnología. Referencia curricular pendiente de documentar.",
       "hash": "bio",
       "entregas": [
         {
@@ -73,6 +76,7 @@
       "nombre": "Filosofía",
       "marca": "Fil.",
       "descripcion": "Viaja por las épocas, participa en el café filosófico y practica con un simulacro de examen.",
+      "ayuda": "Línea del tiempo, café filosófico y simulacro de examen de 50 minutos con rúbrica. Diálogos ficticios con fines educativos.",
       "hash": "filosofia",
       "compatibilidad": {
         "tipo": "lista",
@@ -95,6 +99,7 @@
       "nombre": "Lengua",
       "marca": "Len.",
       "descripcion": "Identifica nueve firmas literarias, lee una carta en cuatro corrientes, forma y clasifica palabras en el taller y une hilos de significado.",
+      "ayuda": "Cuatro actividades: la galería de nueve firmas, una carta en cuatro corrientes literarias, el taller de palabras y los hilos de significado. Los textos son pastiches originales «a la manera de» autores de los siglos XVIII y XIX, escritos con ayuda de IA con fines educativos.",
       "hash": "lengua",
       "entregas": [
         {

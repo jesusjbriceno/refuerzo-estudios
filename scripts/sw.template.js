@@ -1,7 +1,9 @@
-// Service worker de Camino de Clase.
+// Service worker del sitio.
 // scripts/distribuir.mjs sustituye el marcador por el inventario de la compilación.
 // La URL publicada debe ser /sw.js (nombre estable, sin hash).
 const INVENTARIO = /*__INVENTARIO__*/null;
+// Espacio de nombres técnico, igual que las claves de progreso: cambiarlo
+// dejaría huérfanas las materias que ya se han guardado sin conexión.
 const PREFIJO = 'caminodeclase-';
 const CACHE_NUCLEO = PREFIJO + INVENTARIO.version;
 const CACHE_MATERIAS = PREFIJO + 'materias';
@@ -51,10 +53,11 @@ async function fetchConLimite(request, milisegundos) {
 }
 
 function respuestaSinConexion() {
+  const nombre = String(INVENTARIO.nombre || '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
   const ayuda = new URL('ayuda/index.html#sin-acceso', self.registration.scope).href;
   const html = '<!doctype html><html lang="es"><meta charset="utf-8">' +
     '<meta name="viewport" content="width=device-width,initial-scale=1">' +
-    '<title>Sin conexión · Camino de Clase</title>' +
+    '<title>Sin conexión' + (nombre && ' · ' + nombre) + '</title>' +
     '<body style="font:16px/1.5 system-ui;margin:0;padding:32px;background:#101f29;color:#fff8e6">' +
     '<h1>Sin conexión</h1>' +
     '<p>Esta página no está guardada en tu navegador.</p>' +

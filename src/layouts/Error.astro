@@ -1,5 +1,5 @@
 ---
-import {versionLogo} from '../../scripts/plantilla.mjs'
+import {centro,versionLogo} from '../../scripts/plantilla.mjs'
 
 const {codigo,titulo,texto,css,sitio,pie}=Astro.props
 const estilos=`*{box-sizing:border-box}
@@ -7,7 +7,7 @@ body{margin:0;display:flex;flex-direction:column;min-height:100svh}
 .error{--ink:#091435;--sun:#ffda00;margin:0;color:var(--ink);font:17px/1.45 system-ui;
  flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
  padding:4vh 8vw;gap:clamp(28px,6vh,72px);
- background:linear-gradient(90deg,#09143588,transparent 85%),url(/pasillo-anime.jpg) center/cover,#243151}
+ background:linear-gradient(90deg,#09143588,transparent 85%),url(/${centro.imagenes.portada}) center/cover,#243151}
 img{width:min(310px,60vw,45vh);transform:rotate(-4deg);color:white}
 main{width:min(100%,510px);position:relative;padding:clamp(20px,4vw,40px);
  background:repeating-linear-gradient(transparent 0 29px,#90b8cd44 29px 30px),#fff8e4;

@@ -104,5 +104,5 @@ async function datosFilosofia(id){
   return respuesta.json()
 }
 datosFilosofia('cafe').then(start).catch(()=>{
-  main.textContent='No se pudieron cargar los diálogos. Abre el café desde el servidor de Camino de Clase y recarga la página.'
+  main.textContent='No se pudieron cargar los diálogos. Abre el café desde el servidor del sitio y recarga la página.'
 })

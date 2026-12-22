@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-const bank=JSON.parse(readFileSync(new URL('../4-eso/filosofia/primer-trimestre/banco.json',import.meta.url)))
+const bank=JSON.parse(readFileSync(new URL('../../4-eso/filosofia/primer-trimestre/banco.json',import.meta.url)))
 
 test('El banco de Filosofía permite variar las cinco partes',()=>{
   for(const [name,count] of Object.entries({test:50,pairs:30,cases:15,dilemmas:8,essays:8})){

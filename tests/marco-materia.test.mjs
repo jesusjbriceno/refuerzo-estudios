@@ -149,10 +149,3 @@ test('Los tokens comunes y el acento viven en el CSS del núcleo',()=>{
   assert.match(css,/prefers-reduced-motion/)
 })
 
-test('El aviso de girar no se oculta a los lectores de pantalla',()=>{
-  const m=entregas.find(e=>e.id==='fisica')
-  const html=cuerpoMateria(m,readFileSync(join(carpeta(m),'cuerpo.html'),'utf8'))
-  const aviso=html.match(/<aside class="giro"[^>]*>/)?.[0]
-  assert.ok(aviso,'Física declara actividades apaisadas')
-  assert.ok(!aviso.includes('aria-hidden'),aviso)
-})

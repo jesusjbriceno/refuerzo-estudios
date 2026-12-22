@@ -1,5 +1,5 @@
 // Acceso uniforme desde el aula: un clic de aproximación al primer plano de cada
-// materia y otro de acceso a su página. Se ejecuta sobre dist (node tests/acceso.cjs).
+// materia y otro de acceso a su página. Se ejecuta sobre dist (node tests/camino-de-clase/acceso.cjs).
 const {chromium}=require('playwright')
 const assert=require('node:assert/strict')
 const {pathToFileURL}=require('node:url')

@@ -6,5 +6,18 @@
     "nombre": "Jesús J. Briceño",
     "url": "https://jesusjbriceno.dev"
   },
-  "repositorio": "https://github.com/jesusjbriceno/refuerzo-estudios"
+  "repositorio": "https://github.com/jesusjbriceno/refuerzo-estudios",
+  "descripcion": "Recorre un instituto ilustrado y aprende Física, Matemáticas B, Biología, Filosofía y Lengua con simulaciones interactivas gratuitas, sin cuenta y con código abierto.",
+  "imagenes": {
+    "portada": "pasillo-anime.jpg",
+    "materia": "aula-anime.jpg"
+  },
+  "ayuda": {
+    "alcance": "Hoy incluye el primer trimestre de 4.º de ESO, pero el proyecto está pensado para crecer con más cursos, periodos y materias.",
+    "referencia": "4.º de ESO · Primer trimestre · Curso 2026–2027. La referencia es la Comunidad de Madrid y los contenidos siguen la guía de clase. Mientras no se indique lo contrario, la correspondencia con el currículo oficial está pendiente de verificación.",
+    "bloqueosFutbol": true
+  },
+  "privacidad": {
+    "progreso": "En Matemáticas B se guardan también los niveles y los talleres superados. En Filosofía, las actividades completadas se recuperan automáticamente al volver. En Lengua, la última sala visitada se recuerda solo hasta que cierras la pestaña. Las respuestas del examen y los textos libres no se guardan."
+  }
 }

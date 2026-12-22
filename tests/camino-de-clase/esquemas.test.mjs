@@ -7,19 +7,19 @@ import {fileURLToPath} from 'node:url'
 import {createRequire} from 'node:module'
 import {runInNewContext} from 'node:vm'
 import {spawnSync} from 'node:child_process'
-import {dirCentro} from '../scripts/centro.mjs'
-import {cargarCentro,aMotor,validarCentro,esquemaDatosCentro,planoCentro} from '../scripts/esquemas.mjs'
+import {dirCentro} from '../../scripts/centro.mjs'
+import {cargarCentro,aMotor,validarCentro,esquemaDatosCentro,planoCentro} from '../../scripts/esquemas.mjs'
 
 const require=createRequire(import.meta.url)
-const raiz=dirname(dirname(fileURLToPath(import.meta.url)))
-const registro=require('../comun/materias.js')
-const compat=require('../comun/compatibilidad.js')
+const raiz=dirname(dirname(dirname(fileURLToPath(import.meta.url))))
+const registro=require('../../comun/materias.js')
+const compat=require('../../comun/compatibilidad.js')
 const {resolver,seleccionar,preparar}=runInNewContext(
   readFileSync(join(raiz,'motor.js'),'utf8')+'\n;({resolver, seleccionar, preparar})',{URL})
 
 const datos=cargarCentro(dirCentro)
 const {navegacion,interacciones,catalogo,planes}=datos
-const esperado=JSON.parse(readFileSync(join(raiz,'tests/recorrido.esperado.json'),'utf8'))
+const esperado=JSON.parse(readFileSync(join(raiz,'tests/camino-de-clase/recorrido.esperado.json'),'utf8'))
 
 function errorDe(mutador){
   const copia=structuredClone(datos)
@@ -318,4 +318,15 @@ test('Astro rechaza al sincronizar un centro inválido',()=>{
   }finally{
     rmSync(tmp,{recursive:true,force:true})
   }
+})
+
+test('La identidad del centro exige descripción e imágenes, y sus textos propios son opcionales',()=>{
+  assert.match(errorDe(d=>{delete d.centro.descripcion}),/centro\.descripcion/)
+  assert.match(errorDe(d=>{delete d.centro.imagenes}),/centro\.imagenes/)
+  for(const ruta of ['../fuera.jpg','https://x.example/a.jpg','con espacio.jpg','logo.svg'])
+    assert.match(errorDe(d=>{d.centro.imagenes.portada=ruta}),/centro\.imagenes\.portada/,ruta)
+  const copia=structuredClone(datos)
+  delete copia.centro.ayuda
+  delete copia.centro.privacidad
+  assert.ok(validarCentro(copia))
 })

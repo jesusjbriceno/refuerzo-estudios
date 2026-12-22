@@ -1,8 +1,8 @@
 // Caracterización del recorrido: fija el plano, el inicio, los enlaces directos y lo que
 // muestra cada pose (zona, botones y pines). Protege la separación en centros y la
 // migración a Astro: el recorrido debe seguir igual hasta que se cambie a propósito.
-//   node tests/recorrido.cjs [--dist]               compara con tests/recorrido.esperado.json
-//   node tests/recorrido.cjs [--dist] --actualizar  reescribe la referencia (revisa el diff)
+//   node tests/camino-de-clase/recorrido.cjs [--dist]               compara con tests/camino-de-clase/recorrido.esperado.json
+//   node tests/camino-de-clase/recorrido.cjs [--dist] --actualizar  reescribe la referencia (revisa el diff)
 const assert=require('node:assert/strict')
 const fs=require('node:fs')
 const path=require('node:path')
@@ -12,7 +12,7 @@ const ESPERADO=path.join(__dirname,'recorrido.esperado.json')
 async function caracterizar(p,raiz){
   const base=pathToFileURL(path.resolve(raiz)+'/').href
   const portada=base+'index.html'
-  const {entregas}=require('../comun/materias.js')
+  const {entregas}=require('../../comun/materias.js')
   const enlaces={}
   for(const hash of ['','#pasillo','#aula',...entregas.map(m=>'#'+m.hash)]){
     await p.goto('about:blank')
@@ -64,7 +64,7 @@ function serializar(d){
 async function comprobar(p,raiz){
   const actual=await caracterizar(p,raiz)
   const esperado=JSON.parse(fs.readFileSync(ESPERADO,'utf8'))
-  const ayuda='. Si el cambio es intencionado, ejecuta node tests/recorrido.cjs --actualizar y revisa el diff'
+  const ayuda='. Si el cambio es intencionado, ejecuta node tests/camino-de-clase/recorrido.cjs --actualizar y revisa el diff'
   assert.deepEqual(actual.inicio,esperado.inicio,'Inicio del recorrido'+ayuda)
   for(const seccion of ['enlaces','nodos','poses']){
     assert.deepEqual(Object.keys(actual[seccion]),Object.keys(esperado[seccion]),'Claves de '+seccion+ayuda)
