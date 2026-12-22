@@ -78,7 +78,9 @@ Materia.iniciar = function (escenario, contexto) {
     let ronda = [], puntos = 0, intento = false, resuelto = false
     autores.forEach(({firma}, i) => {
       const b = document.createElement('button')
-      b.innerHTML = '<i aria-hidden="true">' + firma[0] + '</i>' + firma
+      // Retrato i de autores.jpg: lámina 3×3 en el mismo orden que banco.plumas.autores.
+      b.innerHTML = '<i aria-hidden="true"></i>' + firma
+      b.firstChild.style.backgroundPosition = (i % 3) * 50 + '% ' + Math.floor(i / 3) * 50 + '%'
       b.onclick = () => elegir(i)
       nav.append(b)
     })

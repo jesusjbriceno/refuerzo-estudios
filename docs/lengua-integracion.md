@@ -8,7 +8,7 @@ En la entrega del catálogo se necesitan estos campos, además de los datos de u
 {
   "trimestre": "primer-trimestre",
   "datos": ["banco"],
-  "recursos": ["lengua.css", "actividades.js", "banco.json"]
+  "recursos": ["lengua.css", "actividades.js", "banco.json", "autores.jpg"]
 }
 ```
 
@@ -26,3 +26,5 @@ La galería usa iniciales. Falta integrar la lámina de retratos. Las seis activ
 ## Prueba del escenario
 
 `node tests/lengua.cjs` recorre las cuatro salas contra la página compilada (`npm run build` primero), en Chromium a 1280×800, 844×390 y 390×844, comprueba los avisos, el chip del cuaderno y que al recargar se recupera la sala activa. La CI la ejecuta tras `materia-api.cjs`.
+
+La galería de «Nueve plumas» toma cada retrato de `autores.jpg`, una lámina de 3×3 de 1200 px (400 px por casilla, sin márgenes), en el mismo orden que `banco.plumas.autores`, fila a fila. Si se cambian, se añaden o se reordenan autores, hay que regenerar la lámina en ese mismo orden.

@@ -328,7 +328,8 @@ module.exports = {
       "recursos": [
         "lengua.css",
         "actividades.js",
-        "banco.json"
+        "banco.json",
+        "autores.jpg"
       ],
       "descripcion": "Identifica nueve firmas literarias, lee una carta en cuatro corrientes, forma y clasifica palabras en el taller y une hilos de significado.",
       "cursoNombre": "4.º de ESO",
@@ -357,7 +358,8 @@ module.exports = {
           "recursos": [
             "lengua.css",
             "actividades.js",
-            "banco.json"
+            "banco.json",
+            "autores.jpg"
           ],
           "descripcion": "Identifica nueve firmas literarias, lee una carta en cuatro corrientes, forma y clasifica palabras en el taller y une hilos de significado.",
           "cursoNombre": "4.º de ESO",
@@ -538,7 +540,8 @@ module.exports = {
       "recursos": [
         "lengua.css",
         "actividades.js",
-        "banco.json"
+        "banco.json",
+        "autores.jpg"
       ],
       "descripcion": "Identifica nueve firmas literarias, lee una carta en cuatro corrientes, forma y clasifica palabras en el taller y une hilos de significado.",
       "cursoNombre": "4.º de ESO",

@@ -17,7 +17,7 @@
 .lengua-plumas button{cursor:pointer;background:#204f50;color:white;border:0;padding:10px 14px;font:bold 15px system-ui;border-radius:4px}
 .lengua-plumas button:hover,.lengua-plumas button[aria-pressed=true]{background:#923d2c}
 .lengua-plumas nav button{padding:0 0 6px;font-size:clamp(12px,1.55vw,16px)}
-.lengua-plumas i{display:grid;place-items:center;aspect-ratio:1;background:#f1dfbf none no-repeat;background-size:310% 310%;margin-bottom:5px;color:#754428;font:italic 36px Georgia}
+.lengua-plumas i{display:grid;place-items:center;aspect-ratio:1;background:#f1dfbf url(autores.jpg) no-repeat;background-size:300% 300%;margin-bottom:5px;color:#754428;font:italic 36px Georgia}
 .lengua-plumas article{align-self:center}
 .lengua-plumas blockquote{margin:16px 0;border-left:4px solid #c58833;padding-left:14px;font:italic 21px/1.35 Georgia}
 @media(max-width:660px){.lengua-plumas section{display:block}.lengua-plumas nav{margin-bottom:20px}.lengua-plumas i{max-height:105px;margin:auto}.lengua-plumas nav button{background:#204f50}}
