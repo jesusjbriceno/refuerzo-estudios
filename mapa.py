@@ -32,10 +32,10 @@ def light(x,y,z,p,size,col=(1,.83,.62),target=None):
  b.ops.object.light_add(type='AREA',location=(x,y,z));o=b.context.object;o.data.energy=p;o.data.shape='DISK';o.data.size=size;o.data.color=col
  if target:o.rotation_euler=(Vector(target)-o.location).to_track_quat('-Z','Y').to_euler()
 def plant(x,y,z,k):
- b.ops.mesh.primitive_cone_add(vertices=32,radius1=.18*k,radius2=.24*k,depth=.42*k,location=(x,y,z+.21*k));finish('cb5935')
+ b.ops.mesh.primitive_cone_add(vertices=32,radius1=.18*k,radius2=.24*k,depth=.42*k,location=(x,y,z+.21*k));finish('cb5935')['maceta']=k
  for j in range(13):
   a=j*2.4;u=.12+.15*random.random()
-  o=ball(x+u*k*math.cos(a),y+u*k*math.sin(a),z+k*(.57+random.random()*.38),.09*k,.05*k,.40*k,random.choice(['247356','609934','339050']));o.rotation_euler=(0,u*3,a)
+  o=ball(x+u*k*math.cos(a),y+u*k*math.sin(a),z+k*(.57+random.random()*.38),.09*k,.05*k,.40*k,random.choice(['247356','609934','339050']));o.rotation_euler=(0,u*3,a);o['hoja']=True
 def poster(x,y,z,i):
  cube(x,y,z,.82,.055,1.14,ink);cube(x,y-.032,z,.76,.02,1.08,[red,blue,green][i])
  ball(x,y-.06,z+.1,.27,.01,.27,yellow)
@@ -48,7 +48,9 @@ def cube(x,y,z,w,d,h,c,r=0):
  o=b.data.objects.new(c,mesh);s.collection.objects.link(o);o.location=(x,y,z);mesh.materials.append(mat(c));return o
 def wall(x,y,w,d):
  for z,h,c in [(1.9,3.8,cream),(.55,1.1,blue),(1.11,.07,wood),(.08,.15,ink)]:
-  cube(x,y,z,w+.02*(c!=cream),d+.02*(c!=cream),h,c)
+  # Stagger the trim and skirting to avoid coplanar faces on the wainscot.
+  extra={cream:0,blue:.02,wood:.03,ink:.04}[c]
+  cube(x,y,z,w+extra,d+extra,h,c)
 cube(0,6,3.85,6,14,.1,cream)
 cube(0,6,-.08,6,14,.14,ink)
 for j in range(-1,13):
@@ -131,7 +133,7 @@ def study_wing(name,origin,angle,width,topics,colors):
    cube(.15*side,j,.013,.39,.09,.014,blue).rotation_euler.z=-side*.56
  sign(0,length-.15,2.1,name.upper(),0,width*1.6,blue if primary else colors[-1])
  plant(width-.62,length-.65,0,1.1)
- camera('Plano-'+name,.25,.18,.24)
+ camera('Plano-'+name,0,.18,0)
  wall(center,0,7,.14)
  collect('Pasillo '+name)
  for n,(topic,color) in enumerate(zip(topics,colors,strict=True),1):
@@ -152,21 +154,26 @@ def study_wing(name,origin,angle,width,topics,colors):
   cube(0,y+3,3.72,1.45,.42,.08,'fff7db!')
   light(0,y+3,3.5,340,3)
   # Door sits in a clear 1.4 m opening.
-  wall(left,y+.4,.14,.8)
-  wall(left,y+4.1,.14,3.8)
-  cube(left,y+1.5,3.2,.14,1.4,1.2,cream)
-  cube(left,y+1.5,1.3,.16,1.4,2.6,ink)
-  cube(left+.02,y+1.5,1.26,.16,1.26,2.52,'206765').name='Puerta '+title
-  cube(left+.12,y+1.5,1.72,.05,1.06,.85,ink)
-  label(left+.16,y+1.5,1.72,f'{n}º',.54,white,math.pi/2)
-  cube(left+.2,y+2,1,.21,.23,.06,yellow)
-  sign(left+.13,y+1.5,2.98,title.upper(),math.pi/2,2.25)
+  # Reserve a clear entrance bay behind the wet-floor barrier, including the plaque.
+  door=y+(4.75 if n==1 else 1.5)
+  if primary:assert door-1.125 > .04
+  gap=door-.7-y
+  wall(left,y+gap/2,.14,gap)
+  wall(left,(door+.7+y+6)/2,.14,y+6-door-.7)
+  cube(left,door,3.2,.14,1.4,1.2,cream)
+  cube(left,door,1.3,.16,1.4,2.6,ink)
+  cube(left+.02,door,1.26,.16,1.26,2.52,'206765').name='Puerta '+title
+  cube(left+.12,door,1.72,.05,1.06,.85,ink)
+  label(left+.16,door,1.72,f'{n}º',.54,white,math.pi/2)
+  cube(left+.2,door+.5,1,.21,.23,.06,yellow)
+  sign(left+.13,door,2.98,title.upper(),math.pi/2,2.25)
   # Project gallery and reading bench
-  cube(left+.11,y+4.15,1.98,.08,2.8,1.45,wood)
-  cube(left+.16,y+4.15,1.98,.04,2.68,1.34,color)
-  label(left+.2,y+4.15,2.36,topic,.25,white,math.pi/2)
+  panel=y+(1.85 if n==1 else 4.15)
+  cube(left+.11,panel,1.98,.08,2.8,1.45,wood)
+  cube(left+.16,panel,1.98,.04,2.68,1.34,color)
+  label(left+.2,panel,2.36,topic,.25,white,math.pi/2)
   for j in range(4):
-   q=y+3.22+j*.62
+   q=panel-.93+j*.62
    cube(left+.2,q,1.81,.025,.5,.65,white).rotation_euler.x=.09*(-1)**j
    if j==0:
     ball(left+.23,q,1.88,.02,.14,.14,yellow)
@@ -182,8 +189,8 @@ def study_wing(name,origin,angle,width,topics,colors):
      h=.09+k*.078
      cube(left+.23,q-.15+k*.1,1.69+h/2,.02,.075,h,[blue,green,yellow,red][k])
    cube(left+.23,q,1.59,.02,.31,.03,ink)
-  cube(left+.36,y+4.15,.47,.56,2.55,.09,wood)
-  for q in [y+3.1,y+5.2]:cube(left+.36,q,.22,.46,.12,.44,ink)
+  cube(left+.36,panel,.47,.56,2.55,.09,wood)
+  for q in [panel-1.05,panel+1.05]:cube(left+.36,q,.22,.46,.12,.44,ink)
   if primary:
    plant(width-.56,y+1,0,1.1)
    for j in range(6):
@@ -193,10 +200,10 @@ def study_wing(name,origin,angle,width,topics,colors):
     cube(width-.61,q+.13,.53,.04,.05,.16,yellow)
     label(width-.62,q,.69,'*',.21,[yellow,cream,red][j%3],-math.pi/2)
   else:
-   plant(left+.58,y+2.55,0,.92)
+   plant(left+.58,panel+1.64,0,.92)
   for j,c in enumerate([blue,red,green,yellow]):
    x=width-.35 if primary else left+.36
-   cube(x,y+3.6,(1.05 if primary else .545)+j*.064,.32,.46,.06,c).rotation_euler.z=.07*j
+   cube(x,(y+3.6 if primary else panel-.55),(1.05 if primary else .545)+j*.064,.32,.46,.06,c).rotation_euler.z=.07*j
   collect('Tramo '+title)
   wall(center,y+6,7,.14)
   cube(center,y+5.87,1.78,4.4,.09,1.68,wood)
@@ -229,7 +236,10 @@ for x,y,a,t,msg in [(0,-.96,math.pi,'PRIMARIA','SUELO MOJADO'),(3.12,.8,-math.pi
   cube(x+.2*j*math.cos(a),y+.2*j*math.sin(a),.63,.202,.1,.22,yellow if j%2 else ink).rotation_euler.z=a
  sign(x,y,1.23,msg,a,2.35,red)
 sign(-3,4,2.95,'PATIO',math.pi/2,2,green)
-sign(-3.2,4,2.95,'SECUNDARIA',-math.pi/2,2.4,blue)
+# Cabecera de Secundaria, después del acceso al patio. Se lee mirando al norte.
+sign(0,6.30,2.62,'SECUNDARIA',0,2.55)
+for side in [-1,1]:
+ cube(side*1.02,6.30,3.34,.025,.025,.92,ink)
 cube(-3,4,3.45,.16,2,.75,cream)
 # Courtyard
 cube(-10,2,-.12,14,24,.2,'71a55c')
@@ -254,8 +264,8 @@ b.ops.mesh.primitive_torus_add(major_radius=.32,minor_radius=.034,location=(-14.
 b.ops.object.light_add(type='SUN');sun=b.context.object;sun.rotation_euler=(.35,-.94,-.45);sun.data.energy=5;sun.data.color=(1,.76,.45)
 s.world.use_nodes=True;s.world.node_tree.nodes.get('Background').inputs[0].default_value=(.42,.66,1,1)
 study_wing('Primaria',(0,-1,0),math.pi,3,
- ['EL MAR','EL BOSQUE','LOS PLANETAS','LOS INVENTOS','EL ARTE'],
- ['137b95','387656','584895','bb4b32','a53561'])
+ ['EL MAR','EL BOSQUE','LOS PLANETAS','LOS INVENTOS','EL ARTE','LA MÚSICA'],
+ ['137b95','387656','584895','bb4b32','a53561','326a87'])
 study_wing('Bachillerato',(3,.75,0),-math.pi/2,1.75,
  ['CIENCIAS','HUMANIDADES'],['21586e','78394d'])
 s.cycles.samples=3;s.cycles.max_bounces=2
