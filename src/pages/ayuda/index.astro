@@ -1,10 +1,21 @@
 ---
 import Documento from '../../layouts/Documento.astro'
-import {centro} from '../../../scripts/plantilla.mjs'
+import {centro,ORIGEN} from '../../../scripts/plantilla.mjs'
+import {dirCentro,idCentro} from '../../../scripts/centro.mjs'
+import {cargarCentro} from '../../../scripts/esquemas.mjs'
+
+const {catalogo}=cargarCentro(dirCentro)
+const {alcance,referencia,bloqueosFutbol}=centro.ayuda??{}
+const cursos=new Map(catalogo.cursos.map(curso=>[curso.id,curso.nombre]))
+const variosCursos=new Set(catalogo.materias.map(m=>m.curso)).size>1
+const contenidos=catalogo.materias.map(m=>({
+  titulo:variosCursos?m.nombre+' · '+cursos.get(m.curso):m.nombre,
+  texto:m.ayuda??m.descripcion
+}))
 const canonica=new URL('ayuda/',centro.url).href
 ---
-<Documento titulo={'Ayuda · '+centro.nombre} descripcion="Cómo usar Camino de Clase, qué contenidos incluye, su referencia curricular y cómo crear tu propio centro virtual a partir del proyecto." canonica={canonica}>
-<div class="contenido"><header><a href="../index.html">← Camino de Clase</a></header>
+<Documento titulo={'Ayuda · '+centro.nombre} descripcion={'Cómo usar '+centro.nombre+', qué contenidos incluye, su referencia curricular y cómo crear tu propio centro virtual a partir del proyecto.'} canonica={canonica}>
+<div class="contenido"><header><a href="../index.html">← {centro.nombre}</a></header>
 <main>
 <h1>Ayuda e información</h1>
 <p>Todo lo que necesitas para moverte por el instituto, estudiar con las actividades y, si quieres, crear tu propio centro virtual.</p>
@@ -12,9 +23,9 @@ const canonica=new URL('ayuda/',centro.url).href
 <a href="#proyecto">El proyecto</a><a href="#recorrido">Moverte</a><a href="#estudiar">Estudiar</a><a href="#contenidos">Contenidos</a><a href="#progreso">Tu progreso</a><a href="#sin-acceso">Si la web no carga</a><a href="#tu-centro">Tu propio centro</a><a href="#colaborar">Colaborar</a><a href="#licencias">Licencias</a>
 </nav>
 
-<h2 id="proyecto">Qué es Camino de Clase</h2>
+<h2 id="proyecto">Qué es {centro.nombre}</h2>
 <p>Un centro virtual de refuerzo de estudios, libre y gratuito. Recorres un instituto ilustrado, entras en un aula y eliges una materia. Cada actividad te pide una predicción, te deja experimentar y corrige tu respuesta.</p>
-<p>Funciona en el navegador, sin cuentas ni instalaciones, y también sin conexión desde el paquete descargable. Hoy incluye el primer trimestre de 4.º de ESO, pero el proyecto está pensado para crecer con más cursos, periodos y materias.</p>
+<p>Funciona en el navegador, sin cuentas ni instalaciones, y también sin conexión desde el paquete descargable. {alcance}</p>
 
 <h2 id="recorrido">Cómo moverte por el instituto</h2>
 <ul>
@@ -32,22 +43,14 @@ const canonica=new URL('ayuda/',centro.url).href
 </ul>
 
 <h2 id="contenidos">Contenidos y referencia curricular</h2>
-<p>4.º de ESO · Primer trimestre · Curso 2026–2027. La referencia es la Comunidad de Madrid y los contenidos siguen la guía de clase. Mientras no se indique lo contrario, la correspondencia con el currículo oficial está pendiente de verificación.</p>
-<h3>Física</h3>
-<p>Siete experimentos: órbitas, movimiento, caída libre, fuerzas, polea, muelle y giro. Modelos ideales y tiempos de animación adaptados: algunas escalas de espacio y tiempo se ajustan a la pantalla, así que para calcular usa las magnitudes y unidades que indica el laboratorio.</p>
-<h3>Matemáticas B</h3>
-<p>Seis talleres con teoría, práctica por niveles y un desafío final. Referencia: Decreto 65/2022 de la Comunidad de Madrid, anexo II, Matemáticas B, bloques A y D, con una secuencia orientativa del centro.</p>
-<h3>Biología y Geología</h3>
-<p>Ocho actividades, desde la célula hasta la biotecnología. Referencia curricular pendiente de documentar.</p>
-<h3>Filosofía</h3>
-<p>Línea del tiempo, café filosófico y simulacro de examen de 50 minutos con rúbrica. Diálogos ficticios con fines educativos.</p>
-<h3>Lengua</h3>
-<p>Cuatro actividades: la galería de nueve firmas, una carta en cuatro corrientes literarias, el taller de palabras y los hilos de significado. Los textos son pastiches originales «a la manera de» autores de los siglos XVIII y XIX, escritos con ayuda de IA con fines educativos.</p>
+{referencia&&<p>{referencia}</p>}
+{contenidos.map(({titulo,texto})=><><h3>{titulo}</h3><p>{texto}</p></>)}
 
 <h2 id="progreso">Tu progreso y tu privacidad</h2>
-<p>No hace falta cuenta. Si activas el guardado, el progreso se queda en este navegador y no se envía a ningún servidor. Se comparte con quien use el mismo perfil de navegador y no se sincroniza entre dispositivos. <strong>Borrar progreso</strong> solo afecta a la materia abierta. Consulta la <a href="../privacidad/index.html">política de privacidad</a>.</p>
+<p>No hace falta cuenta. Si activas el guardado, el progreso se queda en este navegador y no se envía a ningún servidor. Se comparte con quien use el mismo perfil de navegador y no se sincroniza entre dispositivos. <strong>Borrar</strong> solo afecta a la materia abierta. Consulta la <a href="../privacidad/index.html">política de privacidad</a>.</p>
 
-<h2 id="sin-acceso">Si la web no carga en días de partido</h2>
+<h2 id="sin-acceso">Si la web no carga{bloqueosFutbol&&' en días de partido'}</h2>
+{bloqueosFutbol&&<>
 <p>Durante muchos partidos de fútbol, las principales operadoras españolas (Movistar, O2, Vodafone, Orange, MásMóvil, Yoigo, DIGI y sus marcas) bloquean direcciones de Cloudflare a petición de LaLiga. Lo hacen al amparo de la sentencia 310/2024 del Juzgado de lo Mercantil n.º 6 de Barcelona, que permite bloquear direcciones relacionadas con retransmisiones no autorizadas.</p>
 <p>Este sitio se sirve a través de Cloudflare, que comparte cada dirección entre miles de webs. Por eso puede quedar inaccesible aunque no tenga relación con el fútbol. Desde octubre de 2026 ha ocurrido casi todos los fines de semana de liga, sobre todo los sábados por la tarde y los domingos. No es un fallo de tu conexión ni del sitio.</p>
 <h3>Cómo saber si es el bloqueo</h3>
@@ -56,24 +59,25 @@ const canonica=new URL('ayuda/',centro.url).href
 <li>La página se queda esperando o tu operadora muestra un aviso.</li>
 <li>En <a href="https://hayahora.futbol/">¿Hay ahora fútbol?</a> puedes ver si hay bloqueos activos en tu operadora.</li>
 </ul>
+</>}
 <h3>Cómo seguir estudiando</h3>
 <ul>
-<li><strong>Lo que ya has visitado.</strong> Si has entrado antes en el sitio, la web guarda en tu navegador las páginas y los recursos que has visto y se abre aunque no haya conexión. En cada materia puedes pulsar <strong>Guardar para estudiar sin conexión</strong> para descargarla completa y estudiarla después sin Internet.</li>
-<li><strong>Descarga la versión sin conexión.</strong> En las <a href={centro.repositorio+'/releases/latest'}>publicaciones del proyecto</a> encontrarás el archivo ZIP. Descárgalo en cualquier momento, descomprímelo y abre <code>index.html</code>. Funciona sin Internet y no depende de estos bloqueos.</li>
-<li><strong>Vuelve a intentarlo más tarde.</strong> El acceso se recupera cuando terminan los partidos.</li>
+<li><strong>Lo que ya has visitado.</strong> Si has entrado antes en el sitio, la web guarda en tu navegador las páginas y los recursos que has visto y se abre aunque no haya conexión. En cada materia puedes pulsar <strong>Llevarme la materia para estudiar sin conexión</strong> para descargarla completa y estudiarla después sin Internet.</li>
+<li><strong>Descarga la versión sin conexión.</strong> En las <a href={centro.repositorio+'/releases/latest'}>publicaciones del proyecto</a> encontrarás el archivo ZIP. Descárgalo en cualquier momento, descomprímelo y abre <code>index.html</code>. Funciona sin Internet{bloqueosFutbol&&' y no depende de estos bloqueos'}.</li>
+<li><strong>Vuelve a intentarlo más tarde.</strong>{bloqueosFutbol&&' El acceso se recupera cuando terminan los partidos.'}</li>
 </ul>
 
 <h2 id="tu-centro">Crea tu propio centro</h2>
-<p>Camino de Clase es software libre: puedes hacer un fork y montar tu propio centro virtual con tus cursos y materias.</p>
+<p>{ORIGEN.nombre} es software libre: puedes hacer un fork y montar tu propio centro virtual con tus cursos y materias.</p>
 <ul>
-<li><strong>Identidad del centro:</strong> <code>centros/camino-de-clase/centro.json</code> guarda el nombre, la dirección web, la autoría y el repositorio. El pie de todas las páginas se genera a partir de ese archivo.</li>
-<li><strong>Materias:</strong> <code>centros/camino-de-clase/catalogo.json</code> declara qué materias hay, en qué curso y periodo; <code>interacciones.json</code> indica dónde aparecen en el aula.</li>
+<li><strong>Identidad del centro:</strong> <code>{'centros/'+idCentro+'/centro.json'}</code> guarda el nombre, la dirección web, la autoría, el repositorio, la descripción, las imágenes y los textos propios de la ayuda y la privacidad.</li>
+<li><strong>Materias:</strong> <code>{'centros/'+idCentro+'/catalogo.json'}</code> declara qué materias hay, en qué curso y periodo; <code>interacciones.json</code> indica dónde aparecen en el aula.</li>
 <li><strong>Núcleo:</strong> el recorrido, las plantillas, el progreso y el empaquetado son comunes. Si los mejoras, considera proponer el cambio al proyecto original para que lo aprovechen todos los centros.</li>
 </ul>
-<p>Tu fork mostrará siempre un enlace «Basado en Camino de Clase». La guía de arquitectura del repositorio explica cómo añadir una materia.</p>
+<p>Tu fork mostrará siempre un enlace «Basado en {ORIGEN.nombre}». La guía de arquitectura del repositorio explica cómo añadir una materia.</p>
 
 <h2 id="colaborar">Colaborar</h2>
-<p>Si das clase, puedes proponer una actividad aunque no programes: nos interesa la pregunta que plantearías, el error habitual y cómo comprobar el resultado. Si desarrollas o diseñas, consulta las prioridades abiertas. Todo se coordina en el <a href="https://github.com/jesusjbriceno/refuerzo-estudios">repositorio del proyecto</a>.</p>
+<p>Si das clase, puedes proponer una actividad aunque no programes: nos interesa la pregunta que plantearías, el error habitual y cómo comprobar el resultado. Si desarrollas o diseñas, consulta las prioridades abiertas. Todo se coordina en el <a href={centro.repositorio}>repositorio del proyecto</a>.</p>
 
 <h2 id="licencias">Licencias</h2>
 <p>El código está bajo <a href="../LICENSE">Apache 2.0</a> y las lecciones, ejercicios e ilustraciones bajo <a href="../LICENSE-CONTENT.md">CC BY 4.0</a>. Puedes reutilizarlos, incluso con fines comerciales, si reconoces la autoría e indicas los cambios.</p>

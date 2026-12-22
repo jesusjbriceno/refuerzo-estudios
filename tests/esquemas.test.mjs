@@ -319,3 +319,14 @@ test('Astro rechaza al sincronizar un centro inválido',()=>{
     rmSync(tmp,{recursive:true,force:true})
   }
 })
+
+test('La identidad del centro exige descripción e imágenes, y sus textos propios son opcionales',()=>{
+  assert.match(errorDe(d=>{delete d.centro.descripcion}),/centro\.descripcion/)
+  assert.match(errorDe(d=>{delete d.centro.imagenes}),/centro\.imagenes/)
+  for(const ruta of ['../fuera.jpg','https://x.example/a.jpg','con espacio.jpg','logo.svg'])
+    assert.match(errorDe(d=>{d.centro.imagenes.portada=ruta}),/centro\.imagenes\.portada/,ruta)
+  const copia=structuredClone(datos)
+  delete copia.centro.ayuda
+  delete copia.centro.privacidad
+  assert.ok(validarCentro(copia))
+})

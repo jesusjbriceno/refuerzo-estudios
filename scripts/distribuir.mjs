@@ -1,6 +1,6 @@
 import registro from '../comun/materias.js'
 import {cargarCentro,planoCentro} from './esquemas.mjs'
-import {dirCentro} from './centro.mjs'
+import {centro,dirCentro} from './centro.mjs'
 import {datosPrivacidad} from './privacidad.mjs'
 import {createHash} from 'node:crypto'
 import {copyFileSync, mkdirSync, readdirSync, readFileSync, writeFileSync} from 'node:fs'
@@ -66,14 +66,14 @@ const vistasPlano=[...new Set([
   ]),
   ...plano.salas.flatMap(sala=>Object.values(sala.fondos))
 ].map(rutaArchivo))]
+const imagenes=[...new Set([...vistasPlano,centro.imagenes.portada,centro.imagenes.materia])]
 const {entregas}=registro
 const files=[
   ...entregas.flatMap(m=>m.recursos.map(name=>join(dirname(m.href),name))),
   'comun/documento.css',
   'comun/controles.css','comun/compatibilidad.js','comun/materias.js','comun/progreso.js','comun/cuaderno.js','comun/materia.js','comun/sinconexion.js',
   'comun/fuentes/Kalam-Regular.ttf','comun/fuentes/OFL.txt',
-  ...vistasPlano,'recorrido.js','instituto.css','logo.webp','favicon.svg','movil.css','motor.js',
-  'pasillo-anime.jpg',
+  ...imagenes,'recorrido.js','instituto.css','logo.webp','favicon.svg','movil.css','motor.js',
   'LICENSE','LICENSE-CONTENT.md','NOTICE','VERSION'
 ]
 for(const file of files)mkdirSync(join(destino,dirname(file)),{recursive:true})
@@ -100,8 +100,7 @@ const nucleo=unicos([
   ...comunAssets,
   'instituto.css','movil.css','logo.webp','favicon.svg',
   ...fuentesCss,
-  ...vistasPlano,
-  'pasillo-anime.jpg',
+  ...imagenes,
   'ayuda/index.html','privacidad/index.html'
 ].map(salidaDe))
 const materiasInventario=Object.fromEntries(entregas.map(m=>[
@@ -119,7 +118,7 @@ const fuentesMateria=new Map(entregas.map(m=>[aPosix(m.href),leerFuentes([
   ...datosCentroFuentes
 ])]))
 const fuentesPortada=leerFuentes(['src/pages/index.astro','scripts/plantilla.mjs','scripts/esquemas.mjs',...datosCentroFuentes])
-const fuentesAyuda=leerFuentes(['src/pages/ayuda/index.astro','src/layouts/Documento.astro','scripts/plantilla.mjs',...datosCentroFuentes])
+const fuentesAyuda=leerFuentes(['src/pages/ayuda/index.astro','src/layouts/Documento.astro','scripts/plantilla.mjs','scripts/esquemas.mjs',...datosCentroFuentes])
 // La política publicada depende también de sus datos y su fecha: si cambian, cambia la versión de sw.js.
 const fuentesPrivacidad=leerFuentes(['src/pages/privacidad/index.astro','scripts/privacidad.mjs','scripts/plantilla.mjs',...datosCentroFuentes])+'\0'+JSON.stringify(privacidad)
 const archivos=new Map()
@@ -131,9 +130,9 @@ for(const ruta of new Set([...nucleo,...Object.values(materiasInventario).flat()
   else archivos.set(ruta,readFileSync(join(destino,ruta)))
 }
 const inventario=construirInventario({plantilla:plantillaSw,nucleo,materias:materiasInventario,archivos})
-writeFileSync(join(destino,'sw.js'),generarSw(plantillaSw,inventario))
+writeFileSync(join(destino,'sw.js'),generarSw(plantillaSw,{...inventario,nombre:centro.nombre}))
 
-console.log('Camino de Clase',version,files.length+1,'archivos'+(destino==='dist'?'':' en '+destino))
+console.log(centro.nombre,version,files.length+1,'archivos'+(destino==='dist'?'':' en '+destino))
 }
 
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))main()

@@ -164,11 +164,14 @@ test('La ayuda comparte el pie y recoge la información del proyecto',()=>{
   assert.ok(layout.includes("set:html={pieSitio('../')}"))
   assert.ok(existsSync('src/pages/index.astro'))
   assert.equal(existsSync('privacidad/index.template.html'),false)
-  assert.match(html,/Comunidad de Madrid/)
-  assert.match(html,/Modelos ideales y tiempos de animación adaptados/)
-  assert.match(html,/Diálogos ficticios con fines educativos/)
   assert.match(html,/centro\.json/)
-  for(const m of materias)assert.ok(html.includes(m.nombre),m.nombre)
+  // Los contenidos salen de los datos del centro.
+  const {catalogo}=cargarCentro(dirCentro)
+  const textos=Object.fromEntries(catalogo.materias.map(m=>[m.id,m.ayuda]))
+  assert.match(centro.ayuda.referencia,/Comunidad de Madrid/)
+  assert.match(textos.fisica,/Modelos ideales y tiempos de animación adaptados/)
+  assert.match(textos.filosofia,/Diálogos ficticios con fines educativos/)
+  for(const m of materias)assert.ok(textos[m.id],m.nombre)
   for(const id of ['proyecto','recorrido','estudiar','contenidos','progreso','sin-acceso','tu-centro','colaborar','licencias'])
     assert.ok(html.includes('id="'+id+'"')&&html.includes('href="#'+id+'"'),id)
 })
@@ -181,7 +184,7 @@ test('La ayuda explica los bloqueos de los días de partido y cómo seguir estud
   assert.match(apartado,/href="https:\/\/hayahora\.futbol\/"/)
   // La descarga sale de centros/<id>/centro.json: un fork enlaza sus propias releases.
   assert.ok(apartado.includes('href={centro.repositorio+\'/releases/latest\'}'))
-  assert.ok(html.includes("import {centro} from '../../../scripts/plantilla.mjs'"))
+  assert.equal(centro.ayuda.bloqueosFutbol,true,'este centro se sirve con Cloudflare')
 })
 
 test('La fuente Kalam vive en el núcleo y no en una materia',()=>{
@@ -229,12 +232,20 @@ test('Cada entrega del registro se compila en dist en su URL con el layout de ma
       assert.ok(!bloque[1].includes('<'),id+' escapa <')
       return JSON.parse(bloque[1])
     }
-    assert.deepEqual(leerDato('catalogo'),catalogo,'portada catálogo')
+    // El texto de ayuda solo se muestra en su página: no viaja en el catálogo incrustado.
+    const incrustado={...catalogo,materias:catalogo.materias.map(({ayuda,...m})=>m)}
+    assert.deepEqual(leerDato('catalogo'),incrustado,'portada catálogo')
     assert.deepEqual(leerDato('puestos'),interacciones.puestos,'portada puestos')
     assert.deepEqual(leerDato('plano'),planoCentro(datos),'portada plano')
     assert.ok(portada.includes(pieSitio('')),'portada pie')
     assert.ok(portada.indexOf('</nav></div>')<portada.indexOf(pieSitio('')),'portada pie tras el recorrido')
     assert.match(portada,/logo\.webp\?v=[0-9a-f]{8}"/,'portada logo versionado')
+    const ayuda=readFileSync(join(tmp,'dist','ayuda','index.html'),'utf8')
+    for(const m of catalogo.materias)assert.ok(ayuda.includes('<h3>'+m.nombre+'</h3><p>'+m.ayuda+'</p>'),'ayuda de '+m.nombre)
+    assert.ok(ayuda.includes(centro.ayuda.referencia),'ayuda referencia')
+    assert.ok(ayuda.includes(centro.ayuda.alcance),'ayuda alcance')
+    assert.match(ayuda,/Si la web no carga en días de partido/)
+    assert.match(ayuda,/LaLiga/)
     const privada=readFileSync(join(tmp,'dist','privacidad','index.html'),'utf8')
     assert.match(privada,/Privacidad y protección de datos/)
     assert.ok(privada.includes('Prueba, con NIF 00000000T y domicilio en Prueba.'),'privacidad rellenada')
@@ -255,7 +266,7 @@ test('Cada entrega del registro se compila en dist en su URL con el layout de ma
         assert.ok(bloque,id+' en '+m.href)
         return JSON.parse(bloque[1])
       }
-      assert.deepEqual(leer('catalogo'),catalogo,m.href+' catálogo')
+      assert.deepEqual(leer('catalogo'),incrustado,m.href+' catálogo')
       assert.deepEqual(leer('puestos'),interacciones.puestos,m.href+' puestos')
       assert.ok(html.includes('<footer class="pie-sitio">'),m.href+' pie')
       assert.ok(html.includes('<div class="cierre-materia">'),m.href+' cierre')

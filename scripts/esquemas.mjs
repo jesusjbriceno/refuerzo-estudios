@@ -19,12 +19,25 @@ function tabla(valores,grados,nombre){
   })
 }
 
+const imagen=z.string().regex(/^[\w-]+(?:\/[\w-]+)*\.(?:jpe?g|png|webp)$/,'La imagen debe ser una ruta relativa a un archivo jpg, png o webp, sin espacios')
+
 export const esquemaCentro=z.object({
   nombre:texto,
   url:z.string().url(),
   anio:z.number().int().positive(),
   autoria:z.object({nombre:texto,url:z.string().url()}),
-  repositorio:z.string().url()
+  repositorio:z.string().url(),
+  // Resumen de la portada para buscadores y redes.
+  descripcion:texto,
+  // Imágenes de la raíz: la de la portada también es el fondo de los errores.
+  imagenes:z.object({portada:imagen,materia:imagen}),
+  // Textos opcionales: lo que un centro no declara no aparece en su web.
+  ayuda:z.object({
+    alcance:texto.optional(),
+    referencia:texto.optional(),
+    bloqueosFutbol:z.boolean().optional()
+  }).optional(),
+  privacidad:z.object({progreso:texto.optional()}).optional()
 })
 
 const salida=z.object({
@@ -98,6 +111,7 @@ export const esquemaCatalogo=z.object({
     nombre:texto,
     marca:texto,
     descripcion:texto,
+    ayuda:texto.optional(),
     hash:texto,
     logo:z.boolean().optional(),
     plan:texto.optional(),
@@ -444,7 +458,9 @@ function jsonIncrustado(id,valor){
 }
 
 export function bloquesCatalogo({catalogo,interacciones}){
-  return jsonIncrustado('catalogo',catalogo)+'\n'+jsonIncrustado('puestos',interacciones.puestos)
+  // La ayuda de cada materia solo se muestra en su página: no viaja en el catálogo.
+  const materias=catalogo.materias.map(({ayuda,...materia})=>materia)
+  return jsonIncrustado('catalogo',{...catalogo,materias})+'\n'+jsonIncrustado('puestos',interacciones.puestos)
 }
 
 export function bloquePlano(plano){
