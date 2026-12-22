@@ -3,6 +3,7 @@
 ## [No publicado]
 
 - El modelo editable del instituto (`instituto.blend`, generado con `mapa.py`) incluye las alas de Primaria (cinco aulas: El mar, El bosque, Los planetas, Los inventos y El arte) y de Bachillerato (Ciencias y Humanidades), con nueve cámaras de revisión. Los accesos siguen cerrados en el vestíbulo y el recorrido de la web no cambia.
+- En el cruce del vestíbulo se puede asomarse a las alas cerradas: el pin «Asomarse a Primaria» (sur) y «Asomarse a Bachillerato» (este), sobre cada barrera, abre la ilustración del pasillo (`Vista-primaria-180.webp` y `Vista-bachillerato-90.webp`) solo para mirar, con «Próximamente» y «Volver al vestíbulo» al mismo rumbo. Los nodos `primaria` y `bachillerato` no dan paso a aulas ni continúan el paseo, y ambas ilustraciones entran en la distribución y en el inventario sin conexión.
 
 ## [0.6.0] - 2026-12-22
 

@@ -29,6 +29,30 @@ async function run(){
         console.log(caso.nombre+': 2 clics OK')
       }catch(error){fallos.push(caso.nombre+': '+error.message.split('\n')[0])}
     }
+    // Asomarse a las alas cerradas: en el cruce, el pin sobre la barrera muestra
+    // el pasillo solo para mirar, con «Próximamente» y «Volver al vestíbulo».
+    for(const caso of [
+      {rumbos:['0-90'],pin:'Asomarse a Bachillerato',pose:'bachillerato-90',vista:'Vista-bachillerato-90'},
+      {rumbos:['0-90','0-180'],pin:'Asomarse a Primaria',pose:'primaria-180',vista:'Vista-primaria-180'}
+    ]){
+      try{
+        await page.goto('about:blank')
+        await page.goto(home+'#pasillo')
+        await page.waitForSelector('body[data-vista="0-0"]')
+        for(const rumbo of caso.rumbos){
+          await page.click('#right')
+          await page.waitForSelector('body[data-vista="'+rumbo+'"]')
+        }
+        await page.click('#pins [aria-label="'+caso.pin+'"]')
+        await page.waitForSelector('body[data-vista="'+caso.pose+'"]')
+        assert.match(await page.locator('#go').innerText(),/Próximamente/)
+        assert.ok(await page.locator('#go').isDisabled(),'sin paseo: el asomo no avanza')
+        assert.match(await page.locator('#photo').getAttribute('src'),new RegExp(caso.vista))
+        await page.click('#back')
+        await page.waitForSelector('body[data-vista="0-'+caso.rumbos.at(-1).split('-')[1]+'"]')
+        console.log('Asomarse a '+caso.pin.replace('Asomarse a ','')+': vista y vuelta OK')
+      }catch(error){fallos.push(caso.pin+': '+error.message.split('\n')[0])}
+    }
   }finally{await browser.close()}
   assert.deepEqual(fallos,[],'Acceso desde el aula con un clic de aproximación y otro de acceso')
 }
