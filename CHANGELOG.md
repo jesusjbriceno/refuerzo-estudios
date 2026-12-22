@@ -2,6 +2,8 @@
 
 ## [No publicado]
 
+## [0.7.0] - 2026-12-22
+
 - El cartel de Secundaria cuelga en la cabecera del pasillo, visible desde el vestíbulo y al girar a la izquierda tras entrar desde el patio.
 - Se han redibujado once vistas a partir de las cámaras de Blender con el estilo de Secundaria. Las vistas de aproximación y del patio muestran los pasillos de Primaria y Bachillerato tras sus barreras. Se han ajustado las primeras puertas y los rodapiés del modelo de Blender.
 - El modelo editable del instituto (`instituto.blend`, generado con `mapa.py`) incluye las alas de Primaria (seis aulas: El mar, El bosque, Los planetas, Los inventos, El arte y La música) y de Bachillerato (Ciencias y Humanidades), con diez cámaras de revisión. Los accesos siguen cerrados en el vestíbulo y el recorrido de la web no cambia.
