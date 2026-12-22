@@ -150,9 +150,11 @@ async function run(){
     await p.locator('#storage').filter({hasText:'Guardado automático'}).waitFor()
     await p.click('#review')
     assert.equal(await sala('movimiento').getAttribute('aria-pressed'),'true')
-    // R3-001 de L15: «Repasar fallos» cierra la hoja y devuelve el foco a la pestaña.
+    // R3-001 de L15: «Repasar fallos» cierra la hoja. Física lleva el foco a la pregunta y el
+    // cierre de la hoja (su evento close llega después) no se lo devuelve a la pestaña.
     await p.waitForFunction(()=>!document.getElementById('hoja-cuaderno')?.open)
-    assert.equal(await p.evaluate(()=>document.activeElement?.classList.contains('pestana-cuaderno')),true)
+    await p.evaluate(()=>new Promise(r=>setTimeout(r,150)))
+    assert.equal(await p.evaluate(()=>document.activeElement?.id),'question')
     await cerrarCuaderno(p)
     await p.locator('#choices button').nth(1).click()
     assert.equal(await p.locator('#choices button:enabled').count(),0)
@@ -177,7 +179,8 @@ async function run(){
     await p.click('#review')
     assert.equal(await sala('movimiento').getAttribute('aria-pressed'),'true')
     await p.waitForFunction(()=>!document.getElementById('hoja-cuaderno')?.open)
-    assert.equal(await p.evaluate(()=>document.activeElement?.classList.contains('pestana-cuaderno')),true)
+    await p.evaluate(()=>new Promise(r=>setTimeout(r,150)))
+    assert.equal(await p.evaluate(()=>document.activeElement?.id),'question')
     await cerrarCuaderno(p)
     p.once('dialog',d=>d.accept())
     await abrirCuaderno(p)

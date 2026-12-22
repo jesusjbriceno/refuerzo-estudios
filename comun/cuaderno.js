@@ -107,7 +107,12 @@ function prepararMarco(){
     pestana.focus()
   }
   pestana.addEventListener('click',()=>hoja.open?cerrar():abrir())
-  hoja.addEventListener('close',()=>pestana.focus())
+  // El evento close llega después del clic: si la materia ya llevó el foco a su actividad
+  // (p. ej. «Repasar fallos» en Física), no se lo quita; solo lo recoloca si se perdió.
+  hoja.addEventListener('close',()=>{
+    const activo=document.activeElement
+    if(!activo||activo===document.body||hoja.contains(activo))pestana.focus()
+  })
   hoja.querySelector('.cerrar-hoja')?.addEventListener('click',cerrar)
   hoja.addEventListener('keydown',e=>{
     if(e.key==='Escape'){e.preventDefault();cerrar();return}
