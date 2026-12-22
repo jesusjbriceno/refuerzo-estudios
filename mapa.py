@@ -84,10 +84,140 @@ for j in [3,5,7,9,11]:
  for d in [-1,1]:cube(.15*d,j,.015,.39,.09,.014,blue).rotation_euler.z=-d*.56
 
 # South and east wings
-wall(0,-9,6,.14);wall(-3,-5,.14,8);wall(3,-5,.14,8)
-wall(7,-1,8,.14);wall(7,2.5,8,.14);wall(11,.75,.14,3.5)
-for x,y,w,d in [(0,-5,6,8),(7,.75,8,3.5)]:
- cube(x,y,-.05,w,d,.1,wood);cube(x,y,3.85,w,d,.1,cream);light(x,y,3.5,250,3)
+# Local +Y follows the corridor. Classrooms occupy its left side.
+def study_wing(name,origin,angle,width,topics,colors):
+ from mathutils import Matrix
+ transform=Matrix.Translation(origin) @ Matrix.Rotation(angle,4,'Z')
+ group=b.data.collections.new(name)
+ s.collection.children.link(group)
+ def collect(title):
+  part=b.data.collections.new(title)
+  group.children.link(part)
+  for obj in list(s.collection.objects):
+   if obj in existing:continue
+   obj.matrix_world=transform @ obj.matrix_basis
+   part.objects.link(obj)
+   s.collection.objects.unlink(obj)
+ def camera(title,x,y,heading):
+  data=b.data.cameras.new(title)
+  data.lens=17
+  obj=b.data.objects.new(title,data)
+  s.collection.objects.link(obj)
+  obj.location=(x,y,1.55)
+  obj.rotation_euler=(math.pi/2,0,heading)
+ existing=set(s.collection.objects)
+ primary=name=='Primaria'
+ length=6*len(topics)
+ left=-width
+ outer=left-7
+ center=left-3.5
+ wall(0,length,2*width,.14)
+ for z in [-.05,3.85]:
+  cube(-3.5,length/2,z,2*width+7,length,.1,cream if z>0 else wood)
+ # Match the central hall's terrazzo, brass guides and teal arrows.
+ tile=2*width/round(2*width)
+ for i in range(round(2*width)):
+  x=left+(i+.5)*tile
+  for j in range(length):
+   stone=random.choice(['d6c6ab','e2d5bf','d8ccb8'])
+   mat(stone).node_tree.nodes.get('Principled BSDF').inputs['Roughness'].default_value=.21
+   cube(x,j+.5,.003,tile-.006,.994,.006,stone)
+  cube(x+tile/2,length/2,3.795,.012,length,.01,'ab9c86')
+ for j in range(1,length):
+  cube(0,j,3.795,width*2,.012,.01,'ab9c86')
+ for side in [-1,1]:
+  cube(side*min(1.12,width*.55),length/2,.009,.058,length,.006,yellow)
+  for j in range(1,length,2):
+   cube(.15*side,j,.013,.39,.09,.014,blue).rotation_euler.z=-side*.56
+ sign(0,length-.15,2.1,name.upper(),0,width*1.6,blue if primary else colors[-1])
+ plant(width-.62,length-.65,0,1.1)
+ camera('Plano-'+name,.25,.18,.24)
+ wall(center,0,7,.14)
+ collect('Pasillo '+name)
+ for n,(topic,color) in enumerate(zip(topics,colors,strict=True),1):
+  y=(n-1)*6
+  title=f'{n}º {name}'
+  # Window bays, low sill and transom
+  # The first seven metres face the solid rear wall of Primary.
+  for x in [width,outer]:
+   if not primary and x==width:
+    if n==1:continue
+    start,span=7,5
+   else:
+    start,span=y,6
+   for z,h,c in [(.5,1,blue),(1,.1,wood),(3.4,.8,cream),(2.65,.06,ink)]:
+    cube(x,start+span/2,z,.16,span,h,c)
+   for j in range(5):cube(x,start+.05+(span-.1)*j/4,2,.1,.09,2,ink)
+  cube(0,y+3,3.76,1.59,.53,.07,ink)
+  cube(0,y+3,3.72,1.45,.42,.08,'fff7db!')
+  light(0,y+3,3.5,340,3)
+  # Door sits in a clear 1.4 m opening.
+  wall(left,y+.4,.14,.8)
+  wall(left,y+4.1,.14,3.8)
+  cube(left,y+1.5,3.2,.14,1.4,1.2,cream)
+  cube(left,y+1.5,1.3,.16,1.4,2.6,ink)
+  cube(left+.02,y+1.5,1.26,.16,1.26,2.52,'206765').name='Puerta '+title
+  cube(left+.12,y+1.5,1.72,.05,1.06,.85,ink)
+  label(left+.16,y+1.5,1.72,f'{n}º',.54,white,math.pi/2)
+  cube(left+.2,y+2,1,.21,.23,.06,yellow)
+  sign(left+.13,y+1.5,2.98,title.upper(),math.pi/2,2.25)
+  # Project gallery and reading bench
+  cube(left+.11,y+4.15,1.98,.08,2.8,1.45,wood)
+  cube(left+.16,y+4.15,1.98,.04,2.68,1.34,color)
+  label(left+.2,y+4.15,2.36,topic,.25,white,math.pi/2)
+  for j in range(4):
+   q=y+3.22+j*.62
+   cube(left+.2,q,1.81,.025,.5,.65,white).rotation_euler.x=.09*(-1)**j
+   if j==0:
+    ball(left+.23,q,1.88,.02,.14,.14,yellow)
+    for k in range(3):cube(left+.25,q,1.76+k*.04,.02,.41,.018,blue)
+   elif j==1:
+    cube(left+.23,q,1.79,.02,.045,.23,wood)
+    for k in [-1,0,1]:ball(left+.25,q+k*.08,1.99-abs(k)*.09,.02,.104,.11,green)
+   elif j==2:
+    ball(left+.23,q,1.87,.02,.14,.14,red)
+    cube(left+.26,q,1.87,.02,.45,.04,ink).rotation_euler.x=.38
+   else:
+    for k in range(4):
+     h=.09+k*.078
+     cube(left+.23,q-.15+k*.1,1.69+h/2,.02,.075,h,[blue,green,yellow,red][k])
+   cube(left+.23,q,1.59,.02,.31,.03,ink)
+  cube(left+.36,y+4.15,.47,.56,2.55,.09,wood)
+  for q in [y+3.1,y+5.2]:cube(left+.36,q,.22,.46,.12,.44,ink)
+  if primary:
+   plant(width-.56,y+1,0,1.1)
+   for j in range(6):
+    q=y+2+j*.48
+    cube(width-.34,q,.51,.5,.47,1.02,'206765')
+    for h in [.83,.88,.93]:cube(width-.6,q,h,.018,.29,.02,ink)
+    cube(width-.61,q+.13,.53,.04,.05,.16,yellow)
+    label(width-.62,q,.69,'*',.21,[yellow,cream,red][j%3],-math.pi/2)
+  else:
+   plant(left+.58,y+2.55,0,.92)
+  for j,c in enumerate([blue,red,green,yellow]):
+   x=width-.35 if primary else left+.36
+   cube(x,y+3.6,(1.05 if primary else .545)+j*.064,.32,.46,.06,c).rotation_euler.z=.07*j
+  collect('Tramo '+title)
+  wall(center,y+6,7,.14)
+  cube(center,y+5.87,1.78,4.4,.09,1.68,wood)
+  cube(center,y+5.81,1.78,4.25,.04,1.54,'204d46')
+  label(center,y+5.77,2.06,topic,.36,white)
+  label(center,y+5.77,1.48,title,.23,yellow)
+  light(center,y+3,3.55,630,4)
+  for dx in [-1.6,1.6]:cube(center+dx,y+3,3.73,.4,2,.07,'fff7db!')
+  height=.64 if primary else .76
+  for dx in [-2.25,-.75,.75,2.25]:
+   for row in range(3):
+    x=center+dx
+    q=y+1.25+row*1.35
+    cube(x,q,height,1.07,.62,.07,'edbb80')
+    for side in [-1,1]:cube(x+side*.44,q,height/2,.055,.49,height,ink)
+    cube(x,q-.55,height*.31,.43,.4,height*.62,color)
+    cube(x,q-.76,height,.43,.055,height*.78,color)
+    cube(x+.16,q,height+.05,.29,.38,.025,white).rotation_euler.z=.12
+  camera('Plano-'+name+'-'+str(n),center+.6,y+.28,.1)
+  collect('Aula '+title)
+
 def sign(x,y,z,t,a,w,c=ink):
  cube(x,y,z,w,.09,.55,c).rotation_euler.z=a
  label(x+.06*math.sin(a),y-.06*math.cos(a),z,t,min(.32,1.4*w/len(t)),white,a)
@@ -123,6 +253,11 @@ cube(-15,4,1.6,.12,.12,3.2,ink);cube(-14.9,4,3,.1,2,1.25,white)
 b.ops.mesh.primitive_torus_add(major_radius=.32,minor_radius=.034,location=(-14.5,4,2.7));finish(red)
 b.ops.object.light_add(type='SUN');sun=b.context.object;sun.rotation_euler=(.35,-.94,-.45);sun.data.energy=5;sun.data.color=(1,.76,.45)
 s.world.use_nodes=True;s.world.node_tree.nodes.get('Background').inputs[0].default_value=(.42,.66,1,1)
+study_wing('Primaria',(0,-1,0),math.pi,3,
+ ['EL MAR','EL BOSQUE','LOS PLANETAS','LOS INVENTOS','EL ARTE'],
+ ['137b95','387656','584895','bb4b32','a53561'])
+study_wing('Bachillerato',(3,.75,0),-math.pi/2,1.75,
+ ['CIENCIAS','HUMANIDADES'],['21586e','78394d'])
 s.cycles.samples=3;s.cycles.max_bounces=2
 s.render.resolution_x=1024;s.render.resolution_y=576
 s.render.image_settings.file_format='WEBP';s.render.image_settings.quality=88
