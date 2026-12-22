@@ -9,7 +9,6 @@
 .escena-materia small{font-weight:950;letter-spacing:.11em;font-size:13px}
 .escena-materia button,.escena-materia select{cursor:pointer;border:2px solid #122844;border-radius:9px;padding:9px 13px;background:white;font:750 15px system-ui;color:#122844;box-shadow:2px 3px #122844}
 .escena-materia button:hover,.escena-materia button[aria-pressed=true],.escena-materia #next{background:#ffcf48;transform:translateY(-2px)}
-.escena-materia button:focus-visible,.escena-materia select:focus-visible{outline:4px solid #fa6690}
 .escena-materia section,.escena-materia aside{margin:22px 0;border:3px solid;border-radius:19px;overflow:hidden;background:#fffef7;box-shadow:5px 6px}
 .escena-materia section{display:grid;grid-template-columns:40% 60%}
 .escena-materia article,.escena-materia aside,.escena-materia #lab{padding:clamp(16px,3vw,32px);min-width:0}

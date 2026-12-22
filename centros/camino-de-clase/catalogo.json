@@ -100,7 +100,7 @@
         {
           "trimestre": "primer-trimestre",
           "datos": ["banco"],
-          "recursos": ["lengua.css", "actividades.js", "banco.json"]
+          "recursos": ["lengua.css", "actividades.js", "banco.json", "autores.jpg"]
         }
       ]
     }

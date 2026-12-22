@@ -29,6 +29,17 @@ function comprobar(banco){
   exigir(document.querySelector('[aria-current]').dataset.sala==='plumas','sala inicial')
   exigir(chip()==='Cuaderno 0/4','chip inicial: '+chip())
   ancho('plumas')
+  // Galería de autores: un retrato por firma, tomado de la lámina 3×3 en el orden del banco.
+  const retratos=[...document.querySelectorAll('.lengua-plumas nav i')]
+  exigir(retratos.length===banco.plumas.autores.length&&retratos.length===9,'retratos: '+retratos.length)
+  const posiciones=new Set(retratos.map(r=>getComputedStyle(r).backgroundPosition))
+  exigir(posiciones.size===9,'posiciones de la lámina repetidas: '+posiciones.size)
+  for(const r of retratos){
+    const estilo=getComputedStyle(r),caja=r.getBoundingClientRect()
+    exigir(/autores\.jpg/.test(estilo.backgroundImage),'retrato sin lámina: '+estilo.backgroundImage)
+    exigir(Math.abs(caja.width-caja.height)<1.5,'retrato deformado: '+caja.width+'×'+caja.height)
+    exigir(!r.textContent.trim(),'la inicial tapa el retrato: '+r.textContent)
+  }
   // La app interpola los textos del banco con escapar (también comillas):
   // comparar contra el texto tal y como se renderiza, no contra la cadena cruda.
   const escapado=t=>t.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')
@@ -112,6 +123,8 @@ async function run(){
       await page.evaluate(()=>{localStorage.clear();sessionStorage.clear()})
       await page.reload()
       await page.waitForSelector('.escenario .lengua')
+      const lamina=await page.evaluate(async()=>{const i=new Image();i.src=new URL('autores.jpg',location.href).href;await i.decode();return i.naturalWidth+'×'+i.naturalHeight})
+      if(lamina!=='1200×1200')throw Error('lámina de autores: '+lamina)
       const chip=await page.evaluate(comprobar,BANCO)
       assert.equal(chip,'Cuaderno 4/4','chip al terminar '+tam)
       assert.deepEqual(errores,[],'sin errores de página a '+tam)
