@@ -70,8 +70,16 @@ body.pagina-materia{
 }
 .volver>span,.btn-cuaderno>span{display:inline-block;transform:skew(6deg)}
 .volver:hover,.btn-cuaderno:hover{background:var(--sol-hover)}
+/* T12: foco común de teclado en todos los controles (S2). La experiencia de
+   cada materia se monta dentro de .escenario (Lengua directo, el resto como
+   .escena-materia), así que la regla los alcanza a todos. El anillo va en
+   --foco con halo claro para verse sobre los fondos oscuros del escenario. */
 .volver:focus-visible,.btn-cuaderno:focus-visible,.pestana-cuaderno:focus-visible,
-.cerrar-hoja:focus-visible,.privacidad-cuaderno:focus-visible{outline:3px solid var(--foco);outline-offset:3px}
+.cerrar-hoja:focus-visible,.privacidad-cuaderno:focus-visible,.btn-texto:focus-visible,
+.escenario :focus-visible{
+  outline:3px solid var(--foco);outline-offset:3px;
+  box-shadow:0 0 0 4px var(--papel-alto);
+}
 
 /* Marco fino, escenario y pestaña lateral */
 .marco-materia{position:relative;flex:1;min-height:0;display:flex;margin:9px 32px 10px 12px}

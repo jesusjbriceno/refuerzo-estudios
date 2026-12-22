@@ -3,8 +3,7 @@
 .escena-materia header{display:flex;justify-content:space-between;padding:18px 4vw}
 .escena-materia button,.escena-materia a,.escena-materia dialog,.escena-materia article{font:inherit;text-decoration:none;background:#fff9e8;color:#112039;border:3px solid #101930;border-radius:12px;box-shadow:4px 5px #101930;padding:10px 16px}
 .escena-materia button,.escena-materia a{cursor:pointer;font-weight:800}
-.escena-materia button:hover,.escena-materia a:hover,.escena-materia button:focus-visible,.escena-materia a:focus-visible,.escena-materia .gold{background:#ffda24}
-.escena-materia button:focus-visible,.escena-materia a:focus-visible{outline:4px solid turquoise}
+.escena-materia button:hover,.escena-materia a:hover,.escena-materia .gold{background:#ffda24}
 .escena-materia main{width:min(94%,950px);margin:auto;text-align:center;outline:none;padding:18px 0}
 .escena-materia h1,.escena-materia h2{font:bold italic clamp(32px,6vw,72px)/1 Georgia;margin:12px 0 25px;letter-spacing:-.04em}
 .escena-materia h1{text-shadow:3px 4px #101930,-2px -2px #101930,0 0 18px #101930}

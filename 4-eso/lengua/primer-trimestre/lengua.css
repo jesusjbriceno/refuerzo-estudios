@@ -1,6 +1,5 @@
 .lengua { color:#252d32; background:#fff9e9; padding:clamp(10px,2vw,24px); line-height:1.5; }
 .lengua *, .lengua *::before, .lengua *::after { box-sizing:border-box }
-.lengua :focus-visible{outline:3px solid var(--foco,#075662);outline-offset:3px}
 .lengua [hidden] {display:none}
 .lengua .lengua-salas {display:flex;flex-wrap:wrap;gap:8px;border-bottom:1px solid #aa9771;padding-bottom:14px}
 .lengua .lengua-salas button {flex:1 1 145px;background:#e8dfc9;color:#293d40;min-height:44px}
