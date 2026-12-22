@@ -24,13 +24,15 @@ npm test
 npm install --prefix tests --no-save --package-lock=false playwright@1.56.1
 npx --prefix tests playwright install chromium
 PRIVACIDAD_RESPONSABLE=Demo PRIVACIDAD_NIF=X PRIVACIDAD_DOMICILIO=X PRIVACIDAD_EMAIL=a@example.org npm run build
-node tests/navegador.cjs --dist
-node tests/biologia.cjs --dist
-node tests/sinconexion.cjs --dist
-node tests/compatibilidad.cjs
+node tests/camino-de-clase/navegador.cjs --dist
+node tests/camino-de-clase/biologia.cjs --dist
+node tests/camino-de-clase/sinconexion.cjs --dist
+node tests/camino-de-clase/compatibilidad.cjs
 ```
 
-Para probar el uso sin conexión, sirve `dist` por HTTP (no abras `file://`, que no registra el service worker) y visita el inicio y una materia. El botón **Guardar para estudiar sin conexión** descarga esa materia; después puedes cortar la red o dejar el servidor colgado y recargar: la página debe abrir lo guardado en unos segundos. La prueba `tests/sinconexion.cjs --dist` automatiza ese recorrido con un servidor local que puede fallar o colgar las peticiones, y también comprueba que `file://` sigue funcionando.
+Las pruebas de `tests/` comprueban el núcleo y sirven para cualquier centro. Las de `tests/<id>/` dependen de los datos y las materias de un centro concreto y `npm test` solo las ejecuta cuando ese es el centro elegido con `CENTRO` (por defecto, `camino-de-clase`). Si creas otro centro, conserva `centros/camino-de-clase/` y sus materias: algunas pruebas del núcleo los usan como referencia y no se publican en tu sitio. En GitHub Actions, el centro se elige con la variable `CENTRO` del repositorio; en Docker, con el argumento de construcción `CENTRO`.
+
+Para probar el uso sin conexión, sirve `dist` por HTTP (no abras `file://`, que no registra el service worker) y visita el inicio y una materia. El botón **Llevarme la materia para estudiar sin conexión** descarga esa materia; después puedes cortar la red o dejar el servidor colgado y recargar: la página debe abrir lo guardado en unos segundos. La prueba `tests/camino-de-clase/sinconexion.cjs --dist` automatiza ese recorrido con un servidor local que puede fallar o colgar las peticiones, y también comprueba que `file://` sigue funcionando.
 
 `npm run build` ejecuta `scripts/distribuir.mjs --salida .compilado`, compila `src/` con Astro y pasa `scripts/relativizar.mjs dist` para dejar las URL relativas. `npm run dev` hace lo mismo con `.compilado` y arranca `astro dev`: sirve `/`, `/ayuda/`, `/privacidad/` y las materias (ver `docs/arquitectura.md`).
 
@@ -38,9 +40,9 @@ Las pruebas de compatibilidad usan las etiquetas locales v0.1.0 y v0.4.0 con per
 
 El registro de materias no se edita en `comun/materias.js`: se deriva de `centros/<id>/catalogo.json` (datos académicos, entregas y compatibilidad) y de los `puestos` de `centros/<id>/interacciones.json` (posición y orden en el aula). Las páginas de Astro incrustan ambos datos al compilar para que el navegador funcione también desde `file://`.
 
-La prueba en Chrome incluye la [caracterización del recorrido](tests/recorrido.cjs). Compara el inicio, los enlaces directos y lo que muestra cada una de las 36 poses (zona, botones y pines) con `tests/recorrido.esperado.json`. Si cambias el recorrido a propósito, ejecuta `node tests/recorrido.cjs --dist --actualizar` y revisa el diff de la referencia antes de confirmarlo.
+La prueba en Chrome incluye la [caracterización del recorrido](tests/camino-de-clase/recorrido.cjs). Compara el inicio, los enlaces directos y lo que muestra cada una de las 48 poses (zona, botones y pines) con `tests/camino-de-clase/recorrido.esperado.json`. Si cambias el recorrido a propósito, ejecuta `node tests/camino-de-clase/recorrido.cjs --dist --actualizar` y revisa el diff de la referencia antes de confirmarlo.
 
-Si usas Chrome instalado, define `CHROME_PATH` con la ruta del ejecutable en lugar de instalar Chromium. Para actualizar las capturas ejecuta `node tests/navegador.cjs --dist --capturas` y revisa las diferencias en [la demo](docs/demo.md). Usa un perfil de prueba.
+Si usas Chrome instalado, define `CHROME_PATH` con la ruta del ejecutable en lugar de instalar Chromium. Para actualizar las capturas ejecuta `node tests/camino-de-clase/navegador.cjs --dist --capturas` y revisa las diferencias en [la demo](docs/demo.md). Usa un perfil de prueba.
 
 4. Revisa teclado, móvil, movimiento reducido y los valores límite de los controles afectados. Para corregir una fórmula, incluye el cálculo independiente y una prueba que detecte el error anterior.
 5. Abre la solicitud de cambios con las comprobaciones realizadas y las pendientes. Mantén fuera de Git las notas operativas, credenciales y datos personales. Comunica riesgos por la [vía privada](SECURITY.md).

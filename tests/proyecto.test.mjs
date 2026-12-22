@@ -3,7 +3,6 @@ import assert from 'node:assert/strict'
 import {readFileSync, existsSync} from 'node:fs'
 import {dirname, resolve} from 'node:path'
 import {runInNewContext} from 'node:vm'
-import {catalogo} from '../catalogo.mjs'
 import registro from '../comun/materias.js'
 import {cuerpoMateria,versionLogo} from '../scripts/plantilla.mjs'
 
@@ -32,13 +31,7 @@ test('un escenario incompleto o incoherente falla antes de la visita',()=>{
   otro.nodos.a.salidas={90:'b'}
   assert.throws(()=>preparar(otro,base),/Direcci/)
 })
-test('el plan publicado de Física apunta a recursos reales',()=>{
-  const path='4-eso/fisica/'
-  const plan=JSON.parse(read(path+'plan.json'))
-  const {temas}=catalogo(plan,new Set(Object.keys(plan.recursos)))
-  assert.ok(temas.includes('fisica-t1'))
-  for(const id of temas) assert.ok(existsSync(path+plan.recursos[id]),id)
-})
+
 test('los enlaces locales de las guías y las imágenes existen',()=>{
   for(const file of ['README.md','README.en.md','CONTRIBUTING.md','ROADMAP.md','SECURITY.md','CODE_OF_CONDUCT.md','docs/arquitectura.md','docs/demo.md','docs/releases.md']){
     for(const [,link] of read(file).matchAll(/\]\(([^)#]+)(?:#[^)]*)?\)/g)){
@@ -63,8 +56,8 @@ test('la política de privacidad se rellena en la compilación desde .env.prod',
   assert.match(read('.gitignore'),/^!\.env\.example$/m)
   assert.match(read('.dockerignore'),/\*\*\/\.env\.\*/)
   assert.match(read('src/pages/index.astro'),/pieSitio\(''\)/)
-  const fisica=registro.entregas.find(m=>m.id==='fisica')
-  assert.match(cuerpoMateria(fisica,read('4-eso/fisica/primer-trimestre/cuerpo.html')),/href="\.\.\/\.\.\/\.\.\/privacidad\/index\.html"/)
+  for(const m of registro.entregas)
+    assert.match(cuerpoMateria(m,read(dirname(m.href)+'/cuerpo.html')),/href="\.\.\/\.\.\/\.\.\/privacidad\/index\.html"/)
 })
 
 test('la portada versiona el logo y las materias usan el volver del núcleo',async()=>{

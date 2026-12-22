@@ -8,6 +8,7 @@ services:
       # Datos personales para la política de privacidad: se toman de .env.prod
       # (excluido de Git) con «docker compose --env-file .env.prod …».
       args:
+        CENTRO: ${CENTRO:-camino-de-clase}
         PRIVACIDAD_RESPONSABLE: ${PRIVACIDAD_RESPONSABLE:-}
         PRIVACIDAD_NIF: ${PRIVACIDAD_NIF:-}
         PRIVACIDAD_DOMICILIO: ${PRIVACIDAD_DOMICILIO:-}

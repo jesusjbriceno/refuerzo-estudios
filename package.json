@@ -9,7 +9,7 @@
   "scripts": {
     "build": "node -e \"require('fs').rmSync('.compilado',{recursive:true,force:true})\" && node scripts/distribuir.mjs --salida .compilado && astro build && node scripts/relativizar.mjs dist",
     "dev": "node -e \"require('fs').rmSync('.compilado',{recursive:true,force:true})\" && node scripts/distribuir.mjs --salida .compilado && astro dev",
-    "test": "node --test catalogo.test.mjs \"tests/*.test.mjs\""
+    "test": "node scripts/probar.mjs"
   },
   "devDependencies": {
     "astro": "7.5.2"

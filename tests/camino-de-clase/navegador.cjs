@@ -443,7 +443,7 @@ async function run(){
       for(const url of hojas)assert.match(url,/\.[a-f0-9]{12}\.css$/)
       assert.deepEqual(fallosAyuda,[])
       await ayuda.close()
-      for(const m of require('../comun/materias.js').entregas){
+      for(const m of require('../../comun/materias.js').entregas){
         await p.goto(portada.href+'#'+m.hash)
         await p.waitForSelector('body[data-vista="'+m.nodo+'-'+m.rumbo+'"]')
         if(m.nodo==='2'&&m.rumbo===270)assert.ok(await p.isDisabled('#back'))

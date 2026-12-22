@@ -68,7 +68,7 @@ async function crearServidor(raiz){
 }
 
 async function comprobar(browser){
-  const raiz=path.resolve(__dirname,'..','dist')
+  const raiz=path.resolve(__dirname,'..','..','dist')
   assert.ok(fs.existsSync(path.join(raiz,'sw.js')),'Falta dist/sw.js: compila con npm run build')
   const srv=await crearServidor(raiz)
   const errores=[]

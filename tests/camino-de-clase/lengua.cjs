@@ -1,14 +1,14 @@
 // Prueba de navegador del escenario de Lengua contra la página compilada.
 // Recorre las cuatro salas con el contexto real del núcleo (chip del cuaderno) y
 // comprueba el marco a 1280×800, 844×390 y 390×844. Requiere dist: npm run build.
-//   node tests/lengua.cjs
+//   node tests/camino-de-clase/lengua.cjs
 const {chromium}=require('playwright')
 const assert=require('node:assert/strict')
 const {readFileSync}=require('node:fs')
 const {pathToFileURL}=require('node:url')
 const {join}=require('node:path')
 
-const BANCO=JSON.parse(readFileSync(join(__dirname,'..','4-eso','lengua','primer-trimestre','banco.json'),'utf8'))
+const BANCO=JSON.parse(readFileSync(join(__dirname,'..','..','4-eso','lengua','primer-trimestre','banco.json'),'utf8'))
 
 // Conducir por el DOM montado las cuatro salas, como en la prueba del paquete, pero
 // con el núcleo real: los aprobados se comprueban en el chip «Cuaderno N/4».
@@ -109,7 +109,7 @@ function comprobar(banco){
 
 async function run(){
   const browser=await chromium.launch(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{})
-  const url=pathToFileURL(join(__dirname,'..','dist','4-eso','lengua','primer-trimestre','index.html')).href
+  const url=pathToFileURL(join(__dirname,'..','..','dist','4-eso','lengua','primer-trimestre','index.html')).href
   try{
     for(const tam of [[1280,800],[844,390],[390,844]]){
       const contexto=await browser.newContext({viewport:{width:tam[0],height:tam[1]},reducedMotion:'reduce'})

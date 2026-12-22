@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 
 test('Café • todas las ramas son accesibles y permiten terminar',()=>{
-  const {version,mesas,nodos,personajes}=JSON.parse(readFileSync(new URL('../4-eso/filosofia/primer-trimestre/cafe.json',import.meta.url)))
+  const {version,mesas,nodos,personajes}=JSON.parse(readFileSync(new URL('../../4-eso/filosofia/primer-trimestre/cafe.json',import.meta.url)))
   assert.equal(version,1)
   assert.equal(mesas.length,personajes.length+1)
   const vistos=new Set(mesas.map(m=>m.inicio))
