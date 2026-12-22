@@ -21,7 +21,7 @@ El compilador consume `materia.json`, `cabecera.html`, `cuerpo.html` y los datos
 | taller | Construir y clasificar doce palabras |
 | hilos | Resolver quince relaciones en cinco casos |
 
-La galería usa iniciales. Falta integrar la lámina de retratos. Las seis actividades restantes del plan aún no se registran.
+La galería muestra los retratos de `autores.jpg` (ver más abajo). Las seis actividades restantes del plan aún no se registran.
 
 ## Prueba del escenario
 
