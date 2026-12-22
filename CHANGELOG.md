@@ -2,6 +2,8 @@
 
 ## [No publicado]
 
+- El modelo editable del instituto (`instituto.blend`, generado con `mapa.py`) incluye las alas de Primaria (cinco aulas: El mar, El bosque, Los planetas, Los inventos y El arte) y de Bachillerato (Ciencias y Humanidades), con nueve cámaras de revisión. Los accesos siguen cerrados en el vestíbulo y el recorrido de la web no cambia.
+
 ## [0.6.0] - 2026-12-22
 
 - Nueva materia: Lengua de 4.º ESO (primera evaluación), con cuatro salas propias: «Nueve plumas» (firmas literarias con los retratos de los autores), la carta en cuatro corrientes, el taller de palabras y los hilos de significado. Es la primera materia que usa la API `Materia.iniciar` y se alcanza desde la estantería del aula, junto a Física y Matemáticas B, con un clic de aproximación y otro de acceso. Sus textos y retratos son recreaciones originales hechas con ayuda de IA (`NOTICE`).
