@@ -27,8 +27,41 @@
         "180": "vistas/Vista-0-180.webp?v=2",
         "270": "vistas/Vista-0-270.webp?v=2"
       },
-      "bloqueos": {"90": "Bachillerato · En obras", "180": "Primaria · Suelo mojado"},
-      "salidas": {"0": {"a": "uno"}}
+      "salidas": {
+        "0": {"a": "uno"},
+        "90": {"a": "bachillerato", "etiqueta": "Asomarse a Bachillerato", "atras": false},
+        "180": {"a": "primaria", "etiqueta": "Asomarse a Primaria", "atras": false}
+      }
+    },
+    {
+      "id": "primaria",
+      "nombre": "Pasillo de Primaria",
+      "xy": [0, -1],
+      "vistas": {
+        "0": "vistas/Vista-primaria-180.webp",
+        "90": "vistas/Vista-primaria-180.webp",
+        "180": "vistas/Vista-primaria-180.webp",
+        "270": "vistas/Vista-primaria-180.webp"
+      },
+      "bloqueos": {"180": "Primaria · Próximamente"},
+      "salidas": {
+        "0": {"a": "0", "etiqueta": "Volver al vestíbulo", "atras": "Volver al vestíbulo"}
+      }
+    },
+    {
+      "id": "bachillerato",
+      "nombre": "Pasillo de Bachillerato",
+      "xy": [1, 0],
+      "vistas": {
+        "0": "vistas/Vista-bachillerato-90.webp",
+        "90": "vistas/Vista-bachillerato-90.webp",
+        "180": "vistas/Vista-bachillerato-90.webp",
+        "270": "vistas/Vista-bachillerato-90.webp"
+      },
+      "bloqueos": {"90": "Bachillerato · Próximamente"},
+      "salidas": {
+        "270": {"a": "0", "etiqueta": "Volver al vestíbulo", "atras": "Volver al vestíbulo"}
+      }
     },
     {
       "id": "uno",
