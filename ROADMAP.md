@@ -8,6 +8,7 @@ La 0.5.0 comparte el registro de materias, las plantillas, el progreso y el moto
 | Navegación | Ampliar el cuaderno cuando se publiquen más cursos | Cambiar de curso conserva el acceso al pasillo y muestra las materias y periodos disponibles en una sola página. |
 | Revisión docente | Contrastar explicaciones, unidades y objetivos con fuentes curriculares | Cada tema revisado tiene una referencia concreta y un ejemplo recalculado. Mantener el estado pendiente hasta entonces. |
 | Apuntes de teoría | Revisar las materias de 4.º ESO con la norma de [apuntes](docs/materias.md#apuntes-de-teoría) | Cada actividad tiene su hoja de cuaderno o su post-it, y se consultan sin perder el ejercicio. |
+| Galería de ilustraciones | Reunir las ilustraciones del centro por curso y asignatura | Una página muestra las ilustraciones publicadas con su materia y su autoría, y funciona sin conexión. |
 | Accesibilidad | Revisar lectura de gráficas, foco y controles en móvil | La frenada se puede interpretar con teclado y una alternativa textual a la gráfica. |
 | Más materias | Probar una unidad de otra asignatura con un docente | La nueva unidad tiene objetivo, explicación, interacción, corrección y revisión independiente. |
 | Más cursos | Conectar planes y navegación con contenidos publicados | Un curso nuevo aparece al añadir su plan y recursos. Un borrador queda fuera del paquete. |

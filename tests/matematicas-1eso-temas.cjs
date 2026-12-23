@@ -1,5 +1,5 @@
 // Prueba de navegador de los temas 2 en adelante de Matemáticas de 1.º ESO.
-// Resuelve tres retos por estación con el contexto real del núcleo y revisa apuntes,
+// Resuelve cuatro retos por estación, el primero con pista, con el contexto real del núcleo y revisa apuntes,
 // marco, controles, cambio de tema y recuperación de la vista en tres tamaños.
 // Requiere dist: npm run build.   node tests/matematicas-1eso-temas.cjs
 const {chromium}=require('playwright')
@@ -110,7 +110,9 @@ async function run(){
           const vista=componente.locator('section:visible')
           await limpio('práctica de '+lugar)
           // Repasar la teoría a mitad de un reto no lo pierde ni cuenta como pista.
-          for(let i=0;i<3;i++){
+          // El primer acierto usa pista y no cuenta: hacen falta otros tres.
+          for(let i=0;i<4;i++){
+            if(i===0)await vista.getByRole('button',{name:'Pista'}).click()
             await resolver(vista,i)
             if(i===0){
               const antes=await vista.innerText()
@@ -121,7 +123,7 @@ async function run(){
             }
             await vista.getByRole('button',{name:'Comprobar'}).click()
             assert.match(await vista.locator('[role=status]').innerText(),/^¡/,lugar+' reto '+(i+1))
-            if(i<2)assert.ok((await chip()).startsWith('Cuaderno '+superadas+'/'),lugar+' puntúa antes de tiempo')
+            if(i<3)assert.ok((await chip()).startsWith('Cuaderno '+superadas+'/'),lugar+' puntúa antes de tiempo')
             await vista.locator('.otro').click()
           }
           superadas++
