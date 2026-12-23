@@ -1,0 +1,70 @@
+cdc-sala-enteros {display:block;max-width:1280px;margin:auto;color:#142c42;font:1rem/1.45 system-ui,sans-serif}
+cdc-sala-enteros [hidden] {display:none!important}
+cdc-sala-enteros .nave {position:relative;aspect-ratio:16/9;background:#18384a url(fabrica.webp) center/cover;border-radius:16px;box-shadow:0 6px #142c42}
+cdc-sala-enteros .nave h2,cdc-sala-enteros .nave p {position:absolute;margin:0;background:#112c40f5;color:white;border-left:6px solid #ffc050;padding:.35em .8em;border-radius:4px 14px 14px 4px;left:2%}
+cdc-sala-enteros .nave h2 {top:4%;font-size:clamp(17px,3vw,40px);letter-spacing:-.03em}
+cdc-sala-enteros .nave p {bottom:4%;font-size:clamp(12px,1.6vw,19px)}
+cdc-sala-enteros :is(.puestos,article) button,cdc-sala-enteros :is(.mandos,.teoria) button {font:inherit;font-weight:800;cursor:pointer;background:#ffca59;color:#132942;border:2px solid #132942;border-radius:10px;padding:.55em .85em;box-shadow:0 4px #132942;margin:4px 0}
+cdc-sala-enteros .puestos {position:absolute;top:64%;width:100%;display:grid;grid-template-columns:repeat(3,1fr);justify-items:center;align-items:center;font-size:clamp(12px,1.65vw,20px)}
+cdc-sala-enteros :is(.puestos,article) button:not([aria-pressed=true]):hover {background:#fff}
+cdc-sala-enteros article {background:#fffdf6;border:3px solid #142c42;border-radius:18px;padding:3%;max-width:760px;margin:1em auto}
+cdc-sala-enteros .bandeja {display:flex;flex-wrap:wrap;gap:6px;min-height:44px;background:#dce7ea;padding:16px;margin-top:20px;border-radius:14px}
+cdc-sala-enteros .bandeja button {border-radius:50%;display:grid;place-items:center;width:42px;height:42px;font-weight:900;padding:0}
+cdc-sala-enteros nav {display:flex;gap:6px;justify-content:center;margin-bottom:12px;flex-wrap:wrap}
+cdc-sala-enteros nav button {font:inherit;font-weight:bold;border:2px solid #142c42;border-radius:20px;padding:7px 14px;cursor:pointer;background:#fff}
+cdc-sala-enteros :is(nav,article) button[aria-pressed=true] {color:white;background:#096657}
+cdc-sala-enteros .nave[data-sala="1"],cdc-sala-enteros .zona[data-sala="1"] {background-image:url(clasificacion.webp)}
+cdc-sala-enteros .nave[data-sala="2"],cdc-sala-enteros .zona[data-sala="2"] {background-image:url(produccion.webp)}
+cdc-sala-enteros .zona:has(article:not([hidden])) {padding:1.5%;background-size:cover;background-position:center;border-radius:18px;min-height:min(52vw,650px)}
+cdc-sala-enteros .zona:has(.mesa:not([hidden])) {background-image:url(mesa.webp)}
+cdc-sala-enteros .zona:has(.signos:not([hidden])) {background-image:url(signos.webp)}
+cdc-sala-enteros .zona article {width:62%;box-sizing:border-box;padding:2%;background:#fffaf0f5;box-shadow:0 6px #142c42}
+cdc-sala-enteros article h2 {margin:0}
+cdc-sala-enteros article :is(h3,p) {margin:.55em 0}
+cdc-sala-enteros .opciones,cdc-sala-enteros .ramas {display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+cdc-sala-enteros .ramas span {padding:12px;background:#ffe4a8;border-radius:12px;font-weight:bold}
+cdc-sala-enteros .tabla {display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+cdc-sala-enteros .tabla button {padding:5px 0;margin:0;box-shadow:none;min-height:24px}
+cdc-sala-enteros .tabla button:disabled {text-decoration:line-through;background:#e6e5e2}
+cdc-sala-enteros article .primo,cdc-sala-enteros .tabla button.primo:disabled {background:#096657;color:white;text-decoration:none;opacity:1}
+cdc-sala-enteros .feedback:not(:empty) {padding:10px;border-left:5px solid #007466;background:#def6ed}
+cdc-sala-enteros article input {max-width:95%;font:inherit}
+cdc-sala-enteros article input[type=range] {min-height:24px}
+cdc-sala-enteros article progress,cdc-sala-enteros article input[type=range] {width:100%;accent-color:#007466}
+@media(max-width:740px){cdc-sala-enteros .zona article {width:96%}cdc-sala-enteros .tabla {gap:1px;font-size:13px}}
+cdc-sala-enteros article .mas {background:#9eead9}
+cdc-sala-enteros article .menos {background:#ffa99a}
+cdc-sala-enteros article button:disabled {opacity:.55;cursor:default}
+cdc-sala-enteros .mandos {display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+@media(max-width:540px){cdc-sala-enteros .puestos {top:52%;font-size:12px}cdc-sala-enteros .nave p {bottom:1%;font-size:12px}}
+cdc-sala-enteros .pasos {margin:.6em 0;padding-left:1.6em}
+cdc-sala-enteros .pasos li {padding:.3em .6em;border-left:4px solid transparent}
+cdc-sala-enteros .pasos li[aria-current=step] {border-left-color:#007466;background:#def6ed;font-weight:700}
+cdc-sala-enteros .mandos .alternar {background:#fffdf6}
+cdc-sala-enteros .zona.leyendo {padding:1.5%;border-radius:18px;background-size:cover;background-position:center}
+cdc-sala-enteros .zona.leyendo[data-sala="0"] {background-image:url(fabrica.webp)}
+cdc-sala-enteros .teoria {display:grid;grid-template-columns:1fr 1fr;gap:0 40px;max-width:1080px;width:100%;box-sizing:border-box;margin:auto;padding:22px 28px;background:linear-gradient(90deg,#0000 calc(50% - 14px),#142c4226 50%,#0000 calc(50% + 14px)),repeating-linear-gradient(#0000 0 27px,#8fb6cc40 27px 28px),#fffdf6;border:3px solid #142c42;border-radius:14px;box-shadow:0 6px #142c42}
+cdc-sala-enteros .teoria :is(h2,h3) {margin:0 0 .4em;line-height:1.2}
+cdc-sala-enteros .teoria p {margin:.5em 0}
+cdc-sala-enteros .teoria small {font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#096657}
+cdc-sala-enteros .teoria ol {margin:.4em 0;padding-left:1.4em}
+cdc-sala-enteros .teoria li {margin:.35em 0}
+cdc-sala-enteros .teoria .regla {padding:.6em .8em;background:#142c42;color:#fff;border-radius:8px;font-weight:700}
+cdc-sala-enteros .teoria .ojo {margin:14px 6px 6px;padding:.7em .9em;background:#ffd9d0;box-shadow:2px 4px 7px #142c4240;transform:rotate(-1deg);font:400 1.06em/1.4 var(--manuscrita,cursive)}
+cdc-sala-enteros .teoria .ahora {grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-top:14px;padding:.6em .8em;background:#def6ed;border-radius:8px}
+cdc-sala-enteros .teoria .ahora span {flex:1 1 260px}
+cdc-sala-enteros .teoria :is(.fila span,.fila mark,.fila i,.arbolito span,.arbolito mark) {display:inline-block;min-width:1.4em;padding:.15em .4em;text-align:center;border-radius:6px;background:#e9eef0;color:#142c42;font-style:normal;font-weight:700}
+cdc-sala-enteros .teoria mark {background:#ffca59!important}
+cdc-sala-enteros .teoria .fila .mas {background:#9eead9}
+cdc-sala-enteros .teoria .fila .menos {background:#ffa99a}
+cdc-sala-enteros .teoria .arbolito {text-align:center}
+cdc-sala-enteros .teoria table {width:100%;border-collapse:collapse;font-size:.95em}
+cdc-sala-enteros .teoria :is(th,td) {padding:.3em .5em;text-align:left;border-bottom:1px solid #142c4240}
+@media(max-width:799px){cdc-sala-enteros .teoria {display:block;padding:16px;background:repeating-linear-gradient(#0000 0 27px,#8fb6cc40 27px 28px),#fffdf6}cdc-sala-enteros .teoria .papel {margin-top:18px}}
+cdc-sala-enteros .nota {flex:1 1 240px;margin:0;padding:.45em .9em;background:#ffe88a;color:#142c42;box-shadow:2px 4px 7px #142c4259;font:400 1rem/1.35 var(--manuscrita,cursive)}
+cdc-sala-enteros .nota b {margin-right:.3em}
+@media(min-width:1200px){
+ cdc-sala-enteros .zona {position:relative}
+ cdc-sala-enteros .zona:has(article:not([hidden])) .nota {position:absolute;right:2.5%;top:34%;width:190px;padding:1.1em 1em 1.3em;transform:rotate(2deg);font-size:1.12rem}
+ cdc-sala-enteros .zona:has(article:not([hidden])) .nota b {display:block;margin-bottom:.3em}
+}

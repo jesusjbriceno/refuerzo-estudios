@@ -8,8 +8,9 @@
 
 **Software libre y gratuito para aprender experimentando.** Un docente puede proyectar una simulación y pedir una predicción antes de mover el primer control. Un estudiante puede llevarse una copia y repetir la actividad en casa sin conexión. Queremos que la falta de equipamiento o de una cuenta en una plataforma educativa sea una barrera menos para practicar.
 
-**Un centro virtual de refuerzo de estudios.** Hoy incluye el primer trimestre de 4.º de ESO y está pensado para crecer con más cursos y materias. Elige una materia desde el aula o desde Accesos. La [Ayuda](src/pages/ayuda/index.astro) reúne las instrucciones, los contenidos y cómo crear tu propio centro a partir de un fork.
+**Un centro virtual de refuerzo de estudios.** Hoy incluye el primer trimestre de 1.º y de 4.º de ESO y está pensado para crecer con más cursos y materias. Elige una materia desde el aula o desde Accesos. La [Ayuda](src/pages/ayuda/index.astro) reúne las instrucciones, los contenidos y cómo crear tu propio centro a partir de un fork.
 
+- [Matemáticas de 1.º ESO](1-eso/matematicas/primer-trimestre/cuerpo.html) reúne nueve máquinas de enteros en tres salas, de la torre del ascensor a la sincronización de engranajes.
 - [Física](4-eso/fisica/primer-trimestre/cuerpo.html) propone siete experimentos con predicciones, ejemplos y retos.
 - [Matemáticas B](4-eso/matematicas-b/primer-trimestre/cuerpo.html) ofrece seis talleres, práctica por niveles y un desafío final.
 - [Biología y Geología](4-eso/biologia/primer-trimestre/cuerpo.html) reúne ocho actividades de biología, desde la célula hasta la biotecnología.

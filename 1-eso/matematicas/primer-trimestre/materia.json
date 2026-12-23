@@ -1,0 +1,14 @@
+{
+  "actividades": [
+    {"id": "ascensor", "titulo": "Ascensor", "tipo": "Enteros"},
+    {"id": "fichas", "titulo": "Fichas", "tipo": "Enteros"},
+    {"id": "signos", "titulo": "Máquina de signos", "tipo": "Enteros"},
+    {"id": "orden", "titulo": "Desactiva la bomba", "tipo": "Clasificación"},
+    {"id": "detector", "titulo": "Detector", "tipo": "Clasificación"},
+    {"id": "criba", "titulo": "Criba", "tipo": "Clasificación"},
+    {"id": "arbol", "titulo": "Árbol de factores", "tipo": "Producción"},
+    {"id": "paquetes", "titulo": "Paquetes", "tipo": "Producción"},
+    {"id": "ciclos", "titulo": "Engranajes", "tipo": "Producción"}
+  ],
+  "acento": "#ffca59"
+}
