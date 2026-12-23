@@ -175,7 +175,7 @@ test('El aula de 1.º ESO es una sala propia con la puerta en uno',()=>{
   assert.deepEqual(estante.salidas['270'],{a:'aula1',etiqueta:'Volver al aula',atras:'Volver al aula'})
   const uno=navegacion.nodos.find(n=>n.id==='uno')
   assert.equal(uno.bloqueos,undefined)
-  assert.deepEqual(uno.salidas['90'],{a:'aula1',etiqueta:'Entrar en 1.º ESO'})
+  assert.deepEqual(uno.salidas['90'],{a:'aula1',etiqueta:'Entrar en 1.º ESO',atras:false})
   assert.deepEqual(interacciones.puestos.find(p=>p.materia==='1-eso/matematicas'),
     {materia:'1-eso/matematicas',nodo:'estante1',rumbo:90,pin:[50,51],accion:'mates1'})
 })
