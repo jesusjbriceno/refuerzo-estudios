@@ -14,7 +14,7 @@ async function caracterizar(p,raiz){
   const portada=base+'index.html'
   const {entregas}=require('../comun/materias.js')
   const enlaces={}
-  for(const hash of ['','#pasillo','#aula',...entregas.map(m=>'#'+m.hash)]){
+  for(const hash of ['','#pasillo','#aula','#aula1',...entregas.map(m=>'#'+m.hash)]){
     await p.goto('about:blank')
     await p.goto(portada+hash)
     await p.waitForSelector('body[data-vista]')

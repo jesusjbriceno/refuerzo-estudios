@@ -376,11 +376,11 @@ module.exports = {
       "marca": "Mat.",
       "hash": "matematicas-1eso",
       "accion": "mates1",
-      "nodo": "uno",
+      "nodo": "estante1",
       "rumbo": 90,
       "pin": [
         50,
-        68
+        51
       ],
       "trimestre": "primer-trimestre",
       "recursos": [
@@ -428,11 +428,11 @@ module.exports = {
           "marca": "Mat.",
           "hash": "matematicas-1eso",
           "accion": "mates1",
-          "nodo": "uno",
+          "nodo": "estante1",
           "rumbo": 90,
           "pin": [
             50,
-            68
+            51
           ],
           "trimestre": "primer-trimestre",
           "recursos": [
@@ -662,11 +662,11 @@ module.exports = {
       "marca": "Mat.",
       "hash": "matematicas-1eso",
       "accion": "mates1",
-      "nodo": "uno",
+      "nodo": "estante1",
       "rumbo": 90,
       "pin": [
         50,
-        68
+        51
       ],
       "trimestre": "primer-trimestre",
       "recursos": [
