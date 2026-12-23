@@ -98,10 +98,11 @@ async function run(){
     await step('right','patio',90)
     await step('go','salida',90)
     await step('go','uno',90)
-    // La puerta del aula de 1.º gana el puesto provisional de Matemáticas:
-    // el avance se convierte en el acceso de repaso a la materia.
-    assert.match(await p.innerText('#go'),/Repaso de Matemáticas/)
+    // La puerta del aula de 1.º abre el aula propia: se entra y se sale.
+    assert.match(await p.innerText('#go'),/Entrar en 1.º ESO/)
     assert.ok(!(await p.isDisabled('#go')))
+    await step('go','aula1',90)
+    await step('back','uno',90)
     await step('left','uno',0)
     for(const node of ['dos','1','2','3']){
       await step('go',node,0)

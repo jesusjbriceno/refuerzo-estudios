@@ -2,7 +2,7 @@
   "version": 1,
   "titulo": "Camino de Clase",
   "inicio": {"nodo": "salida", "rumbo": 90},
-  "alias": {"pasillo": "0", "aula": "2"},
+  "alias": {"pasillo": "0", "aula": "2", "aula1": "aula1"},
   "salas": [
     {
       "id": "aula",
@@ -13,6 +13,17 @@
         "90": "aula-ciencias.webp",
         "180": "aula-anime.jpg",
         "270": "aula-filosofia.jpg"
+      }
+    },
+    {
+      "id": "aula1",
+      "nombre": "1.º ESO",
+      "entrada": "aula1",
+      "fondos": {
+        "0": "aula-1eso-oeste.webp",
+        "90": "aula-1eso.webp",
+        "180": "aula-1eso-este.webp",
+        "270": "aula-1eso.webp"
       }
     }
   ],
@@ -73,9 +84,9 @@
         "180": "vistas/Vista-uno-180.webp?v=3",
         "270": "vistas/Vista-uno-270.webp?v=2"
       },
-      "bloqueos": {"90": "1.º ESO · Aula cerrada"},
       "salidas": {
         "0": {"a": "dos"},
+        "90": {"a": "aula1", "etiqueta": "Entrar en 1.º ESO", "atras": false},
         "180": {"a": "0"},
         "270": {"a": "salida", "etiqueta": "Salir al patio", "atras": "Salir al patio"}
       }
@@ -185,6 +196,27 @@
       "escala": 3.75,
       "salidas": {
         "180": {"a": "2", "etiqueta": "Volver al aula", "atras": "Volver al aula"}
+      }
+    },
+    {
+      "id": "aula1",
+      "nombre": "Dentro de 1.º ESO",
+      "xy": [1, 1],
+      "sala": "aula1",
+      "salidas": {
+        "90": {"a": "estante1", "etiqueta": "Ir a la estantería", "atras": "Ir a la estantería"},
+        "270": {"a": "uno", "etiqueta": "Salir del aula", "atras": "Salir del aula"}
+      }
+    },
+    {
+      "id": "estante1",
+      "nombre": "Estantería · Matemáticas",
+      "xy": [2, 1],
+      "sala": "aula1",
+      "estante": true,
+      "escala": 3.75,
+      "salidas": {
+        "270": {"a": "aula1", "etiqueta": "Volver al aula", "atras": "Volver al aula"}
       }
     }
   ]

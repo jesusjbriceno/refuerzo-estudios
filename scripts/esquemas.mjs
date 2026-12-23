@@ -317,6 +317,29 @@ export const esquemaDatosCentro=z.object({
     usados.push({vista,x,y,nombre})
   }
   const entradaPrincipal=navegacion.salas[0]?.entrada
+  // La pared frontal de una sala es el rumbo opuesto a la salida de su entrada
+  // que la comunica con el pasillo; ahí se reservan los pines de la estantería.
+  const frentes=new Map(navegacion.salas.map(sala=>{
+    const entrada=nodosPorId.get(sala.entrada)
+    const fuera=entrada&&Object.entries(entrada.salidas).find(([,salida])=>{
+      const destino=nodosPorId.get(salida.a)
+      return !destino||destino.sala!==sala.id
+    })
+    return [sala.id,fuera?(Number(fuera[0])+180)%360:0]
+  }))
+  const vistaFrente=entrada=>entrada+'-'+
+    (frentes.get(navegacion.salas.find(s=>s.entrada===entrada)?.id)??0)
+  const cubrePuesto=(puesto,proxima)=>{
+    const materia=materiasPorClave.get(puesto.materia)
+    const id=materia?.id??puesto.materia.split('/').pop()
+    const nombre=materia?.nombre
+    const salaPuesto=nodosPorId.get(puesto.nodo)?.sala
+    const vistaEntrada=salaPuesto!==undefined&&
+      salasPorId.get(salaPuesto)?.entrada===puesto.nodo
+    return id===proxima.id||nombre===proxima.nombre||
+      [puesto.atajo,vistaEntrada&&puesto.rumbo===frentes.get(salaPuesto)&&puesto.pin]
+        .some(x=>x&&x.join()===proxima.pin.join())
+  }
   interacciones.puestos.forEach((puesto,i)=>{
     const nodo=nodosPorId.get(puesto.nodo)
     if(!nodo)return
@@ -332,24 +355,18 @@ export const esquemaDatosCentro=z.object({
         fallo(['interacciones','puestos',i,'atajo'],'la materia de pared «'+nombre+'» necesita atajo para su pin en la entrada del aula')
     }
     if(nodo.estante){
-      if(entrada)reservar(entrada+'-0',puesto.atajo??puesto.pin,nombre,['interacciones','puestos',i,'pin'])
+      if(entrada)reservar(vistaFrente(entrada),puesto.atajo??puesto.pin,nombre,['interacciones','puestos',i,'pin'])
       return
     }
     reservar(puesto.nodo+'-'+puesto.rumbo,puesto.pin,nombre,['interacciones','puestos',i,'pin'])
     if(puesto.atajo&&entrada)
-      reservar(entrada+'-0',puesto.atajo,nombre,['interacciones','puestos',i,'atajo'])
+      reservar(vistaFrente(entrada),puesto.atajo,nombre,['interacciones','puestos',i,'atajo'])
   })
   interacciones.proximas.forEach((proxima,indice)=>{
-    const cubierta=interacciones.puestos.some(puesto=>{
-      const materia=materiasPorClave.get(puesto.materia)
-      const id=materia?.id??puesto.materia.split('/').pop()
-      const nombre=materia?.nombre
-      return id===proxima.id||nombre===proxima.nombre||
-        [puesto.atajo,puesto.nodo===entradaPrincipal&&puesto.rumbo===0&&puesto.pin]
-          .some(x=>x&&x.join()===proxima.pin.join())
-    })
-    if(!cubierta&&entradaPrincipal)
-      reservar(entradaPrincipal+'-0',proxima.pin,proxima.nombre,['interacciones','proximas',indice,'pin'])
+    const cubierta=interacciones.puestos.some(puesto=>cubrePuesto(puesto,proxima))
+    if(cubierta)return
+    for(const sala of navegacion.salas)
+      reservar(sala.entrada+'-'+frentes.get(sala.id),proxima.pin,proxima.nombre,['interacciones','proximas',indice,'pin'])
   })
 })
 

@@ -44,9 +44,9 @@
     },
     {
       "materia": "1-eso/matematicas",
-      "nodo": "uno",
+      "nodo": "estante1",
       "rumbo": 90,
-      "pin": [50, 68],
+      "pin": [50, 51],
       "accion": "mates1"
     }
   ],
