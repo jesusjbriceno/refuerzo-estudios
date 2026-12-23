@@ -8,15 +8,23 @@ const interior=id=>!!salaDe(id)
 const enEstante=id=>!!meta(id).estante
 const nombresRumbo=['Norte','Este','Sur','Oeste']
 const aliasDe=nodo=>Object.entries(plano.alias).find(([,destino])=>destino===nodo)?.[0]
-const aliasSala=aliasDe(plano.salas[0]?.entrada)
-const entradaPrincipal=plano.salas[0]?.entrada
+// Cada sala se mira desde su pared frontal, opuesta a la salida de su entrada
+// que la comunica con el pasillo. El núcleo no asume el rumbo de ningún aula.
+const puertaSala=sala=>{
+  const salidas=e.nodos[sala.entrada]?.salidas??{}
+  const fuera=Object.entries(salidas).find(([,nodo])=>!interior(nodo))
+  return fuera?Number(fuera[0]):undefined
+}
+const puertas=new Map(plano.salas.map(sala=>[sala.id,puertaSala(sala)]))
+const frenteDe=sala=>{const p=puertas.get(sala?.id);return p===undefined?undefined:(p+180)%360}
 const pendientes=plano.proximas.filter(p=>!materias.some(m=>m.id===p.id||m.nombre===p.nombre||
-  [m.atajo,m.nodo===entradaPrincipal&&m.rumbo===0&&m.pin].some(x=>x&&x.join()===p.pin.join())))
+  [m.atajo,m.nodo===salaDe(m.nodo)?.entrada&&m.rumbo===frenteDe(salaDe(m.nodo))&&m.pin]
+    .some(x=>x&&x.join()===p.pin.join())))
 function start(){
   const m=entregas.find(m=>'#'+m.hash===location.hash)
   if(m)return {nodo:m.nodo,rumbo:m.rumbo}
   const alias=Object.entries(plano.alias).find(([clave])=>'#'+clave===location.hash)
-  return alias?{nodo:alias[1],rumbo:0}:{...e.inicio}
+  return alias?{nodo:alias[1],rumbo:frenteDe(salaDe(alias[1]))??0}:{...e.inicio}
 }
 function disponibles(p){
   return materias.filter(m=>m.nodo===p.nodo&&m.rumbo===p.rumbo)
@@ -68,9 +76,9 @@ function show(p){
   el('photo').style.translate=cerca?((50-x)*escala)+'% '+(15.6*escala)+'%':'none'
   el('photo').style.scale=escala
   el('teclas').hidden=id!==e.inicio.nodo||h!==e.inicio.rumbo
-  const lateral=interior(id)&&h===90
-  const izquierda=interior(id)&&h===270
-  const pared=interior(id)&&materias.find(m=>m.pared&&m.rumbo===h)
+  const lateral=interior(id)&&(h+90)%360===puertas.get(sala?.id)
+  const izquierda=interior(id)&&(h+270)%360===puertas.get(sala?.id)
+  const pared=interior(id)&&materias.find(m=>m.pared&&m.rumbo===h&&salaDe(m.nodo)===sala)
   const zona=cerca?'Estantería · '+materia.nombre:pared?sala.nombre+' · '+pared.nombre:(m0.zona??n.nombre)+(interior(id)?'':' · '+nombresRumbo[h/90])
   el('info').textContent=zona
   document.body.dataset.vista=id+'-'+h
@@ -105,8 +113,8 @@ function show(p){
     if(lateral)pin(8,50,'Volver','girarIzq')
     else if(izquierda)pin(92,50,'Volver','girarDer')
     else {
-      const enEntrada=id===sala?.entrada&&h===0
-      for(const m of materias.filter(m=>m.pared))
+      const enEntrada=id===sala?.entrada&&h===frenteDe(sala)
+      for(const m of materias.filter(m=>m.pared&&salaDe(m.nodo)===sala))
         if(enEntrada)pin(...(m.atajo??[m.rumbo===270?8:92,50]),m.pared,m.accion)
         else pin(m.rumbo===270?8:92,50,m.pared,m.rumbo===270?'girarIzq':'girarDer')
     }
@@ -115,7 +123,7 @@ function show(p){
   if(!materia&&!el('go').disabled&&!estanteDestino)pin(50,id===sala?.entrada?56:68,label,'avanzar')
   for(const nav of plano.pines.filter(nav=>nav.nodo===id&&nav.rumbo===h))
     pin(...nav.pin,nav.texto,nav.accion)
-  if(id===sala?.entrada&&h===0){
+  if(id===sala?.entrada&&h===frenteDe(sala)){
     for(const m of pendientes)pin(...m.pin,m.nombre+' · Próximamente')
     for(const m of estantes({nodo:next,rumbo:h}))pin(...(m.atajo??m.pin),m.nombre,m.accion)
   }
@@ -143,7 +151,7 @@ async function move(action){
   const turn=action.startsWith('girar')
   const sala=salaDe(pose.nodo)
   const classroomTurn=turn&&!!sala
-  if(classroomTurn&&pose.rumbo===(action==='girarDer'?90:270))return
+  if(classroomTurn&&((action==='girarDer'?pose.rumbo+90:pose.rumbo+270)%360)===puertas.get(sala?.id))return
   const r=resolver(e,pose,action)
   // Al cambiar de pared desde un primer plano, recuperar la vista general.
   if(classroomTurn&&r.destino)r.destino.nodo=sala.entrada
@@ -174,7 +182,7 @@ for(const [id,action] of Object.entries({left:'girarIzq',right:'girarDer',go:'av
 const menu=el('menu')
 const cursos=Object.values(Object.groupBy(materias,m=>m.curso)).map(grupo=>({
   nombre:grupo[0].cursoNombre,marca:grupo[0].cursoNombre.split(' ')[0],
-  escena:aliasSala?'#'+aliasSala:undefined,
+  escena:(alias=>alias?'#'+alias:undefined)(aliasDe(salaDe(grupo[0].nodo)?.entrada)),
   hijos:grupo.map(m=>({nombre:m.nombre,marca:m.marca,escena:'#'+m.hash,
     hijos:m.entregas.map(t=>({nombre:t.periodo,marca:t.abreviatura,href:t.href}))}))
 }))

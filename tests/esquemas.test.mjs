@@ -50,7 +50,19 @@ test('aMotor reproduce el plano y el inicio de la caracterización',()=>{
 
 test('alias y puestos reproducen los enlaces directos',()=>{
   const enlaces={'(sin enlace)':navegacion.inicio.nodo+'-'+navegacion.inicio.rumbo}
-  for(const [fragmento,nodo] of Object.entries(navegacion.alias)) enlaces['#'+fragmento]=nodo+'-0'
+  // Un alias de aula aterriza en la pared frontal de su sala: el rumbo opuesto
+  // a la salida de la entrada que la comunica con el pasillo.
+  const rumboAlias=nodo=>{
+    const sala=navegacion.salas.find(s=>s.entrada===nodo)
+    if(!sala)return 0
+    const entrada=navegacion.nodos.find(n=>n.id===sala.entrada)
+    const fuera=Object.entries(entrada.salidas).find(([,salida])=>{
+      const destino=navegacion.nodos.find(n=>n.id===salida.a)
+      return !destino||destino.sala!==sala.id
+    })
+    return fuera?(Number(fuera[0])+180)%360:0
+  }
+  for(const [fragmento,nodo] of Object.entries(navegacion.alias)) enlaces['#'+fragmento]=nodo+'-'+rumboAlias(nodo)
   for(const m of catalogo.materias){
     const puesto=interacciones.puestos.find(p=>p.materia===m.curso+'/'+m.id)
     assert.ok(puesto,'puesto de '+m.id)
@@ -149,6 +161,31 @@ test('la compatibilidad del catálogo usa los adaptadores genéricos',()=>{
   assert.deepEqual(lista.claves,filosofia.claves)
   assert.equal(porId('matematicas-b').tipo,'niveles')
   assert.equal(typeof compat.niveles().normalizar,'function')
+})
+
+test('El aula de 1.º ESO es una sala propia con la puerta en uno',()=>{
+  assert.equal(navegacion.salas.length,2)
+  assert.deepEqual(navegacion.salas[1],{id:'aula1',nombre:'1.º ESO',entrada:'aula1',
+    fondos:{'0':'aula-1eso-oeste.webp','90':'aula-1eso.webp','180':'aula-1eso-este.webp','270':'aula-1eso.webp'}})
+  const entrada=navegacion.nodos.find(n=>n.id==='aula1')
+  assert.deepEqual(entrada.salidas['90'],{a:'estante1',etiqueta:'Ir a la estantería',atras:'Ir a la estantería'})
+  assert.deepEqual(entrada.salidas['270'],{a:'uno',etiqueta:'Salir del aula',atras:'Salir del aula'})
+  const estante=navegacion.nodos.find(n=>n.id==='estante1')
+  assert.equal(estante.estante,true)
+  assert.deepEqual(estante.salidas['270'],{a:'aula1',etiqueta:'Volver al aula',atras:'Volver al aula'})
+  const uno=navegacion.nodos.find(n=>n.id==='uno')
+  assert.equal(uno.bloqueos,undefined)
+  assert.deepEqual(uno.salidas['90'],{a:'aula1',etiqueta:'Entrar en 1.º ESO'})
+  assert.deepEqual(interacciones.puestos.find(p=>p.materia==='1-eso/matematicas'),
+    {materia:'1-eso/matematicas',nodo:'estante1',rumbo:90,pin:[50,51],accion:'mates1'})
+})
+
+test('La estantería reserva su pin en la vista frontal de su sala',()=>{
+  const msg=errorDe(d=>{
+    d.interacciones.proximas.push({id:'ingles',nombre:'Inglés',pin:[52,51]})
+  })
+  assert.match(msg,/demasiado próximos en 2-0: Física y Inglés/)
+  assert.match(msg,/demasiado próximos en aula1-90: Matemáticas y Inglés/)
 })
 
 test('próximas, pines y etiquetas de salida llegan al plano del recorrido',()=>{

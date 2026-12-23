@@ -29,18 +29,61 @@ async function run(){
         console.log(caso.nombre+': 2 clics OK')
       }catch(error){fallos.push(caso.nombre+': '+error.message.split('\n')[0])}
     }
-    // Matemáticas de 1.º ESO, acceso provisional en la puerta del aula de 1.º:
-    // un avance de aproximación desde la entrada y el acceso con «Repaso».
+    // El aula de 1.º ESO: la puerta del patio (uno, rumbo 90) entra en el aula
+    // propia; un clic de aproximación a la estantería y otro de acceso abren la
+    // materia, y cada aula muestra solo sus materias.
     try{
       await page.goto(home)
       await page.waitForSelector('body[data-vista="salida-90"]')
       await page.keyboard.press('ArrowUp')
       await page.waitForSelector('body[data-vista="uno-90"]')
+      assert.match(await page.locator('#go').innerText(),/Entrar en 1.º ESO/)
+      await page.locator('#go').click()
+      await page.waitForSelector('body[data-vista="aula1-90"]')
+      for(const ajena of ['fisica','mates','bio','filo','lengua'])
+        assert.equal(await page.locator('#pins [data-action="'+ajena+'"]').count(),0,'pin de 4.º '+ajena)
+      assert.match(await page.locator('#photo').getAttribute('src'),/aula-1eso\.webp/)
+      await page.locator('#pins [data-action="mates1"]').click()
+      await page.waitForSelector('body[data-vista="estante1-90"]')
       assert.match(await page.locator('#go').innerText(),/Repaso de Matemáticas/)
       await page.locator('#go').click()
       await page.waitForURL('**/1-eso/matematicas/primer-trimestre/index.html')
-      console.log('Matemáticas: 2 clics OK')
-    }catch(error){fallos.push('Matemáticas: '+error.message.split('\n')[0])}
+      console.log('Matemáticas de 1.º: 2 clics OK')
+    }catch(error){fallos.push('Matemáticas de 1.º: '+error.message.split('\n')[0])}
+    // Paredes este y oeste con sus ilustraciones y sin pines de materias;
+    // «Volver a la estantería» aterriza en la estantería del aula de 1.º y
+    // «Salir del aula» devuelve al pasillo, delante de la puerta.
+    try{
+      await page.goto(home+'#matematicas-1eso')
+      await page.waitForSelector('body[data-vista="estante1-90"]')
+      assert.match(await page.locator('#photo').getAttribute('src'),/aula-1eso\.webp/)
+      await page.click('#back')
+      await page.waitForSelector('body[data-vista="aula1-90"]')
+      await page.click('#right')
+      await page.waitForSelector('body[data-vista="aula1-180"]')
+      assert.match(await page.locator('#photo').getAttribute('src'),/aula-1eso-este\.webp/)
+      await page.click('#left')
+      await page.waitForSelector('body[data-vista="aula1-90"]')
+      await page.click('#left')
+      await page.waitForSelector('body[data-vista="aula1-0"]')
+      assert.match(await page.locator('#photo').getAttribute('src'),/aula-1eso-oeste\.webp/)
+      for(const pin of ['fisica','mates','bio','filo','lengua','mates1'])
+        assert.equal(await page.locator('#pins [data-action="'+pin+'"]').count(),0,'pin de materia en la pared')
+      await page.click('#right')
+      await page.waitForSelector('body[data-vista="aula1-90"]')
+      await page.click('#back')
+      await page.waitForSelector('body[data-vista="uno-90"]')
+      console.log('Aula de 1.º: paredes, estantería y salida OK')
+    }catch(error){fallos.push('Aula de 1.º: '+error.message.split('\n')[0])}
+    // La entrada de 4.º sigue mostrando solo sus materias.
+    try{
+      await page.goto(home+'#aula')
+      await page.waitForSelector('body[data-vista="2-0"]')
+      for(const propia of ['fisica','mates','bio','filo','lengua'])
+        assert.equal(await page.locator('#pins [data-action="'+propia+'"]').count(),1,'pin de 4.º '+propia)
+      assert.equal(await page.locator('#pins [data-action="mates1"]').count(),0,'pin de 1.º en 4.º')
+      console.log('Aula de 4.º: solo sus materias OK')
+    }catch(error){fallos.push('Aula de 4.º: '+error.message.split('\n')[0])}
     // Asomarse a las alas cerradas: en el cruce, el pin sobre la barrera muestra
     // el pasillo solo para mirar, con «Próximamente» y «Volver al vestíbulo».
     for(const caso of [
