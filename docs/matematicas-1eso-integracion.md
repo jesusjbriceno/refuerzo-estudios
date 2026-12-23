@@ -1,6 +1,6 @@
 # Matemáticas de 1.º ESO · Primer trimestre · La fábrica de números
 
-Entrega con la API de la materia (`Materia.iniciar`). La carpeta de contenido es `1-eso/matematicas/primer-trimestre/`. Es la primera del curso nuevo «1.º de ESO». La integración registró la materia en el catálogo del centro, le dio un puesto provisional en la puerta del aula de 1.º del patio (nodo `uno`, rumbo 90) y añadió la prueba del escenario `tests/matematicas-1eso.cjs` a la CI.
+Entrega con la API de la materia (`Materia.iniciar`). La carpeta de contenido es `1-eso/matematicas/primer-trimestre/`. Es la primera del curso nuevo «1.º de ESO». La integración registró la materia en el catálogo del centro, le dio un puesto provisional en la puerta del aula de 1.º del patio (nodo `uno`, rumbo 90) —sustituido después por el puesto definitivo en la estantería del aula propia (nodo `estante1`)— y añadió la prueba del escenario `tests/matematicas-1eso.cjs` a la CI.
 
 En la entrega del catálogo se declara esta lista explícita de recursos:
 
@@ -84,9 +84,9 @@ sharp('original.png').resize({width:1600}).webp({quality:78}).toFile('salida.web
 
 Los seis WebP suman unos 1,19 MB (1 218 330 bytes).
 
-## Acceso provisional
+## Acceso por el aula propia
 
-La puerta del aula de 1.º ESO ya existía en el patio (nodo `uno`, rumbo 90) con el bloqueo «Aula cerrada». El puesto provisional de la materia ocupa esa vista: el pin sobre la puerta abre la materia y el avance de aproximación muestra «Repaso de Matemáticas». Un avance desde la entrada del patio basta para llegar a la puerta. El aula propia de 1.º de ESO con cuatro vistas queda pendiente y mantiene su tarea aparte; cuando exista, este puesto se revisa.
+La puerta del aula de 1.º ESO ya existía en el patio (nodo `uno`, rumbo 90) con el bloqueo «Aula cerrada», y la integración provisional ocupó esa vista con la materia. Desde el aula propia (`aula-1eso.webp` y las paredes este y oeste, tarea T3), el puesto definitivo está en la estantería del aula (nodo `estante1`, rumbo 90, pin [50,51]): la puerta entra en el aula con «Entrar en 1.º ESO», el pin «Matemáticas» sobre la estantería central acerca en un clic y el botón «Repaso de Matemáticas» abre la materia en el segundo, como en 4.º. El fragmento `#matematicas-1eso` aterriza en la estantería y «Volver a la estantería» recupera esa vista; «Salir del aula» devuelve al pasillo delante de la puerta.
 
 ## Pruebas
 
@@ -98,4 +98,4 @@ La puerta del aula de 1.º ESO ya existía en el patio (nodo `uno`, rumbo 90) co
 - La evaluación final del tema y el reto mixto del cierre.
 - La ampliación de ejercicios y las mejoras artísticas del paquete.
 - Los temas 2 y 3 (fracciones, decimales y potencias).
-- El aula propia de 1.º de ESO (otra tarea en curso).
+- Las materias sin contenido del aula de 1.º (están dibujadas, sin pin ni acceso).
