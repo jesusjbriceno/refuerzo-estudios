@@ -1,7 +1,12 @@
 <template data-escenario>
   <div class="fabrica-numeros">
+    <nav class="temas" aria-label="Temas del trimestre">
+      <button>1 · Números enteros</button>
+      <button>2 · Fracciones y decimales</button>
+    </nav>
     <p class="fabrica-marcador"></p>
-    <cdc-sala-enteros></cdc-sala-enteros>
+    <div class="tema" data-tema="enteros"><cdc-sala-enteros></cdc-sala-enteros></div>
+    <div class="tema" data-tema="fracciones" hidden><cdc-fracciones></cdc-fracciones></div>
   </div>
 </template>
 <script src="motor.js"></script>
@@ -10,4 +15,9 @@
 <script src="produccion.js"></script>
 <script src="teoria.js"></script>
 <script src="sala.js"></script>
+<script src="teoria-fracciones.js"></script>
+<script src="geometria.js"></script>
+<script src="mercado.js"></script>
+<script src="fracciones.js"></script>
+<script src="temas.js"></script>
 <script src="adaptador.js"></script>

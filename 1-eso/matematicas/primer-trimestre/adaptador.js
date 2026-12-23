@@ -1,5 +1,5 @@
-// Adaptador del núcleo para La fábrica de números: conecta los eventos cdc-intento
-// de las nueve máquinas con el progreso de la plataforma a través de Materia.iniciar.
+// Adaptador del núcleo para Matemáticas de 1.º ESO: conecta los eventos cdc-intento
+// de las máquinas y estaciones de cada tema con el progreso de la plataforma a través de Materia.iniciar.
 // Regla de dominio: una máquina se supera con tres retos (nivel:índice) distintos
 // acertados sin ayuda; Fichas y Criba, que tienen un solo ejercicio, con ese.
 // El evento signos de la máquina de signos no puntúa por sí solo: la máquina se
@@ -16,10 +16,22 @@ Materia.iniciar = function (escenario, contexto) {
     criba: 1,
     arbol: 3,
     paquetes: 3,
-    ciclos: 3
+    ciclos: 3,
+    pizzeria: 3,
+    muro: 3,
+    mezclas: 3,
+    balanza: 3,
+    puzle: 3,
+    mosaico: 3,
+    encaje: 3,
+    caja: 3,
+    microscopio: 3,
+    conversor: 3
   }
   const componente = escenario.querySelector('cdc-sala-enteros')
+  const raiz = escenario.querySelector('.fabrica-numeros')
   const marcador = escenario.querySelector('.fabrica-marcador')
+  if (!raiz) throw Error('Falta la raíz .fabrica-numeros en el escenario')
   if (!componente) throw Error('Falta el componente cdc-sala-enteros en el escenario')
   if (!marcador) throw Error('Falta el marcador .fabrica-marcador en el escenario')
   const titulo = id => contexto.actividades.find(a => a.id === id)?.titulo ?? id
@@ -30,15 +42,19 @@ Materia.iniciar = function (escenario, contexto) {
   let ultima = null            // Última máquina con intento
   let ultimoAyudado = false
 
+  const temas = window.CdcTemas.montar(raiz)
+
   function actualizar() {
-    const partes = ['Las máquinas se superan con tres retos distintos acertados sin pista; Fichas y Criba, con su único reto.']
+    const partes = [temas.actual() === 0
+      ? 'Las máquinas se superan con tres retos distintos acertados sin pista; Fichas y Criba, con su único reto.'
+      : 'Las estaciones se superan con tres retos distintos acertados sin pista.']
     if (ultima) {
       const hechos = retos.get(ultima)?.size ?? 0
       partes.push(titulo(ultima) + ': ' + hechos + ' de ' + MAQUINAS[ultima] +
         (MAQUINAS[ultima] === 1 ? ' reto' : ' retos') + ' distintos sin pista.')
     }
     if (ultimoAyudado) partes.push('El último acierto usó pista y no cuenta para la regla.')
-    if (ultima && aprobadas.has(ultima)) partes.push('«' + titulo(ultima) + '» está superada.')
+    if (ultima && aprobadas.has(ultima)) partes.push('«' + titulo(ultima) + '» ya está superada.')
     marcador.textContent = partes.join(' ')
   }
 
@@ -59,38 +75,36 @@ Materia.iniciar = function (escenario, contexto) {
     if (!aprobadas.has(id) && hechos.size >= MAQUINAS[id]) {
       aprobadas.add(id)
       contexto.marcarAprobada(id)
-      contexto.anunciar('Máquina «' + titulo(id) + '» superada.')
+      contexto.anunciar('«' + titulo(id) + '» superada.')
     }
     actualizar()
   }
 
-  // Sala: el componente empieza en Enteros; el estado propio solo recuerda la sala.
-  function botonesSala() {
-    const nav = componente.querySelector('nav')
-    return nav ? [...nav.querySelectorAll('button')] : []
+  // Vista: el tema elegido y la sala de cada tema que tiene salas. Es lo único que se guarda.
+  const navegaciones = {
+    tema: raiz.querySelector('.temas'),
+    sala: componente.querySelector('nav'),
+    taller: raiz.querySelector('cdc-fracciones')?.querySelector('.salas')
   }
-  function salaActual() {
-    const activo = botonesSala().findIndex(b => b.getAttribute('aria-pressed') === 'true')
-    return activo < 0 ? 0 : activo
-  }
-  let salaGuardada = null
-  componente.addEventListener('click', () => {
-    const sala = salaActual()
-    if (sala !== salaGuardada) {
-      salaGuardada = sala
-      contexto.guardarEstado({sala})
-    }
-  })
-  componente.addEventListener('cdc-intento', alIntento)
+  const botones = nav => nav ? [...nav.querySelectorAll('button')] : []
+  const elegido = nav => Math.max(0, botones(nav).findIndex(b => b.getAttribute('aria-pressed') === 'true'))
+  const vista = () => Object.fromEntries(Object.entries(navegaciones).map(([clave, nav]) => [clave, elegido(nav)]))
 
-  // Estado guardado: solo se acepta {sala} dentro del rango; lo demás se ignora.
+  // Estado guardado: solo se aceptan posiciones dentro del rango; lo demás se ignora.
   const guardado = contexto.leerEstado()
-  const salas = botonesSala().length
-  const sala = guardado && typeof guardado === 'object' && !Array.isArray(guardado) &&
-    Number.isInteger(guardado.sala) && guardado.sala >= 0 && guardado.sala < salas
-    ? guardado.sala : 0
-  if (sala > 0) botonesSala()[sala]?.click()
-  salaGuardada = salaActual()
+  for (const [clave, nav] of Object.entries(navegaciones)) {
+    const i = guardado && typeof guardado === 'object' ? guardado[clave] : 0
+    if (Number.isInteger(i) && i > 0) botones(nav)[i]?.click()
+  }
+  let guardada = JSON.stringify(vista())
+  raiz.addEventListener('click', () => {
+    const actual = JSON.stringify(vista())
+    if (actual === guardada) return
+    guardada = actual
+    contexto.guardarEstado(vista())
+    actualizar()
+  })
+  raiz.addEventListener('cdc-intento', alIntento)
 
   // Recuperar o borrar el progreso vuelve a poner los recuentos a cero.
   contexto.alCambiarProgreso(() => {

@@ -1,0 +1,69 @@
+cdc-fracciones {display:block;max-width:1220px;margin:auto;color:#183037;font:clamp(15px,1.4vw,18px)/1.4 system-ui,sans-serif}
+cdc-fracciones [hidden] {display:none!important}
+cdc-fracciones .obrador {box-sizing:border-box;min-height:min(54vw,686px);border-radius:20px;padding:2%;background:#542d21 url(obrador.webp) center/cover;box-shadow:0 6px #593126}
+cdc-fracciones h2 {margin:0 auto;width:fit-content;background:#163e40;color:#fff4da;padding:.3em .85em;border:2px solid #ffc060;border-radius:12px;font-size:clamp(16px,2.4vw,32px)}
+cdc-fracciones button {color:inherit;background:#ffcd68;cursor:pointer;font:inherit;font-weight:bold;border:2px solid #442719;box-shadow:0 3px #442719;border-radius:12px;padding:.55em .9em;margin:4px 0}
+cdc-fracciones button:enabled:hover {background:#fff}
+cdc-fracciones button:disabled {opacity:.55;cursor:default}
+cdc-fracciones .estaciones {display:flex;justify-content:center;gap:12px;margin:12px 0;flex-wrap:wrap}
+cdc-fracciones .vasos {display:flex;gap:6%;justify-content:center}
+cdc-fracciones .vaso {display:flex;flex-direction:column-reverse;width:24%;height:clamp(145px,19vw,230px);border:4px solid #d5faff;border-top:1px dashed #d5faff;border-radius:4px 4px 20px 20px;overflow:hidden;background:#e6ffff17}
+cdc-fracciones .vaso i {flex:1;box-sizing:border-box;border-top:2px solid #d5faff99}
+cdc-fracciones .vaso i.liquido {background:linear-gradient(90deg,#eb7417,#ffda55 25%,#ffad18 80%,#e96812);border-color:#fff1b1}
+cdc-fracciones .lectura {text-align:center;white-space:pre-wrap;font-weight:700}
+cdc-fracciones .mixto label {display:flex;align-items:center;justify-content:space-between;margin:8px 0}
+cdc-fracciones .mixto select {font:inherit;min-width:72px;padding:6px;border:2px solid #163e40;border-radius:8px;background:white;color:#163e40}
+cdc-fracciones .obrador:has(section[hidden]) .estaciones {margin:clamp(40px,27vw,330px) 2% 0;justify-content:space-between}
+cdc-fracciones button[aria-pressed=true],cdc-fracciones .ver {background:#116457;color:white}
+cdc-fracciones button:enabled:hover {color:#142c42}
+cdc-fracciones section {display:grid;grid-template-columns:1fr 1fr;gap:2%;max-width:920px;margin:2% auto}
+cdc-fracciones .receta,cdc-fracciones .manipular {padding:5%;border:3px solid #522e1d;background:#fff9eefa;border-radius:18px;box-shadow:0 5px #512718}
+cdc-fracciones .manipular {display:grid;align-content:center;background:#133e40f5;color:white}
+cdc-fracciones .pizza {border-radius:50%;width:73%;aspect-ratio:1;margin:4% auto;border:7px solid #d78036;box-shadow:0 0 0 8px #fff3da,0 12px 12px #051b21;background:repeating-conic-gradient(#642710 0deg 1.4deg,transparent 1.4deg var(--paso)),conic-gradient(transparent 0deg var(--porcion),#ede4ce var(--porcion) 360deg),radial-gradient(circle,#b83719 0 21%,#ed6f29 22% 24%,transparent 25%) 0 0/24% 24%,#ffcb59}
+cdc-fracciones .porciones {display:flex;align-items:center;justify-content:center;gap:1em;font-size:1.35em;margin-top:12px}
+cdc-fracciones .porciones button {color:#142c42;min-width:50px}
+cdc-fracciones .barra {display:flex;height:52px;margin:6px 0 20px}
+cdc-fracciones .barra i {flex:1;background:#edf2ed;border:1px solid #183037;border-radius:4px}
+cdc-fracciones .barra .llena {background:#ffbb44}
+cdc-fracciones .barra:last-child .llena {background:#56dfb7}
+cdc-fracciones strong {color:#a73519}
+cdc-fracciones h3 {margin:.5em 0;font-size:1.4em}
+cdc-fracciones [role=status] {min-height:3em;font-weight:650}
+@media(max-width:620px){cdc-fracciones section{grid-template-columns:1fr;gap:12px}cdc-fracciones .pizza{max-width:170px}cdc-fracciones .estaciones button{font-size:13px}}
+cdc-fracciones .salas {display:flex;justify-content:center;gap:12px;margin-bottom:12px}
+cdc-geometria {display:block}
+cdc-geometria .estudio {box-sizing:border-box;min-height:min(54vw,686px);border-radius:20px;padding:2%;background:#542d21 url(geometria.webp) center/cover;box-shadow:0 6px #593126}
+cdc-geometria .puestos {display:grid;grid-template-columns:repeat(4,1fr);justify-items:center;gap:5px;margin:12px auto}
+cdc-geometria .estudio:not(:has(section:not([hidden]))) .puestos {margin-top:min(35vw,426px)}
+cdc-geometria .respuesta label {display:block;margin:8px 0}
+cdc-geometria input {display:block;width:100%;accent-color:#086454;min-height:26px;margin:0}
+cdc-geometria select {font:inherit;padding:5px}
+cdc-geometria .regla {display:flex;height:42px;margin:6px 0 20px}
+cdc-geometria .regla i {flex:1;background:#e7f2eb;border:1px solid #163e40}
+cdc-geometria .regla .pintada {background:#62e1b5}
+cdc-geometria .naranja .pintada {background:#ffb246}
+cdc-geometria .fiel {margin-top:30px;text-align:center;color:#ffca66;font-size:30px}
+cdc-geometria .fiel div {height:8px;border-radius:6px;background:#ffca66;transition:transform .35s}
+cdc-geometria .cuadricula {display:grid;gap:2px;margin-bottom:18px}
+cdc-geometria .cuadricula i {aspect-ratio:1;background:#e8f4ec}
+cdc-geometria .cuadricula .col {background:#6ad9ba}
+cdc-geometria .cuadricula .fila {background:#ffc456}
+cdc-geometria .cuadricula .col.fila {background:repeating-linear-gradient(45deg,#93442f 0 6px,#ff9783 6px 9px)}
+@media(max-width:760px){cdc-geometria .puestos {grid-template-columns:1fr 1fr;font-size:13px}cdc-geometria .estudio:not(:has(section:not([hidden]))) .puestos {margin-top:15vw}}
+@media(prefers-reduced-motion:reduce){cdc-geometria .fiel div {transition:none}}
+cdc-fracciones .salas {flex-wrap:wrap}
+cdc-mercado {display:block}
+cdc-mercado .estudio {box-sizing:border-box;min-height:min(54vw,686px);border-radius:20px;padding:2%;background:#542d21 url(mercado.webp) center/cover;box-shadow:0 6px #593126}
+cdc-mercado .tiendas {display:grid;grid-template-columns:repeat(3,1fr);justify-items:center;gap:4px;margin:12px auto}
+cdc-mercado .estudio:not(:has(section:not([hidden]))) .tiendas {margin-top:min(35vw,426px)}
+cdc-mercado .ticket {background:#fff8df;color:#41281a;box-shadow:0 6px #081c21;padding:8%;line-height:2;font:600 1.1em/2 monospace;transform:rotate(-2deg)}
+cdc-mercado .campos label {display:flex;align-items:center;justify-content:space-between;margin:8px 0}
+cdc-mercado input {font:inherit;width:35%;padding:6px;border:2px solid #163e40;border-radius:8px}
+cdc-mercado input[type=range] {width:90%;accent-color:#ffc456;display:block;margin:16px auto;min-height:24px}
+cdc-mercado .manipular {grid-template-columns:minmax(0,1fr)}
+cdc-mercado .manipular button {color:#143337}
+cdc-mercado .recta,cdc-mercado .medida {position:relative;margin:25px 0 6px;height:40px;border:2px solid white;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),#fff9 calc(10% - 2px) 10%)}
+cdc-mercado .recta i {position:absolute;width:5px;height:140%;top:-20%;background:#ffc456}
+cdc-mercado .medida i {display:block;height:100%;background:#ffbb35cc}
+cdc-mercado .extremos {display:flex;justify-content:space-between;margin-bottom:24px}
+@media(max-width:620px){cdc-mercado .tiendas button{font-size:12px;padding:5px}cdc-mercado .tiendas{grid-template-columns:repeat(3,auto)}}

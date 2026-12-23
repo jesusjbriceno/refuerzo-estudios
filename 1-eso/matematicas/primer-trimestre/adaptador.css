@@ -7,9 +7,9 @@
   min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  position: relative;
+  gap: 8px;
   overflow-y: auto;
-  padding: 2px 4px 6px;
   color: var(--papel-alto);
 }
 .fabrica-marcador {
@@ -23,8 +23,22 @@
   border-radius: 10px;
 }
 /* La fábrica ocupa todo el marco y el marcador queda en una franja fija abajo. */
-.fabrica-numeros { position: relative; gap: 8px; padding: 0 }
-.fabrica-numeros > cdc-sala-enteros {
+.fabrica-numeros .tema { position: relative; flex: 1 0 auto; display: flex; flex-direction: column }
+.fabrica-numeros [hidden] { display: none !important }
+.fabrica-numeros .temas { flex: none; display: flex; gap: 6px }
+.fabrica-numeros .temas button {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 7px 12px;
+  font: 700 14px/1.3 var(--fuente);
+  color: var(--ink);
+  background: var(--papel-alto);
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  cursor: pointer;
+}
+.fabrica-numeros .temas button[aria-pressed=true] { color: var(--ink); background: #ffca59 }
+.fabrica-numeros .tema > cdc-sala-enteros {
   flex: 1 0 auto;
   width: 100%;
   max-width: none;
@@ -53,17 +67,51 @@
   .fabrica-numeros .nave { aspect-ratio: auto; min-height: 340px; background-position: 50% 62% }
   .fabrica-numeros cdc-sala-enteros > nav { position: absolute; top: 14px; right: 14px; z-index: 1; margin: 0 }
   .fabrica-numeros .nave h2 { top: 14px; left: 0; font-size: clamp(18px, 2.2vw, 32px) }
-  .fabrica-numeros .puestos { top: auto; bottom: 19%; font-size: clamp(13px, 1.3vw, 19px) }
-  .fabrica-numeros .puestos button { white-space: nowrap }
-  .fabrica-numeros .puestos button:last-child { justify-self: end; margin-right: 44% }
+  .fabrica-numeros .nave .puestos { top: auto; bottom: 19%; font-size: clamp(13px, 1.3vw, 19px) }
+  .fabrica-numeros .nave .puestos button { white-space: nowrap }
+  .fabrica-numeros .nave .puestos button:last-child { justify-self: end; margin-right: 44% }
   .fabrica-numeros .nave p { left: auto; right: 22%; bottom: 14px; border-radius: 14px 14px 4px 14px; border-left: 0; border-right: 6px solid #ffc050 }
 }
 @media (min-width: 1100px) {
-  .fabrica-numeros .puestos button:last-child { margin-right: 62% }
+  .fabrica-numeros .nave .puestos button:last-child { margin-right: 62% }
 }
 @media (max-width: 799px) {
   .fabrica-numeros .nave { flex: none; aspect-ratio: 1 }
 }
 @media (prefers-reduced-motion: no-preference) {
   .fabrica-numeros { scroll-behavior: smooth }
+}
+
+/* Temas 2 y siguientes: la sala llena el marco. Al abrir una estación, la barra de
+   mandos sustituye al rótulo y a la navegación de salas para dejar sitio al reto. */
+.fabrica-numeros .tema:not([data-tema=enteros]) > .mandos { margin: 0 0 8px; align-items: center }
+.fabrica-numeros .tema.leyendo { padding: 1%; box-sizing: border-box; border-radius: 16px; background: #133e40 center/cover }
+.fabrica-numeros .tema.leyendo > .teoria { margin-block: auto }
+.fabrica-numeros .tema:has(> .mandos:not([hidden])) :is(.salas, .estudio > h2, .obrador > h2, .mapa) { display: none }
+
+/* Tema 2 · Fracciones y decimales */
+.fabrica-numeros .leyendo:is([data-estacion="1"], [data-estacion="2"], [data-estacion="3"]) { background-image: url(obrador.webp) }
+.fabrica-numeros .leyendo:is([data-estacion="4"], [data-estacion="5"], [data-estacion="6"], [data-estacion="7"]) { background-image: url(geometria.webp) }
+.fabrica-numeros .leyendo:is([data-estacion="8"], [data-estacion="9"], [data-estacion="10"]) { background-image: url(mercado.webp) }
+.fabrica-numeros .tema > cdc-fracciones,
+.fabrica-numeros :is(cdc-geometria, cdc-mercado) { flex: 1 0 auto; display: flex; flex-direction: column; width: 100%; max-width: none; margin: 0 }
+.fabrica-numeros cdc-fracciones :is(.obrador, .estudio) { flex: 1 0 auto; display: flex; flex-direction: column; min-height: 340px; padding: 1% 2%; border-radius: 16px; box-shadow: none; background-position: 50% 80% }
+.fabrica-numeros cdc-fracciones :is(.obrador, .estudio):not(:has(section:not([hidden]))) :is(.estaciones, .puestos, .tiendas) { margin: auto 0 9% }
+.fabrica-numeros cdc-fracciones :is(.obrador, .estudio):has(section:not([hidden])) :is(.estaciones, .puestos, .tiendas) { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 10px; margin: 0 }
+.fabrica-numeros cdc-fracciones section { width: 100%; margin: 8px auto }
+.fabrica-numeros cdc-fracciones :is(.receta, .manipular) { padding: 4%; box-sizing: border-box; min-width: 0 }
+@media (min-width: 800px) {
+  .fabrica-numeros cdc-fracciones > .salas { position: absolute; top: 14px; right: 14px; z-index: 1; margin: 0 }
+  .fabrica-numeros cdc-fracciones .salas button { padding: .35em .9em; margin: 0 }
+  .fabrica-numeros cdc-fracciones :is(.obrador, .estudio) > h2 { margin: 0; font-size: clamp(16px, 2vw, 28px) }
+}
+@media (max-width: 799px) {
+  .fabrica-numeros cdc-fracciones :is(.obrador, .estudio):not(:has(section:not([hidden]))) { flex: none; aspect-ratio: 1 }
+  .fabrica-numeros .temas button { padding: 6px; font-size: 13px }
+  .fabrica-numeros .tema:not([data-tema=enteros]) > .mandos button { padding: .4em .6em; font-size: 14px }
+  /* En pantallas estrechas se cambia de estación desde la sala: el reto queda más arriba. */
+  .fabrica-numeros .tema:has(> .mandos:not([hidden])) :is(.estaciones, .puestos, .tiendas) { display: none!important }
+  .fabrica-numeros .tema .teoria { padding-inline: 12px }
+  .fabrica-numeros .teoria table { font-size: .8em }
+  .fabrica-numeros .teoria :is(th, td) { padding: .3em .25em }
 }

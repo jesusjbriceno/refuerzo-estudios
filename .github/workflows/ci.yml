@@ -43,6 +43,7 @@ jobs:
           node tests/materia-api.cjs
           node tests/lengua.cjs
           node tests/matematicas-1eso.cjs
+          node tests/matematicas-1eso-temas.cjs
           node tests/foco.cjs --dist
       - name: Validar el sitio servido
         run: |

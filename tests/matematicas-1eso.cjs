@@ -1,5 +1,5 @@
 // Prueba de navegador de Matemáticas de 1.º ESO contra la página compilada.
-// Recorre las nueve máquinas con el contexto real del núcleo (chip «Cuaderno N/9»
+// Recorre las nueve máquinas con el contexto real del núcleo (chip «Cuaderno N/M»
 // bajo la regla de dominio) y comprueba el marco a 1280×800, 844×390 y 390×844.
 // Requiere dist: npm run build.   node tests/matematicas-1eso.cjs
 const {chromium}=require('playwright')
@@ -42,6 +42,7 @@ function comprobar(){
     if(caja)exigir(nota.right<=caja.left||nota.left>=caja.right||nota.bottom<=caja.top,'máquina '+n+': el post-it tapa el panel')
   }
   const salir=()=>click('.plano')
+  const total=Number(chip().split('/')[1])
   let superadas=0
   function ancho(id){
     exigir(escenario.scrollWidth<=escenario.clientWidth+1,id+' desborda el marco a '+innerWidth+'px')
@@ -78,7 +79,7 @@ function comprobar(){
   function completada(nombre){
     superadas++
     const actual=chip()
-    exigir(actual==='Cuaderno '+superadas+'/9',nombre+' no suma en el chip: '+actual)
+    exigir(actual==='Cuaderno '+superadas+'/'+total,nombre+' no suma en el chip: '+actual)
     ancho(nombre);objetivos(nombre);alcance(nombre)
   }
 
@@ -103,7 +104,7 @@ function comprobar(){
     }
   }
   document.querySelector('cdc-sala-enteros nav button').click()
-  exigir(chip()==='Cuaderno 0/9','chip inicial: '+chip())
+  exigir(chip()==='Cuaderno 0/'+total,'chip inicial: '+chip())
 
   // 01 · Ascensor: un viaje por nivel, tres retos (nivel:índice) distintos.
   entrar(1);ancho('ascensor')
@@ -212,9 +213,9 @@ function comprobar(){
     pulsar('.nuevo')
   }
   completada('ciclos');salir()
-  exigir(chip()==='Cuaderno 9/9','chip final: '+chip())
+  exigir(chip()==='Cuaderno 9/'+total,'chip final: '+chip())
   exigir(!Object.keys(localStorage).length,'sin consentimiento no se escribe en localStorage')
-  return {chip:chip(),sala:maquina.querySelector('.nave').dataset.sala}
+  return {chip:chip(),sala:maquina.querySelector('.nave').dataset.sala,total}
 }
 
 async function run(){
@@ -244,7 +245,8 @@ async function run(){
         assert.match(webp,/^\d+×\d+$/,'ilustración '+nombre+': '+webp)
       }
       const resultado=await page.evaluate(comprobar)
-      assert.equal(resultado.chip,'Cuaderno 9/9','chip al terminar '+tam)
+      const {total}=resultado
+      assert.equal(resultado.chip,'Cuaderno 9/'+total,'chip al terminar '+tam)
       assert.deepEqual(errores,[],'sin errores de página a '+tam)
       assert.deepEqual(externas,[],'sin peticiones externas a '+tam)
       // Guardar activa el guardado; sin él nada se escribió en localStorage.
@@ -265,7 +267,7 @@ async function run(){
         ['caminodeclase:1-eso:matematicas:primer-trimestre:v2'],'clave guardada a '+tam)
       // Recuperar restaura la copia guardada (el cuaderno pregunta y se acepta).
       await pulsarHoja('resume')
-      await page.waitForFunction(()=>document.querySelector('.pestana-cuaderno').textContent.trim()==='Cuaderno 9/9')
+      await page.waitForFunction(()=>document.querySelector('.pestana-cuaderno').textContent.trim().startsWith('Cuaderno 9/'))
       // Tras recargar el guardado sigue en el navegador; se recupera con Recuperar.
       // Se cierra la hoja antes de recargar: el diálogo abierto frena la navegación.
       await page.keyboard.press('Escape')
@@ -273,15 +275,15 @@ async function run(){
       await page.reload()
       await page.waitForSelector('.escenario .fabrica-numeros')
       assert.equal(await page.evaluate(()=>document.querySelector('.pestana-cuaderno').textContent.trim()),
-        'Cuaderno 0/9','sin autorecuperar el chip vuelve a cero a '+tam)
+        'Cuaderno 0/'+total,'sin autorecuperar el chip vuelve a cero a '+tam)
       assert.equal(await page.evaluate(()=>document.querySelector('.nave').dataset.sala),
         resultado.sala,'sala recuperada a '+tam)
       await abrirHoja()
       await pulsarHoja('resume')
-      await page.waitForFunction(()=>document.querySelector('.pestana-cuaderno').textContent.trim()==='Cuaderno 9/9')
+      await page.waitForFunction(()=>document.querySelector('.pestana-cuaderno').textContent.trim().startsWith('Cuaderno 9/'))
       // Borrar vuelve a cero y vacía el guardado de la materia.
       await pulsarHoja('erase')
-      await page.waitForFunction(()=>document.querySelector('.pestana-cuaderno').textContent.trim()==='Cuaderno 0/9')
+      await page.waitForFunction(()=>document.querySelector('.pestana-cuaderno').textContent.trim().startsWith('Cuaderno 0/'))
       assert.deepEqual(await page.evaluate(()=>Object.keys(localStorage)),[],'borrar vacía el guardado a '+tam)
       console.log(tam.join('×')+': OK · '+resultado.chip+', sala '+resultado.sala+
         ' recuperada, sin desbordes ni peticiones externas')

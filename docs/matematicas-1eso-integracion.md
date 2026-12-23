@@ -1,4 +1,4 @@
-# Matemáticas de 1.º ESO · Primer trimestre · La fábrica de números
+# Matemáticas de 1.º ESO · Primer trimestre
 
 Entrega con la API de la materia (`Materia.iniciar`). La carpeta de contenido es `1-eso/matematicas/primer-trimestre/`. Es la primera del curso nuevo «1.º de ESO». La integración registró la materia en el catálogo del centro, le dio un puesto provisional en la puerta del aula de 1.º del patio (nodo `uno`, rumbo 90) —sustituido después por el puesto definitivo en la estantería del aula propia (nodo `estante1`)— y añadió la prueba del escenario `tests/matematicas-1eso.cjs` a la CI.
 
@@ -8,16 +8,18 @@ En la entrega del catálogo se declara esta lista explícita de recursos:
 {
   "trimestre": "primer-trimestre",
   "recursos": [
-    "ascensor.css", "sala.css", "adaptador.css",
-    "motor.js", "ascensor.js", "talleres.js", "produccion.js", "teoria.js", "sala.js", "adaptador.js",
-    "cabina.webp", "fabrica.webp", "mesa.webp", "signos.webp", "clasificacion.webp", "produccion.webp"
+    "ascensor.css", "sala.css", "taller.css", "adaptador.css",
+    "motor.js", "ascensor.js", "talleres.js", "produccion.js", "teoria.js", "sala.js",
+    "teoria-fracciones.js", "geometria.js", "mercado.js", "fracciones.js", "temas.js", "adaptador.js",
+    "cabina.webp", "fabrica.webp", "mesa.webp", "signos.webp", "clasificacion.webp", "produccion.webp",
+    "obrador.webp", "geometria.webp", "mercado.webp"
   ]
 }
 ```
 
-El compilador consume `materia.json`, `cabecera.html`, `cuerpo.html` y los recursos. `cuerpo.html` declara una única `<template data-escenario>` con el marcador de la regla de dominio y el componente `<cdc-sala-enteros>`, y carga los scripts en este orden: motor, ascensor, talleres, producción, teoría, sala y adaptador. El componente monta las tres salas (Enteros, Clasificación y Producción) con su navegación interna y mantiene el estado de cada taller en memoria mientras la página vive.
+El compilador consume `materia.json`, `cabecera.html`, `cuerpo.html` y los recursos. `cuerpo.html` declara una única `<template data-escenario>` con el selector de temas, el marcador de la regla de dominio y un `.tema` por componente, y carga los scripts en el orden de la lista. `<cdc-sala-enteros>` (tema 1) monta las tres salas (Enteros, Clasificación y Producción) con su navegación interna y mantiene el estado de cada taller en memoria mientras la página vive.
 
-El adaptador (`adaptador.js` y `adaptador.css`) es lo propio de la plataforma: conecta los eventos `cdc-intento` con el progreso, aplica la regla de dominio, guarda la sala y pinta el marcador. Los JS y CSS de las máquinas no conocen el núcleo.
+El adaptador (`adaptador.js` y `adaptador.css`) es lo propio de la plataforma: conecta los eventos `cdc-intento` con el progreso, aplica la regla de dominio, guarda la vista (`{tema, sala, taller}`) y pinta el marcador. Los JS y CSS de las máquinas no conocen el núcleo.
 
 ## Actividades y regla de dominio
 
@@ -36,6 +38,18 @@ El adaptador cuenta retos `(nivel:índice)` distintos acertados sin ayuda; al ll
 | `ciclos` | Engranajes | 3 | `ciclos` |
 
 El marcador `.fabrica-marcador` explica la regla en la vista de sala, muestra «N de 3 retos distintos sin pista» de la última máquina con intento y avisa cuando el último acierto usó pista y no cuenta. La tabla de máquinas del adaptador (`MAQUINAS`) es la contrapartida del manifiesto: `tests/marco-materia.test.mjs` la compara con `materia.json`.
+
+### Tema 2 · Fracciones y decimales
+
+Diez estaciones en tres salas. Todas se superan con tres retos distintos acertados sin pista; el id de la actividad coincide con el del evento.
+
+| Sala | Actividades |
+| --- | --- |
+| Obrador | `pizzeria`, `muro`, `mezclas` (8 retos cada una) |
+| Geometría | `balanza`, `puzle`, `mosaico`, `encaje` (6 retos cada una) |
+| Mercado | `caja`, `microscopio`, `conversor` (6 retos cada una) |
+
+`temas.js` cambia de tema sin desmontar los componentes, así que no se pierde el reto en curso, y añade los apuntes a las estaciones. No conoce la plataforma.
 
 ## Contrato de eventos `cdc-intento`
 
@@ -65,6 +79,14 @@ El paquete llegó verificado (motor 4/4 en Node; `prueba.html`, `cabina.test.htm
 7. El color al pasar el puntero no se aplica a los botones marcados: quedaban en blanco sobre blanco (Fichas y Detector).
 8. `teoria.js` (nuevo) añade los apuntes de las nueve máquinas. `sala.js` abre la hoja en la primera visita a cada máquina, ofrece «Repasar la teoría» sin perder el ejercicio y muestra un post-it con la regla durante la práctica. Consultarlos no cuenta como pista.
 
+En el paquete del tema 2 (`cdc-fracciones`; 49/49 en Node y tres páginas de control correctas):
+
+1. Se retira su regla de foco y los fondos pasan a WebP.
+2. Dos clases cambian de nombre para no chocar con las del núcleo y los apuntes: `.teoria` por `.explica` y `.volver` por `.mapa`.
+3. El rótulo «03 · Mezclas» también se marca como activo al abrirlo; el paquete no lo hacía.
+4. Las barras de geometría declaran `role="img"`, el control del microscopio mide al menos 24 px y «Partes de otra pieza (de 3)» pasa a «Trozos de otra pieza (cada pieza tiene 3)».
+5. `teoria-fracciones.js` (nuevo) contiene los apuntes de las diez estaciones.
+
 ## Ilustraciones: PNG originales y WebP
 
 Los originales del paquete son seis PNG de 1672×941 con metadatos C2PA de OpenAI (gpt-image): se declaran como ilustraciones creadas con IA en `NOTICE`. Se versionan solo los WebP; los PNG se conservan en el paquete de origen. Conversión única con sharp, sin paso nuevo en la compilación:
@@ -82,7 +104,13 @@ sharp('original.png').resize({width:1600}).webp({quality:78}).toFile('salida.web
 | produccion | `49714bddc2ed0e02b5ef9be6b629c1c6f993e1cc10f945da75d97c824792c7d5` | 1600×900 | 268 KB |
 | signos | `3e7a7dcd87100fa25bec12beffb90f137b49717b3b808cca322b7d840b459591` | 1600×900 | 206 KB |
 
-Los seis WebP suman unos 1,19 MB (1 218 330 bytes).
+Los seis WebP suman unos 1,19 MB (1 218 330 bytes). Los del tema 2 se convierten igual, con calidad 58:
+
+| Archivo | PNG original (SHA-256) | WebP | Tamaño |
+| --- | --- | --- | --- |
+| obrador | `8fee2f7966ae882e9882d2caeecb5307f8de940dd2d2aa4115b2a02eab3255d9` | 1600×900 | 245 KB |
+| geometria | `48144861b14d49065591c3a42c2a4b2402f0a9327a2eb605f3e8874fb73966c8` | 1600×900 | 250 KB |
+| mercado | `c65d3f7af8a55e32310a941ec1ddc2c6435c25f63480e948d34f0733f1acaea3` | 1600×900 | 330 KB |
 
 ## Acceso por el aula propia
 
@@ -93,9 +121,12 @@ La puerta del aula de 1.º ESO ya existía en el patio (nodo `uno`, rumbo 90) co
 - `node --test tests/matematicas-1eso.test.mjs` cubre el motor portado del paquete y la regla de dominio del adaptador con `node:vm` contra un escenario y un contexto falsos: tres retos distintos superan la máquina, repetir índice no cuenta, la ayuda no cuenta, los fallos no marcan, `signos` puntúa solo en `magnitud`, Fichas y Criba necesitan su único reto, los niveles del ascensor son retos distintos, `alCambiarProgreso` pone los recuentos a cero y la sala se recupera de `leerEstado` ignorando el estado inválido. También comprueba que los scripts del paquete no mencionan el núcleo ni la red.
 - `node tests/matematicas-1eso.cjs` recorre las nueve máquinas contra `dist` (`npm run build` antes) a 1280×800, 844×390 y 390×844: el chip del cuaderno va de «Cuaderno 0/9» a «9/9» con la regla de dominio, no hay desbordes horizontales, el marco se desplaza en vertical y los controles son alcanzables, las seis ilustraciones cargan, hay un único `<h1>`, los objetivos miden al menos 24 px, la sala y el progreso sobreviven a recargar, Guardar/Recuperar/Borrar funcionan y no hay errores de página ni peticiones externas. La CI la ejecuta tras `lengua.cjs`.
 
+- `node --test tests/matematicas-1eso-fracciones.test.mjs` contiene las pruebas de los bancos de retos del tema 2, portadas del paquete.
+- `node tests/matematicas-1eso-temas.cjs` resuelve tres retos por estación en los tres tamaños, con clics reales. Comprueba la primera visita con teoría, el repaso a mitad de un reto, el post-it, el progreso, el cambio de tema, la recuperación de la vista y que ningún control quede tapado, pequeño o fuera del marco.
+
 ## Fuera de alcance
 
 - La evaluación final del tema y el reto mixto del cierre.
 - La ampliación de ejercicios y las mejoras artísticas del paquete.
-- Los temas 2 y 3 (fracciones, decimales y potencias).
+- El tema 3 (potencias y raíces).
 - Las materias sin contenido del aula de 1.º (están dibujadas, sin pin ni acceso).

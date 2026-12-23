@@ -35,32 +35,43 @@ test('Errores de signo y resta de negativo',()=>{
 
 // ─── Doble de navegador: escenario y contexto falsos ─────────────────────────
 function crearDom(){
-  const botonesSala=Array.from({length:3},(_,i)=>({
-    presionada:i===0,
-    getAttribute:nombre=>nombre==='aria-pressed'?String(botonesSala[i].presionada):null,
-    clics:0,
-    click(){this.clics++;botonesSala.forEach((b,j)=>b.presionada=j===i)}
-  }))
-  const nav={querySelectorAll:selector=>selector==='button'?botonesSala:[]}
-  const componente={
-    oyentes:{},
-    addEventListener(tipo,fn){(componente.oyentes[tipo]??=[]).push(fn)},
-    querySelector(selector){return selector==='nav'?nav:null},
-    querySelectorAll(){return []},
-    enviar(tipo,detail){for(const fn of componente.oyentes[tipo]??[])fn({detail})}
+  // Barra de botones donde solo uno está marcado, como las de temas y salas.
+  function barra(total){
+    const botones=Array.from({length:total},(_,i)=>({
+      presionada:i===0,
+      getAttribute:nombre=>nombre==='aria-pressed'?String(botones[i].presionada):null,
+      clics:0,
+      click(){this.clics++;botones.forEach((b,j)=>b.presionada=j===i)}
+    }))
+    return {botones,querySelectorAll:selector=>selector==='button'?botones:[]}
   }
+  const temas=barra(TEMAS),salas=barra(3),talleres=barra(3)
+  const componente={querySelector:selector=>selector==='nav'?salas:null}
   const marcador={textContent:''}
-  const escenario={
+  const raiz={
+    oyentes:{},
+    addEventListener(tipo,fn){(raiz.oyentes[tipo]??=[]).push(fn)},
+    enviar(tipo,detail,etiqueta){
+      const target={closest:selector=>selector===etiqueta?{}:null}
+      for(const fn of raiz.oyentes[tipo]??[])fn({detail,target})
+    },
     querySelector(selector){
-      if(selector==='cdc-sala-enteros')return componente
-      if(selector==='.fabrica-marcador')return marcador
+      if(selector==='.temas')return temas
+      if(selector==='cdc-fracciones')return {querySelector:s=>s==='.salas'?talleres:null}
       return null
     }
   }
-  return {botonesSala,componente,marcador,escenario}
+  const escenario={
+    querySelector:selector=>({'.fabrica-numeros':raiz,'cdc-sala-enteros':componente,'.fabrica-marcador':marcador})[selector]??null
+  }
+  return {raiz,botonesTema:temas.botones,botonesSala:salas.botones,botonesTaller:talleres.botones,marcador,escenario}
 }
 
-const IDS=['ascensor','fichas','signos','orden','detector','criba','arbol','paquetes','ciclos']
+const TEMAS=2
+const IDS=[
+  'ascensor','fichas','signos','orden','detector','criba','arbol','paquetes','ciclos',
+  'pizzeria','muro','mezclas','balanza','puzle','mosaico','encaje','caja','microscopio','conversor'
+]
 const TITULOS=Object.fromEntries(JSON.parse(leer('materia.json')).actividades.map(a=>[a.id,a.titulo]))
 
 function arrancar(leerEstado){
@@ -75,12 +86,13 @@ function arrancar(leerEstado){
     alCambiarProgreso(fn){llamadas.cambiarProgreso=fn}
   }
   const Materia={iniciar:null}
-  runInNewContext(leer('adaptador.js'),{Materia,console})
+  const actual=()=>dom.botonesTema.findIndex(b=>b.presionada)
+  runInNewContext(leer('adaptador.js'),{Materia,console,window:{CdcTemas:{montar:()=>({actual})}}})
   Materia.iniciar(dom.escenario,contexto)
   return {
     ...dom,llamadas,
-    evento:detalle=>dom.componente.enviar('cdc-intento',detalle),
-    clic:()=>dom.componente.enviar('click',{}),
+    evento:(detalle,etiqueta)=>dom.raiz.enviar('cdc-intento',detalle,etiqueta),
+    clic:()=>dom.raiz.enviar('click',{}),
     cambiar:()=>llamadas.cambiarProgreso()
   }
 }
@@ -169,26 +181,33 @@ test('alCambiarProgreso pone los recuentos parciales a cero',()=>{
 })
 
 // ─── Sala y estado propio (D6 y D7) ──────────────────────────────────────────
-test('La sala se recupera de leerEstado',()=>{
-  const prueba=arrancar({sala:2})
+test('El tema y las salas se recuperan de leerEstado',()=>{
+  const prueba=arrancar({tema:1,sala:2,taller:1})
+  assert.deepEqual(prueba.botonesTema.map(b=>b.presionada).indexOf(true),1)
   assert.equal(prueba.botonesSala[2].clics,1,'se muestra la sala guardada')
+  assert.equal(prueba.botonesTaller[1].clics,1)
   assert.equal(prueba.botonesSala[0].clics,0)
+  assert.deepEqual(prueba.llamadas.guardados,[],'recuperar no vuelve a guardar')
 })
 
-test('Un estado guardado inválido se ignora y arranca en la primera sala',()=>{
-  for(const estado of [{sala:'2'},{sala:9},{sala:-1},'basura',null,undefined,42]){
+test('Un estado guardado inválido se ignora y arranca en la primera vista',()=>{
+  for(const estado of [{tema:'1',sala:'2'},{tema:9,sala:9,taller:9},{tema:-1,sala:-1},'basura',[1,1,1],null,undefined,42]){
     const prueba=arrancar(estado)
-    assert.deepEqual(prueba.botonesSala.map(b=>b.clics),[0,0,0],'estado '+JSON.stringify(estado))
+    for(const botones of [prueba.botonesTema,prueba.botonesSala,prueba.botonesTaller])
+      assert.ok(botones.every(b=>b.clics===0),'estado '+JSON.stringify(estado))
   }
 })
 
-test('Cambiar de sala guarda {sala}',()=>{
+test('Cambiar de tema o de sala guarda la vista una sola vez',()=>{
   const prueba=arrancar(null)
-  prueba.botonesSala[1].click()
+  const guardados=()=>prueba.llamadas.guardados.map(g=>({...g}))
+  prueba.botonesSala[1].click();prueba.clic()
+  assert.deepEqual(guardados(),[{tema:0,sala:1,taller:0}])
   prueba.clic()
-  assert.deepEqual(prueba.llamadas.guardados.map(g=>({...g})),[{sala:1}])
-  prueba.clic()
-  assert.deepEqual(prueba.llamadas.guardados.map(g=>({...g})),[{sala:1}],'no reescribe lo mismo')
+  assert.equal(guardados().length,1,'no reescribe lo mismo')
+  prueba.botonesTema[1].click();prueba.clic()
+  assert.deepEqual(guardados()[1],{tema:1,sala:1,taller:0})
+  assert.match(prueba.marcador.textContent,/^Las estaciones se superan con tres retos/)
 })
 
 test('Al superar una máquina el núcleo anuncia y el marcador recuenta',()=>{
@@ -201,7 +220,7 @@ test('Al superar una máquina el núcleo anuncia y el marcador recuenta',()=>{
 
 // ─── Contrato del paquete: independencia (S6) ────────────────────────────────
 test('Los scripts del paquete no conocen el núcleo ni la red',()=>{
-  for(const nombre of ['motor.js','ascensor.js','talleres.js','produccion.js','teoria.js','sala.js']){
+  for(const nombre of ['motor.js','ascensor.js','talleres.js','produccion.js','teoria.js','sala.js','teoria-fracciones.js','geometria.js','mercado.js','fracciones.js','temas.js']){
     const fuente=leer(nombre)
     for(const prohibido of ['Materia','localStorage','fetch','http','XMLHttpRequest','sessionStorage'])
       assert.ok(!fuente.includes(prohibido),nombre+' contiene '+prohibido)
@@ -216,7 +235,8 @@ test('cuerpo.html declara el escenario, el marcador y los scripts en orden',()=>
   assert.match(cuerpo,/<p class="fabrica-marcador"><\/p>/)
   assert.match(cuerpo,/<cdc-sala-enteros><\/cdc-sala-enteros>/)
   const fuentes=[...cuerpo.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m=>m[1])
-  assert.deepEqual(fuentes,['motor.js','ascensor.js','talleres.js','produccion.js','teoria.js','sala.js','adaptador.js'],
+  assert.deepEqual(fuentes,['motor.js','ascensor.js','talleres.js','produccion.js','teoria.js','sala.js',
+    'teoria-fracciones.js','geometria.js','mercado.js','fracciones.js','temas.js','adaptador.js'],
     'los scripts deben cargar en ese orden')
   assert.ok(cuerpo.trim().endsWith('<script src="adaptador.js"></script>'),'los scripts van al final')
   assert.ok(!cuerpo.includes('data-actividad'),'sin plantillas de actividad: la experiencia es libre')
@@ -224,16 +244,15 @@ test('cuerpo.html declara el escenario, el marcador y los scripts en orden',()=>
 
 test('cabecera.html solo enlaza las hojas del paquete',()=>{
   const cabecera=leer('cabecera.html')
-  assert.deepEqual([...cabecera.matchAll(/href="([^"]+\.css)"/g)].map(m=>m[1]),['ascensor.css','sala.css','adaptador.css'])
+  assert.deepEqual([...cabecera.matchAll(/href="([^"]+\.css)"/g)].map(m=>m[1]),['ascensor.css','sala.css','taller.css','adaptador.css'])
   assert.ok(!cabecera.includes('<head>')&&!cabecera.includes('<title>'))
 })
 
-test('materia.json declara las nueve máquinas en el orden del diseño',()=>{
+test('materia.json declara las actividades en el orden de los temas',()=>{
   const manifiesto=JSON.parse(leer('materia.json'))
-  assert.deepEqual(manifiesto.actividades.map(a=>a.id),
-    ['ascensor','fichas','signos','orden','detector','criba','arbol','paquetes','ciclos'])
-  assert.deepEqual(manifiesto.actividades.map(a=>a.tipo),
-    ['Enteros','Enteros','Enteros','Clasificación','Clasificación','Clasificación','Producción','Producción','Producción'])
+  assert.deepEqual(manifiesto.actividades.map(a=>a.id),IDS)
+  assert.deepEqual([...new Set(manifiesto.actividades.map(a=>a.tipo))],
+    ['Enteros','Clasificación','Producción','Obrador','Geometría','Mercado'])
   assert.deepEqual(manifiesto.actividades.filter(a=>a.apaisado),[],'ninguna máquina es apaisada')
   assert.equal(manifiesto.acento,'#ffca59')
 })
@@ -249,23 +268,40 @@ test('La tabla de máquinas del adaptador coincide con materia.json',()=>{
 })
 
 // ─── Apuntes de teoría ───────────────────────────────────────────────────────
-test('Cada máquina tiene su página de teoría completa y sus igualdades son ciertas',()=>{
-  const window={}
-  runInNewContext(leer('teoria.js'),{window})
-  const {paginas}=window.CdcTeoria
-  assert.equal(paginas.length,JSON.parse(leer('materia.json')).actividades.length)
+// Valor exacto aproximado de una expresión escrita como en los apuntes: «3/4 × 2/5», «0,625», «2³».
+const SUPER='⁰¹²³⁴⁵⁶⁷⁸⁹'
+const NUM='\\(?−?√?\\d+(?:,\\d+)?(?:/\\d+)?\\)?['+SUPER+']*\\)?'
+const CUENTA=NUM+'(?:\\s[+−×÷]\\s'+NUM+')*'
+function valor(texto){
+  const js=texto.trim()
+    .replace(new RegExp('(\\([^()]*\\)|\\d+)(['+SUPER+']+)','g'),(_,b,e)=>'pow('+b+','+[...e].map(c=>SUPER.indexOf(c)).join('')+')')
+    .replace(/√(\d+)/g,'sqrt($1)').replace(/(\d),(\d)(?!\d*\))/g,'$1.$2')
+    .replace(/(\d+)\/(\d+)/g,'($1/$2)')
+    .replaceAll('−','-').replaceAll('×','*').replaceAll('÷','/')
+  return runInNewContext(js,{pow:Math.pow,sqrt:Math.sqrt})
+}
+function comprobarApuntes(paginas,minimo){
   let igualdades=0
   for(const p of paginas){
     for(const campo of ['titulo','idea','dibujo','regla','ejemplo','ojo','ahora'])
       assert.ok(p[campo]?.trim(),p.titulo+' sin '+campo)
     assert.ok(p.pasos.length>=3,p.titulo+' necesita tres pasos')
-    // Cálculos escritos solo con números: se comprueban con aritmética independiente.
+    // Las cuentas escritas solo con números se comprueban con aritmética independiente.
     const texto=[p.idea,p.dibujo,p.regla,...p.pasos,p.ojo].join(' | ').replace(/<[^>]+>/g,' ')
-    for(const [igualdad] of texto.matchAll(/[−(]*\d+\)?(?:\s[+−×÷]\s\(?−?\d+\)?)+(?:\s=\s−?\d+(?:\s[+−×÷]\s\(?−?\d+\)?)*)+/g)){
-      const lados=igualdad.split('=').map(l=>runInNewContext(l.replaceAll('−','-').replaceAll('×','*').replaceAll('÷','/')))
-      assert.ok(lados.every(v=>v===lados[0]),p.titulo+': '+igualdad)
+    for(const [igualdad] of texto.matchAll(new RegExp('(?<![\\d⁄/] |[×÷+−] )'+CUENTA+'(?:\\s=\\s'+CUENTA+')+(?!\\d|,|…|\\s[×÷+−]|\\s\\d)','g'))){
+      const lados=igualdad.split('=').map(valor)
+      assert.ok(lados.every(v=>Math.abs(v-lados[0])<1e-9),p.titulo+': '+igualdad+' → '+lados)
       igualdades++
     }
   }
-  assert.ok(igualdades>=18,'igualdades comprobadas: '+igualdades)
+  assert.ok(igualdades>=minimo,'igualdades comprobadas: '+igualdades)
+}
+test('Cada actividad tiene su hoja de teoría completa y sus igualdades son ciertas',()=>{
+  const window={}
+  for(const nombre of ['teoria.js','teoria-fracciones.js'])runInNewContext(leer(nombre),{window})
+  const {paginas,fracciones}=window.CdcTeoria
+  assert.equal(paginas.length,9)
+  assert.equal(fracciones.length,10)
+  comprobarApuntes(paginas,18)
+  comprobarApuntes(fracciones,20)
 })

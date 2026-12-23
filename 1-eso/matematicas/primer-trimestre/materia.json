@@ -8,7 +8,17 @@
     {"id": "criba", "titulo": "Criba", "tipo": "Clasificación"},
     {"id": "arbol", "titulo": "Árbol de factores", "tipo": "Producción"},
     {"id": "paquetes", "titulo": "Paquetes", "tipo": "Producción"},
-    {"id": "ciclos", "titulo": "Engranajes", "tipo": "Producción"}
+    {"id": "ciclos", "titulo": "Engranajes", "tipo": "Producción"},
+    {"id": "pizzeria", "titulo": "Pizzería", "tipo": "Obrador"},
+    {"id": "muro", "titulo": "Muro de fracciones", "tipo": "Obrador"},
+    {"id": "mezclas", "titulo": "Mezclas", "tipo": "Obrador"},
+    {"id": "balanza", "titulo": "Balanza", "tipo": "Geometría"},
+    {"id": "puzle", "titulo": "Puzle", "tipo": "Geometría"},
+    {"id": "mosaico", "titulo": "Mosaico", "tipo": "Geometría"},
+    {"id": "encaje", "titulo": "¿Cuántas caben?", "tipo": "Geometría"},
+    {"id": "caja", "titulo": "Caja", "tipo": "Mercado"},
+    {"id": "microscopio", "titulo": "Microscopio", "tipo": "Mercado"},
+    {"id": "conversor", "titulo": "Conversor", "tipo": "Mercado"}
   ],
   "acento": "#ffca59"
 }
