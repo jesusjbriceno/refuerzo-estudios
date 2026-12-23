@@ -1,0 +1,35 @@
+cdc-potencias{display:block;max-width:1260px;margin:auto;color:#fff9e8;font:clamp(15px,1.35vw,18px)/1.45 system-ui,sans-serif;--oro:#ffca60;--agua:#77f9e3}
+cdc-potencias [hidden]{display:none!important}
+cdc-potencias *{box-sizing:border-box}
+cdc-potencias .planta{background:#062139 url(central.webp) center/cover;border-radius:20px;box-shadow:0 6px #03101e;overflow:hidden}
+cdc-potencias .mapa{aspect-ratio:16/9;display:flex;flex-direction:column;justify-content:space-between;padding:2% 4% 2.5%}
+cdc-potencias .rotulo{background:#031c33ed;padding:12px 18px;border:2px solid var(--oro);border-radius:14px;width:36%}
+cdc-potencias h2,cdc-potencias p{margin:0 0 .5em}
+cdc-potencias .rotulo h2{font-size:clamp(18px,2.1vw,30px);color:var(--oro)}
+cdc-potencias .rotulo p{margin:0;font-size:.9em}
+cdc-potencias button,cdc-potencias input{font:inherit;border:2px solid #377084;border-radius:10px;padding:.5em .7em;min-height:42px}
+cdc-potencias button{background:#123d53;color:white;cursor:pointer;font-weight:700;margin:3px 0}
+cdc-potencias button:enabled:hover,cdc-potencias button[aria-pressed=true],cdc-potencias form button:first-of-type{background:var(--oro);color:#082338}
+cdc-potencias button:disabled{opacity:.6;cursor:default}
+cdc-potencias .puestos{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-size:clamp(13px,1.23vw,17px)}
+cdc-potencias .puestos button{display:flex;align-items:center;text-align:left;gap:8px;margin:0;background:#08263af7;min-height:clamp(50px,5.6vw,74px)}
+cdc-potencias .puestos button:last-child{grid-column:span 2}
+cdc-potencias .puestos small{margin-left:auto;white-space:nowrap;font-weight:500;font-size:max(12px,.85em)}
+cdc-potencias .puestos b{color:#082338;background:var(--agua);padding:4px;border-radius:6px}
+cdc-potencias .taller{padding:2% 4% 4%;min-height:min(54vw,690px);background:#05193377}
+cdc-potencias section{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;margin-top:12px}
+cdc-potencias .sim,cdc-potencias .reto{background:#082139fa;border:2px solid #46889b;border-radius:18px;padding:5%;min-width:0}
+cdc-potencias .reto{background:#fff8e9;color:#122d41;border-color:var(--oro)}
+cdc-potencias .reto strong{color:#036859;letter-spacing:.08em}
+cdc-potencias h3{margin:.65em 0;font-size:clamp(22px,2.6vw,36px);line-height:1.2}
+cdc-potencias input{width:100%;display:block;margin:5px 0 12px;accent-color:var(--agua);color:#082139}
+cdc-potencias .pantalla{padding:16px;background:#011628;color:var(--agua);font:bold clamp(18px,2vw,26px)/1.45 system-ui;border-radius:14px;margin:16px 0;text-align:center;min-height:84px}
+cdc-potencias .pantalla s{color:#ffac87}
+cdc-potencias .controles output{color:var(--oro)}
+cdc-potencias .aux{font-size:.9em;margin-top:10px;color:#c0e8ed}
+cdc-potencias .reto [role=status]{min-height:4em;padding:12px 0;font-weight:650}
+cdc-potencias .baldosas,cdc-potencias .celulas{display:grid;grid-template-columns:repeat(var(--lado,8),1fr);gap:3px;margin:0 auto 12px;max-width:215px}
+cdc-potencias .pantalla i{aspect-ratio:1;background:var(--agua);border-radius:3px}
+cdc-potencias .celulas i{border-radius:50%;background:var(--oro)}
+@media(max-width:950px){cdc-potencias .puestos{grid-template-columns:repeat(3,1fr)}cdc-potencias .puestos button:last-child{grid-column:span 3}cdc-potencias .mapa{aspect-ratio:auto;gap:16vw}cdc-potencias .rotulo{width:45%}}
+@media(max-width:650px){cdc-potencias section{grid-template-columns:1fr}cdc-potencias .puestos{grid-template-columns:repeat(2,1fr)}cdc-potencias .puestos button:last-child{grid-column:span 2}cdc-potencias .puestos button{flex-wrap:wrap}cdc-potencias .rotulo{width:100%}cdc-potencias .mapa{gap:34vw}}

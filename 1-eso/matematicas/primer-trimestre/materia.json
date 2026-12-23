@@ -18,7 +18,14 @@
     {"id": "encaje", "titulo": "¿Cuántas caben?", "tipo": "Geometría"},
     {"id": "caja", "titulo": "Caja", "tipo": "Mercado"},
     {"id": "microscopio", "titulo": "Microscopio", "tipo": "Mercado"},
-    {"id": "conversor", "titulo": "Conversor", "tipo": "Mercado"}
+    {"id": "conversor", "titulo": "Conversor", "tipo": "Mercado"},
+    {"id": "reactor", "titulo": "Reactor exponencial", "tipo": "Energía"},
+    {"id": "duplicacion", "titulo": "Cámara de duplicación", "tipo": "Energía"},
+    {"id": "potencias-signos", "titulo": "Interruptor de signos", "tipo": "Energía"},
+    {"id": "combinador", "titulo": "Combinador de potencias", "tipo": "Energía"},
+    {"id": "cuadrados", "titulo": "Constructor de cuadrados", "tipo": "Energía"},
+    {"id": "raices", "titulo": "Máquina inversa", "tipo": "Energía"},
+    {"id": "reparacion", "titulo": "Reparación del reactor", "tipo": "Energía"}
   ],
   "acento": "#ffca59"
 }

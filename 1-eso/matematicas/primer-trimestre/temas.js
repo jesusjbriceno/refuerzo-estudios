@@ -12,6 +12,10 @@
         return b ? parseInt(b.textContent, 10) - 1 : -1
       },
       volver: c => [...c.querySelectorAll('section')].find(visible).querySelector('.mapa')
+    },
+    potencias: {
+      abierta: c => [...c.querySelectorAll('section')].findIndex(visible),
+      volver: c => c.querySelector('.salir')
     }
   }
 

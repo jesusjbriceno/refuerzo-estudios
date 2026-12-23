@@ -67,10 +67,11 @@ function crearDom(){
   return {raiz,botonesTema:temas.botones,botonesSala:salas.botones,botonesTaller:talleres.botones,marcador,escenario}
 }
 
-const TEMAS=2
+const TEMAS=3
 const IDS=[
   'ascensor','fichas','signos','orden','detector','criba','arbol','paquetes','ciclos',
-  'pizzeria','muro','mezclas','balanza','puzle','mosaico','encaje','caja','microscopio','conversor'
+  'pizzeria','muro','mezclas','balanza','puzle','mosaico','encaje','caja','microscopio','conversor',
+  'reactor','duplicacion','potencias-signos','combinador','cuadrados','raices','reparacion'
 ]
 const TITULOS=Object.fromEntries(JSON.parse(leer('materia.json')).actividades.map(a=>[a.id,a.titulo]))
 
@@ -147,6 +148,14 @@ test('La máquina de signos puntúa solo con el evento magnitud',()=>{
   assert.deepEqual(prueba.llamadas.aprobadas,['signos'],'la fase de magnitud completa la máquina')
 })
 
+test('El interruptor de signos del tema 3 no se confunde con la máquina de signos',()=>{
+  const prueba=arrancar(null)
+  for(const indice of [0,1,2])prueba.evento(acierto('signos',indice),'cdc-potencias')
+  assert.deepEqual(prueba.llamadas.aprobadas,['potencias-signos'])
+  for(const indice of [0,1,2])prueba.evento(acierto('magnitud',indice),'cdc-sala-enteros')
+  assert.deepEqual(prueba.llamadas.aprobadas,['potencias-signos','signos'])
+})
+
 test('Fichas y Criba se superan con su único reto',()=>{
   const prueba=arrancar(null)
   prueba.evento(acierto('fichas',0))
@@ -220,7 +229,8 @@ test('Al superar una máquina el núcleo anuncia y el marcador recuenta',()=>{
 
 // ─── Contrato del paquete: independencia (S6) ────────────────────────────────
 test('Los scripts del paquete no conocen el núcleo ni la red',()=>{
-  for(const nombre of ['motor.js','ascensor.js','talleres.js','produccion.js','teoria.js','sala.js','teoria-fracciones.js','geometria.js','mercado.js','fracciones.js','temas.js']){
+  for(const nombre of ['motor.js','ascensor.js','talleres.js','produccion.js','teoria.js','sala.js','teoria-fracciones.js','geometria.js','mercado.js','fracciones.js',
+    'teoria-potencias.js','energia.js','central.js','temas.js']){
     const fuente=leer(nombre)
     for(const prohibido of ['Materia','localStorage','fetch','http','XMLHttpRequest','sessionStorage'])
       assert.ok(!fuente.includes(prohibido),nombre+' contiene '+prohibido)
@@ -236,7 +246,8 @@ test('cuerpo.html declara el escenario, el marcador y los scripts en orden',()=>
   assert.match(cuerpo,/<cdc-sala-enteros><\/cdc-sala-enteros>/)
   const fuentes=[...cuerpo.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m=>m[1])
   assert.deepEqual(fuentes,['motor.js','ascensor.js','talleres.js','produccion.js','teoria.js','sala.js',
-    'teoria-fracciones.js','geometria.js','mercado.js','fracciones.js','temas.js','adaptador.js'],
+    'teoria-fracciones.js','geometria.js','mercado.js','fracciones.js',
+    'teoria-potencias.js','energia.js','central.js','temas.js','adaptador.js'],
     'los scripts deben cargar en ese orden')
   assert.ok(cuerpo.trim().endsWith('<script src="adaptador.js"></script>'),'los scripts van al final')
   assert.ok(!cuerpo.includes('data-actividad'),'sin plantillas de actividad: la experiencia es libre')
@@ -244,7 +255,7 @@ test('cuerpo.html declara el escenario, el marcador y los scripts en orden',()=>
 
 test('cabecera.html solo enlaza las hojas del paquete',()=>{
   const cabecera=leer('cabecera.html')
-  assert.deepEqual([...cabecera.matchAll(/href="([^"]+\.css)"/g)].map(m=>m[1]),['ascensor.css','sala.css','taller.css','adaptador.css'])
+  assert.deepEqual([...cabecera.matchAll(/href="([^"]+\.css)"/g)].map(m=>m[1]),['ascensor.css','sala.css','taller.css','central.css','adaptador.css'])
   assert.ok(!cabecera.includes('<head>')&&!cabecera.includes('<title>'))
 })
 
@@ -252,7 +263,7 @@ test('materia.json declara las actividades en el orden de los temas',()=>{
   const manifiesto=JSON.parse(leer('materia.json'))
   assert.deepEqual(manifiesto.actividades.map(a=>a.id),IDS)
   assert.deepEqual([...new Set(manifiesto.actividades.map(a=>a.tipo))],
-    ['Enteros','Clasificación','Producción','Obrador','Geometría','Mercado'])
+    ['Enteros','Clasificación','Producción','Obrador','Geometría','Mercado','Energía'])
   assert.deepEqual(manifiesto.actividades.filter(a=>a.apaisado),[],'ninguna máquina es apaisada')
   assert.equal(manifiesto.acento,'#ffca59')
 })
@@ -260,7 +271,7 @@ test('materia.json declara las actividades en el orden de los temas',()=>{
 test('La tabla de máquinas del adaptador coincide con materia.json',()=>{
   const bloque=leer('adaptador.js').match(/const MAQUINAS = \{([^}]*)\}/)
   assert.ok(bloque,'adaptador.js declara MAQUINAS')
-  const ids=[...bloque[1].matchAll(/^\s*([a-z]+):/gm)].map(m=>m[1])
+  const ids=[...bloque[1].matchAll(/^\s*'?([a-z-]+)'?:/gm)].map(m=>m[1])
   const manifiesto=JSON.parse(leer('materia.json'))
   assert.deepEqual(ids,manifiesto.actividades.map(a=>a.id))
   assert.equal(bloque[1].includes('fichas: 1'),true,'Fichas necesita un único reto')
@@ -298,10 +309,12 @@ function comprobarApuntes(paginas,minimo){
 }
 test('Cada actividad tiene su hoja de teoría completa y sus igualdades son ciertas',()=>{
   const window={}
-  for(const nombre of ['teoria.js','teoria-fracciones.js'])runInNewContext(leer(nombre),{window})
-  const {paginas,fracciones}=window.CdcTeoria
+  for(const nombre of ['teoria.js','teoria-fracciones.js','teoria-potencias.js'])runInNewContext(leer(nombre),{window})
+  const {paginas,fracciones,potencias}=window.CdcTeoria
   assert.equal(paginas.length,9)
   assert.equal(fracciones.length,10)
   comprobarApuntes(paginas,18)
   comprobarApuntes(fracciones,20)
+  assert.equal(potencias.length,7)
+  comprobarApuntes(potencias,20)
 })

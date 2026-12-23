@@ -8,11 +8,12 @@ En la entrega del catálogo se declara esta lista explícita de recursos:
 {
   "trimestre": "primer-trimestre",
   "recursos": [
-    "ascensor.css", "sala.css", "taller.css", "adaptador.css",
+    "ascensor.css", "sala.css", "taller.css", "central.css", "adaptador.css",
     "motor.js", "ascensor.js", "talleres.js", "produccion.js", "teoria.js", "sala.js",
-    "teoria-fracciones.js", "geometria.js", "mercado.js", "fracciones.js", "temas.js", "adaptador.js",
+    "teoria-fracciones.js", "geometria.js", "mercado.js", "fracciones.js",
+    "teoria-potencias.js", "energia.js", "central.js", "temas.js", "adaptador.js",
     "cabina.webp", "fabrica.webp", "mesa.webp", "signos.webp", "clasificacion.webp", "produccion.webp",
-    "obrador.webp", "geometria.webp", "mercado.webp"
+    "obrador.webp", "geometria.webp", "mercado.webp", "central.webp"
   ]
 }
 ```
@@ -48,6 +49,14 @@ Diez estaciones en tres salas. Todas se superan con tres retos distintos acertad
 | Obrador | `pizzeria`, `muro`, `mezclas` (8 retos cada una) |
 | Geometría | `balanza`, `puzle`, `mosaico`, `encaje` (6 retos cada una) |
 | Mercado | `caja`, `microscopio`, `conversor` (6 retos cada una) |
+
+### Tema 3 · Potencias y raíces
+
+Siete estaciones de seis retos en una sola sala, con la misma regla de tres retos sin pista: `reactor`, `duplicacion`, `potencias-signos`, `combinador`, `cuadrados`, `raices` y `reparacion`. El componente emite `signos` para la tercera, un id que ya usa el tema 1: el adaptador lo registra como `potencias-signos`.
+
+El mapa del componente cuenta los seis retos de cada estación, también los resueltos con pista, y se reinicia al recargar. Es un recuento de la escena, distinto del progreso del cuaderno.
+
+### Cambio de tema
 
 `temas.js` cambia de tema sin desmontar los componentes, así que no se pierde el reto en curso, y añade los apuntes a las estaciones. No conoce la plataforma.
 
@@ -87,6 +96,13 @@ En el paquete del tema 2 (`cdc-fracciones`; 49/49 en Node y tres páginas de con
 4. Las barras de geometría declaran `role="img"`, el control del microscopio mide al menos 24 px y «Partes de otra pieza (de 3)» pasa a «Trozos de otra pieza (cada pieza tiene 3)».
 5. `teoria-fracciones.js` (nuevo) contiene los apuntes de las diez estaciones.
 
+En el paquete del tema 3 (`cdc-potencias`; 43/43 en Node y página de control correcta):
+
+1. Se retira su regla de foco y el fondo pasa a WebP.
+2. `.mandos` pasa a `.controles` para no chocar con la barra de la hoja de teoría. El botón «← Central» se oculta porque esa barra ya incluye «← Ver la sala».
+3. Los botones de simulación declaran `aria-pressed` desde el principio y los contadores del mapa miden al menos 12 px.
+4. `teoria-potencias.js` (nuevo) contiene los apuntes de las siete estaciones.
+
 ## Ilustraciones: PNG originales y WebP
 
 Los originales del paquete son seis PNG de 1672×941 con metadatos C2PA de OpenAI (gpt-image): se declaran como ilustraciones creadas con IA en `NOTICE`. Se versionan solo los WebP; los PNG se conservan en el paquete de origen. Conversión única con sharp, sin paso nuevo en la compilación:
@@ -104,13 +120,14 @@ sharp('original.png').resize({width:1600}).webp({quality:78}).toFile('salida.web
 | produccion | `49714bddc2ed0e02b5ef9be6b629c1c6f993e1cc10f945da75d97c824792c7d5` | 1600×900 | 268 KB |
 | signos | `3e7a7dcd87100fa25bec12beffb90f137b49717b3b808cca322b7d840b459591` | 1600×900 | 206 KB |
 
-Los seis WebP suman unos 1,19 MB (1 218 330 bytes). Los del tema 2 se convierten igual, con calidad 58:
+Los seis WebP suman unos 1,19 MB (1 218 330 bytes). Los de los temas 2 y 3 se convierten igual, con calidad 58:
 
 | Archivo | PNG original (SHA-256) | WebP | Tamaño |
 | --- | --- | --- | --- |
 | obrador | `8fee2f7966ae882e9882d2caeecb5307f8de940dd2d2aa4115b2a02eab3255d9` | 1600×900 | 245 KB |
 | geometria | `48144861b14d49065591c3a42c2a4b2402f0a9327a2eb605f3e8874fb73966c8` | 1600×900 | 250 KB |
 | mercado | `c65d3f7af8a55e32310a941ec1ddc2c6435c25f63480e948d34f0733f1acaea3` | 1600×900 | 330 KB |
+| central (tema 3) | `ed9a438c24ab55aaf7d0dcc7d0f2e5fcf7c0136abe5dc71e22451c8dd2485b61` | 1600×900 | 239 KB |
 
 ## Acceso por el aula propia
 
@@ -121,12 +138,11 @@ La puerta del aula de 1.º ESO ya existía en el patio (nodo `uno`, rumbo 90) co
 - `node --test tests/matematicas-1eso.test.mjs` cubre el motor portado del paquete y la regla de dominio del adaptador con `node:vm` contra un escenario y un contexto falsos: tres retos distintos superan la máquina, repetir índice no cuenta, la ayuda no cuenta, los fallos no marcan, `signos` puntúa solo en `magnitud`, Fichas y Criba necesitan su único reto, los niveles del ascensor son retos distintos, `alCambiarProgreso` pone los recuentos a cero y la sala se recupera de `leerEstado` ignorando el estado inválido. También comprueba que los scripts del paquete no mencionan el núcleo ni la red.
 - `node tests/matematicas-1eso.cjs` recorre las nueve máquinas contra `dist` (`npm run build` antes) a 1280×800, 844×390 y 390×844: el chip del cuaderno va de «Cuaderno 0/9» a «9/9» con la regla de dominio, no hay desbordes horizontales, el marco se desplaza en vertical y los controles son alcanzables, las seis ilustraciones cargan, hay un único `<h1>`, los objetivos miden al menos 24 px, la sala y el progreso sobreviven a recargar, Guardar/Recuperar/Borrar funcionan y no hay errores de página ni peticiones externas. La CI la ejecuta tras `lengua.cjs`.
 
-- `node --test tests/matematicas-1eso-fracciones.test.mjs` contiene las pruebas de los bancos de retos del tema 2, portadas del paquete.
+- `node --test tests/matematicas-1eso-fracciones.test.mjs tests/matematicas-1eso-potencias.test.mjs` contiene las pruebas de los bancos de retos de los temas 2 y 3, portadas de los paquetes.
 - `node tests/matematicas-1eso-temas.cjs` resuelve tres retos por estación en los tres tamaños, con clics reales. Comprueba la primera visita con teoría, el repaso a mitad de un reto, el post-it, el progreso, el cambio de tema, la recuperación de la vista y que ningún control quede tapado, pequeño o fuera del marco.
 
 ## Fuera de alcance
 
-- La evaluación final del tema y el reto mixto del cierre.
+- La evaluación final de cada tema y del trimestre y el reto mixto del cierre.
 - La ampliación de ejercicios y las mejoras artísticas del paquete.
-- El tema 3 (potencias y raíces).
 - Las materias sin contenido del aula de 1.º (están dibujadas, sin pin ni acceso).

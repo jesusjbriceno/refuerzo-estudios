@@ -26,7 +26,14 @@ Materia.iniciar = function (escenario, contexto) {
     encaje: 3,
     caja: 3,
     microscopio: 3,
-    conversor: 3
+    conversor: 3,
+    reactor: 3,
+    duplicacion: 3,
+    'potencias-signos': 3,
+    combinador: 3,
+    cuadrados: 3,
+    raices: 3,
+    reparacion: 3
   }
   const componente = escenario.querySelector('cdc-sala-enteros')
   const raiz = escenario.querySelector('.fabrica-numeros')
@@ -58,16 +65,18 @@ Materia.iniciar = function (escenario, contexto) {
     marcador.textContent = partes.join(' ')
   }
 
-  function alIntento({detail}) {
+  function alIntento({detail, target}) {
     const {actividad, nivel = 1, indice = 0, acierto, ayuda} = detail ?? {}
     // La fase de magnitud completa el ejercicio de la máquina de signos.
-    const id = actividad === 'magnitud' ? 'signos' : actividad
+    // «signos» existe en los temas 1 y 3: el del tema 3 lleva su propio id.
+    const id = target.closest('cdc-potencias') && actividad === 'signos' ? 'potencias-signos'
+      : actividad === 'magnitud' ? 'signos' : actividad
     if (!Object.hasOwn(MAQUINAS, id)) return
     ultima = id
     ultimoAyudado = false
     if (!acierto) { actualizar(); return }              // Los fallos no se marcan.
     if (ayuda) { ultimoAyudado = true; actualizar(); return } // Un acierto con pista no cuenta.
-    if (actividad === 'signos') { actualizar(); return } // El evento signos por sí solo no puntúa.
+    if (id === 'signos' && actividad !== 'magnitud') { actualizar(); return } // El evento signos por sí solo no puntúa.
     const clave = nivel + ':' + indice
     let hechos = retos.get(id)
     if (!hechos) retos.set(id, hechos = new Set())

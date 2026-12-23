@@ -110,17 +110,18 @@
       "id": "matematicas",
       "nombre": "Matemáticas",
       "marca": "Mat.",
-      "descripcion": "Dos temas con apuntes y práctica: nueve máquinas de números enteros y diez estaciones de fracciones y decimales.",
+      "descripcion": "El primer trimestre en tres temas con apuntes y práctica: números enteros, fracciones y decimales, y potencias y raíces.",
       "hash": "matematicas-1eso",
       "entregas": [
         {
           "trimestre": "primer-trimestre",
           "recursos": [
-            "ascensor.css", "sala.css", "taller.css", "adaptador.css",
+            "ascensor.css", "sala.css", "taller.css", "central.css", "adaptador.css",
             "motor.js", "ascensor.js", "talleres.js", "produccion.js", "teoria.js", "sala.js",
-            "teoria-fracciones.js", "geometria.js", "mercado.js", "fracciones.js", "temas.js", "adaptador.js",
+            "teoria-fracciones.js", "geometria.js", "mercado.js", "fracciones.js",
+            "teoria-potencias.js", "energia.js", "central.js", "temas.js", "adaptador.js",
             "cabina.webp", "fabrica.webp", "mesa.webp", "signos.webp", "clasificacion.webp", "produccion.webp",
-            "obrador.webp", "geometria.webp", "mercado.webp"
+            "obrador.webp", "geometria.webp", "mercado.webp", "central.webp"
           ]
         }
       ]

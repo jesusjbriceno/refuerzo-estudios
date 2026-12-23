@@ -115,3 +115,13 @@
   .fabrica-numeros .teoria table { font-size: .8em }
   .fabrica-numeros .teoria :is(th, td) { padding: .3em .25em }
 }
+
+/* Tema 3 · Potencias y raíces */
+.fabrica-numeros .leyendo[data-tema=potencias] { background-image: url(central.webp) }
+.fabrica-numeros .tema > cdc-potencias { flex: 1 0 auto; display: flex; width: 100%; max-width: none; margin: 0 }
+.fabrica-numeros cdc-potencias .planta { flex: 1; min-width: 0; display: flex; border-radius: 16px; box-shadow: none }
+.fabrica-numeros cdc-potencias .mapa { flex: 1; min-width: 0; aspect-ratio: auto; min-height: 340px; padding: 14px }
+.fabrica-numeros cdc-potencias .taller { flex: 1; min-width: 0; min-height: 0; padding: 1% 2% 2% }
+.fabrica-numeros cdc-potencias .salir { display: none }
+.fabrica-numeros cdc-potencias section { max-width: 1080px; margin: 0 auto }
+.fabrica-numeros cdc-potencias :is(.sim, .reto) { padding: 4% }

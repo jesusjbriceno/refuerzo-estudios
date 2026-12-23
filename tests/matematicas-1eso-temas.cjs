@@ -11,6 +11,7 @@ const entrega=join(__dirname,'..','1-eso','matematicas','primer-trimestre')
 const {pedidos,mezclas}=require(join(entrega,'fracciones.js'))
 const {retos,calcular}=require(join(entrega,'geometria.js'))
 const {caja,ticket,lupa,conversiones}=require(join(entrega,'mercado.js'))
+const {estaciones}=require(join(entrega,'energia.js'))
 const euros=c=>(c/100).toFixed(2).replace('.',',')
 
 // Una función por estación: responde bien al reto i en la estación visible.
@@ -43,8 +44,10 @@ const FRACCIONES=[
     else await campos.nth(0).fill(String(a/b).replace('.',','))
   }]
 ]
+const POTENCIAS=estaciones.map(({id,retos})=>[null,id,(v,i)=>v.locator('form input').fill(String(retos[i].valor))])
 const TEMAS=[
-  {n:1,nombre:'fracciones',etiqueta:'cdc-fracciones',rotulos:':is(.estaciones,.puestos,.tiendas) button',estaciones:FRACCIONES,imagenes:['obrador','geometria','mercado']}
+  {n:1,nombre:'fracciones',etiqueta:'cdc-fracciones',rotulos:':is(.estaciones,.puestos,.tiendas) button',estaciones:FRACCIONES,imagenes:['obrador','geometria','mercado']},
+  {n:2,nombre:'potencias',etiqueta:'cdc-potencias',rotulos:'.puestos button',estaciones:POTENCIAS,imagenes:['central']}
 ]
 
 // Revisión del marco: sin desbordes y controles alcanzables, con tamaño, nombre y sin nada encima.
