@@ -73,6 +73,24 @@ function comprobar(){
 
   exigir(document.querySelectorAll('h1').length===1,'la página debe tener un único h1')
   exigir(document.querySelector('.fabrica-marcador'),'falta el marcador')
+  // Las tres salas: la nave aprovecha el marco, el rótulo conserva su placa y nada tapa los puestos.
+  for(const sala of document.querySelectorAll('cdc-sala-enteros nav button')){
+    sala.click()
+    const nave=document.querySelector('.nave'),caja=nave.getBoundingClientRect()
+    const minimo=Math.min(560,escenario.clientWidth-40)
+    exigir(caja.width>=minimo,sala.textContent+': la nave se encoge a '+Math.round(caja.width)+'px')
+    const rotulo=getComputedStyle(nave.querySelector('h2'))
+    exigir(rotulo.position==='absolute'&&rotulo.color==='rgb(255, 255, 255)',sala.textContent+': rótulo sin su placa')
+    for(const puesto of nave.querySelectorAll('.puestos button')){
+      puesto.scrollIntoView({block:'center'})
+      const r=puesto.getBoundingClientRect()
+      for(const y of [r.top+4,r.top+r.height/2,r.bottom-4]){
+        const encima=document.elementFromPoint(r.left+r.width/2,y)
+        exigir(encima===puesto,puesto.textContent+': tapado por '+(encima?.tagName||'nada'))
+      }
+    }
+  }
+  document.querySelector('cdc-sala-enteros nav button').click()
   exigir(chip()==='Cuaderno 0/9','chip inicial: '+chip())
 
   // 01 · Ascensor: un viaje por nivel, tres retos (nivel:índice) distintos.

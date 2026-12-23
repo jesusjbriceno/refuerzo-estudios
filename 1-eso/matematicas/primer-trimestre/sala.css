@@ -1,8 +1,8 @@
 cdc-sala-enteros {display:block;max-width:1280px;margin:auto;color:#142c42;font:1rem/1.45 system-ui,sans-serif}
 cdc-sala-enteros [hidden] {display:none!important}
 cdc-sala-enteros .nave {position:relative;aspect-ratio:16/9;background:#18384a url(fabrica.webp) center/cover;border-radius:16px;box-shadow:0 6px #142c42}
-cdc-sala-enteros .nave h1,cdc-sala-enteros .nave p {position:absolute;margin:0;background:#112c40f5;color:white;border-left:6px solid #ffc050;padding:.35em .8em;border-radius:4px 14px 14px 4px;left:2%}
-cdc-sala-enteros .nave h1 {top:4%;font-size:clamp(17px,3vw,40px);letter-spacing:-.03em}
+cdc-sala-enteros .nave h2,cdc-sala-enteros .nave p {position:absolute;margin:0;background:#112c40f5;color:white;border-left:6px solid #ffc050;padding:.35em .8em;border-radius:4px 14px 14px 4px;left:2%}
+cdc-sala-enteros .nave h2 {top:4%;font-size:clamp(17px,3vw,40px);letter-spacing:-.03em}
 cdc-sala-enteros .nave p {bottom:4%;font-size:clamp(12px,1.6vw,19px)}
 cdc-sala-enteros :is(.puestos,article) button,cdc-sala-enteros .plano {font:inherit;font-weight:800;cursor:pointer;background:#ffca59;color:#132942;border:2px solid #132942;border-radius:10px;padding:.55em .85em;box-shadow:0 4px #132942;margin:4px 0}
 cdc-sala-enteros .puestos {position:absolute;top:64%;width:100%;display:grid;grid-template-columns:repeat(3,1fr);justify-items:center;align-items:center;font-size:clamp(12px,1.65vw,20px)}
