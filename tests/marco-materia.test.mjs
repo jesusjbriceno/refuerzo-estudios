@@ -48,7 +48,7 @@ function idsDeRetos(m){
   // Escenario libre sin plantillas (Matemáticas de 1.º ESO): la tabla de máquinas
   // del adaptador es la contrapartida del manifiesto en el código que aprueba.
   const bloque=readFileSync(join(dir,'adaptador.js'),'utf8').match(/const MAQUINAS = \{([^}]*)\}/)
-  return [...bloque[1].matchAll(/^\s*([a-z]+):/gm)].map(c=>c[1])
+  return [...bloque[1].matchAll(/^\s*'?([a-z-]+)'?:/gm)].map(c=>c[1])
 }
 
 test('materia.json existe en todas las entregas y valida con el esquema del núcleo',()=>{
