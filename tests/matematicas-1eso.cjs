@@ -84,8 +84,9 @@ function comprobar(){
     for(const puesto of nave.querySelectorAll('.puestos button')){
       puesto.scrollIntoView({block:'center'})
       const r=puesto.getBoundingClientRect()
-      for(const y of [r.top+4,r.top+r.height/2,r.bottom-4]){
-        const encima=document.elementFromPoint(r.left+r.width/2,y)
+      const medio=r.top+r.height/2,centro=r.left+r.width/2
+      for(const [x,y] of [[centro,r.top+4],[centro,medio],[centro,r.bottom-4],[r.left+6,medio],[r.right-6,medio]]){
+        const encima=document.elementFromPoint(x,y)
         exigir(encima===puesto,puesto.textContent+': tapado por '+(encima?.tagName||'nada'))
       }
     }

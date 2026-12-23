@@ -22,15 +22,46 @@
   border: 2px solid color-mix(in srgb, var(--papel-alto) 35%, transparent);
   border-radius: 10px;
 }
-/* Con margin:auto un hijo flexible se encoge a su contenido: se fija el ancho. */
-.fabrica-numeros > cdc-sala-enteros { flex: none; width: 100%; margin-block: 0 }
-/* La nave cabe entera en el marco sin bajar de un tamaño legible. */
-.fabrica-numeros .nave {
-  max-width: max(560px, calc((100dvh - 330px) * 16 / 9));
-  margin-inline: auto;
+/* La fábrica ocupa todo el marco y el marcador queda en una franja fija abajo. */
+.fabrica-numeros { position: relative; gap: 8px; padding: 0 }
+.fabrica-numeros > cdc-sala-enteros {
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
 }
-@media (max-width: 540px) {
-  .fabrica-numeros .nave { aspect-ratio: 1 }
+.fabrica-numeros .fabrica-marcador {
+  order: 1;
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  padding: 6px 12px;
+  background: var(--ink);
+}
+.fabrica-numeros :is(.nave, .zona, cdc-ascensor) { flex: 1 0 auto }
+.fabrica-numeros .zona { display: flex; flex-direction: column; box-sizing: border-box }
+.fabrica-numeros .zona:has(article:not([hidden])) { min-height: 0 }
+.fabrica-numeros .zona > .plano { align-self: flex-start; margin: 4px 0 10px }
+.fabrica-numeros .zona article { margin-block: auto }
+.fabrica-numeros cdc-ascensor { max-width: none; width: 100%; margin: 0; display: flex }
+.fabrica-numeros cdc-ascensor .fabrica { flex: 1; min-height: 440px }
+@media (min-width: 800px) {
+  /* Título y salas sobre la ilustración; cada placa junto a su máquina y Cero a la vista. */
+  .fabrica-numeros .nave { aspect-ratio: auto; min-height: 340px; background-position: 50% 62% }
+  .fabrica-numeros cdc-sala-enteros > nav { position: absolute; top: 14px; right: 14px; z-index: 1; margin: 0 }
+  .fabrica-numeros .nave h2 { top: 14px; left: 0; font-size: clamp(18px, 2.2vw, 32px) }
+  .fabrica-numeros .puestos { top: auto; bottom: 19%; font-size: clamp(13px, 1.3vw, 19px) }
+  .fabrica-numeros .puestos button { white-space: nowrap }
+  .fabrica-numeros .puestos button:last-child { justify-self: end; margin-right: 44% }
+  .fabrica-numeros .nave p { left: auto; right: 22%; bottom: 14px; border-radius: 14px 14px 4px 14px; border-left: 0; border-right: 6px solid #ffc050 }
+}
+@media (min-width: 1100px) {
+  .fabrica-numeros .puestos button:last-child { margin-right: 62% }
+}
+@media (max-width: 799px) {
+  .fabrica-numeros .nave { flex: none; aspect-ratio: 1 }
 }
 @media (prefers-reduced-motion: no-preference) {
   .fabrica-numeros { scroll-behavior: smooth }
