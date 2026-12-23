@@ -41,6 +41,13 @@
       "accion": "filo",
       "pared": "Filosofía",
       "atajo": [8, 50]
+    },
+    {
+      "materia": "1-eso/matematicas",
+      "nodo": "uno",
+      "rumbo": 90,
+      "pin": [50, 68],
+      "accion": "mates1"
     }
   ],
   "proximas": [],

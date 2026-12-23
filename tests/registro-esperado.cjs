@@ -1,5 +1,5 @@
 // Instantánea de {materias,entregas} de comun/materias.js.
-// Actualizada en T7: Lengua entra en la estantería (nodo 3, pin 24,51) y deja de estar en próximas.
+// Actualizada en T10: Matemáticas de 1.º ESO entra en la puerta del aula de 1.º (nodo uno, rumbo 90).
 // Se omiten las funciones de adaptador. El campo antiguo centro se correlaciona con orden en la prueba.
 module.exports = {
   "materias": [
@@ -368,6 +368,82 @@ module.exports = {
           "href": "4-eso/lengua/primer-trimestre/index.html"
         }
       ]
+    },
+    {
+      "curso": "1-eso",
+      "id": "matematicas",
+      "nombre": "Matemáticas",
+      "marca": "Mat.",
+      "hash": "matematicas-1eso",
+      "accion": "mates1",
+      "nodo": "uno",
+      "rumbo": 90,
+      "pin": [
+        50,
+        68
+      ],
+      "trimestre": "primer-trimestre",
+      "recursos": [
+        "ascensor.css",
+        "sala.css",
+        "adaptador.css",
+        "motor.js",
+        "ascensor.js",
+        "talleres.js",
+        "produccion.js",
+        "sala.js",
+        "adaptador.js",
+        "cabina.webp",
+        "fabrica.webp",
+        "mesa.webp",
+        "signos.webp",
+        "clasificacion.webp",
+        "produccion.webp"
+      ],
+      "descripcion": "Recorre tres salas con nueve máquinas de enteros: ascensor, fichas, signos, orden de operaciones, divisibilidad, criba, árbol de factores, paquetes y engranajes.",
+      "cursoNombre": "1.º de ESO",
+      "periodo": "Primer trimestre",
+      "abreviatura": "1.er T",
+      "href": "1-eso/matematicas/primer-trimestre/index.html",
+      "entregas": [
+        {
+          "curso": "1-eso",
+          "id": "matematicas",
+          "nombre": "Matemáticas",
+          "marca": "Mat.",
+          "hash": "matematicas-1eso",
+          "accion": "mates1",
+          "nodo": "uno",
+          "rumbo": 90,
+          "pin": [
+            50,
+            68
+          ],
+          "trimestre": "primer-trimestre",
+          "recursos": [
+            "ascensor.css",
+            "sala.css",
+            "adaptador.css",
+            "motor.js",
+            "ascensor.js",
+            "talleres.js",
+            "produccion.js",
+            "sala.js",
+            "adaptador.js",
+            "cabina.webp",
+            "fabrica.webp",
+            "mesa.webp",
+            "signos.webp",
+            "clasificacion.webp",
+            "produccion.webp"
+          ],
+          "descripcion": "Recorre tres salas con nueve máquinas de enteros: ascensor, fichas, signos, orden de operaciones, divisibilidad, criba, árbol de factores, paquetes y engranajes.",
+          "cursoNombre": "1.º de ESO",
+          "periodo": "Primer trimestre",
+          "abreviatura": "1.er T",
+          "href": "1-eso/matematicas/primer-trimestre/index.html"
+        }
+      ]
     }
   ],
   "entregas": [
@@ -548,6 +624,43 @@ module.exports = {
       "periodo": "Primer trimestre",
       "abreviatura": "1.er T",
       "href": "4-eso/lengua/primer-trimestre/index.html"
+    },
+    {
+      "curso": "1-eso",
+      "id": "matematicas",
+      "nombre": "Matemáticas",
+      "marca": "Mat.",
+      "hash": "matematicas-1eso",
+      "accion": "mates1",
+      "nodo": "uno",
+      "rumbo": 90,
+      "pin": [
+        50,
+        68
+      ],
+      "trimestre": "primer-trimestre",
+      "recursos": [
+        "ascensor.css",
+        "sala.css",
+        "adaptador.css",
+        "motor.js",
+        "ascensor.js",
+        "talleres.js",
+        "produccion.js",
+        "sala.js",
+        "adaptador.js",
+        "cabina.webp",
+        "fabrica.webp",
+        "mesa.webp",
+        "signos.webp",
+        "clasificacion.webp",
+        "produccion.webp"
+      ],
+      "descripcion": "Recorre tres salas con nueve máquinas de enteros: ascensor, fichas, signos, orden de operaciones, divisibilidad, criba, árbol de factores, paquetes y engranajes.",
+      "cursoNombre": "1.º de ESO",
+      "periodo": "Primer trimestre",
+      "abreviatura": "1.er T",
+      "href": "1-eso/matematicas/primer-trimestre/index.html"
     }
   ]
 }

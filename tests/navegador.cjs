@@ -98,7 +98,10 @@ async function run(){
     await step('right','patio',90)
     await step('go','salida',90)
     await step('go','uno',90)
-    assert.ok(await p.isDisabled('#go'))
+    // La puerta del aula de 1.º gana el puesto provisional de Matemáticas:
+    // el avance se convierte en el acceso de repaso a la materia.
+    assert.match(await p.innerText('#go'),/Repaso de Matemáticas/)
+    assert.ok(!(await p.isDisabled('#go')))
     await step('left','uno',0)
     for(const node of ['dos','1','2','3']){
       await step('go',node,0)
@@ -241,7 +244,7 @@ async function run(){
         nombre:'Ejemplo '+(i+1),marca:String(i+1),hijos:children,href:'index.html'
       }))
       window.cursoReal=cursos[0]
-      cursos.splice(0,1,...lista(6,lista(5,lista(3))))
+      cursos.splice(0,cursos.length,...lista(6,lista(5,lista(3))))
       pagina()
     })
     for(const n of [6,5,3]){
@@ -253,7 +256,7 @@ async function run(){
     }
     await p.click('#anterior')
     await p.click('#anterior')
-    await p.evaluate(()=>{cursos.splice(0,6,window.cursoReal);pagina()})
+    await p.evaluate(()=>{cursos.splice(0,cursos.length,window.cursoReal);pagina()})
     await marker()
     await marker()
     await p.click('#marcas a')

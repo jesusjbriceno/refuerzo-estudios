@@ -1,6 +1,7 @@
 {
   "cursos": [
-    {"id": "4-eso", "nombre": "4.º de ESO"}
+    {"id": "4-eso", "nombre": "4.º de ESO"},
+    {"id": "1-eso", "nombre": "1.º de ESO"}
   ],
   "periodos": [
     {"id": "primer-trimestre", "nombre": "Primer trimestre", "abreviatura": "1.er T"},
@@ -101,6 +102,24 @@
           "trimestre": "primer-trimestre",
           "datos": ["banco"],
           "recursos": ["lengua.css", "actividades.js", "banco.json", "autores.jpg"]
+        }
+      ]
+    },
+    {
+      "curso": "1-eso",
+      "id": "matematicas",
+      "nombre": "Matemáticas",
+      "marca": "Mat.",
+      "descripcion": "Recorre tres salas con nueve máquinas de enteros: ascensor, fichas, signos, orden de operaciones, divisibilidad, criba, árbol de factores, paquetes y engranajes.",
+      "hash": "matematicas-1eso",
+      "entregas": [
+        {
+          "trimestre": "primer-trimestre",
+          "recursos": [
+            "ascensor.css", "sala.css", "adaptador.css",
+            "motor.js", "ascensor.js", "talleres.js", "produccion.js", "sala.js", "adaptador.js",
+            "cabina.webp", "fabrica.webp", "mesa.webp", "signos.webp", "clasificacion.webp", "produccion.webp"
+          ]
         }
       ]
     }

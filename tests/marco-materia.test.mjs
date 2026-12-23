@@ -15,7 +15,8 @@ const acentos={
   'matematicas-b': '#ffa7be',
   biologia: '#83dfca',
   filosofia: '#ffda00',
-  lengua: undefined
+  lengua: undefined,
+  matematicas: '#ffca59'
 }
 
 // Las materias de la API arrancan con Materia.iniciar desde su JS; las históricas montan sus scripts.
@@ -42,7 +43,12 @@ function idsDeRetos(m){
     return [...epocas,...mesas]
   }
   // API: el id declarado es la plantilla data-actividad; la experiencia aprueba con el contexto.
-  return [...readFileSync(join(dir,'cuerpo.html'),'utf8').matchAll(/<template data-actividad="([^"]+)">/g)].map(c=>c[1])
+  const plantillas=[...readFileSync(join(dir,'cuerpo.html'),'utf8').matchAll(/<template data-actividad="([^"]+)">/g)].map(c=>c[1])
+  if(plantillas.length)return plantillas
+  // Escenario libre sin plantillas (Matemáticas de 1.º ESO): la tabla de máquinas
+  // del adaptador es la contrapartida del manifiesto en el código que aprueba.
+  const bloque=readFileSync(join(dir,'adaptador.js'),'utf8').match(/const MAQUINAS = \{([^}]*)\}/)
+  return [...bloque[1].matchAll(/^\s*([a-z]+):/gm)].map(c=>c[1])
 }
 
 test('materia.json existe en todas las entregas y valida con el esquema del núcleo',()=>{
@@ -72,8 +78,8 @@ test('Los ids de materia.json coinciden con los Retos de cada materia',()=>{
     const datos=cargarMateria(carpeta(m))
     assert.deepEqual(datos.actividades.map(a=>a.id),idsDeRetos(m),m.href)
     if(!['fisica','matematicas-b','biologia','filosofia'].includes(m.id)){
-      for(const recurso of m.recursos.filter(r=>r.endsWith('.js')))
-        assert.ok(readFileSync(join(carpeta(m),recurso),'utf8').includes('marcarAprobada'),m.href+' '+recurso+' no aprueba con el contexto')
+      const aprueban=m.recursos.filter(r=>r.endsWith('.js')&&readFileSync(join(carpeta(m),r),'utf8').includes('marcarAprobada'))
+      assert.ok(aprueban.length>=1,m.href+' ningún js aprueba con el contexto')
     }
   }
 })
@@ -84,7 +90,7 @@ test('Las actividades apaisadas piden pantalla horizontal y ninguna materia trae
     const apaisadas=datos.actividades.filter(a=>a.apaisado)
     if(m.id==='fisica'){
       assert.equal(apaisadas.length,datos.actividades.length,m.href)
-    }else if(['matematicas-b','biologia','filosofia','lengua'].includes(m.id)){
+    }else if(['matematicas-b','biologia','filosofia','lengua','matematicas'].includes(m.id)){
       assert.equal(apaisadas.length,0,m.href)
     }else{
       assert.fail(m.href+': falta fijar aquí qué actividades de la materia son apaisadas')

@@ -29,6 +29,18 @@ async function run(){
         console.log(caso.nombre+': 2 clics OK')
       }catch(error){fallos.push(caso.nombre+': '+error.message.split('\n')[0])}
     }
+    // Matemáticas de 1.º ESO, acceso provisional en la puerta del aula de 1.º:
+    // un avance de aproximación desde la entrada y el acceso con «Repaso».
+    try{
+      await page.goto(home)
+      await page.waitForSelector('body[data-vista="salida-90"]')
+      await page.keyboard.press('ArrowUp')
+      await page.waitForSelector('body[data-vista="uno-90"]')
+      assert.match(await page.locator('#go').innerText(),/Repaso de Matemáticas/)
+      await page.locator('#go').click()
+      await page.waitForURL('**/1-eso/matematicas/primer-trimestre/index.html')
+      console.log('Matemáticas: 2 clics OK')
+    }catch(error){fallos.push('Matemáticas: '+error.message.split('\n')[0])}
     // Asomarse a las alas cerradas: en el cruce, el pin sobre la barrera muestra
     // el pasillo solo para mirar, con «Próximamente» y «Volver al vestíbulo».
     for(const caso of [

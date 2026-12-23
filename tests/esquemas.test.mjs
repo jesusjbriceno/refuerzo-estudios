@@ -32,7 +32,7 @@ function errorDe(mutador){
 
 test('cargarCentro valida y carga el centro camino-de-clase',()=>{
   assert.equal(datos.centro.nombre,'Camino de Clase')
-  assert.equal(catalogo.materias.length,5)
+  assert.equal(catalogo.materias.length,6)
   assert.deepEqual(Object.keys(planes).sort(),['4-eso/fisica','4-eso/matematicas-b'])
   assert.equal(esquemaDatosCentro.safeParse(datos).success,true)
 })
@@ -169,7 +169,7 @@ test('próximas, pines y etiquetas de salida llegan al plano del recorrido',()=>
   assert.deepEqual(plano.salas,navegacion.salas)
   assert.deepEqual(plano.alias,navegacion.alias)
   assert.deepEqual(interacciones.puestos.map(p=>p.atajo),[
-    undefined,undefined,undefined,[92,50],[8,50]
+    undefined,undefined,undefined,[92,50],[8,50],undefined
   ])
 })
 
