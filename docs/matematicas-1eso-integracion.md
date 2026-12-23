@@ -61,6 +61,8 @@ El paquete llegó verificado (motor 4/4 en Node; `prueba.html`, `cabina.test.htm
 3. Se retiran las reglas `:focus-visible` propias de `ascensor.css` y `sala.css`: el anillo de foco lo pinta el núcleo (`.escenario :focus-visible`).
 4. Nombres accesibles sin tocar el `textContent`: las casillas de la criba toman «7, primo» y «8, tachado» al clasificarse, y cada `<progress>` de paquetes y ciclos declara su `aria-label`.
 5. Objetivos de al menos 24 px (botones de la tabla de la criba y control de deslizamiento) y texto de al menos 12 px (rótulos de la nave en pantallas estrechas).
+6. Fichas explica qué vale cada ficha, separa «Practicar» del «Reto» y guía el reto 2 − (−3) en tres pasos con contador. Durante el reto se ocultan los botones que no intervienen y el acierto enlaza con 2 + 3. No cambian la condición de acierto ni los eventos `cdc-intento`.
+7. El color al pasar el puntero no se aplica a los botones marcados: quedaban en blanco sobre blanco (Fichas y Detector).
 
 ## Ilustraciones: PNG originales y WebP
 

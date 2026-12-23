@@ -110,9 +110,18 @@ function comprobar(){
 
   // 02 · Fichas: el único reto de la máquina.
   entrar(2);ancho('fichas')
+  // Practicar y reto se distinguen, y el reto guía paso a paso sin botones que no sirven.
+  const paso=()=>panel().querySelector('.pasos [aria-current=step]')?.textContent??''
+  const visible=s=>panel().querySelector(s).getClientRects().length>0
+  exigir(!visible('.pasos')&&visible('.cancelar')&&visible('button.menos'),'fichas: modo de práctica')
   pulsar('.reto')
+  exigir(panel().querySelector('.reto').getAttribute('aria-pressed')==='true','fichas: reto sin marcar')
+  exigir(!visible('.cancelar')&&!visible('button.menos')&&!visible('button.mas'),'fichas: sobran botones en el reto')
+  exigir(/^Añade 3 parejas.*0 de 3/.test(paso()),'fichas, paso 1: '+paso())
   for(let n=0;n<3;n++)pulsar('.par')
+  exigir(/^Quita tres.*0 de 3/.test(paso()),'fichas, paso 2: '+paso())
   for(let n=0;n<3;n++)pulsar('.bandeja .menos')
+  exigir(paso()===''&&/= 5\./.test(panel().querySelector('.pasos').textContent),'fichas: pasos sin completar')
   completada('fichas');salir()
 
   // 03 · Máquina de signos: la fase magnitud completa tres cálculos.

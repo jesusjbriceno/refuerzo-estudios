@@ -18,13 +18,30 @@
 
   function fichas(raiz) {
     const {get,decir,evaluar,reiniciar} = montar(raiz,'fichas','La batalla de los signos',
-      'Una pareja de +1 y −1 vale cero. Pulsa una ficha para retirarla.',
-      `<button class="reset">Explorar</button> <button class="reto">Reto 2 − (−3)</button>
-       <h3></h3><button class="menos">Añadir −1</button> <button class="mas">Añadir +1</button>
+      'Cada ficha verde suma 1 y cada ficha roja resta 1. El saldo es lo que vale toda la mesa. Una verde y una roja juntas valen 0.',
+      `<button class="reset">1 · Practicar</button> <button class="reto">2 · Reto: 2 − (−3)</button>
+       <h3></h3><p class="guia"></p><ol class="pasos"></ol><button class="menos">Añadir −1</button> <button class="mas">Añadir +1</button>
        <button class="par">Añadir pareja</button><div class="bandeja"></div>
        <output></output> <button class="cancelar">Cancelar parejas</button>`)
     let p,n,reto,fin
+    // El reto se explica en tres pasos; el paso en curso se destaca y cuenta lo hecho.
+    function pintarPasos() {
+      const parejas=p-2, retiradas=parejas-n
+      const pasos=[
+        ['Añade 3 parejas. Aparecen las negativas que te faltan y el saldo sigue siendo 2. ('+parejas+' de 3)',parejas===3],
+        ['Quita tres fichas −1 pulsándolas. Mira cómo cambia el saldo. ('+retiradas+' de 3)',retiradas===3],
+        [fin?'El saldo final es el resultado: 2 − (−3) = 5.':'El saldo que quede será el resultado de 2 − (−3).',fin]
+      ]
+      const actual=pasos.findIndex(([,hecho])=>!hecho)
+      get('.pasos').replaceChildren(...pasos.map(([texto,hecho],i)=>{
+        const li=document.createElement('li')
+        li.textContent=(hecho?'✓ ':'')+texto
+        if(i===actual) li.setAttribute('aria-current','step')
+        return li
+      }))
+    }
     function pintar() {
+      if(reto) pintarPasos()
       const bandeja=get('.bandeja')
       bandeja.replaceChildren()
       for(let i=0;i<p+n;i++) {
@@ -36,22 +53,22 @@
         boton.disabled=fin
         boton.onclick=()=>{
           if(reto && positiva) {
-            evaluar(0,1,false,'Restar −3 significa retirar tres negativas. Conserva las positivas.')
+            evaluar(0,1,false,'Esa es positiva. Restar −3 significa quitar tres fichas −1, las rojas. Las verdes se quedan.')
             return
           }
           if(positiva) p--
           else n--
           if(reto) {
             fin=p-n===5
-            if(fin) evaluar(0,5,true,'¡Exacto! Retirar tres negativas sube el saldo de 2 a 5.')
-            else decir('Has retirado '+(p-n-2)+' de 3 negativas. Añade otra pareja si lo necesitas.')
+            if(fin) evaluar(0,5,true,'¡Exacto! Al quitar tres fichas −1, el saldo sube de 2 a 5. Restar −3 es lo mismo que sumar 3: 2 − (−3) = 2 + 3 = 5.')
+            else decir('Has quitado una ficha −1: el saldo sube a '+(p-n)+'.'+(n?'':' Ya no quedan rojas: añade otra pareja.'))
           }
           pintar()
           ;(bandeja.children[i] || bandeja.lastChild || get('.par')).focus()
         }
         bandeja.append(boton)
       }
-      get('output').textContent=p+' positivas · '+n+' negativas · Saldo '+(p-n)
+      get('output').textContent=p+' positivas · '+n+' negativas · Saldo: '+p+' − '+n+' = '+(p-n)
       get('.cancelar').disabled=reto||!p||!n
       get('button.mas').disabled=get('button.menos').disabled=reto||p+n>=24
       get('.par').disabled=fin||p+n>22||(reto&&p>=5)
@@ -59,7 +76,15 @@
     function iniciar(guiado) {
       reiniciar()
       reto=guiado; p=2; n=reto?0:5; fin=false
-      get('h3').textContent=reto?'Añade tres parejas y retira tres negativas.':'¿Cambia el saldo al cancelar parejas?'
+      get('.reset').setAttribute('aria-pressed',String(!reto))
+      get('.reto').setAttribute('aria-pressed',String(reto))
+      get('h3').textContent=reto?'¿Cuánto es 2 − (−3)?':'¿Cambia el saldo al cancelar parejas?'
+      get('.guia').textContent=reto?
+        'Tienes 2 fichas +1. Restar −3 es quitar tres fichas −1, pero en la mesa no hay ninguna. El truco es añadir parejas: valen 0, así que no cambian el saldo.':
+        'Añade fichas con los botones y pulsa cualquiera de la mesa para quitarla. Después pulsa «Cancelar parejas» y compara el saldo de antes y el de después. Aquí no hay fallos: prueba lo que quieras.'
+      get('.pasos').hidden=!reto
+      // En el reto solo se ve lo que sirve para resolverlo.
+      for(const s of ['button.mas','button.menos','.cancelar']) get(s).hidden=reto
       pintar()
     }
     get('.reset').onclick=()=>iniciar(false)

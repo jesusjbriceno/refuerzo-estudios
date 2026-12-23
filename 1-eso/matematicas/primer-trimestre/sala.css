@@ -6,7 +6,7 @@ cdc-sala-enteros .nave h2 {top:4%;font-size:clamp(17px,3vw,40px);letter-spacing:
 cdc-sala-enteros .nave p {bottom:4%;font-size:clamp(12px,1.6vw,19px)}
 cdc-sala-enteros :is(.puestos,article) button,cdc-sala-enteros .plano {font:inherit;font-weight:800;cursor:pointer;background:#ffca59;color:#132942;border:2px solid #132942;border-radius:10px;padding:.55em .85em;box-shadow:0 4px #132942;margin:4px 0}
 cdc-sala-enteros .puestos {position:absolute;top:64%;width:100%;display:grid;grid-template-columns:repeat(3,1fr);justify-items:center;align-items:center;font-size:clamp(12px,1.65vw,20px)}
-cdc-sala-enteros :is(.puestos,article) button:hover {background:#fff}
+cdc-sala-enteros :is(.puestos,article) button:not([aria-pressed=true]):hover {background:#fff}
 cdc-sala-enteros article {background:#fffdf6;border:3px solid #142c42;border-radius:18px;padding:3%;max-width:760px;margin:1em auto}
 cdc-sala-enteros .bandeja {display:flex;flex-wrap:wrap;gap:6px;min-height:44px;background:#dce7ea;padding:16px;margin-top:20px;border-radius:14px}
 cdc-sala-enteros .bandeja button {border-radius:50%;display:grid;place-items:center;width:42px;height:42px;font-weight:900;padding:0}
@@ -37,3 +37,6 @@ cdc-sala-enteros article .menos {background:#ffa99a}
 cdc-sala-enteros article button:disabled {opacity:.55;cursor:default}
 cdc-sala-enteros .zona>.plano {margin-bottom:18px}
 @media(max-width:540px){cdc-sala-enteros .puestos {top:52%;font-size:12px}cdc-sala-enteros .nave p {bottom:1%;font-size:12px}}
+cdc-sala-enteros .pasos {margin:.6em 0;padding-left:1.6em}
+cdc-sala-enteros .pasos li {padding:.3em .6em;border-left:4px solid transparent}
+cdc-sala-enteros .pasos li[aria-current=step] {border-left-color:#007466;background:#def6ed;font-weight:700}
