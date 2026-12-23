@@ -110,15 +110,17 @@
       "id": "matematicas",
       "nombre": "Matemáticas",
       "marca": "Mat.",
-      "descripcion": "Recorre tres salas con nueve máquinas de enteros: ascensor, fichas, signos, orden de operaciones, divisibilidad, criba, árbol de factores, paquetes y engranajes.",
+      "descripcion": "Dos temas con apuntes y práctica: nueve máquinas de números enteros y diez estaciones de fracciones y decimales.",
       "hash": "matematicas-1eso",
       "entregas": [
         {
           "trimestre": "primer-trimestre",
           "recursos": [
-            "ascensor.css", "sala.css", "adaptador.css",
-            "motor.js", "ascensor.js", "talleres.js", "produccion.js", "teoria.js", "sala.js", "adaptador.js",
-            "cabina.webp", "fabrica.webp", "mesa.webp", "signos.webp", "clasificacion.webp", "produccion.webp"
+            "ascensor.css", "sala.css", "taller.css", "adaptador.css",
+            "motor.js", "ascensor.js", "talleres.js", "produccion.js", "teoria.js", "sala.js",
+            "teoria-fracciones.js", "geometria.js", "mercado.js", "fracciones.js", "temas.js", "adaptador.js",
+            "cabina.webp", "fabrica.webp", "mesa.webp", "signos.webp", "clasificacion.webp", "produccion.webp",
+            "obrador.webp", "geometria.webp", "mercado.webp"
           ]
         }
       ]

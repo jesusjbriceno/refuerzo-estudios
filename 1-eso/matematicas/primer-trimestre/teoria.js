@@ -147,13 +147,17 @@
     }
   ]
 
-  function pintar(raiz, i) {
-    const p = paginas[i]
+  // Barra de la unidad: k partes coloreadas de n.
+  const barra = (nombre, k, n) => '<p class="unidad"><b>' + nombre + '</b><span role="img" aria-label="' + k + ' de ' + n + ' partes">' +
+    Array.from({length: n}, (_, i) => '<i' + (i < k ? ' class="llena"' : '') + '></i>').join('') + '</span></p>'
+
+  function pintar(raiz, i, hojas = paginas) {
+    const p = hojas[i]
     raiz.innerHTML = '<div><h2>' + p.titulo + '</h2><p>' + p.idea + '</p><div class="dibujo">' + p.dibujo + '</div>' +
       '<p class="regla">' + p.regla + '</p></div>' +
       '<div class="papel"><small>Ejemplo resuelto</small><h3>' + p.ejemplo + '</h3><ol>' +
       p.pasos.map(paso => '<li>' + paso + '</li>').join('') + '</ol><p class="ojo"><b>¡Ojo!</b> ' + p.ojo + '</p></div>' +
       '<p class="ahora"><span><b>Ahora tú.</b> ' + p.ahora + '</span> <button class="practicar">¡A practicar! →</button></p>'
   }
-  window.CdcTeoria = {paginas, pintar}
+  window.CdcTeoria = {paginas, pintar, fila, tabla, barra}
 })()
