@@ -14,7 +14,8 @@
           <p>¡Soy Cero! Elige una máquina para empezar.</p>
         </section>
         <div hidden class="zona">
-          <button class="plano">← Ver las máquinas</button>
+          <div class="mandos"><button class="plano">← Ver las máquinas</button> <button class="alternar"></button><p class="nota" hidden></p></div>
+          <section class="teoria" aria-label="Cuaderno de teoría"></section>
           <cdc-ascensor hidden></cdc-ascensor>
           <article hidden class="mesa"></article>
           <article hidden class="signos">
@@ -36,7 +37,17 @@
       const zona = buscar('.zona')
       const puestos = [...nave.querySelectorAll('button')]
       const talleres = [...zona.querySelectorAll('cdc-ascensor,article')]
-      let activo, sala=0
+      let activo, sala=0, maquinaActual=0
+      // La primera visita a cada máquina abre su teoría; después se entra a practicar.
+      const teoria = buscar('.teoria'), alternar = buscar('.alternar'), leidas = new Set()
+      function mostrar(leyendo) {
+        buscar('.nota').hidden = leyendo
+        teoria.hidden = !leyendo
+        zona.classList.toggle('leyendo', leyendo)
+        talleres.forEach((t, j) => t.hidden = leyendo || maquinaActual !== j)
+        alternar.textContent = leyendo ? 'Practicar →' : 'Repasar la teoría'
+      }
+      alternar.onclick = () => mostrar(teoria.hidden)
       const nav = buscar('nav')
       const nombres = ['Ascensor','Fichas','Máquina de signos','Desactiva la bomba','Detector','Criba','Árbol de factores','Paquetes','Engranajes']
       const guias = ['¡Soy Cero! Elige una máquina para empezar.','Ordena las operaciones y descubre los números primos.','Descompón, reparte y sincroniza los ciclos.']
@@ -52,7 +63,16 @@
       puestos.forEach((boton, i) => {
         boton.onclick = () => {
           activo = boton
-          talleres.forEach((t, j) => t.hidden = 3*sala+i !== j)
+          maquinaActual = 3*sala+i
+          window.CdcTeoria.pintar(teoria, maquinaActual)
+          buscar('.nota').innerHTML = '<b>Recuerda</b> ' + window.CdcTeoria.paginas[maquinaActual].regla
+          teoria.querySelector('.practicar').onclick = () => {
+            mostrar(false)
+            alternar.focus()
+            zona.scrollIntoView({block: 'start'})
+          }
+          mostrar(!leidas.has(maquinaActual))
+          leidas.add(maquinaActual)
           nav.hidden = nave.hidden = true
           zona.hidden = false
           buscar('.plano').focus()

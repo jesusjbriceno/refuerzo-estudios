@@ -9,15 +9,15 @@ En la entrega del catálogo se declara esta lista explícita de recursos:
   "trimestre": "primer-trimestre",
   "recursos": [
     "ascensor.css", "sala.css", "adaptador.css",
-    "motor.js", "ascensor.js", "talleres.js", "produccion.js", "sala.js", "adaptador.js",
+    "motor.js", "ascensor.js", "talleres.js", "produccion.js", "teoria.js", "sala.js", "adaptador.js",
     "cabina.webp", "fabrica.webp", "mesa.webp", "signos.webp", "clasificacion.webp", "produccion.webp"
   ]
 }
 ```
 
-El compilador consume `materia.json`, `cabecera.html`, `cuerpo.html` y los recursos. `cuerpo.html` declara una única `<template data-escenario>` con el marcador de la regla de dominio y el componente `<cdc-sala-enteros>`, y carga los scripts en este orden: motor, ascensor, talleres, producción, sala y adaptador. El componente monta las tres salas (Enteros, Clasificación y Producción) con su navegación interna y mantiene el estado de cada taller en memoria mientras la página vive.
+El compilador consume `materia.json`, `cabecera.html`, `cuerpo.html` y los recursos. `cuerpo.html` declara una única `<template data-escenario>` con el marcador de la regla de dominio y el componente `<cdc-sala-enteros>`, y carga los scripts en este orden: motor, ascensor, talleres, producción, teoría, sala y adaptador. El componente monta las tres salas (Enteros, Clasificación y Producción) con su navegación interna y mantiene el estado de cada taller en memoria mientras la página vive.
 
-El adaptador (`adaptador.js` y `adaptador.css`) es lo propio de la plataforma: conecta los eventos `cdc-intento` con el progreso, aplica la regla de dominio, guarda la sala y pinta el marcador. Los cinco JS y los dos CSS del paquete no conocen el núcleo.
+El adaptador (`adaptador.js` y `adaptador.css`) es lo propio de la plataforma: conecta los eventos `cdc-intento` con el progreso, aplica la regla de dominio, guarda la sala y pinta el marcador. Los JS y CSS de las máquinas no conocen el núcleo.
 
 ## Actividades y regla de dominio
 
@@ -63,6 +63,7 @@ El paquete llegó verificado (motor 4/4 en Node; `prueba.html`, `cabina.test.htm
 5. Objetivos de al menos 24 px (botones de la tabla de la criba y control de deslizamiento) y texto de al menos 12 px (rótulos de la nave en pantallas estrechas).
 6. Fichas explica qué vale cada ficha, separa «Practicar» del «Reto» y guía el reto 2 − (−3) en tres pasos con contador. Durante el reto se ocultan los botones que no intervienen y el acierto enlaza con 2 + 3. No cambian la condición de acierto ni los eventos `cdc-intento`.
 7. El color al pasar el puntero no se aplica a los botones marcados: quedaban en blanco sobre blanco (Fichas y Detector).
+8. `teoria.js` (nuevo) añade los apuntes de las nueve máquinas. `sala.js` abre la hoja en la primera visita a cada máquina, ofrece «Repasar la teoría» sin perder el ejercicio y muestra un post-it con la regla durante la práctica. Consultarlos no cuenta como pista.
 
 ## Ilustraciones: PNG originales y WebP
 

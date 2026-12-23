@@ -117,7 +117,7 @@
           "trimestre": "primer-trimestre",
           "recursos": [
             "ascensor.css", "sala.css", "adaptador.css",
-            "motor.js", "ascensor.js", "talleres.js", "produccion.js", "sala.js", "adaptador.js",
+            "motor.js", "ascensor.js", "talleres.js", "produccion.js", "teoria.js", "sala.js", "adaptador.js",
             "cabina.webp", "fabrica.webp", "mesa.webp", "signos.webp", "clasificacion.webp", "produccion.webp"
           ]
         }

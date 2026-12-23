@@ -125,6 +125,23 @@ Materia.iniciar = function (escenario, contexto) {
 
 El núcleo deriva la clave de almacenamiento del progreso con `Progreso`: `caminodeclase:<curso>:<id>:<trimestre>:v2`, y la del estado de sesión en `sessionStorage` es `caminodeclase:<curso>:<id>:<trimestre>:estado`. La materia nunca escribe en `localStorage` ni conoce esas claves; el avance se marca con `contexto.marcarAprobada`, el estado propio se guarda con `contexto.guardarEstado` (máximo 4 KB; los datos mayores se ignoran con un aviso en consola y los ilegibles se leen como `null`), y guardar, recuperar, borrar y el guardado sin conexión pasan por `PanelCuaderno`, el control de sin conexión y `cuaderno()` sin código en la materia.
 
+### Apuntes de teoría
+
+Una materia no solo propone práctica: también explica. Toda entrega nueva incluye apuntes de cada actividad, dentro de su escenario y con textos propios. No se mezclan con la hoja «Cuaderno N/M» del núcleo, que es solo de progreso.
+
+| Parte | Qué debe tener |
+| --- | --- |
+| Hoja de cuaderno | La idea explicada con palabras del curso, un dibujo, tabla o esquema, la regla en una frase, un ejemplo resuelto paso a paso, un error frecuente («¡Ojo!») y una indicación de qué hacer en la actividad («Ahora tú»). |
+| Post-it | Una aclaración o un concepto breve que queda a la vista mientras se practica. Puede sustituir a la hoja completa solo si la actividad trabaja un concepto que ya se explicó en otra. |
+
+- Se pueden leer antes de practicar y consultar durante la práctica sin perder el ejercicio. Consultarlos no cuenta como pista.
+- El ejemplo resuelto no es uno de los ejercicios de la actividad.
+- Los términos nuevos se definen la primera vez que aparecen.
+- La letra manuscrita (`--manuscrita`) se reserva para los post-its; el texto largo usa la letra normal.
+- El post-it no tapa el ejercicio en ningún tamaño de pantalla.
+
+La referencia es la entrega de Matemáticas de 1.º ESO (`teoria.js` y las clases `.teoria` y `.nota` de `sala.css`). Las materias de 4.º ESO son anteriores a esta norma: Matemáticas B ya sigue un esquema parecido y las demás están pendientes de revisión.
+
 ## Reglas técnicas
 
 | Regla | Concreción |
@@ -217,8 +234,9 @@ Si la materia aparecía en `proximas`, el recorrido deja de anunciarla en cuanto
 1. Ejecuta `npm test` y comprueba que pasa la suite, incluidas las pruebas del centro y de las materias.
 2. Ejecuta `npm run dev` y abre `/` o directamente `/4-eso/<materia>/<trimestre>/`. Revisa la entrega en escritorio y en móvil.
 3. Archivos: `cuerpo.html` solo tiene plantillas opcionales `data-actividad` y/o una plantilla `data-escenario`, y scripts propios, sin cromo del núcleo; `cabecera.html` solo tiene hojas propias; `materia.json` tiene los ids que el JS marca con `marcarAprobada` y toda plantilla `data-actividad` corresponde a uno de ellos, declara `apaisado` solo donde toca y no aparece en `entregas[].recursos`; todos los recursos declarados existen y no hay rutas externas.
-4. Navegación: el volver a la estantería es el mismo en todas las materias y es idéntico arriba y en el cierre; la navegación interna es la de la experiencia y vive dentro del escenario; si se usa `NavActividades`, la lista respeta el orden, la numeración y el «✓», y anterior y siguiente funcionan con teclado y foco visible.
-5. Progreso: el chip sube al aprobar una actividad con su id; `PanelCuaderno` ofrece «En este dispositivo · Guardar mi progreso», Recuperar y Borrar; el control «Sin conexión · Llevarme la materia para estudiar sin conexión» es distinto y descarga la entrega; borrar no afecta a otra materia.
-6. Pantalla: `AvisoGiro` aparece solo cuando la actividad activa declara `apaisado` (la materia de la API lo indica con `contexto.activar(id)`), no hay desbordamiento horizontal, las imágenes tienen texto alternativo, el contraste es suficiente, el anillo de foco es el del núcleo y con movimiento reducido no hay animaciones innecesarias.
-7. Consola y red: no hay errores, ni peticiones a otros dominios, ni cookies. Abre la compilación desde `file://` si la prueba lo permite.
-8. Licencias: los recursos no originales están registrados en [NOTICE](../NOTICE) con fuente, autoría y licencia, y las imágenes creadas con IA están indicadas.
+4. Apuntes: cada actividad tiene su hoja de teoría o su post-it, los ejemplos están recalculados y no repiten los ejercicios, y se consultan sin perder lo hecho.
+5. Navegación: el volver a la estantería es el mismo en todas las materias y es idéntico arriba y en el cierre; la navegación interna es la de la experiencia y vive dentro del escenario; si se usa `NavActividades`, la lista respeta el orden, la numeración y el «✓», y anterior y siguiente funcionan con teclado y foco visible.
+6. Progreso: el chip sube al aprobar una actividad con su id; `PanelCuaderno` ofrece «En este dispositivo · Guardar mi progreso», Recuperar y Borrar; el control «Sin conexión · Llevarme la materia para estudiar sin conexión» es distinto y descarga la entrega; borrar no afecta a otra materia.
+7. Pantalla: `AvisoGiro` aparece solo cuando la actividad activa declara `apaisado` (la materia de la API lo indica con `contexto.activar(id)`), no hay desbordamiento horizontal, las imágenes tienen texto alternativo, el contraste es suficiente, el anillo de foco es el del núcleo y con movimiento reducido no hay animaciones innecesarias.
+8. Consola y red: no hay errores, ni peticiones a otros dominios, ni cookies. Abre la compilación desde `file://` si la prueba lo permite.
+9. Licencias: los recursos no originales están registrados en [NOTICE](../NOTICE) con fuente, autoría y licencia, y las imágenes creadas con IA están indicadas.

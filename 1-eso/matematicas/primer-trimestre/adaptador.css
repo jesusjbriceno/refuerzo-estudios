@@ -43,7 +43,8 @@
 .fabrica-numeros :is(.nave, .zona, cdc-ascensor) { flex: 1 0 auto }
 .fabrica-numeros .zona { display: flex; flex-direction: column; box-sizing: border-box }
 .fabrica-numeros .zona:has(article:not([hidden])) { min-height: 0 }
-.fabrica-numeros .zona > .plano { align-self: flex-start; margin: 4px 0 10px }
+.fabrica-numeros .mandos { margin: 4px 0 10px }
+.fabrica-numeros .zona.leyendo { min-height: 0 }
 .fabrica-numeros .zona article { margin-block: auto }
 .fabrica-numeros cdc-ascensor { max-width: none; width: 100%; margin: 0; display: flex }
 .fabrica-numeros cdc-ascensor .fabrica { flex: 1; min-height: 440px }

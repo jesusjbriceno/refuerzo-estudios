@@ -201,7 +201,7 @@ test('Al superar una máquina el núcleo anuncia y el marcador recuenta',()=>{
 
 // ─── Contrato del paquete: independencia (S6) ────────────────────────────────
 test('Los scripts del paquete no conocen el núcleo ni la red',()=>{
-  for(const nombre of ['motor.js','ascensor.js','talleres.js','produccion.js','sala.js']){
+  for(const nombre of ['motor.js','ascensor.js','talleres.js','produccion.js','teoria.js','sala.js']){
     const fuente=leer(nombre)
     for(const prohibido of ['Materia','localStorage','fetch','http','XMLHttpRequest','sessionStorage'])
       assert.ok(!fuente.includes(prohibido),nombre+' contiene '+prohibido)
@@ -216,7 +216,7 @@ test('cuerpo.html declara el escenario, el marcador y los scripts en orden',()=>
   assert.match(cuerpo,/<p class="fabrica-marcador"><\/p>/)
   assert.match(cuerpo,/<cdc-sala-enteros><\/cdc-sala-enteros>/)
   const fuentes=[...cuerpo.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m=>m[1])
-  assert.deepEqual(fuentes,['motor.js','ascensor.js','talleres.js','produccion.js','sala.js','adaptador.js'],
+  assert.deepEqual(fuentes,['motor.js','ascensor.js','talleres.js','produccion.js','teoria.js','sala.js','adaptador.js'],
     'los scripts deben cargar en ese orden')
   assert.ok(cuerpo.trim().endsWith('<script src="adaptador.js"></script>'),'los scripts van al final')
   assert.ok(!cuerpo.includes('data-actividad'),'sin plantillas de actividad: la experiencia es libre')
@@ -246,4 +246,26 @@ test('La tabla de máquinas del adaptador coincide con materia.json',()=>{
   assert.deepEqual(ids,manifiesto.actividades.map(a=>a.id))
   assert.equal(bloque[1].includes('fichas: 1'),true,'Fichas necesita un único reto')
   assert.equal(bloque[1].includes('criba: 1'),true,'Criba necesita un único reto')
+})
+
+// ─── Apuntes de teoría ───────────────────────────────────────────────────────
+test('Cada máquina tiene su página de teoría completa y sus igualdades son ciertas',()=>{
+  const window={}
+  runInNewContext(leer('teoria.js'),{window})
+  const {paginas}=window.CdcTeoria
+  assert.equal(paginas.length,JSON.parse(leer('materia.json')).actividades.length)
+  let igualdades=0
+  for(const p of paginas){
+    for(const campo of ['titulo','idea','dibujo','regla','ejemplo','ojo','ahora'])
+      assert.ok(p[campo]?.trim(),p.titulo+' sin '+campo)
+    assert.ok(p.pasos.length>=3,p.titulo+' necesita tres pasos')
+    // Cálculos escritos solo con números: se comprueban con aritmética independiente.
+    const texto=[p.idea,p.dibujo,p.regla,...p.pasos,p.ojo].join(' | ').replace(/<[^>]+>/g,' ')
+    for(const [igualdad] of texto.matchAll(/[−(]*\d+\)?(?:\s[+−×÷]\s\(?−?\d+\)?)+(?:\s=\s−?\d+(?:\s[+−×÷]\s\(?−?\d+\)?)*)+/g)){
+      const lados=igualdad.split('=').map(l=>runInNewContext(l.replaceAll('−','-').replaceAll('×','*').replaceAll('÷','/')))
+      assert.ok(lados.every(v=>v===lados[0]),p.titulo+': '+igualdad)
+      igualdades++
+    }
+  }
+  assert.ok(igualdades>=18,'igualdades comprobadas: '+igualdades)
 })

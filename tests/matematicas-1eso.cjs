@@ -29,6 +29,17 @@ function comprobar(){
   function entrar(n){
     click('nav button:nth-child('+Math.ceil(n/3)+')')
     click('.puestos button:nth-child('+((n-1)%3+1)+')')
+    // La primera visita abre los apuntes; al practicar queda el post-it con la regla.
+    const apuntes=document.querySelector('.teoria')
+    exigir(apuntes.getClientRects().length>0&&!panel(),'máquina '+n+': no abre su teoría')
+    ancho('teoría '+n)
+    exigir(apuntes.scrollWidth<=apuntes.clientWidth+1,'teoría '+n+' desborda')
+    apuntes.querySelector('.practicar').click()
+    exigir(!apuntes.getClientRects().length,'máquina '+n+': la teoría no se cierra')
+    const nota=document.querySelector('.nota').getBoundingClientRect()
+    exigir(nota.width>0,'máquina '+n+': sin post-it')
+    const caja=panel()?.getBoundingClientRect()
+    if(caja)exigir(nota.right<=caja.left||nota.left>=caja.right||nota.bottom<=caja.top,'máquina '+n+': el post-it tapa el panel')
   }
   const salir=()=>click('.plano')
   let superadas=0
