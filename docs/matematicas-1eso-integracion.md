@@ -139,7 +139,7 @@ La puerta del aula de 1.º ESO ya existía en el patio (nodo `uno`, rumbo 90) co
 - `node tests/matematicas-1eso.cjs` recorre las nueve máquinas contra `dist` (`npm run build` antes) a 1280×800, 844×390 y 390×844: el chip del cuaderno va de «Cuaderno 0/9» a «9/9» con la regla de dominio, no hay desbordes horizontales, el marco se desplaza en vertical y los controles son alcanzables, las seis ilustraciones cargan, hay un único `<h1>`, los objetivos miden al menos 24 px, la sala y el progreso sobreviven a recargar, Guardar/Recuperar/Borrar funcionan y no hay errores de página ni peticiones externas. La CI la ejecuta tras `lengua.cjs`.
 
 - `node --test tests/matematicas-1eso-fracciones.test.mjs tests/matematicas-1eso-potencias.test.mjs` contiene las pruebas de los bancos de retos de los temas 2 y 3, portadas de los paquetes.
-- `node tests/matematicas-1eso-temas.cjs` resuelve tres retos por estación en los tres tamaños, con clics reales. Comprueba la primera visita con teoría, el repaso a mitad de un reto, el post-it, el progreso, el cambio de tema, la recuperación de la vista y que ningún control quede tapado, pequeño o fuera del marco.
+- `node tests/matematicas-1eso-temas.cjs` resuelve cuatro retos por estación en los tres tamaños, con clics reales. Comprueba que el primero, acertado con pista, no cuenta, la primera visita con teoría, el repaso a mitad de un reto, el post-it, el progreso, el cambio de tema, la recuperación de la vista y que ningún control quede tapado, pequeño o fuera del marco.
 
 ## Fuera de alcance
 
