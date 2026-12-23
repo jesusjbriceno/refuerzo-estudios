@@ -37,7 +37,10 @@ async function run(){
       await page.waitForSelector('body[data-vista="salida-90"]')
       await page.keyboard.press('ArrowUp')
       await page.waitForSelector('body[data-vista="uno-90"]')
+      // La puerta ya no lleva el puesto provisional: solo se anuncia la entrada,
+      // sin ninguna materia; «Matemáticas» aparece dentro, en la estantería.
       assert.match(await page.locator('#go').innerText(),/Entrar en 1.º ESO/)
+      assert.equal(await page.locator('#pins [data-action="mates1"]').count(),0,'sin puesto provisional en la puerta')
       await page.locator('#go').click()
       await page.waitForSelector('body[data-vista="aula1-90"]')
       for(const ajena of ['fisica','mates','bio','filo','lengua'])
