@@ -14,7 +14,7 @@ Siete actividades en `materia.json`: las seis islas (`cifras`, `mina`, `volcan`,
 
 ## Apuntes y post-its
 
-`teoria.js` añade siete hojas de cuaderno (una por isla y una para el barco) con idea, dibujo o tabla, regla, ejemplo resuelto, «¡Ojo!» y «Ahora tú». Se abren en la primera visita a cada isla o al barco, se cierran con Escape o con el botón visible «Volver a practicar» y se reabren con el botón «Cuaderno» sin desmontar el taller ni perder el ejercicio. Los ejemplos resueltos no reutilizan números de misiones ni de talleres y las pruebas recalculan su resultado. Los textos usan frases cortas, segunda persona y convenciones de español (coma decimal, espacio fino para miles, ×, ÷).
+`teoria.js` añade siete hojas de cuaderno (una por isla y una para el barco) con idea, dibujo o tabla, regla, ejemplo resuelto, «¡Ojo!» y «Ahora tú». Se abren en la primera visita a cada isla o al barco, se cierran con Escape o con el botón visible «Volver a practicar» y se reabren con el botón «Apuntes» sin desmontar el taller ni perder el ejercicio. Los ejemplos resueltos no reutilizan números de misiones ni de talleres y las pruebas recalculan su resultado. Los textos usan frases cortas, segunda persona y convenciones de español (coma decimal, espacio fino para miles, ×, ÷).
 
 `teoria.css` da estilo a `.teoria` y `.nota`, con una columna en pantallas estrechas, objetivos de al menos 24 px y respeto de `prefers-reduced-motion`. Los post-its se muestran dentro del taller, en flujo y sin tapar el ejercicio: Reino (Torres, Archivo, Taller, Puente, Faro y Ruinas), Mina (sus seis talleres), Volcán (los cinco), Isla de los divisores (los seis), Ciudad (los ocho), Puerto (los seis) y Barco (sus cuatro espacios).
 

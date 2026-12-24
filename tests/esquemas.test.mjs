@@ -32,7 +32,7 @@ function errorDe(mutador){
 
 test('cargarCentro valida y carga el centro camino-de-clase',()=>{
   assert.equal(datos.centro.nombre,'Camino de Clase')
-  assert.equal(catalogo.materias.length,6)
+  assert.equal(catalogo.materias.length,7)
   assert.deepEqual(Object.keys(planes).sort(),['4-eso/fisica','4-eso/matematicas-b'])
   assert.equal(esquemaDatosCentro.safeParse(datos).success,true)
 })
@@ -164,7 +164,7 @@ test('la compatibilidad del catálogo usa los adaptadores genéricos',()=>{
 })
 
 test('El aula de 1.º ESO es una sala propia con la puerta en uno',()=>{
-  assert.equal(navegacion.salas.length,2)
+  assert.equal(navegacion.salas.length,3)
   assert.deepEqual(navegacion.salas[1],{id:'aula1',nombre:'1.º ESO',entrada:'aula1',
     fondos:{'0':'aula-1eso-oeste.webp','90':'aula-1eso.webp','180':'aula-1eso-este.webp','270':'aula-1eso.webp'}})
   const entrada=navegacion.nodos.find(n=>n.id==='aula1')
@@ -178,6 +178,31 @@ test('El aula de 1.º ESO es una sala propia con la puerta en uno',()=>{
   assert.deepEqual(uno.salidas['90'],{a:'aula1',etiqueta:'Entrar en 1.º ESO',atras:false})
   assert.deepEqual(interacciones.puestos.find(p=>p.materia==='1-eso/matematicas'),
     {materia:'1-eso/matematicas',nodo:'estante1',rumbo:90,pin:[50,51],accion:'mates1'})
+})
+
+test('Primaria avanza una parada por curso y solo 5.º abre su aula',()=>{
+  const nodo=id=>navegacion.nodos.find(n=>n.id===id)
+  const paradas=['primaria','prim2','prim3','prim4','prim5']
+  assert.equal(nodo('0').salidas['180'].a,'primaria')
+  paradas.forEach((id,i)=>{
+    const n=nodo(id)
+    assert.deepEqual(n.xy,[0,-1-i],id+' posición')
+    assert.equal(new Set(Object.values(n.vistas)).size,4,id+' tiene una vista por rumbo')
+    assert.equal(n.salidas['0'].a,i?paradas[i-1]:'0',id+' vuelve')
+    if(i<4){
+      assert.equal(n.salidas['180'].a,paradas[i+1],id+' avanza')
+      assert.deepEqual(n.bloqueos,{'90':(i+1)+'.º de Primaria · Aula cerrada'})
+      assert.equal(n.salidas['90'],undefined)
+    }
+  })
+  assert.deepEqual(nodo('prim5').bloqueos,{'180':'6.º de Primaria · Próximamente'})
+  assert.deepEqual(nodo('prim5').salidas['90'],{a:'aula5p',etiqueta:'Entrar en 5.º de Primaria',atras:false})
+  assert.deepEqual(navegacion.salas[2],{id:'aula5p',nombre:'5.º de Primaria',entrada:'aula5p',
+    fondos:{'0':'aula-5primaria-oeste.webp','90':'aula-5primaria.webp','180':'aula-5primaria-este.webp','270':'aula-5primaria.webp'}})
+  assert.equal(nodo('aula5p').salidas['270'].a,'prim5')
+  assert.equal(nodo('estante5p').estante,true)
+  assert.deepEqual(interacciones.puestos.find(p=>p.materia==='5-primaria/matematicas'),
+    {materia:'5-primaria/matematicas',nodo:'estante5p',rumbo:90,pin:[50,51],accion:'mates5p'})
 })
 
 test('La estantería reserva su pin en la vista frontal de su sala',()=>{
@@ -206,7 +231,7 @@ test('próximas, pines y etiquetas de salida llegan al plano del recorrido',()=>
   assert.deepEqual(plano.salas,navegacion.salas)
   assert.deepEqual(plano.alias,navegacion.alias)
   assert.deepEqual(interacciones.puestos.map(p=>p.atajo),[
-    undefined,undefined,undefined,[92,50],[8,50],undefined
+    undefined,undefined,undefined,[92,50],[8,50],undefined,undefined
   ])
 })
 

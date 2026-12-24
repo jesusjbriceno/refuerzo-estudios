@@ -8,5 +8,5 @@
     {"id": "puerto", "titulo": "Puerto de los comerciantes", "tipo": "Isla"},
     {"id": "barco", "titulo": "Barco del explorador", "tipo": "Barco"}
   ],
-  "acento": "#ffc96a"
+  "acento": "#ffca59"
 }

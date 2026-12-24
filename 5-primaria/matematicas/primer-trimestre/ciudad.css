@@ -4,7 +4,6 @@
 .geo5 :is(button,input,select){font:inherit;font-weight:650;cursor:pointer;min-height:44px;border:2px solid #dbab60;padding:6px 10px;border-radius:12px}
 .geo5 button{background:#113f58;color:white}
 .geo5 :is([aria-current],button:hover,form button:first-of-type){background:#ffda8b;color:#372142}
-.geo5 :focus-visible{outline:3px solid #00a49d;outline-offset:2px}
 .geo5 article{margin:11vh auto 0;background:#fff9edfa;max-width:1100px;border:3px solid #e8c479;padding:clamp(10px,1.6vw,22px);border-radius:24px;box-shadow:0 12px 40px #18183688}
 .geo5 .intro{display:flex;align-items:center;gap:14px}
 .geo5 .atlas{flex:0 0 10%;aspect-ratio:1;background:url(atlas.webp) center/contain no-repeat}
@@ -13,7 +12,6 @@
 .geo5 .vista{border-radius:16px;background:radial-gradient(ellipse at 50% 40%,#236379,#10283a);color:white;display:flex;flex-direction:column;justify-content:center;padding:8px}
 .geo5 :is(canvas,svg){display:block;width:100%;aspect-ratio:4/3;touch-action:none;user-select:none}
 .geo5 :is(canvas,[data-v]){cursor:grab}
-.geo5 [data-v]:focus-visible{fill:white}
 .geo5 .dato{text-align:center;color:#ffdf91;font-weight:bold;margin:8px 0}
 .geo5 .ajustes label{width:100%}
 .geo5 .ajustes b{float:right}

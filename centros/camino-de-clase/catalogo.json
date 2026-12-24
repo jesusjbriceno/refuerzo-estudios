@@ -1,7 +1,8 @@
 {
   "cursos": [
     {"id": "4-eso", "nombre": "4.º de ESO"},
-    {"id": "1-eso", "nombre": "1.º de ESO"}
+    {"id": "1-eso", "nombre": "1.º de ESO"},
+    {"id": "5-primaria", "nombre": "5.º de Primaria"}
   ],
   "periodos": [
     {"id": "primer-trimestre", "nombre": "Primer trimestre", "abreviatura": "1.er T"},
@@ -122,6 +123,28 @@
             "teoria-potencias.js", "energia.js", "central.js", "temas.js", "adaptador.js",
             "cabina.webp", "fabrica.webp", "mesa.webp", "signos.webp", "clasificacion.webp", "produccion.webp",
             "obrador.webp", "geometria.webp", "mercado.webp", "central.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "curso": "5-primaria",
+      "id": "matematicas",
+      "nombre": "Matemáticas",
+      "marca": "Mat.",
+      "descripcion": "El primer trimestre en un archipiélago: seis islas con talleres, apuntes y misión final, y un barco para repasar.",
+      "hash": "matematicas-5primaria",
+      "entregas": [
+        {
+          "trimestre": "primer-trimestre",
+          "recursos": [
+            "mapa.css", "reino.css", "mina.css", "volcan.css", "isla.css", "ciudad.css", "puerto.css",
+            "barco.css", "teoria.css", "archipielago.css", "adaptador.css", "mapa.js", "numeros.js",
+            "reino.js", "operaciones.js", "mina.js", "potencias.js", "cubos.js", "volcan.js",
+            "divisibilidad.js", "isla.js", "geometria.js", "cuerpos.js", "ciudad.js", "decimales.js",
+            "puerto.js", "travesia.js", "barco.js", "misiones.js", "teoria.js", "archipielago.js",
+            "adaptador.js", "atlas.webp", "barco.webp", "ciudad.webp", "gestos.webp", "mapa.webp",
+            "mina.webp", "puerto.webp", "reino.webp", "templo.webp", "volcan.webp"
           ]
         }
       ]

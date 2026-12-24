@@ -40,11 +40,11 @@
    let abierta=false,focoPrevio=null
    const botonTeoria=document.createElement('button')
    botonTeoria.type='button';botonTeoria.dataset.teoria=id
-   botonTeoria.textContent='Cuaderno'
+   botonTeoria.textContent='Apuntes'
    botonTeoria.setAttribute('aria-controls','teoria-'+id)
    botonTeoria.setAttribute('aria-expanded','false')
    function actualizarBoton(){
-    botonTeoria.textContent=abierta?'Volver a practicar':'Cuaderno'
+    botonTeoria.textContent=abierta?'Volver a practicar':'Apuntes'
     botonTeoria.setAttribute('aria-expanded',String(abierta))
    }
    function focoTeoria(){

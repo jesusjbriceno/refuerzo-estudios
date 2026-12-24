@@ -48,6 +48,13 @@
       "rumbo": 90,
       "pin": [50, 51],
       "accion": "mates1"
+    },
+    {
+      "materia": "5-primaria/matematicas",
+      "nodo": "estante5p",
+      "rumbo": 90,
+      "pin": [50, 51],
+      "accion": "mates5p"
     }
   ],
   "proximas": [],

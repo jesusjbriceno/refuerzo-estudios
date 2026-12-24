@@ -78,6 +78,65 @@ async function run(){
       await page.waitForSelector('body[data-vista="uno-90"]')
       console.log('Aula de 1.º: paredes, estantería y salida OK')
     }catch(error){fallos.push('Aula de 1.º: '+error.message.split('\n')[0])}
+    // Primaria: desde el vestíbulo se avanza una parada por curso hasta 5.º; las
+    // demás puertas están cerradas. El aula de 5.º abre su materia en dos clics.
+    try{
+      await page.goto('about:blank')
+      await page.goto(home+'#pasillo')
+      await page.waitForSelector('body[data-vista="0-0"]')
+      for(const rumbo of ['0-90','0-180']){
+        await page.click('#right')
+        await page.waitForSelector('body[data-vista="'+rumbo+'"]')
+      }
+      assert.match(await page.locator('#go').innerText(),/Entrar en Primaria/)
+      const paradas=['primaria','prim2','prim3','prim4','prim5']
+      for(const parada of paradas){
+        await page.click('#go')
+        await page.waitForSelector('body[data-vista="'+parada+'-180"]')
+        assert.match(await page.locator('#photo').getAttribute('src'),new RegExp('Vista-'+parada+'-180'))
+        await page.click('#left')
+        await page.waitForSelector('body[data-vista="'+parada+'-90"]')
+        if(parada!=='prim5'){
+          assert.match(await page.locator('#go').innerText(),/Aula cerrada/)
+          assert.ok(await page.locator('#go').isDisabled(),parada+' cerrada')
+          await page.click('#right')
+          await page.waitForSelector('body[data-vista="'+parada+'-180"]')
+        }
+      }
+      assert.match(await page.locator('#go').innerText(),/Entrar en 5.º de Primaria/)
+      await page.click('#go')
+      await page.waitForSelector('body[data-vista="aula5p-90"]')
+      assert.match(await page.locator('#photo').getAttribute('src'),/aula-5primaria\.webp/)
+      for(const ajena of ['fisica','mates','bio','filo','lengua','mates1'])
+        assert.equal(await page.locator('#pins [data-action="'+ajena+'"]').count(),0,'pin de otra aula '+ajena)
+      await page.click('#right')
+      await page.waitForSelector('body[data-vista="aula5p-180"]')
+      assert.match(await page.locator('#photo').getAttribute('src'),/aula-5primaria-este\.webp/)
+      await page.click('#left')
+      await page.waitForSelector('body[data-vista="aula5p-90"]')
+      await page.click('#left')
+      await page.waitForSelector('body[data-vista="aula5p-0"]')
+      assert.match(await page.locator('#photo').getAttribute('src'),/aula-5primaria-oeste\.webp/)
+      await page.click('#right')
+      await page.waitForSelector('body[data-vista="aula5p-90"]')
+      await page.click('#back')
+      await page.waitForSelector('body[data-vista="prim5-90"]')
+      await page.click('#right')
+      await page.waitForSelector('body[data-vista="prim5-180"]')
+      assert.match(await page.locator('#go').innerText(),/6.º de Primaria · Próximamente/)
+      for(const parada of ['prim4','prim3','prim2','primaria','0']){
+        await page.click('#back')
+        await page.waitForSelector('body[data-vista="'+parada+'-180"]')
+      }
+      await page.goto(home+'#aula5p')
+      await page.waitForSelector('body[data-vista="aula5p-90"]')
+      await page.locator('#pins [data-action="mates5p"]').click()
+      await page.waitForSelector('body[data-vista="estante5p-90"]')
+      assert.match(await page.locator('#go').innerText(),/Repaso de Matemáticas/)
+      await page.locator('#go').click()
+      await page.waitForURL('**/5-primaria/matematicas/primer-trimestre/index.html')
+      console.log('Primaria: cinco paradas, aula de 5.º y vuelta OK')
+    }catch(error){fallos.push('Primaria: '+error.message.split('\n')[0])}
     // La entrada de 4.º sigue mostrando solo sus materias.
     try{
       await page.goto(home+'#aula')
@@ -87,11 +146,10 @@ async function run(){
       assert.equal(await page.locator('#pins [data-action="mates1"]').count(),0,'pin de 1.º en 4.º')
       console.log('Aula de 4.º: solo sus materias OK')
     }catch(error){fallos.push('Aula de 4.º: '+error.message.split('\n')[0])}
-    // Asomarse a las alas cerradas: en el cruce, el pin sobre la barrera muestra
+    // Asomarse al ala cerrada: en el cruce, el pin sobre la barrera muestra
     // el pasillo solo para mirar, con «Próximamente» y «Volver al vestíbulo».
     for(const caso of [
-      {rumbos:['0-90'],pin:'Asomarse a Bachillerato',pose:'bachillerato-90',vista:'Vista-bachillerato-90'},
-      {rumbos:['0-90','0-180'],pin:'Asomarse a Primaria',pose:'primaria-180',vista:'Vista-primaria-180'}
+      {rumbos:['0-90'],pin:'Asomarse a Bachillerato',pose:'bachillerato-90',vista:'Vista-bachillerato-90'}
     ]){
       try{
         await page.goto('about:blank')

@@ -42,6 +42,11 @@ function idsDeRetos(m){
     const mesas=leerJson(join(dir,'cafe.json')).mesas.map(m=>m.inicio)
     return [...epocas,...mesas]
   }
+  if(m.curso==='5-primaria'){
+    // El mapa del archipiélago declara los destinos que abre y aprueba la experiencia.
+    const fuente=readFileSync(join(dir,'mapa.js'),'utf8')
+    return [...fuente.matchAll(/^\s*\['([a-z]+)','/gm)].map(c=>c[1])
+  }
   // API: el id declarado es la plantilla data-actividad; la experiencia aprueba con el contexto.
   const plantillas=[...readFileSync(join(dir,'cuerpo.html'),'utf8').matchAll(/<template data-actividad="([^"]+)">/g)].map(c=>c[1])
   if(plantillas.length)return plantillas

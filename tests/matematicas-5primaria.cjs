@@ -1,7 +1,6 @@
 // Prueba de navegador de Matemáticas de 5.º de Primaria contra una copia de prueba
-// del centro con la materia registrada en un puesto temporal, porque el catálogo
-// real todavía no la incluye. Recorre todas las rutas, las misiones y el estado a
-// 1366×768 y 390×844.   node tests/matematicas-5primaria.cjs
+// del centro. Recorre todas las rutas, las misiones y el estado a 1366×768 y
+// 390×844.   node tests/matematicas-5primaria.cjs
 const {chromium}=require('playwright')
 const assert=require('node:assert/strict')
 const fs=require('node:fs')
@@ -23,35 +22,11 @@ const DESTINOS=[
 const MISIONES=['cifras','mina','volcan','templo','ciudad','puerto']
 const IMAGENES=['atlas','mapa','reino','mina','volcan','templo','ciudad','puerto','barco','gestos']
 
-function registrarMateria(tmp){
-  const carpeta=path.join(tmp,ENTREGA)
-  const recursos=fs.readdirSync(carpeta)
-    .filter(n=>!['materia.json','cuerpo.html','cabecera.html'].includes(n)).sort()
-  const rutaCatalogo=path.join(tmp,'centros','camino-de-clase','catalogo.json')
-  const catalogo=JSON.parse(fs.readFileSync(rutaCatalogo,'utf8'))
-  if(!catalogo.cursos.some(c=>c.id==='5-primaria'))
-    catalogo.cursos.push({id:'5-primaria',nombre:'5.º de Primaria'})
-  catalogo.materias.push({
-    curso:'5-primaria',id:'matematicas',nombre:'Matemáticas',marca:'Mat.',
-    descripcion:'Explora el archipiélago de los números con talleres por islas y misiones finales.',
-    hash:'matematicas-5primaria',
-    entregas:[{trimestre:'primer-trimestre',recursos}]
-  })
-  fs.writeFileSync(rutaCatalogo,JSON.stringify(catalogo,null,2)+'\n')
-  const rutaInteracciones=path.join(tmp,'centros','camino-de-clase','interacciones.json')
-  const interacciones=JSON.parse(fs.readFileSync(rutaInteracciones,'utf8'))
-  interacciones.puestos.push({
-    materia:'5-primaria/matematicas',nodo:'3',rumbo:0,pin:[10,90],accion:'mates5p',orden:90
-  })
-  fs.writeFileSync(rutaInteracciones,JSON.stringify(interacciones,null,2)+'\n')
-}
-
 async function run(){
   const {copiarProyecto,construir}=await import('./compilacion.mjs')
   const tmp=copiarProyecto()
   const browser=await chromium.launch(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{})
   try{
-    registrarMateria(tmp)
     construir(tmp)
     const url=pathToFileURL(path.join(tmp,'dist',ENTREGA,'index.html')).href
     for(const [width,height] of [[1366,768],[390,844]]){

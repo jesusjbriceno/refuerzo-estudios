@@ -2,7 +2,7 @@
   "version": 1,
   "titulo": "Camino de Clase",
   "inicio": {"nodo": "salida", "rumbo": 90},
-  "alias": {"pasillo": "0", "aula": "2", "aula1": "aula1"},
+  "alias": {"pasillo": "0", "aula": "2", "aula1": "aula1", "aula5p": "aula5p"},
   "salas": [
     {
       "id": "aula",
@@ -25,6 +25,17 @@
         "180": "aula-1eso-este.webp",
         "270": "aula-1eso.webp"
       }
+    },
+    {
+      "id": "aula5p",
+      "nombre": "5.º de Primaria",
+      "entrada": "aula5p",
+      "fondos": {
+        "0": "aula-5primaria-oeste.webp",
+        "90": "aula-5primaria.webp",
+        "180": "aula-5primaria-este.webp",
+        "270": "aula-5primaria.webp"
+      }
     }
   ],
   "nodos": [
@@ -35,28 +46,93 @@
       "vistas": {
         "0": "vistas/Vista-0-0.webp?v=3",
         "90": "vistas/Vista-0-90.webp?v=3",
-        "180": "vistas/Vista-0-180.webp?v=3",
+        "180": "vistas/Vista-0-180.webp?v=4",
         "270": "vistas/Vista-0-270.webp?v=2"
       },
       "salidas": {
         "0": {"a": "uno"},
         "90": {"a": "bachillerato", "etiqueta": "Asomarse a Bachillerato", "atras": false},
-        "180": {"a": "primaria", "etiqueta": "Asomarse a Primaria", "atras": false}
+        "180": {"a": "primaria", "etiqueta": "Entrar en Primaria"}
       }
     },
     {
       "id": "primaria",
-      "nombre": "Pasillo de Primaria",
+      "nombre": "1.º de Primaria",
       "xy": [0, -1],
       "vistas": {
-        "0": "vistas/Vista-primaria-180.webp?v=2",
-        "90": "vistas/Vista-primaria-180.webp?v=2",
+        "0": "vistas/Vista-primaria-0.webp?v=1",
+        "90": "vistas/Vista-primaria-90.webp?v=1",
         "180": "vistas/Vista-primaria-180.webp?v=2",
-        "270": "vistas/Vista-primaria-180.webp?v=2"
+        "270": "vistas/Vista-primaria-270.webp?v=1"
       },
-      "bloqueos": {"180": "Primaria · Próximamente"},
+      "bloqueos": {"90": "1.º de Primaria · Aula cerrada"},
       "salidas": {
-        "0": {"a": "0", "etiqueta": "Volver al vestíbulo", "atras": "Volver al vestíbulo"}
+        "0": {"a": "0", "etiqueta": "Volver al vestíbulo", "atras": "Volver al vestíbulo"},
+        "180": {"a": "prim2"}
+      }
+    },
+    {
+      "id": "prim2",
+      "nombre": "2.º de Primaria",
+      "xy": [0, -2],
+      "vistas": {
+        "0": "vistas/Vista-prim2-0.webp?v=1",
+        "90": "vistas/Vista-prim2-90.webp?v=1",
+        "180": "vistas/Vista-prim2-180.webp?v=1",
+        "270": "vistas/Vista-prim2-270.webp?v=1"
+      },
+      "bloqueos": {"90": "2.º de Primaria · Aula cerrada"},
+      "salidas": {
+        "0": {"a": "primaria"},
+        "180": {"a": "prim3"}
+      }
+    },
+    {
+      "id": "prim3",
+      "nombre": "3.º de Primaria",
+      "xy": [0, -3],
+      "vistas": {
+        "0": "vistas/Vista-prim3-0.webp?v=1",
+        "90": "vistas/Vista-prim3-90.webp?v=1",
+        "180": "vistas/Vista-prim3-180.webp?v=1",
+        "270": "vistas/Vista-prim3-270.webp?v=1"
+      },
+      "bloqueos": {"90": "3.º de Primaria · Aula cerrada"},
+      "salidas": {
+        "0": {"a": "prim2"},
+        "180": {"a": "prim4"}
+      }
+    },
+    {
+      "id": "prim4",
+      "nombre": "4.º de Primaria",
+      "xy": [0, -4],
+      "vistas": {
+        "0": "vistas/Vista-prim4-0.webp?v=1",
+        "90": "vistas/Vista-prim4-90.webp?v=1",
+        "180": "vistas/Vista-prim4-180.webp?v=1",
+        "270": "vistas/Vista-prim4-270.webp?v=1"
+      },
+      "bloqueos": {"90": "4.º de Primaria · Aula cerrada"},
+      "salidas": {
+        "0": {"a": "prim3"},
+        "180": {"a": "prim5"}
+      }
+    },
+    {
+      "id": "prim5",
+      "nombre": "5.º de Primaria",
+      "xy": [0, -5],
+      "vistas": {
+        "0": "vistas/Vista-prim5-0.webp?v=1",
+        "90": "vistas/Vista-prim5-90.webp?v=1",
+        "180": "vistas/Vista-prim5-180.webp?v=1",
+        "270": "vistas/Vista-prim5-270.webp?v=1"
+      },
+      "bloqueos": {"180": "6.º de Primaria · Próximamente"},
+      "salidas": {
+        "0": {"a": "prim4"},
+        "90": {"a": "aula5p", "etiqueta": "Entrar en 5.º de Primaria", "atras": false}
       }
     },
     {
@@ -81,7 +157,7 @@
       "vistas": {
         "0": "vistas/Vista-uno-0.webp?v=3",
         "90": "vistas/Vista-uno-90.webp?v=3",
-        "180": "vistas/Vista-uno-180.webp?v=3",
+        "180": "vistas/Vista-uno-180.webp?v=4",
         "270": "vistas/Vista-uno-270.webp?v=2"
       },
       "salidas": {
@@ -98,7 +174,7 @@
       "vistas": {
         "0": "vistas/Vista-dos-0.webp?v=2",
         "90": "vistas/Vista-dos-90.webp?v=2",
-        "180": "vistas/Vista-dos-180.webp?v=3",
+        "180": "vistas/Vista-dos-180.webp?v=4",
         "270": "vistas/Vista-dos-270.webp?v=2"
       },
       "bloqueos": {"90": "2.º ESO · Aula cerrada"},
@@ -114,7 +190,7 @@
       "vistas": {
         "0": "vistas/Vista-1-0.webp?v=2",
         "90": "vistas/Vista-1-90.webp?v=2",
-        "180": "vistas/Vista-1-180.webp?v=3",
+        "180": "vistas/Vista-1-180.webp?v=4",
         "270": "vistas/Vista-1-270.webp?v=2"
       },
       "bloqueos": {"90": "3.º ESO · Aula cerrada"},
@@ -217,6 +293,27 @@
       "escala": 3.75,
       "salidas": {
         "270": {"a": "aula1", "etiqueta": "Volver al aula", "atras": "Volver al aula"}
+      }
+    },
+    {
+      "id": "aula5p",
+      "nombre": "Dentro de 5.º de Primaria",
+      "xy": [1, -5],
+      "sala": "aula5p",
+      "salidas": {
+        "90": {"a": "estante5p", "etiqueta": "Ir a la estantería", "atras": "Ir a la estantería"},
+        "270": {"a": "prim5", "etiqueta": "Salir del aula", "atras": "Salir del aula"}
+      }
+    },
+    {
+      "id": "estante5p",
+      "nombre": "Estantería · Matemáticas",
+      "xy": [2, -5],
+      "sala": "aula5p",
+      "estante": true,
+      "escala": 3.75,
+      "salidas": {
+        "270": {"a": "aula5p", "etiqueta": "Volver al aula", "atras": "Volver al aula"}
       }
     }
   ]
