@@ -1,7 +1,6 @@
 // Prueba de navegador de Matemáticas de 5.º de Primaria contra una copia de prueba
-// del centro con la materia registrada en un puesto temporal, porque el catálogo
-// real todavía no la incluye. Recorre todas las rutas, las misiones y el estado a
-// 1366×768 y 390×844.   node tests/matematicas-5primaria.cjs
+// del centro. Recorre todas las rutas, las misiones y el estado a 1366×768 y
+// 390×844.   node tests/matematicas-5primaria.cjs
 const {chromium}=require('playwright')
 const assert=require('node:assert/strict')
 const fs=require('node:fs')
@@ -23,35 +22,11 @@ const DESTINOS=[
 const MISIONES=['cifras','mina','volcan','templo','ciudad','puerto']
 const IMAGENES=['atlas','mapa','reino','mina','volcan','templo','ciudad','puerto','barco','gestos']
 
-function registrarMateria(tmp){
-  const carpeta=path.join(tmp,ENTREGA)
-  const recursos=fs.readdirSync(carpeta)
-    .filter(n=>!['materia.json','cuerpo.html','cabecera.html'].includes(n)).sort()
-  const rutaCatalogo=path.join(tmp,'centros','camino-de-clase','catalogo.json')
-  const catalogo=JSON.parse(fs.readFileSync(rutaCatalogo,'utf8'))
-  if(!catalogo.cursos.some(c=>c.id==='5-primaria'))
-    catalogo.cursos.push({id:'5-primaria',nombre:'5.º de Primaria'})
-  catalogo.materias.push({
-    curso:'5-primaria',id:'matematicas',nombre:'Matemáticas',marca:'Mat.',
-    descripcion:'Explora el archipiélago de los números con talleres por islas y misiones finales.',
-    hash:'matematicas-5primaria',
-    entregas:[{trimestre:'primer-trimestre',recursos}]
-  })
-  fs.writeFileSync(rutaCatalogo,JSON.stringify(catalogo,null,2)+'\n')
-  const rutaInteracciones=path.join(tmp,'centros','camino-de-clase','interacciones.json')
-  const interacciones=JSON.parse(fs.readFileSync(rutaInteracciones,'utf8'))
-  interacciones.puestos.push({
-    materia:'5-primaria/matematicas',nodo:'3',rumbo:0,pin:[10,90],accion:'mates5p',orden:90
-  })
-  fs.writeFileSync(rutaInteracciones,JSON.stringify(interacciones,null,2)+'\n')
-}
-
 async function run(){
   const {copiarProyecto,construir}=await import('./compilacion.mjs')
   const tmp=copiarProyecto()
   const browser=await chromium.launch(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{})
   try{
-    registrarMateria(tmp)
     construir(tmp)
     const url=pathToFileURL(path.join(tmp,'dist',ENTREGA,'index.html')).href
     for(const [width,height] of [[1366,768],[390,844]]){
@@ -130,6 +105,25 @@ async function run(){
           assert.ok(b.width>=24&&b.height>=24,b.id+': objetivo menor de 24 px')
         }
       }
+
+      // Los huecos del puente se dibujan y se rellenan uno a uno, sin símbolos sueltos.
+      await page.locator('.escenario .mat5-mapa button[data-isla="cifras"]').click()
+      await esperarRuta('cifras')
+      await cerrarTeoria()
+      await page.locator('.reino5 nav button',{hasText:'Puente'}).click()
+      const puente=()=>page.locator('.reino5 .puente > span').evaluateAll(l=>l.map(x=>x.classList.contains('hueco')?'hueco':x.textContent))
+      assert.deepEqual(await puente(),Array(4).fill('hueco'),'el puente empieza con cuatro huecos a '+medida)
+      const piedra=page.locator('.reino5 .opciones button').first(),valor=await piedra.innerText()
+      await piedra.click()
+      assert.deepEqual(await puente(),[valor,'hueco','hueco','hueco'],'la piedra ocupa el primer hueco a '+medida)
+      for(let k=0;k<3;k++)await page.locator('.reino5 .opciones button').first().click()
+      assert.equal((await puente()).filter(x=>x==='hueco').length,0,'el puente queda completo a '+medida)
+      await revisar('puente completo')
+      await page.locator('.reino5 [data-a="des"]').click()
+      assert.equal((await puente())[3],'hueco','deshacer devuelve el hueco a '+medida)
+      await page.evaluate(()=>sessionStorage.clear())
+      await page.reload()
+      await page.waitForSelector('.escenario .mat5-mapa')
 
       // Apuntes: la primera visita abre la hoja, Escape la cierra y devuelve el foco;
       // el botón visible la reabre sin perder el ejercicio en curso.

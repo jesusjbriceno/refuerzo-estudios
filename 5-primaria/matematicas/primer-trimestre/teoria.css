@@ -77,7 +77,6 @@
   border-radius: 10px;
   box-shadow: 0 4px #132942;
 }
-.arch08 .teoria button:focus-visible { outline: 3px solid #00a49d; outline-offset: 2px; }
 .arch08 .teoria button:hover { background: #ffdf95; }
 .arch08 .nota {
   margin: 10px 0 0;

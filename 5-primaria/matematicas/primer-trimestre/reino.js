@@ -1,5 +1,6 @@
 (() => {
  const {letras,bloques,romano,digitos,valores,redondear,azar,grande,fmt}=globalThis.Mat5Numeros
+ const HUECO='<span class="hueco" role="img" aria-label="hueco"></span>'
  const nombres=['Torres','Archivo','Taller','Puente','Faro','Ruinas']
  const titulos=['Las torres de los números','El archivo real','La máquina descomponedora','El puente de los gigantes','El faro de las aproximaciones','Las ruinas romanas']
  const teoria=[
@@ -46,12 +47,12 @@
     return reto('Escribe en cifras este documento del rey. <strong>'+letras(n)+'</strong>',n,['Separa millones, miles y unidades.','El grupo central es '+String(n).slice(-6,-3)+'.'],fmt(n))
    }
    if(t===2){
-    if(modo) return reto('Completa la pieza que falta.<strong>'+fmt(n)+' = '+v.map((x,j)=>j===i?'□':x?fmt(x):'').filter(Boolean).join(' + ')+'</strong>',v[i],['Busca las '+posiciones[i]+'.','La cifra es '+d[i]+'.'],sum)
+    if(modo) return reto('Completa la pieza que falta.<strong>'+fmt(n)+' = '+v.map((x,j)=>j===i?HUECO:x?fmt(x):'').filter(Boolean).join(' + ')+'</strong>',v[i],['Busca las '+posiciones[i]+'.','La cifra es '+d[i]+'.'],sum)
     return reto('Reconstruye el número.<strong>'+sum+'</strong>',n,['Empieza por los millones.','Escribe cero en las posiciones ausentes.'],fmt(n))
    }
    if(t===3){
     const sorted=[...lista].sort((a,b)=>a-b)
-    return 'Coloca las piedras de menor a mayor.<div class="opciones">'+lista.filter(x=>!orden.includes(x)).map(x=>boton(fmt(x),'ord'+x)).join('')+'</div><strong>'+ (orden.map(fmt).join(' < ')||'□ < □ < □ < □')+'</strong>'+boton('Deshacer','des')+' '+boton('Pista','ayuda')+(orden.length===4?boton('Comprobar','orden'):'')
+    return 'Coloca las piedras de menor a mayor.<div class="opciones">'+lista.filter(x=>!orden.includes(x)).map(x=>boton(fmt(x),'ord'+x)).join('')+'</div><strong class="puente">'+lista.map((x,k)=>(k?'<i>&lt;</i>':'')+(k<orden.length?'<span>'+fmt(orden[k])+'</span>':HUECO)).join('')+'</strong>'+boton('Deshacer','des')+' '+boton('Pista','ayuda')+(orden.length===4?boton('Comprobar','orden'):'')
    }
    if(t===4){
     const u=10**(8-i),a=Math.floor(n/u)*u,b=a+u

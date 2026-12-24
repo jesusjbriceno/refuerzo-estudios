@@ -5,7 +5,6 @@
 .arch08 :is(.ruta08,.mision08) :is(button,input){font:inherit;font-weight:650;cursor:pointer;min-height:44px;border:2px solid #e8ba6e;border-radius:12px;padding:6px 12px;color:#fff6e3;background:#123d4c}
 .arch08 :is(.ruta08,.mision08) button:hover{background:#ffdf95;color:#17394a}
 .arch08 .escena08>section{min-height:calc(100dvh - 54px)}
-.arch08 .escena08 button:focus-visible,.arch08 .ruta08 button:focus-visible{outline:3px solid #ffdc7b;outline-offset:1px;box-shadow:0 0 0 6px #082c3e}
 .arch08 .escena08 article{color:#163d4b}
 .arch08 .escena08 .atlas[data-gesto]{background-image:url(gestos.webp);background-repeat:no-repeat;background-size:300% 200%;background-position:0 0;aspect-ratio:1}
 .arch08 .escena08 .atlas[data-gesto=bien]{background-position:50% 0}

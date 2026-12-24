@@ -4,7 +4,6 @@
 .vol5 :is(button,input){font:inherit;font-weight:650;cursor:pointer;min-height:44px;border:2px solid #dcb464;padding:6px 12px;border-radius:12px}
 .vol5 button{background:#242544;color:white}
 .vol5 :is([aria-current],button:hover,form button:first-of-type){background:#ffda8b;color:#372142}
-.vol5 :focus-visible{outline:3px solid #00a49d;outline-offset:2px}
 .vol5 article{margin:12vh auto 0;background:#fff9edfa;max-width:1040px;border:3px solid #e8c479;padding:clamp(10px,1.6vw,24px);border-radius:24px;box-shadow:0 12px 40px #18183688}
 .vol5 .intro{display:flex;align-items:center;gap:14px}
 .vol5 .atlas{flex:0 0 11%;aspect-ratio:1;background:url(atlas.webp) center/contain no-repeat}

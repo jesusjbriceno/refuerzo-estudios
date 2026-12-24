@@ -228,8 +228,10 @@ def study_wing(name,origin,angle,width,topics,colors):
 def sign(x,y,z,t,a,w,c=ink):
  cube(x,y,z,w,.09,.55,c).rotation_euler.z=a
  label(x+.06*math.sin(a),y-.06*math.cos(a),z,t,min(.32,1.4*w/len(t)),white,a)
-for x,y,a,t,msg in [(0,-.96,math.pi,'PRIMARIA','SUELO MOJADO'),(3.12,.8,-math.pi/2,'BACHILLERATO','EN OBRAS')]:
+for x,y,a,t,msg in [(0,-.96,math.pi,'PRIMARIA',''),(3.12,.8,-math.pi/2,'BACHILLERATO','EN OBRAS')]:
  sign(x,y,2.24 if y<0 else 2.55,t,a,2.9)
+ # Primaria está abierta: conserva el cartel colgado y pierde la barrera.
+ if y<0:continue
  for j in [-1,1]:
   cube(x+j*math.cos(a),y+j*math.sin(a),.58,.12,.12,1.16,ink)
  for j in range(-6,7):
@@ -274,7 +276,9 @@ s.render.image_settings.file_format='WEBP';s.render.image_settings.quality=88
 s.render.use_persistent_data=True
 s.render.threads_mode='FIXED';s.render.threads=8
 s.render.filepath='//referencias-blender/'
-for name,x,y in [('0',0,.8),('uno',0,3.9),('dos',0,7.15),('1',0,10.4),('salida',-4.4,3.9),('patio',-8,3.9)]:
+for name,x,y in [('0',0,.8),('uno',0,3.9),('dos',0,7.15),('1',0,10.4),('salida',-4.4,3.9),('patio',-8,3.9),
+ # Una parada por curso; la primera encuadra el mural y la puerta de 1.º.
+ ('primaria',0,-3.8),('prim2',0,-8.5),('prim3',0,-14.5),('prim4',0,-20.5),('prim5',0,-26.5)]:
  for h in range(0,360,90):
   b.ops.object.camera_add(location=(x,y,1.57),rotation=(math.pi/2,0,-math.radians(h)))
   cam=b.context.object;cam.name=f'Vista-{name}-{h}';cam.data.lens=17

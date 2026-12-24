@@ -22,7 +22,7 @@
    const ceros='0'.repeat(j)
    for(const [k,x] of [...String(a)].reverse().entries()){
     const total=x*y+lleva,cuenta=x+' × '+y+' + '+lleva
-    const tablero=ver()+'\n'+linea('□'+parcial+ceros)
+    const tablero=ver()+'\n'+linea('?'+parcial+ceros)
     f.paso('Fila '+(j+1)+' · '+cuenta+'. ¿Qué cifra escribes?',total%10,'Suma la llevada y mira las unidades.',cuenta+' = '+total+'. Escribe '+total%10+'.',tablero)
     parcial=total%10+parcial
     lleva=Math.floor(total/10)
@@ -76,7 +76,7 @@
    f.paso('¿Qué producto debería marcar la báscula?',a*b,'Multiplica los factores sin copiar la etiqueta.',a+' × '+b+' = '+a*b,a+' × '+b+'\nEtiqueta: '+p)
    f.paso('¿Cuántas unidades de más marca la etiqueta?',mal,'Si coincide, escribe 0.',p+' − '+a*b+' = '+mal,'Etiqueta: '+p+'\nProducto: '+a*b)
    f.paso('Comprueba el producto correcto. ¿Qué factor recuperas?',a,'Deshaz la multiplicación.',a*b+' ÷ '+b+' = '+a,a*b+' ÷ '+b)
-   f.paso('Un minero propone este reparto. ¿Qué resto ha anotado?',b+r,'Resta los grupos completos del total.',n+' − '+b+' × '+(a-1)+' = '+(b+r),n+' = '+b+' × '+(a-1)+' + □')
+   f.paso('Un minero propone este reparto. ¿Qué resto ha anotado?',b+r,'Resta los grupos completos del total.',n+' − '+b+' × '+(a-1)+' = '+(b+r),n+' = '+b+' × '+(a-1)+' + ?')
    f.paso('Ese resto aún permite otro grupo. ¿Qué resto es válido?',r,'Quita un grupo de '+b+'.',b+r+' − '+b+' = '+r,'Resto anotado: '+(b+r))
    f.fin=n+' = '+b+' × '+a+' + '+r
    return f

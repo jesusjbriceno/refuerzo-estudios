@@ -33,3 +33,6 @@ test('Recursos locales, WebP y UTF-8',()=>{
  for(const n of archivos)
   assert.ok(!/(^demo\.|^prueba\.|\.md$|\.test\.mjs$)/.test(n),'sobra '+n)
 })
+test('Los huecos no usan «□», que parece un carácter sin cargar',()=>{
+ for(const n of readdirSync(entrega).filter(x=>x.endsWith('.js')))assert.doesNotMatch(leer(n),/□/,n)
+})
