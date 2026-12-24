@@ -2,7 +2,8 @@ import registro from '../comun/materias.js'
 const ficha=id=>registro.materias.find(m=>m.id===id)
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {Retos, Progreso} from '../comun/progreso.js'
+import {Retos, Progreso, CopiaIlegible} from '../comun/progreso.js'
+import compat from '../comun/compatibilidad.js'
 
 function navegador(datos={}){
   const memoria=new Map(Object.entries(datos))
@@ -110,4 +111,64 @@ test('La v2 tiene prioridad y la cuota agotada conserva la copia anterior',()=>{
   p.retos.responder('m',true)
   assert.throws(()=>p.guardar(),{name:'QuotaExceededError'})
   assert.deepEqual(p.leer().results,{n:true})
+})
+
+const VIEJA='caminodeclase:1-eso:matematicas:primer-trimestre:v2'
+const NUEVA='caminodeclase:2-eso:matematicas:primer-trimestre:v2'
+const entregaMatematicas2=()=>({
+  curso:'2-eso',id:'matematicas',trimestre:'primer-trimestre',
+  adaptador:compat.traslado({claves:[VIEJA]})
+})
+
+test('Matemáticas de 2.º ESO recupera la copia de 1.º ESO y la guarda en la clave nueva',()=>{
+  const ids=['ascensor','fichas','signos']
+  const vieja={last:'fichas',results:{ascensor:true,fichas:false},practica:{ascensor:{nota:1}}}
+  const store=navegador({[VIEJA]:JSON.stringify(vieja)})
+  const p=new Progreso(entregaMatematicas2(),new Retos(ids),store)
+  assert.deepEqual(p.claves,[NUEVA,VIEJA])
+  const dato=p.leer()
+  assert.deepEqual(dato.results,{ascensor:true,fichas:false})
+  assert.equal(dato.last,'fichas')
+  assert.deepEqual(dato.practica,{ascensor:{nota:1}},'no se pierde la práctica guardada')
+  p.recuperar(dato)
+  assert.equal(p.retos.estado('ascensor'),true)
+  p.guardar()
+  const guardada=JSON.parse(store.getItem(NUEVA))
+  assert.deepEqual(guardada.results,{ascensor:true,fichas:false})
+  assert.deepEqual(guardada.practica,{ascensor:{nota:1}})
+  assert.ok(store.getItem(VIEJA),'la clave antigua no se borra al guardar')
+})
+
+test('La clave nueva de Matemáticas de 2.º ESO tiene prioridad sobre la antigua de 1.º ESO',()=>{
+  const store=navegador({
+    [VIEJA]:JSON.stringify({last:'fichas',results:{ascensor:false},practica:{}}),
+    [NUEVA]:JSON.stringify({last:'signos',results:{ascensor:true,signos:true},practica:{}})
+  })
+  const p=new Progreso(entregaMatematicas2(),new Retos(['ascensor','fichas','signos']),store)
+  const dato=p.leer()
+  assert.deepEqual(dato.results,{ascensor:true,signos:true})
+  assert.equal(dato.last,'signos')
+})
+
+test('Borrar el progreso de Matemáticas de 2.º ESO elimina la clave nueva y la antigua',()=>{
+  const store=navegador({
+    [VIEJA]:JSON.stringify({last:'fichas',results:{ascensor:true},practica:{}}),
+    [NUEVA]:JSON.stringify({last:'fichas',results:{ascensor:true},practica:{}}),
+    otra:'intacta'
+  })
+  const p=new Progreso(entregaMatematicas2(),new Retos(['ascensor','fichas']),store)
+  p.borrar()
+  assert.equal(store.memoria.has(NUEVA),false)
+  assert.equal(store.memoria.has(VIEJA),false)
+  assert.equal(store.getItem('otra'),'intacta')
+})
+
+test('Una copia antigua corrupta o con forma desconocida sigue lanzando CopiaIlegible',()=>{
+  for(const crudo of ['{',JSON.stringify({results:null}),JSON.stringify({results:[]}),
+    JSON.stringify({results:{ascensor:'sí'}}),JSON.stringify({last:'ascensor'})]){
+    const store=navegador({[VIEJA]:crudo})
+    const p=new Progreso(entregaMatematicas2(),new Retos(['ascensor','fichas']),store)
+    assert.throws(()=>p.leer(),error=>error instanceof CopiaIlegible,'debe lanzar CopiaIlegible con '+crudo)
+    assert.equal(store.getItem(VIEJA),crudo,'la copia dañada no se borra')
+  }
 })

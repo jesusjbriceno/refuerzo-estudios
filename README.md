@@ -8,10 +8,10 @@
 
 **Software libre y gratuito para aprender experimentando.** Un docente puede proyectar una simulación y pedir una predicción antes de mover el primer control. Un estudiante puede llevarse una copia y repetir la actividad en casa sin conexión. Queremos que la falta de equipamiento o de una cuenta en una plataforma educativa sea una barrera menos para practicar.
 
-**Un centro virtual de refuerzo de estudios.** Hoy incluye el primer trimestre de Matemáticas de 5.º de Primaria y de varias materias de 1.º y 4.º de ESO, y está pensado para crecer con más cursos y materias. Elige una materia desde el aula o desde Accesos. La [Ayuda](src/pages/ayuda/index.astro) reúne las instrucciones, los contenidos y cómo crear tu propio centro a partir de un fork.
+**Un centro virtual de refuerzo de estudios.** Hoy incluye el primer trimestre de Matemáticas de 5.º de Primaria y de varias materias de 2.º y 4.º de ESO, y está pensado para crecer con más cursos y materias. Elige una materia desde el aula o desde Accesos. La [Ayuda](src/pages/ayuda/index.astro) reúne las instrucciones, los contenidos y cómo crear tu propio centro a partir de un fork.
 
 - [Matemáticas de 5.º de Primaria](5-primaria/matematicas/primer-trimestre/cuerpo.html) es un archipiélago con seis islas y un barco: 41 talleres, apuntes y misiones finales sobre numeración, operaciones, potencias, divisibilidad, geometría y decimales.
-- [Matemáticas de 1.º ESO](1-eso/matematicas/primer-trimestre/cuerpo.html) reúne tres temas con apuntes y práctica: nueve máquinas de números enteros, diez estaciones de fracciones y decimales y siete de potencias y raíces. Se llega por la puerta del aula de 1.º ESO, en el patio.
+- [Matemáticas de 2.º ESO](2-eso/matematicas/primer-trimestre/cuerpo.html) reúne tres temas con apuntes y práctica: nueve máquinas de números enteros, diez estaciones de fracciones y decimales y siete de potencias y raíces. Se llega por la puerta del aula de 2.º ESO, en el pasillo de Secundaria.
 - [Física](4-eso/fisica/primer-trimestre/cuerpo.html) propone siete experimentos con predicciones, ejemplos y retos.
 - [Matemáticas B](4-eso/matematicas-b/primer-trimestre/cuerpo.html) ofrece seis talleres, práctica por niveles y un desafío final.
 - [Biología y Geología](4-eso/biologia/primer-trimestre/cuerpo.html) reúne ocho actividades de biología, desde la célula hasta la biotecnología.

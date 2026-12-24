@@ -1,13 +1,13 @@
-// Prueba de navegador de los temas 2 en adelante de Matemáticas de 1.º ESO.
+// Prueba de navegador de los temas 2 en adelante de Matemáticas de 2.º ESO.
 // Resuelve cuatro retos por estación, el primero con pista, con el contexto real del núcleo y revisa apuntes,
 // marco, controles, cambio de tema y recuperación de la vista en tres tamaños.
-// Requiere dist: npm run build.   node tests/matematicas-1eso-temas.cjs
+// Requiere dist: npm run build.   node tests/matematicas-2eso-temas.cjs
 const {chromium}=require('playwright')
 const assert=require('node:assert/strict')
 const {pathToFileURL}=require('node:url')
 const {join}=require('node:path')
 
-const entrega=join(__dirname,'..','1-eso','matematicas','primer-trimestre')
+const entrega=join(__dirname,'..','2-eso','matematicas','primer-trimestre')
 const {pedidos,mezclas}=require(join(entrega,'fracciones.js'))
 const {retos,calcular}=require(join(entrega,'geometria.js'))
 const {caja,ticket,lupa,conversiones}=require(join(entrega,'mercado.js'))
@@ -76,7 +76,7 @@ function revisar(){
 
 async function run(){
   const browser=await chromium.launch(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{})
-  const url=pathToFileURL(join(__dirname,'..','dist','1-eso','matematicas','primer-trimestre','index.html')).href
+  const url=pathToFileURL(join(__dirname,'..','dist','2-eso','matematicas','primer-trimestre','index.html')).href
   try{
     for(const [width,height] of [[1280,800],[844,390],[390,844]]){
       const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'})

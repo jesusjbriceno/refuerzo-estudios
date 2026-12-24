@@ -1,7 +1,7 @@
-// Prueba de navegador de Matemáticas de 1.º ESO contra la página compilada.
+// Prueba de navegador de Matemáticas de 2.º ESO contra la página compilada.
 // Recorre las nueve máquinas con el contexto real del núcleo (chip «Cuaderno N/M»
 // bajo la regla de dominio) y comprueba el marco a 1280×800, 844×390 y 390×844.
-// Requiere dist: npm run build.   node tests/matematicas-1eso.cjs
+// Requiere dist: npm run build.   node tests/matematicas-2eso.cjs
 const {chromium}=require('playwright')
 const assert=require('node:assert/strict')
 const {pathToFileURL}=require('node:url')
@@ -220,7 +220,7 @@ function comprobar(){
 
 async function run(){
   const browser=await chromium.launch(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{})
-  const url=pathToFileURL(join(__dirname,'..','dist','1-eso','matematicas','primer-trimestre','index.html')).href
+  const url=pathToFileURL(join(__dirname,'..','dist','2-eso','matematicas','primer-trimestre','index.html')).href
   try{
     for(const tam of [[1280,800],[844,390],[390,844]]){
       const contexto=await browser.newContext({viewport:{width:tam[0],height:tam[1]},reducedMotion:'reduce'})
@@ -264,7 +264,7 @@ async function run(){
       await pulsarHoja('save')
       await page.locator('#storage').filter({hasText:'Guardado automático'}).waitFor()
       assert.deepEqual(await page.evaluate(()=>Object.keys(localStorage)),
-        ['caminodeclase:1-eso:matematicas:primer-trimestre:v2'],'clave guardada a '+tam)
+        ['caminodeclase:2-eso:matematicas:primer-trimestre:v2'],'clave guardada a '+tam)
       // Recuperar restaura la copia guardada (el cuaderno pregunta y se acepta).
       await pulsarHoja('resume')
       await page.waitForFunction(()=>document.querySelector('.pestana-cuaderno').textContent.trim().startsWith('Cuaderno 9/'))

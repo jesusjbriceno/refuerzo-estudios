@@ -1,5 +1,5 @@
 // Instantánea de {materias,entregas} de comun/materias.js.
-// Actualizada con Matemáticas de 5.º de Primaria (estantería de su aula, nodo estante5p, rumbo 90).
+// Actualizada con el traslado de Matemáticas a 2.º ESO (aula2, estante2, acción mates2).
 // Se omiten las funciones de adaptador. El campo antiguo centro se correlaciona con orden en la prueba.
 module.exports = {
   "materias": [
@@ -370,18 +370,23 @@ module.exports = {
       ]
     },
     {
-      "curso": "1-eso",
+      "curso": "2-eso",
       "id": "matematicas",
       "nombre": "Matemáticas",
       "marca": "Mat.",
-      "hash": "matematicas-1eso",
-      "accion": "mates1",
-      "nodo": "estante1",
+      "hash": "matematicas-2eso",
+      "accion": "mates2",
+      "nodo": "estante2",
       "rumbo": 90,
       "pin": [
         50,
         51
       ],
+      "adaptador": {
+        "claves": [
+          "caminodeclase:1-eso:matematicas:primer-trimestre:v2"
+        ]
+      },
       "trimestre": "primer-trimestre",
       "recursos": [
         "ascensor.css",
@@ -416,24 +421,29 @@ module.exports = {
         "central.webp"
       ],
       "descripcion": "El primer trimestre en tres temas con apuntes y práctica: números enteros, fracciones y decimales, y potencias y raíces.",
-      "cursoNombre": "1.º de ESO",
+      "cursoNombre": "2.º de ESO",
       "periodo": "Primer trimestre",
       "abreviatura": "1.er T",
-      "href": "1-eso/matematicas/primer-trimestre/index.html",
+      "href": "2-eso/matematicas/primer-trimestre/index.html",
       "entregas": [
         {
-          "curso": "1-eso",
+          "curso": "2-eso",
           "id": "matematicas",
           "nombre": "Matemáticas",
           "marca": "Mat.",
-          "hash": "matematicas-1eso",
-          "accion": "mates1",
-          "nodo": "estante1",
+          "hash": "matematicas-2eso",
+          "accion": "mates2",
+          "nodo": "estante2",
           "rumbo": 90,
           "pin": [
             50,
             51
           ],
+          "adaptador": {
+            "claves": [
+              "caminodeclase:1-eso:matematicas:primer-trimestre:v2"
+            ]
+          },
           "trimestre": "primer-trimestre",
           "recursos": [
             "ascensor.css",
@@ -468,10 +478,10 @@ module.exports = {
             "central.webp"
           ],
           "descripcion": "El primer trimestre en tres temas con apuntes y práctica: números enteros, fracciones y decimales, y potencias y raíces.",
-          "cursoNombre": "1.º de ESO",
+          "cursoNombre": "2.º de ESO",
           "periodo": "Primer trimestre",
           "abreviatura": "1.er T",
-          "href": "1-eso/matematicas/primer-trimestre/index.html"
+          "href": "2-eso/matematicas/primer-trimestre/index.html"
         }
       ]
     },
@@ -786,18 +796,23 @@ module.exports = {
       "href": "4-eso/lengua/primer-trimestre/index.html"
     },
     {
-      "curso": "1-eso",
+      "curso": "2-eso",
       "id": "matematicas",
       "nombre": "Matemáticas",
       "marca": "Mat.",
-      "hash": "matematicas-1eso",
-      "accion": "mates1",
-      "nodo": "estante1",
+      "hash": "matematicas-2eso",
+      "accion": "mates2",
+      "nodo": "estante2",
       "rumbo": 90,
       "pin": [
         50,
         51
       ],
+      "adaptador": {
+        "claves": [
+          "caminodeclase:1-eso:matematicas:primer-trimestre:v2"
+        ]
+      },
       "trimestre": "primer-trimestre",
       "recursos": [
         "ascensor.css",
@@ -832,10 +847,10 @@ module.exports = {
         "central.webp"
       ],
       "descripcion": "El primer trimestre en tres temas con apuntes y práctica: números enteros, fracciones y decimales, y potencias y raíces.",
-      "cursoNombre": "1.º de ESO",
+      "cursoNombre": "2.º de ESO",
       "periodo": "Primer trimestre",
       "abreviatura": "1.er T",
-      "href": "1-eso/matematicas/primer-trimestre/index.html"
+      "href": "2-eso/matematicas/primer-trimestre/index.html"
     },
     {
       "curso": "5-primaria",

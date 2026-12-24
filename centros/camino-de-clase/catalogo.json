@@ -1,7 +1,7 @@
 {
   "cursos": [
     {"id": "4-eso", "nombre": "4.º de ESO"},
-    {"id": "1-eso", "nombre": "1.º de ESO"},
+    {"id": "2-eso", "nombre": "2.º de ESO"},
     {"id": "5-primaria", "nombre": "5.º de Primaria"}
   ],
   "periodos": [
@@ -107,12 +107,16 @@
       ]
     },
     {
-      "curso": "1-eso",
+      "curso": "2-eso",
       "id": "matematicas",
       "nombre": "Matemáticas",
       "marca": "Mat.",
       "descripcion": "El primer trimestre en tres temas con apuntes y práctica: números enteros, fracciones y decimales, y potencias y raíces.",
-      "hash": "matematicas-1eso",
+      "hash": "matematicas-2eso",
+      "compatibilidad": {
+        "tipo": "traslado",
+        "claves": ["caminodeclase:1-eso:matematicas:primer-trimestre:v2"]
+      },
       "entregas": [
         {
           "trimestre": "primer-trimestre",

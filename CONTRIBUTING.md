@@ -27,7 +27,7 @@ PRIVACIDAD_RESPONSABLE=Demo PRIVACIDAD_NIF=X PRIVACIDAD_DOMICILIO=X PRIVACIDAD_E
 node tests/navegador.cjs --dist
 node tests/biologia.cjs --dist
 node tests/lengua.cjs --dist
-node tests/matematicas-1eso.cjs --dist
+node tests/matematicas-2eso.cjs --dist
 node tests/sinconexion.cjs --dist
 node tests/compatibilidad.cjs
 ```

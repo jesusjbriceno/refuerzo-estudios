@@ -140,7 +140,7 @@ Una materia no solo propone práctica: también explica. Toda entrega nueva incl
 - La letra manuscrita (`--manuscrita`) se reserva para los post-its; el texto largo usa la letra normal.
 - El post-it no tapa el ejercicio en ningún tamaño de pantalla.
 
-La referencia es la entrega de Matemáticas de 1.º ESO (`teoria.js` y las clases `.teoria` y `.nota` de `sala.css`). Las materias de 4.º ESO son anteriores a esta norma: Matemáticas B ya sigue un esquema parecido y las demás están pendientes de revisión.
+La referencia es la entrega de Matemáticas de 2.º ESO (`teoria.js` y las clases `.teoria` y `.nota` de `sala.css`). Las materias de 4.º ESO son anteriores a esta norma: Matemáticas B ya sigue un esquema parecido y las demás están pendientes de revisión.
 
 ## Reglas técnicas
 

@@ -29,55 +29,65 @@ async function run(){
         console.log(caso.nombre+': 2 clics OK')
       }catch(error){fallos.push(caso.nombre+': '+error.message.split('\n')[0])}
     }
-    // El aula de 1.º ESO: la puerta del patio (uno, rumbo 90) entra en el aula
-    // propia; un clic de aproximación a la estantería y otro de acceso abren la
-    // materia, y cada aula muestra solo sus materias.
+    // La puerta de 1.º ESO del patio sigue cerrada; se avanza hasta la puerta
+    // de 2.º ESO, que entra en el aula propia: un clic de aproximación a la
+    // estantería y otro de acceso abren la materia, y cada aula muestra solo
+    // sus materias.
     try{
       await page.goto(home)
       await page.waitForSelector('body[data-vista="salida-90"]')
       await page.keyboard.press('ArrowUp')
       await page.waitForSelector('body[data-vista="uno-90"]')
-      // La puerta ya no lleva el puesto provisional: solo se anuncia la entrada,
-      // sin ninguna materia; «Matemáticas» aparece dentro, en la estantería.
-      assert.match(await page.locator('#go').innerText(),/Entrar en 1.º ESO/)
-      assert.equal(await page.locator('#pins [data-action="mates1"]').count(),0,'sin puesto provisional en la puerta')
+      assert.match(await page.locator('#go').innerText(),/1\.º ESO · Aula cerrada/)
+      assert.ok(await page.locator('#go').isDisabled(),'la puerta de 1.º ESO está cerrada')
+      assert.equal(await page.locator('#pins [data-action="mates2"]').count(),0,'sin puesto provisional en la puerta')
+      await page.locator('#left').click()
+      await page.waitForSelector('body[data-vista="uno-0"]')
       await page.locator('#go').click()
-      await page.waitForSelector('body[data-vista="aula1-90"]')
+      await page.waitForSelector('body[data-vista="dos-0"]')
+      await page.locator('#right').click()
+      await page.waitForSelector('body[data-vista="dos-90"]')
+      // La puerta no lleva el puesto provisional: solo se anuncia la entrada,
+      // sin ninguna materia; «Matemáticas» aparece dentro, en la estantería.
+      assert.match(await page.locator('#go').innerText(),/Entrar en 2\.º ESO/)
+      await page.locator('#go').click()
+      await page.waitForSelector('body[data-vista="aula2-90"]')
       for(const ajena of ['fisica','mates','bio','filo','lengua'])
         assert.equal(await page.locator('#pins [data-action="'+ajena+'"]').count(),0,'pin de 4.º '+ajena)
-      assert.match(await page.locator('#photo').getAttribute('src'),/aula-1eso\.webp/)
-      await page.locator('#pins [data-action="mates1"]').click()
-      await page.waitForSelector('body[data-vista="estante1-90"]')
+      assert.match(await page.locator('#photo').getAttribute('src'),/aula-2eso\.webp/)
+      await page.locator('#pins [data-action="mates2"]').click()
+      await page.waitForSelector('body[data-vista="estante2-90"]')
       assert.match(await page.locator('#go').innerText(),/Repaso de Matemáticas/)
       await page.locator('#go').click()
-      await page.waitForURL('**/1-eso/matematicas/primer-trimestre/index.html')
-      console.log('Matemáticas de 1.º: 2 clics OK')
-    }catch(error){fallos.push('Matemáticas de 1.º: '+error.message.split('\n')[0])}
+      await page.waitForURL('**/2-eso/matematicas/primer-trimestre/index.html')
+      console.log('Matemáticas de 2.º: 2 clics OK')
+    }catch(error){fallos.push('Matemáticas de 2.º: '+error.message.split('\n')[0])}
     // Paredes este y oeste con sus ilustraciones y sin pines de materias;
-    // «Volver a la estantería» aterriza en la estantería del aula de 1.º y
-    // «Salir del aula» devuelve al pasillo, delante de la puerta.
+    // el enlace antiguo #matematicas-1eso aterriza en la estantería del aula
+    // de 2.º, «Volver a la estantería» recupera la vista y «Salir del aula»
+    // devuelve al pasillo, delante de la puerta de 2.º.
     try{
       await page.goto(home+'#matematicas-1eso')
-      await page.waitForSelector('body[data-vista="estante1-90"]')
-      assert.match(await page.locator('#photo').getAttribute('src'),/aula-1eso\.webp/)
+      await page.waitForSelector('body[data-vista="estante2-90"]')
+      assert.match(await page.locator('#photo').getAttribute('src'),/aula-2eso\.webp/)
       await page.click('#back')
-      await page.waitForSelector('body[data-vista="aula1-90"]')
+      await page.waitForSelector('body[data-vista="aula2-90"]')
       await page.click('#right')
-      await page.waitForSelector('body[data-vista="aula1-180"]')
-      assert.match(await page.locator('#photo').getAttribute('src'),/aula-1eso-este\.webp/)
+      await page.waitForSelector('body[data-vista="aula2-180"]')
+      assert.match(await page.locator('#photo').getAttribute('src'),/aula-2eso-este\.webp/)
       await page.click('#left')
-      await page.waitForSelector('body[data-vista="aula1-90"]')
+      await page.waitForSelector('body[data-vista="aula2-90"]')
       await page.click('#left')
-      await page.waitForSelector('body[data-vista="aula1-0"]')
-      assert.match(await page.locator('#photo').getAttribute('src'),/aula-1eso-oeste\.webp/)
-      for(const pin of ['fisica','mates','bio','filo','lengua','mates1'])
+      await page.waitForSelector('body[data-vista="aula2-0"]')
+      assert.match(await page.locator('#photo').getAttribute('src'),/aula-2eso-oeste\.webp/)
+      for(const pin of ['fisica','mates','bio','filo','lengua','mates2'])
         assert.equal(await page.locator('#pins [data-action="'+pin+'"]').count(),0,'pin de materia en la pared')
       await page.click('#right')
-      await page.waitForSelector('body[data-vista="aula1-90"]')
+      await page.waitForSelector('body[data-vista="aula2-90"]')
       await page.click('#back')
-      await page.waitForSelector('body[data-vista="uno-90"]')
-      console.log('Aula de 1.º: paredes, estantería y salida OK')
-    }catch(error){fallos.push('Aula de 1.º: '+error.message.split('\n')[0])}
+      await page.waitForSelector('body[data-vista="dos-90"]')
+      console.log('Aula de 2.º: paredes, estantería y salida OK')
+    }catch(error){fallos.push('Aula de 2.º: '+error.message.split('\n')[0])}
     // Primaria: desde el vestíbulo se avanza una parada por curso hasta 5.º; las
     // demás puertas están cerradas. El aula de 5.º abre su materia en dos clics.
     try{
@@ -107,7 +117,7 @@ async function run(){
       await page.click('#go')
       await page.waitForSelector('body[data-vista="aula5p-90"]')
       assert.match(await page.locator('#photo').getAttribute('src'),/aula-5primaria\.webp/)
-      for(const ajena of ['fisica','mates','bio','filo','lengua','mates1'])
+      for(const ajena of ['fisica','mates','bio','filo','lengua','mates2'])
         assert.equal(await page.locator('#pins [data-action="'+ajena+'"]').count(),0,'pin de otra aula '+ajena)
       await page.click('#right')
       await page.waitForSelector('body[data-vista="aula5p-180"]')
@@ -143,7 +153,7 @@ async function run(){
       await page.waitForSelector('body[data-vista="2-0"]')
       for(const propia of ['fisica','mates','bio','filo','lengua'])
         assert.equal(await page.locator('#pins [data-action="'+propia+'"]').count(),1,'pin de 4.º '+propia)
-      assert.equal(await page.locator('#pins [data-action="mates1"]').count(),0,'pin de 1.º en 4.º')
+      assert.equal(await page.locator('#pins [data-action="mates2"]').count(),0,'pin de 2.º en 4.º')
       console.log('Aula de 4.º: solo sus materias OK')
     }catch(error){fallos.push('Aula de 4.º: '+error.message.split('\n')[0])}
     // Asomarse al ala cerrada: en el cruce, el pin sobre la barrera muestra

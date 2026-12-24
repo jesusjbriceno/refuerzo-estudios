@@ -28,12 +28,21 @@ function niveles(){
     }
   }
 }
-const tipos={indices,lista,niveles}
+function traslado({claves}){
+  return {
+    claves:[...claves],
+    migrar(dato){return dato},
+    normalizar(datos){
+      return datos&&typeof datos==='object'&&!Array.isArray(datos)?structuredClone(datos):{}
+    }
+  }
+}
+const tipos={indices,lista,niveles,traslado}
 function crear(config){
   if(!config)return undefined
   const fabrica=tipos[config.tipo]
   if(!fabrica)throw Error('Compatibilidad desconocida: '+config.tipo)
   return fabrica(config)
 }
-const compatibilidad={indices,lista,niveles,crear}
+const compatibilidad={indices,lista,niveles,traslado,crear}
 if(typeof module!=='undefined')module.exports=compatibilidad

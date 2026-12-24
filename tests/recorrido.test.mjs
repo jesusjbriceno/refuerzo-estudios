@@ -35,13 +35,19 @@ test('La estantería con rumbo distinto de 0 se muestra sin fallar',()=>{
 test('La puerta de cada aula invita a entrar y no anuncia materias',()=>{
   const esperado=JSON.parse(readFileSync('tests/recorrido.esperado.json','utf8'))
   const asignaturas=/Matemáticas|Física|Biología|Filosofía|Lengua/
-  for(const [pose,esperadoTexto] of [['uno-90','Entrar en 1.º ESO'],['1-0','Entrar en 4.º de ESO']]){
+  for(const [pose,esperadoTexto] of [['dos-90','Entrar en 2.º ESO'],['1-0','Entrar en 4.º de ESO']]){
     assert.equal(esperado.poses[pose].botones.go.texto,esperadoTexto,pose+' etiqueta de avance')
     for(const pin of esperado.poses[pose].pines)
       assert.doesNotMatch(pin.texto,asignaturas,pose+' pin de materia en la puerta: '+pin.texto)
   }
   // «Matemáticas» solo aparece dentro del aula, en su entrada y en su estantería.
-  for(const pin of esperado.poses['aula1-90'].pines)
-    if(pin.accion==='mates1')assert.equal(pin.texto,'Matemáticas')
-  assert.equal(esperado.poses['estante1-90'].botones.go.texto,'Repaso de Matemáticas')
+  for(const pin of esperado.poses['aula2-90'].pines)
+    if(pin.accion==='mates2')assert.equal(pin.texto,'Matemáticas')
+  assert.equal(esperado.poses['estante2-90'].botones.go.texto,'Repaso de Matemáticas')
+})
+
+test('La puerta de 1.º ESO sigue cerrada en el patio',()=>{
+  const esperado=JSON.parse(readFileSync('tests/recorrido.esperado.json','utf8'))
+  assert.equal(esperado.poses['uno-90'].botones.go.texto,'1.º ESO · Aula cerrada')
+  assert.equal(esperado.poses['uno-90'].botones.go.activo,false)
 })

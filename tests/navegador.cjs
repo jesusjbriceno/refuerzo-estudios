@@ -98,13 +98,18 @@ async function run(){
     await step('right','patio',90)
     await step('go','salida',90)
     await step('go','uno',90)
-    // La puerta del aula de 1.º abre el aula propia: se entra y se sale.
-    assert.match(await p.innerText('#go'),/Entrar en 1.º ESO/)
-    assert.ok(!(await p.isDisabled('#go')))
-    await step('go','aula1',90)
-    await step('back','uno',90)
+    // La puerta del aula de 1.º está cerrada; la de 2.º abre su aula propia.
+    assert.match(await p.innerText('#go'),/1\.º ESO · Aula cerrada/)
+    assert.ok(await p.isDisabled('#go'))
     await step('left','uno',0)
-    for(const node of ['dos','1','2','3']){
+    await step('go','dos',0)
+    await step('right','dos',90)
+    assert.match(await p.innerText('#go'),/Entrar en 2\.º ESO/)
+    assert.ok(!(await p.isDisabled('#go')))
+    await step('go','aula2',90)
+    await step('back','dos',90)
+    await step('left','dos',0)
+    for(const node of ['1','2','3']){
       await step('go',node,0)
       if(node==='2')await shot('aula')
     }

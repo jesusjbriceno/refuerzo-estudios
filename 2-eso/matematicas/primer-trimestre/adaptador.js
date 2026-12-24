@@ -1,4 +1,4 @@
-// Adaptador del núcleo para Matemáticas de 1.º ESO: conecta los eventos cdc-intento
+// Adaptador del núcleo para Matemáticas de 2.º ESO: conecta los eventos cdc-intento
 // de las máquinas y estaciones de cada tema con el progreso de la plataforma a través de Materia.iniciar.
 // Regla de dominio: una máquina se supera con tres retos (nivel:índice) distintos
 // acertados sin ayuda; Fichas y Criba, que tienen un solo ejercicio, con ese.

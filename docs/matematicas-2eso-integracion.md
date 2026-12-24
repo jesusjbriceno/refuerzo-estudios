@@ -1,6 +1,6 @@
-# Matemáticas de 1.º ESO · Primer trimestre
+# Matemáticas de 2.º ESO · Primer trimestre
 
-Entrega con la API de la materia (`Materia.iniciar`). La carpeta de contenido es `1-eso/matematicas/primer-trimestre/`. Es la primera del curso nuevo «1.º de ESO». La integración registró la materia en el catálogo del centro, le dio un puesto provisional en la puerta del aula de 1.º del patio (nodo `uno`, rumbo 90) —sustituido después por el puesto definitivo en la estantería del aula propia (nodo `estante1`)— y añadió la prueba del escenario `tests/matematicas-1eso.cjs` a la CI.
+Entrega con la API de la materia (`Materia.iniciar`). La carpeta de contenido es `2-eso/matematicas/primer-trimestre/`. Es la primera del curso «2.º de ESO». La materia se publicó por primera vez bajo 1.º ESO en las versiones 0.8.0 y 0.9.0; después se trasladó a 2.º ESO conservando el progreso y los enlaces antiguos. La integración registró la materia en el catálogo del centro, le dio un puesto provisional en la puerta del aula de 1.º del patio (nodo `uno`, rumbo 90) —sustituido después por el puesto definitivo en la estantería del aula propia (nodo `estante2`)— y añadió la prueba del escenario `tests/matematicas-2eso.cjs` a la CI.
 
 En la entrega del catálogo se declara esta lista explícita de recursos:
 
@@ -131,18 +131,18 @@ Los seis WebP suman unos 1,19 MB (1 218 330 bytes). Los de los temas 2 y 3 se co
 
 ## Acceso por el aula propia
 
-La puerta del aula de 1.º ESO ya existía en el patio (nodo `uno`, rumbo 90) con el bloqueo «Aula cerrada», y la integración provisional ocupó esa vista con la materia. Desde el aula propia (`aula-1eso.webp` y las paredes este y oeste, tarea T3), el puesto definitivo está en la estantería del aula (nodo `estante1`, rumbo 90, pin [50,51]): la puerta entra en el aula con «Entrar en 1.º ESO», el pin «Matemáticas» sobre la estantería central acerca en un clic y el botón «Repaso de Matemáticas» abre la materia en el segundo, como en 4.º. El fragmento `#matematicas-1eso` aterriza en la estantería y «Volver a la estantería» recupera esa vista; «Salir del aula» devuelve al pasillo delante de la puerta.
+La puerta del aula de 2.º ESO ya existía en el pasillo de Secundaria (nodo `dos`, rumbo 90) con el bloqueo «Aula cerrada», y la puerta de 1.º ESO (nodo `uno`, rumbo 90) vuelve a estar cerrada. Desde el aula propia (`aula-2eso.webp` y las paredes este y oeste), el puesto definitivo está en la estantería del aula (nodo `estante2`, rumbo 90, pin [50,51]): la puerta entra en el aula con «Entrar en 2.º ESO», el pin «Matemáticas» sobre la estantería central acerca en un clic y el botón «Repaso de Matemáticas» abre la materia en el segundo, como en 4.º. El fragmento `#matematicas-2eso` aterriza en la estantería, el enlace antiguo `#matematicas-1eso` también, y «Volver a la estantería» recupera esa vista; «Salir del aula» devuelve al pasillo delante de la puerta.
 
 ## Pruebas
 
-- `node --test tests/matematicas-1eso.test.mjs` cubre el motor portado del paquete y la regla de dominio del adaptador con `node:vm` contra un escenario y un contexto falsos: tres retos distintos superan la máquina, repetir índice no cuenta, la ayuda no cuenta, los fallos no marcan, `signos` puntúa solo en `magnitud`, Fichas y Criba necesitan su único reto, los niveles del ascensor son retos distintos, `alCambiarProgreso` pone los recuentos a cero y la sala se recupera de `leerEstado` ignorando el estado inválido. También comprueba que los scripts del paquete no mencionan el núcleo ni la red.
-- `node tests/matematicas-1eso.cjs` recorre las nueve máquinas contra `dist` (`npm run build` antes) a 1280×800, 844×390 y 390×844: el chip del cuaderno va de «Cuaderno 0/9» a «9/9» con la regla de dominio, no hay desbordes horizontales, el marco se desplaza en vertical y los controles son alcanzables, las seis ilustraciones cargan, hay un único `<h1>`, los objetivos miden al menos 24 px, la sala y el progreso sobreviven a recargar, Guardar/Recuperar/Borrar funcionan y no hay errores de página ni peticiones externas. La CI la ejecuta tras `lengua.cjs`.
+- `node --test tests/matematicas-2eso.test.mjs` cubre el motor portado del paquete y la regla de dominio del adaptador con `node:vm` contra un escenario y un contexto falsos: tres retos distintos superan la máquina, repetir índice no cuenta, la ayuda no cuenta, los fallos no marcan, `signos` puntúa solo en `magnitud`, Fichas y Criba necesitan su único reto, los niveles del ascensor son retos distintos, `alCambiarProgreso` pone los recuentos a cero y la sala se recupera de `leerEstado` ignorando el estado inválido. También comprueba que los scripts del paquete no mencionan el núcleo ni la red.
+- `node tests/matematicas-2eso.cjs` recorre las nueve máquinas contra `dist` (`npm run build` antes) a 1280×800, 844×390 y 390×844: el chip del cuaderno va de «Cuaderno 0/9» a «9/9» con la regla de dominio, no hay desbordes horizontales, el marco se desplaza en vertical y los controles son alcanzables, las seis ilustraciones cargan, hay un único `<h1>`, los objetivos miden al menos 24 px, la sala y el progreso sobreviven a recargar, Guardar/Recuperar/Borrar funcionan y no hay errores de página ni peticiones externas. La CI la ejecuta tras `lengua.cjs`.
 
-- `node --test tests/matematicas-1eso-fracciones.test.mjs tests/matematicas-1eso-potencias.test.mjs` contiene las pruebas de los bancos de retos de los temas 2 y 3, portadas de los paquetes.
-- `node tests/matematicas-1eso-temas.cjs` resuelve cuatro retos por estación en los tres tamaños, con clics reales. Comprueba que el primero, acertado con pista, no cuenta, la primera visita con teoría, el repaso a mitad de un reto, el post-it, el progreso, el cambio de tema, la recuperación de la vista y que ningún control quede tapado, pequeño o fuera del marco.
+- `node --test tests/matematicas-2eso-fracciones.test.mjs tests/matematicas-2eso-potencias.test.mjs` contiene las pruebas de los bancos de retos de los temas 2 y 3, portadas de los paquetes.
+- `node tests/matematicas-2eso-temas.cjs` resuelve cuatro retos por estación en los tres tamaños, con clics reales. Comprueba que el primero, acertado con pista, no cuenta, la primera visita con teoría, el repaso a mitad de un reto, el post-it, el progreso, el cambio de tema, la recuperación de la vista y que ningún control quede tapado, pequeño o fuera del marco.
 
 ## Fuera de alcance
 
 - La evaluación final de cada tema y del trimestre y el reto mixto del cierre.
 - La ampliación de ejercicios y las mejoras artísticas del paquete.
-- Las materias sin contenido del aula de 1.º (están dibujadas, sin pin ni acceso).
+- Las materias sin contenido del aula de 2.º (están dibujadas, sin pin ni acceso).
