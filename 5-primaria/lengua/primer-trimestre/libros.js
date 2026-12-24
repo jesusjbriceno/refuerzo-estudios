@@ -1,0 +1,67 @@
+const Len5Libros = [
+ {id:'manana',titulo:'El libro del mañana',cuento:'El último tejado',antes:'Si solo tuvieras una jarra de agua para todo un jardín, ¿cómo la repartirías?',
+ inicio:'En el barrio de las antenas quedaba un solo jardín en las azoteas. Cada mañana, Vera subía a la azotea con una jarra. Siempre llegaba al último tiesto con la jarra vacía.',
+ pausa:'Vera encontró un tubo largo y un alfiler. ¿Qué crees que se le ocurrió?',
+ fin:'Hizo seis agujeritos en el tubo, uno encima de cada tiesto. Tapó un extremo y vertió el agua por el otro. Seis manchas oscuras aparecieron en la tierra. Vera se agachó junto a la última y sonrió.',
+ retos:[
+ ['¿Qué problema tenía Vera?', ['No podía subir al tejado.','El agua se acababa antes de llegar al último tiesto.','Había perdido la jarra.'],1,'Fíjate en cómo terminaba cada riego.','La jarra llegaba vacía al final de la fila.'],
+ ['¿Qué indican las manchas oscuras?', ['La tierra se ha mojado.','Seis plantas se han secado.','El tubo ha hecho sombra.'],0,'Piensa en el color de la tierra después de la lluvia.','Las manchas aparecen justo al verter el agua, una por cada agujero.'],
+ ['¿Qué predicción se apoya en una pista?', ['Mañana lloverá porque Vera sonríe.','La ciudad perderá sus antenas.','Si se tapa un agujero, ese tiesto recibirá menos agua.'],2,'Busca una relación entre el tubo y cada tiesto.','Cada agujero deja caer agua sobre una planta. Si se obstruye, cambia el reparto.']],
+ oral:'Lee la última frase dando énfasis a «última». ¿Por qué importa tanto esa palabra?'},
+ {id:'recuerdos',titulo:'El libro de los recuerdos',cuento:'El billete de ida',antes:'¿Qué podría contar un billete de tren guardado durante muchos años?',
+ inicio:'12 de octubre. Hoy la abuela y yo hemos vaciado el desván. Dentro de un zapato apareció un billete de ida. «El día que llegué a este pueblo», dijo. Le pregunté si había viajado sola.',
+ pausa:'La abuela no contestó. Sacó del otro zapato un billete diminuto. ¿De quién sería?',
+ fin:'En el reverso había una huella de tinta con cuatro dedos y una almohadilla. La abuela silbó dos veces. «Así llamaba a Chispa». Después señaló una foto de una niña en el andén con un cachorro en brazos. Voy a pegar los dos billetes en esta página.',
+ retos:[
+ ['¿Qué pistas sugieren que leemos un diario?', ['Hay una estación y un tren.','Aparecen dos billetes.','Hay una fecha y alguien cuenta en primera persona lo que ha vivido.'],2,'Observa el comienzo y los verbos del relato.','La fecha y expresiones como «le pregunté» sitúan una experiencia personal en el tiempo.'],
+ ['¿Quién era probablemente Chispa?', ['El cachorro.','La niña.','El jefe de estación.'],0,'Relaciona la huella con la fotografía.','La huella y el cachorro de la foto se explican mutuamente.'],
+ ['¿Cómo responde la abuela sin palabras a la pregunta?', ['Dice el nombre de Chispa.','Señala la foto.','Escribe una carta.'],1,'Busca un gesto que ayude a entender quién la acompañó.','Señalar la fotografía comunica información mediante un gesto.']],
+ oral:'Cuenta la llegada al pueblo como si fueras la abuela. ¿Qué recordarías del viaje?'},
+ {id:'bosque',titulo:'El libro del bosque',cuento:'El eco de la fuente',antes:'¿Cómo explicarías que una fuente suene como una flauta?',
+ inicio:'Cuentan en el valle que una pastora escondió su última canción en una caña para que nunca se perdiera. Desde entonces, cuando sopla el viento del norte, la fuente del bosque canta.',
+ pausa:'Un día la fuente enmudeció. ¿Qué buscarías primero para descubrir la causa?',
+ fin:'Iria encontró una nota bajo una piedra. «Primero, aparta las hojas. Después, orienta el hueco de la caña hacia el norte. Por último, espera». Iria obedeció. Nada. Ya se marchaba cuando el aire le levantó el flequillo y una nota larga la hizo darse la vuelta.',
+ retos:[
+ ['¿Qué debe hacer Iria justo después de apartar las hojas?', ['Esperar.','Orientar la caña hacia el norte.','Cantar.'],1,'Localiza la palabra «Después».','Ese conector introduce el segundo paso.'],
+ ['¿Por qué tarda en sonar la fuente?', ['Faltaba la pastora.','Iria olvidó las hojas.','El viento aún no había empezado a soplar.'],2,'¿Qué le ocurre al pelo de Iria?', 'El flequillo se levanta justo antes de que suene la nota. Es la pista de que llega el viento.'],
+ ['¿Qué elemento fantástico explica el origen del sonido?', ['Una canción guardada en una caña.','Unas hojas caídas.','Una piedra junto a la fuente.'],0,'Busca algo que no podría suceder literalmente.','La leyenda une un fenómeno real, el sonido del viento, con una explicación imaginaria.']],
+ oral:'Lee las instrucciones con pausas. Inventa otra explicación fantástica para el sonido.'}
+]
+
+const Len5Guias = {
+ manana:{ principal:0,
+ imagen:'Observa las macetas de la azotea. ¿Cómo llegarías a todas con poca agua?',
+ cierre:'Al bajar, Vera oyó que alguien la llamaba desde el edificio de enfrente. Un niño sostenía una lata con una planta mustia. Vera miró el trozo de tubo que le sobraba. «¿Tienes un alfiler?», le gritó.',
+ glosario:{azotea:'Parte plana de un tejado por la que se puede andar.',tiesto:'Recipiente donde se cultiva una planta.',mustia:'Caída y sin vigor, como una planta que necesita agua.'},
+ orden:['Vera se queda sin agua.','Encuentra un tubo.','Hace agujeros.','Ve las manchas en la tierra.'],
+ idea:['Una niña encuentra una forma de repartir el agua.','Un niño sostiene una lata.','Vera visita una ciudad nueva.'],
+ detalle:'Un niño sostiene una lata.',
+ prueba:['¿Qué frase sugiere que Vera quiere enseñar su invento al niño?', ['Vera se agachó junto a la última y sonrió.','«¿Tienes un alfiler?», le gritó.','Seis manchas oscuras aparecieron en la tierra.'],1,'Recuerda qué necesitó para perforar el tubo.','Vera pregunta por la misma herramienta que utilizó. Eso permite deducir que quiere repetir el invento.'],
+ debate:'¿Que haya seis manchas demuestra que todas las plantas recibieron la misma cantidad de agua? Explica cómo lo comprobarías.',
+ modelo:'Las manchas indican que llegó agua a todas. Pondría vasos iguales bajo los agujeros y compararía los niveles.',
+ voz:'Vera se agachó | junto a la última | y sonrió.',tono:'Baja el ritmo al final para transmitir alivio.'},
+ recuerdos:{ principal:1,
+ imagen:'Mira el andén y las maletas. ¿Qué recuerdo pequeño guardarías de un viaje?',
+ cierre:'13 de octubre. Al abrir el diario, he visto que la tinta de la huella se había corrido un poco. Me ha dado un vuelco el corazón. La abuela ha puesto su dedo junto a la mancha. «Ya somos dos los que hemos dejado huella», ha dicho, y ha añadido su propia huella con tinta azul. Yo he estampado la mía al lado.',
+ glosario:{desván:'Habitación situada bajo el tejado.',diminuto:'Muy pequeño.',reverso:'Cara de atrás de un objeto plano.',andén:'Zona junto a las vías donde se espera el tren.'},
+ orden:['Aparece el billete de ida.','La abuela saca el billete pequeño.','La abuela señala una foto.','Añaden nuevas huellas.'],
+ idea:['La abuela silba dos veces.','Dos personas recuperan un recuerdo familiar y lo hacen suyo.','Una familia compra billetes nuevos.'],
+ detalle:'La abuela silba dos veces.',
+ prueba:['¿Qué frase indica que a quien escribe le preocupó la mancha?', ['La abuela silbó dos veces.','Yo he estampado la mía al lado.','Me ha dado un vuelco el corazón.'],2,'Busca una expresión que describa una reacción del cuerpo.','El vuelco del corazón expresa el sobresalto al ver la tinta corrida.'],
+ debate:'¿Habrías añadido una huella o habrías dejado el billete tal como estaba? Defiende tu elección con un detalle del diario.',
+ modelo:'Haría una copia para poner mi huella. Así conservaría la original de Chispa, que ya se había emborronado.',
+ voz:'Ya somos dos | los que hemos dejado huella.',tono:'Lee con cariño. Prueba a destacar «dos» y después «huella». ¿Qué cambia?'},
+ bosque:{ principal:2,
+ imagen:'Fíjate en la fuente. ¿Qué sonidos podrían oírse aquí si se detuviera el agua?',
+ cierre:'Cuando Iria volvió con su hermano, el viento había cambiado de dirección. La fuente callaba otra vez. Su hermano giró la caña hacia el oeste y el sonido regresó, algo más grave. «Entonces, ¿la pastora nunca existió?», preguntó. Iria guardó la nota. «Lo que hemos descubierto es cómo suena la caña. De la pastora todavía no sabemos nada».',
+ glosario:{valle:'Terreno bajo entre montañas.',enmudeció:'Dejó de emitir sonidos.',orienta:'Coloca algo mirando en una dirección.',grave:'Dicho de un sonido, de tono bajo, como el de un tambor grande.'},
+ orden:['La fuente deja de cantar.','Iria encuentra instrucciones.','El viento le mueve el pelo.','Su hermano gira la caña.'],
+ idea:['La nota estaba bajo una piedra.','El hermano demuestra que la pastora nunca existió.','Los hermanos descubren cómo suena la fuente, aunque queda un misterio.'],
+ detalle:'La nota estaba bajo una piedra.',
+ prueba:['¿Qué observación apoya que importa la orientación de la caña?', ['Su hermano giró la caña hacia el oeste y el sonido regresó, algo más grave.','Iria guardó la nota.','La fuente callaba otra vez.'],0,'Busca una frase que contenga una acción y su resultado.','Al girar la caña, vuelve el sonido. La observación apoya una explicación sin resolver el origen de la leyenda.'],
+ debate:'¿Cambiarías el segundo paso de la nota? Propón una instrucción que también sirva cuando cambie el viento.',
+ modelo:'Escribiría «Orienta el hueco hacia el lugar de donde viene el viento». El oeste también funcionó en el segundo intento.',
+ voz:'Entonces, | ¿la pastora nunca existió? || Lo que hemos descubierto | es cómo suena la caña.',tono:'Distingue la duda del hermano de la respuesta tranquila de Iria.'}
+}
+
+

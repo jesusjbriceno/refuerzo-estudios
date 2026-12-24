@@ -152,6 +152,32 @@
           ]
         }
       ]
+    },
+    {
+      "curso": "5-primaria",
+      "id": "lengua",
+      "nombre": "Lengua",
+      "marca": "Len.",
+      "descripcion": "El primer trimestre en una biblioteca mágica: tres libros con lecturas y talleres, apuntes, repaso y una cámara secreta.",
+      "hash": "lengua-5primaria",
+      "entregas": [
+        {
+          "trimestre": "primer-trimestre",
+          "recursos": [
+            "sala.css", "teoria.js", "libros.js", "lector.js", "talleres.js", "unidad1.js", "maquina.js",
+            "arte.js", "creacion.js", "pueblo.js", "mecanismos.js", "mecanismos-datos.js", "rutas.js",
+            "rutas-datos.js", "alquimia.js", "bosque-datos.js", "tiempo.js", "tiempo-datos.js",
+            "puente.js", "puente-datos.js", "laminas.js", "leyendas.js", "leyendas-datos.js",
+            "repaso-datos.js", "repaso.js", "camara.js", "sala.js", "alquimia.webp", "atlas.webp",
+            "biblioteca.webp", "bosque.webp", "camara.webp", "casa.webp", "central.webp", "cueva.webp",
+            "desvan.webp", "dibujo.webp", "emisora.webp", "fabrica.webp", "generador.webp", "gestos.webp",
+            "ingredientes.webp", "laboratorio.webp", "manana.webp", "mesa.webp", "mimo.webp",
+            "montana.webp", "objetos.webp", "observatorio.webp", "puente.webp", "recuerdos.webp",
+            "relojero.webp", "repaso.webp", "teatro.webp", "tiempo.webp", "tilo.webp", "vivero.webp",
+            "vocales.webp"
+          ]
+        }
+      ]
     }
   ]
 }
