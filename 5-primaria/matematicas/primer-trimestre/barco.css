@@ -1,0 +1,42 @@
+.navio5{container-type:inline-size;background:#143f51 url(barco.webp) center top/cover;padding:clamp(7px,2vw,28px);font:clamp(15px,1.22vw,18px)/1.4 system-ui;color:#123d4c}
+.navio5,.navio5 *{box-sizing:border-box}
+.navio5 nav,.navio5 .ajustes{display:flex;justify-content:center;flex-wrap:wrap;gap:5px}
+.navio5 :is(button,input,select){font:inherit;font-weight:650;cursor:pointer;min-height:44px;border:2px solid #dbab60;padding:6px 10px;border-radius:12px}
+.navio5 button{background:#113f58;color:white}
+.navio5 :is([aria-current],button:hover,form button:not([type])){background:#ffda8b;color:#372142}
+.navio5 :focus-visible{outline:3px solid #00a49d;outline-offset:2px}
+.navio5 article{margin:11vh auto 0;background:#fff9edfa;max-width:1100px;border:3px solid #e8c479;padding:clamp(10px,1.6vw,22px);border-radius:24px;box-shadow:0 12px 40px #18183688}
+.navio5 .intro{display:flex;align-items:center;gap:14px}
+.navio5 .atlas{flex:0 0 10%;aspect-ratio:1;background:url(atlas.webp) center/contain no-repeat}
+.navio5 h2{font:bold clamp(23px,2.4vw,36px) Georgia;margin:0 0 5px}
+.navio5 .mesa{display:grid;grid-template-columns:50% 48%;gap:2%;margin-top:12px}
+.navio5 .vista{border-radius:16px;background:radial-gradient(ellipse at 50% 40%,#236379,#10283a);color:white;display:flex;flex-direction:column;justify-content:center;padding:8px}
+.navio5 .dato{text-align:center;color:#ffdf91;font-weight:bold;margin:8px 0}
+.navio5 .ajustes label{width:100%}
+.navio5 .ajustes b{float:right}
+.navio5 input[type=range]{display:block;width:100%;accent-color:#19625d;padding:0;margin:0;min-height:32px}
+.navio5 :is(form input,select){display:block;width:100%;margin:6px 0;background:white;color:#103131}
+.navio5 small{color:#165451;letter-spacing:.1em;font-weight:800}
+.navio5 form :is(span,output){display:block;margin:6px 0}
+.navio5 form button{margin:2px}
+.navio5 output{color:#185853;font-weight:bold}
+@media(max-height:650px){.navio5 article{margin-top:8px}.navio5 .atlas{flex-basis:9%}}
+@container(max-width:660px){.navio5 .mesa{display:block}.navio5 .vista{margin-bottom:10px}.navio5 article{margin-top:10px}.navio5 button{padding:5px 7px}}
+
+.navio5 :is(.vista,.panel){padding:18px}
+.navio5 .vista{align-items:center;text-align:center;background:linear-gradient(145deg,#155064,#10283a);border:4px solid #b77c40}
+.navio5 .vista small{color:#ffe396}
+.navio5 h3{font:bold clamp(20px,2.4cqw,29px)/1.2 Georgia;margin:12px 0}
+.navio5 :is(.vista,.panel) button{margin:4px 2px}
+.navio5 button[aria-pressed=true]{background:#ffe5a7;color:#083749;box-shadow:inset 0 0 0 2px #0f7a6a}
+.navio5 button[aria-pressed=true]::before{content:'✓ '}
+.navio5 .vista button[aria-pressed],.navio5 .panel button[aria-pressed],.navio5 [data-id^=paso]{width:100%}
+.navio5 .mesa{align-items:stretch}
+.navio5 .panel{border-radius:16px;background:#faedce}
+.navio5 output:not(:empty){display:block;background:#d8f1e4;padding:12px;margin-top:12px;border-radius:12px}
+.navio5 summary{cursor:pointer;min-height:44px;padding:8px 0;border-bottom:1px solid #d5b170}
+.navio5 .reloj{font-variant-numeric:tabular-nums}
+.navio5 .vista p{margin:6px}
+.navio5 li{margin:6px 0}
+.navio5 article{margin-top:14vh}
+@media(max-height:650px){.navio5 article{margin-top:8px}.navio5 :is(.vista,.panel){padding:10px}}

@@ -1,0 +1,12 @@
+{
+  "actividades": [
+    {"id": "cifras", "titulo": "Reino de las cifras", "tipo": "Isla"},
+    {"id": "mina", "titulo": "Mina de las operaciones", "tipo": "Isla"},
+    {"id": "volcan", "titulo": "Volcán de los cristales", "tipo": "Isla"},
+    {"id": "templo", "titulo": "Isla de los divisores", "tipo": "Isla"},
+    {"id": "ciudad", "titulo": "Ciudad de los arquitectos", "tipo": "Isla"},
+    {"id": "puerto", "titulo": "Puerto de los comerciantes", "tipo": "Isla"},
+    {"id": "barco", "titulo": "Barco del explorador", "tipo": "Barco"}
+  ],
+  "acento": "#ffc96a"
+}

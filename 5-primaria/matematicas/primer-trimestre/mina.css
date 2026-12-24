@@ -1,0 +1,22 @@
+.mina5{background:#183938 url(mina.webp) center top/cover;padding:clamp(8px,2vw,30px);color:#193c40;font:clamp(16px,1.3vw,20px)/1.4 system-ui;container-type:inline-size}
+.mina5,.mina5 *{box-sizing:border-box}
+.mina5 nav,.mina5 .mandos,.mina5 .libre{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px}
+.mina5 :is(button,input,summary){font:inherit;font-weight:650;cursor:pointer;min-height:44px;padding:8px 12px;border-radius:10px}
+.mina5 button{color:#fff3ce;background:#133e43;border:2px solid #e8ab57}
+.mina5 :is(button:hover,[aria-current],.respuesta button:first-of-type){background:#ffd07a;color:#40270e}
+.mina5 :focus-visible{outline:3px solid #12ccbd;outline-offset:2px}
+.mina5 article{background:#fff6e3f7;border:3px solid #ce8843;border-radius:22px;max-width:940px;margin:14vh auto 0;padding:clamp(12px,2vw,26px);box-shadow:0 12px 40px #14211fab}
+.mina5 .guia{display:flex;align-items:center;gap:12px}
+.mina5 .atlas{flex:0 0 15%;aspect-ratio:1;background:url(atlas.webp) center/contain no-repeat}
+.mina5 h2{font:bold clamp(24px,2.4vw,36px) Georgia;margin:0 0 6px}
+.mina5 .mesa{display:grid;grid-template-columns:42% 1fr;gap:4%;margin:16px 0}
+.mina5 pre{background:repeating-linear-gradient(#143f43 0 31px,#214f52 31px 32px);color:#fff1c7;border:5px solid #975423;border-radius:12px;text-align:center;padding:12px 3px;font:600 clamp(17px,2.8cqw,26px)/1.25 Consolas,monospace;margin:0;align-content:center;overflow:auto;max-height:46vh}
+.mina5 .log{color:#126253;font-weight:700;margin-bottom:8px}
+.mina5 small{color:#8e431d;font-weight:750;letter-spacing:.1em}
+.mina5 label,.mina5 output{display:block;margin:8px 0}
+.mina5 output{color:#8a3512}
+.mina5 input{width:9em;max-width:100%;display:block;background:white;border:2px solid #9a601e;cursor:text;margin:6px 0}
+.mina5 .hist{border-top:1px solid #c99f65;margin-top:8px}
+.mina5 [data-id=atras]{font-size:.87em;background:transparent;color:#184645;border:1px solid #ad7940}
+@media(max-height:650px){.mina5 article{margin-top:8px;padding:10px}.mina5 .atlas{flex-basis:9%}.mina5 .mesa{margin:8px 0}.mina5 pre{max-height:60vh}}
+@container(max-width:590px){.mina5 .mesa{display:block}.mina5 pre{margin-bottom:10px}.mina5 article{margin-top:10px}.mina5 nav button{padding:5px}}

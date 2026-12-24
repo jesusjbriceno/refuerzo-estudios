@@ -1,0 +1,36 @@
+.vol5{container-type:inline-size;background:#283751 url(volcan.webp) center top/cover;padding:clamp(7px,2vw,28px);font:clamp(15px,1.22vw,18px)/1.4 system-ui;color:#24244b}
+.vol5,.vol5 *{box-sizing:border-box}
+.vol5 nav,.vol5 .giros{display:flex;justify-content:center;flex-wrap:wrap;gap:5px}
+.vol5 :is(button,input){font:inherit;font-weight:650;cursor:pointer;min-height:44px;border:2px solid #dcb464;padding:6px 12px;border-radius:12px}
+.vol5 button{background:#242544;color:white}
+.vol5 :is([aria-current],button:hover,form button:first-of-type){background:#ffda8b;color:#372142}
+.vol5 :focus-visible{outline:3px solid #00a49d;outline-offset:2px}
+.vol5 article{margin:12vh auto 0;background:#fff9edfa;max-width:1040px;border:3px solid #e8c479;padding:clamp(10px,1.6vw,24px);border-radius:24px;box-shadow:0 12px 40px #18183688}
+.vol5 .intro{display:flex;align-items:center;gap:14px}
+.vol5 .atlas{flex:0 0 11%;aspect-ratio:1;background:url(atlas.webp) center/contain no-repeat}
+.vol5 h2{font:bold clamp(23px,2.4vw,36px) Georgia;margin:0 0 5px}
+.vol5 .mesa{display:grid;grid-template-columns:46% 52%;gap:2%;margin-top:12px}
+.vol5 .vista{border-radius:16px;background:radial-gradient(ellipse at 50% 40%,#404481,#151937);color:white;display:flex;flex-direction:column;justify-content:center;padding:10px}
+.vol5 .modelo{display:grid;place-items:center}
+.vol5 canvas{display:block;width:100%;cursor:grab}
+.vol5 .dato{text-align:center;color:#ffdf91;font-weight:bold;margin:8px 0}
+.vol5 :is(.gemas,.suelo){display:grid;grid-template-columns:repeat(var(--n),1fr);gap:2px;width:78%;margin:12px auto}
+.vol5 .gemas{width:85%}
+.vol5 .gemas i{aspect-ratio:1;background:conic-gradient(from 25deg,#fbd7ff,#8b5bea,#b144c4,#60eaff,#fff);clip-path:polygon(50% 0,95% 32%,86% 76%,50% 100%,14% 76%,5% 32%)}
+.vol5 .suelo i{aspect-ratio:1;border-radius:12%;background:linear-gradient(140deg,#aaffec,#21b9b6);box-shadow:inset 0 -3px #008188}
+.vol5 :is(.cadena,.torre){width:95%;font-variant-numeric:tabular-nums}
+.vol5 :is(.cadena,.torre) div{display:flex;justify-content:space-between;align-items:center;padding:4px 6px;border-bottom:1px solid #ffffff38;gap:8px}
+.vol5 .torre b{white-space:nowrap}
+.vol5 .torre div:first-child,.vol5 .cadena div:last-child{background:#723995;color:#fff4b7}
+.vol5 .ajustes{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}
+.vol5 .ajustes label:only-child{grid-column:1/-1}
+.vol5 .ajustes b{float:right;color:#673992}
+.vol5 input[type=range]{display:block;width:100%;accent-color:#643e92;padding:0;margin:0;min-height:32px}
+.vol5 .giros button{font-size:.87em;padding:4px 7px}
+.vol5 .formula{background:#e8e2fa;border-radius:10px;padding:9px;margin:10px 0;text-align:center;font-weight:600}
+.vol5 small{color:#694184;font-weight:800;letter-spacing:.12em}
+.vol5 form :is(span,input,output){display:block;margin:6px 0}
+.vol5 form input{width:100%;background:white;color:#222341}
+.vol5 output{color:#185853;font-weight:bold}
+@media(max-height:650px){.vol5 article{margin-top:8px}.vol5 .atlas{flex-basis:9%}.vol5 .torre{font-size:14px}}
+@container(max-width:660px){.vol5 .mesa{display:block}.vol5 .vista{margin-bottom:10px}.vol5 article{margin-top:10px}.vol5 .torre{font-size:13px}.vol5 button{padding:5px 7px}}
