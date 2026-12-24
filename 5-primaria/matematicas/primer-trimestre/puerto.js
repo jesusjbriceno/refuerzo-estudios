@@ -11,6 +11,14 @@
   'Elige el orden al que quieres aproximar. Si la primera cifra que descartas es 5 o mayor, suma uno a la última que conservas. Si es menor, déjala igual.',
   'Dispones de 10 €. Añade productos y elige billetes o monedas para pagar. Calcula el cambio restando el total a la cantidad entregada. Alinea siempre las comas.'
  ]
+ const notas=[
+  'La caja entera se divide en 10, 100 o 1 000 partes iguales.',
+  'Cada tramo se parte en diez tramos más pequeños.',
+  'La coma separa las unidades de las décimas.',
+  'Añade ceros al final y compara desde la izquierda.',
+  'Si la cifra que quitas es 5 o más, sube la anterior.',
+  'Alinea las comas para sumar y restar.'
+ ]
  const btn=(id,s)=>'<button type="button" data-id="'+id+'">'+s+'</button>'
  const campo=(id,s,v)=>'<label>'+s+'<input data-campo="'+id+'" inputmode="decimal" autocomplete="off" maxlength="8" value="'+v+'"></label>'
  const ordenes=['Unidades','Décimas','Centésimas','Milésimas']
@@ -30,7 +38,7 @@
     campo('x','Cantidad de 0 a 99,999','3,756')+select(ordenes.slice(0,3),1),
     '<strong>Entrega dinero</strong><div class="dinero">'+monedas.map((m,i)=>btn('p'+i,m>=100?m/100+' €':m+' c')).join('')+'</div>'+btn('quitar','Retirar último pago')+btn('vaciar','Vaciar todo')+'<div class="recibo"></div><div class="vuelta">'+campo('cambio','Cambio en euros','')+btn('ver','Comprobar cambio')+btn('ayuda','Ver cálculo')+'<output aria-live="polite"></output></div>'
    ]
-   root.innerHTML='<nav aria-label="Talleres del puerto">'+tabs.map((x,i)=>btn(i,x)).join('')+'</nav><article><div class="intro"><div class="atlas"></div><div><h2>'+titulos[t]+'</h2>'+textos[t]+'</div></div><div class="mesa"><div class="vista"><div class="modelo"></div><div class="dato" aria-live="polite"></div></div><div class="panel"><div class="ajustes">'+controles[t]+'</div><form><small>RETO DE ATLAS</small><label><span></span><input inputmode="decimal" autocomplete="off" maxlength="8" placeholder="Tu respuesta"></label><button>Comprobar</button>'+btn('pista','Pista')+btn('nuevo','Otro reto')+'<output aria-live="polite"></output></form></div></div></article>'
+   root.innerHTML='<nav aria-label="Talleres del puerto">'+tabs.map((x,i)=>btn(i,x)).join('')+'</nav><article><div class="intro"><div class="atlas"></div><div><h2>'+titulos[t]+'</h2>'+textos[t]+'</div></div><p class="nota" role="note"><b>Recuerda.</b> '+notas[t]+'</p><div class="mesa"><div class="vista"><div class="modelo"></div><div class="dato" aria-live="polite"></div></div><div class="panel"><div class="ajustes">'+controles[t]+'</div><form><small>RETO DE ATLAS</small><label><span></span><input inputmode="decimal" autocomplete="off" maxlength="8" placeholder="Tu respuesta"></label><button>Comprobar</button>'+btn('pista','Pista')+btn('nuevo','Otro reto')+'<output aria-live="polite"></output></form></div></div></article>'
    if(t===5)q('.modelo').innerHTML=productos.map(([icono,nombre,precio],i)=>'<div class="producto"><span>'+icono+' '+nombre+' · '+euro(precio)+'</span>'+btn('r'+i,'−')+'<b>0</b>'+btn('a'+i,'+')+'</div>').join('')
    root.querySelectorAll('.producto').forEach((el,i)=>{
     el.querySelector('[data-id^="r"]').setAttribute('aria-label','Quitar '+productos[i][1])

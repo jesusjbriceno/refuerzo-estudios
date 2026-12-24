@@ -1,0 +1,107 @@
+/* Apuntes de El archipiélago: hoja de cuaderno por isla y post-its en los talleres. */
+.arch08 .teoria {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0 clamp(18px, 4vw, 40px);
+  align-content: start;
+  width: min(100%, 1080px);
+  margin: 14px auto;
+  padding: clamp(14px, 3vw, 26px);
+  box-sizing: border-box;
+  color: #142c42;
+  font: 16px/1.5 system-ui, sans-serif;
+  background:
+    linear-gradient(90deg, #0000 calc(50% - 14px), #142c4226 50%, #0000 calc(50% + 14px)),
+    repeating-linear-gradient(#0000 0 27px, #8fb6cc40 27px 28px),
+    #fffdf6;
+  border: 3px solid #142c42;
+  border-radius: 14px;
+  box-shadow: 0 6px #142c42;
+  overflow-wrap: anywhere;
+}
+.arch08 .teoria :is(h2, h3) { margin: 0 0 .4em; line-height: 1.2; }
+.arch08 .teoria h2 { font: 700 clamp(20px, 2.4vw, 30px)/1.2 Georgia, serif; }
+.arch08 .teoria h3 { font: 700 clamp(17px, 2vw, 22px)/1.25 Georgia, serif; }
+.arch08 .teoria p { margin: .5em 0; }
+.arch08 .teoria small { font-size: .8rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: #096657; }
+.arch08 .teoria ol { margin: .4em 0; padding-left: 1.4em; }
+.arch08 .teoria li { margin: .35em 0; }
+.arch08 .teoria .regla { padding: .6em .8em; background: #142c42; color: #fff; border-radius: 8px; font-weight: 700; }
+.arch08 .teoria .resultado { padding: .45em .7em; background: #def6ed; border-radius: 8px; }
+.arch08 .teoria .ojo {
+  margin: 14px 6px 6px;
+  padding: .7em .9em;
+  background: #ffd9d0;
+  box-shadow: 2px 4px 7px #142c4240;
+  transform: rotate(-1deg);
+  font: 400 1.06em/1.4 var(--manuscrita, cursive);
+}
+.arch08 .teoria .ahora {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+  padding: .6em .8em;
+  background: #def6ed;
+  border-radius: 8px;
+}
+.arch08 .teoria .ahora span { flex: 1 1 240px; }
+.arch08 .teoria .fila { display: flex; flex-wrap: wrap; align-items: center; gap: .35em; }
+.arch08 .teoria .fila :is(span, mark) {
+  display: inline-block;
+  min-width: 1.4em;
+  padding: .15em .4em;
+  text-align: center;
+  border-radius: 6px;
+  background: #e9eef0;
+  color: #142c42;
+  font-weight: 700;
+}
+.arch08 .teoria mark { background: #ffca59; }
+.arch08 .teoria table { width: 100%; border-collapse: collapse; font-size: .95em; }
+.arch08 .teoria :is(th, td) { padding: .3em .5em; text-align: left; border-bottom: 1px solid #142c4240; }
+.arch08 .teoria .dibujo { overflow-x: auto; }
+.arch08 .teoria button {
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  min-height: 44px;
+  min-width: 44px;
+  padding: .55em .85em;
+  color: #132942;
+  background: #ffca59;
+  border: 2px solid #132942;
+  border-radius: 10px;
+  box-shadow: 0 4px #132942;
+}
+.arch08 .teoria button:focus-visible { outline: 3px solid #00a49d; outline-offset: 2px; }
+.arch08 .teoria button:hover { background: #ffdf95; }
+.arch08 .nota {
+  margin: 10px 0 0;
+  padding: .5em .85em;
+  background: #ffe88a;
+  color: #142c42;
+  border-radius: 4px;
+  box-shadow: 2px 4px 7px #142c4259;
+  font: 400 1rem/1.35 var(--manuscrita, cursive);
+  overflow-wrap: anywhere;
+}
+.arch08 .nota b { margin-right: .3em; }
+@media (max-width: 720px) {
+  .arch08 .teoria {
+    display: block;
+    margin: 8px auto;
+    padding: 14px;
+    background: repeating-linear-gradient(#0000 0 27px, #8fb6cc40 27px 28px), #fffdf6;
+  }
+  .arch08 .teoria .papel { margin-top: 18px; }
+  .arch08 .teoria table { font-size: .82em; }
+  .arch08 .teoria :is(th, td) { padding: .3em .25em; }
+  .arch08 .teoria .ojo { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arch08 .teoria, .arch08 .nota { transition: none !important; animation: none !important; }
+}

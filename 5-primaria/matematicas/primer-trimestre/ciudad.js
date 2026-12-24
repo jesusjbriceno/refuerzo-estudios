@@ -12,6 +12,16 @@
  'Gira el cuerpo con el dedo, el ratón o las flechas. Una arista une dos caras planas. En un prisma hay dos bases iguales y paralelas. En una pirámide las caras laterales se unen en un vértice.',
  'Un desarrollo plano reúne las caras por sus aristas. Mueve el control poco a poco. ¿Qué cara quedará frente a la base? Usa la vista superior para comprobar el plano.'
  ]
+ const notas=[
+  'Una diagonal une dos vértices que no son consecutivos.',
+  'Regular significa lados iguales y ángulos iguales.',
+  'Los tres ángulos de un triángulo suman 180°.',
+  'El cuadrado es a la vez rectángulo y rombo.',
+  'El perímetro es el contorno: suma todos los lados.',
+  'El triángulo ocupa la mitad que el rectángulo de igual base y altura.',
+  'Un prisma tiene dos bases iguales y paralelas.',
+  'Un desarrollo plano reúne todas las caras por sus aristas.'
+ ]
  const ejemplos=[
  [[ [3,7],[9,7],[3,2] ],[[2,7],[10,7],[6,2]],[[2,7],[10,7],[5,6]],G.regular(3)],
  [[[3,2],[8,2],[8,7],[3,7]],[[2,3],[10,3],[10,7],[2,7]],[[2,4],[6,1],[10,4],[6,7]],[[4,2],[10,2],[8,7],[2,7]],[[4,2],[8,2],[10,7],[2,7]],[[3,2],[8,3],[10,7],[2,6]]]
@@ -36,7 +46,7 @@
     select(['Rectángulo','Triángulo','Paralelogramo'])+rango('base','Base (m)',1,9,base)+rango('h','Altura (m)',1,8,h),
     select(C.nombres),select(C.nombres.slice(0,3))+rango('pliegue','Plegado (%)',0,100,0)+btn('plano','Desplegar')+btn('cerrar','Plegar')
    ]
-   root.innerHTML='<nav aria-label="Talleres de geometría">'+tabs.map((x,i)=>btn(i,x)).join('')+'</nav><article><div class="intro"><div class="atlas"></div><div><h2>'+titulos[t]+'</h2>'+textos[t]+'</div></div><div class="mesa"><div class="vista">'+(t<6?'<svg viewBox="0 0 480 360" aria-label="Plano geométrico"></svg>':'<canvas width="840" height="630"></canvas>')+'<div class="dato" aria-live="polite"></div></div><div class="panel"><div class="ajustes">'+controles[t]+(t>=6?btn('izq','Girar ←')+btn('der','Girar →')+btn('planta','Vista superior')+btn('reset','Vista inicial'):'')+'</div><div class="info"></div><form><small>RETO DE ATLAS</small><label><span></span><input inputmode="numeric" maxlength="6" autocomplete="off" placeholder="Tu respuesta"></label><button>Comprobar</button>'+btn('pista','Pista')+btn('nuevo','Otro reto')+'<output aria-live="polite"></output></form></div></div></article>'
+   root.innerHTML='<nav aria-label="Talleres de geometría">'+tabs.map((x,i)=>btn(i,x)).join('')+'</nav><article><div class="intro"><div class="atlas"></div><div><h2>'+titulos[t]+'</h2>'+textos[t]+'</div></div><p class="nota" role="note"><b>Recuerda.</b> '+notas[t]+'</p><div class="mesa"><div class="vista">'+(t<6?'<svg viewBox="0 0 480 360" aria-label="Plano geométrico"></svg>':'<canvas width="840" height="630"></canvas>')+'<div class="dato" aria-live="polite"></div></div><div class="panel"><div class="ajustes">'+controles[t]+(t>=6?btn('izq','Girar ←')+btn('der','Girar →')+btn('planta','Vista superior')+btn('reset','Vista inicial'):'')+'</div><div class="info"></div><form><small>RETO DE ATLAS</small><label><span></span><input inputmode="numeric" maxlength="6" autocomplete="off" placeholder="Tu respuesta"></label><button>Comprobar</button>'+btn('pista','Pista')+btn('nuevo','Otro reto')+'<output aria-live="polite"></output></form></div></div></article>'
    q('nav').children[t].setAttribute('aria-current','page')
    if(t<6){
     const svg=q('svg')

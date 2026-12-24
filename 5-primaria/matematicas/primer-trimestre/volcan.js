@@ -9,6 +9,13 @@
   'Elevar al cubo es usar tres factores iguales. Una capa es un cuadrado. Apila tantas capas como cubitos tiene una arista.',
   'Cada salto a la izquierda multiplica por diez. En una potencia de base 10, el exponente cuenta los ceros que siguen al 1. Al dividir la unidad entre diez llegas a una décima, 0,1.'
  ]
+ const notas=[
+  'Cada ronda multiplica por la base lo que había.',
+  'La base se repite tantas veces como dice el exponente.',
+  'Elevar al cuadrado es multiplicar un número por sí mismo.',
+  'Una capa es un cuadrado; apila tantas capas como cubitos tiene la arista.',
+  'El exponente cuenta los ceros que siguen al 1.'
+ ]
  const btn=(id,s)=>'<button type="button" data-id="'+id+'">'+s+'</button>'
  function montar(host,generar=reto){
   const root=document.createElement('section')
@@ -23,7 +30,7 @@
    ;[b,e]=[[2,3],[3,4],[5,2],[4,3],[10,4]][t]
    capas=b;hueco=0
    const [mb,me]=limites[t]
-   root.innerHTML='<nav aria-label="Talleres del volcán">'+nombres.map((x,i)=>btn(i,x)).join('')+'</nav><article><div class="intro"><div class="atlas"></div><div><h2>'+titulos[t]+'</h2>'+teoria[t]+'</div></div><div class="mesa"><div class="vista"><div class="modelo">'+(t===3?'<canvas width="840" height="600"></canvas>':'')+'</div><div class="dato"></div></div><div class="panel"><div class="ajustes">'+
+   root.innerHTML='<nav aria-label="Talleres del volcán">'+nombres.map((x,i)=>btn(i,x)).join('')+'</nav><article><div class="intro"><div class="atlas"></div><div><h2>'+titulos[t]+'</h2>'+teoria[t]+'</div></div><p class="nota" role="note"><b>Recuerda.</b> '+notas[t]+'</p><div class="mesa"><div class="vista"><div class="modelo">'+(t===3?'<canvas width="840" height="600"></canvas>':'')+'</div><div class="dato"></div></div><div class="panel"><div class="ajustes">'+
     (t!==4?control('b',t<2?'Base':'Lado',mb,b,t===0?2:1):'')+
     (t<2||t===4?control('e',t===0?'Rondas':'Exponente',me,e):'')+
     (t===3?control('capas','Capas',b,b)+control('hueco','Separación',10,0,0):'')+'</div>'+

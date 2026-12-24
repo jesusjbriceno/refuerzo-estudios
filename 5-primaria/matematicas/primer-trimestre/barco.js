@@ -3,11 +3,19 @@
  const tabs=['Cubierta','Sala de mapas','Detective','Tesoro']
  const titulos=['La cubierta del relámpago','La sala de mapas','El camarote del detective','La cámara del tesoro']
  const guia=['Cada ronda tiene cinco cálculos. El reloj es opcional y no afecta a los resultados.','Elige los datos necesarios, ordena las operaciones y comprueba la respuesta con sus unidades.','Atlas ha cometido un error. Localiza la frase equivocada, corrige el resultado y explica por qué.','Dos preguntas por isla. Escribe solo cifras, sin espacios. Para los decimales puedes usar coma o punto.']
+ const notas=[
+  'Multiplica por 10 moviendo las cifras una posición a la izquierda.',
+  'Marca solo los datos que cambian la respuesta.',
+  'Primero localiza la frase errónea; después corrige el número.',
+  'Lee despacio y escribe solo cifras, sin unidades.'
+ ]
  const btn=(id,s,activo)=>'<button type="button" data-id="'+id+'"'+(activo===undefined?'':' aria-pressed="'+activo+'"')+'>'+s+'</button>'
  const entrada=(s='Respuesta')=>'<label>'+s+'<input autocomplete="off" inputmode="decimal" maxlength="14" required></label>'
  const enviar=s=>'<button>'+s+'</button>'
  const lista=(a,f)=>a.map(f).join('')
- function montar(host,azar=Math.random){
+ function montar(host,azar=Math.random,config={}){
+  const alAprobar=typeof config.alAprobar==='function'?config.alAprobar:()=>{}
+  const minimo=Math.ceil(12*0.8)
   const root=document.createElement('section')
   root.className='navio5';host.replaceChildren(root)
   const q=s=>root.querySelector(s)
@@ -28,7 +36,7 @@
   function foco(){q('input, .panel button, .vista button')?.focus({preventScroll:true})}
   function iniciar(j){
    parar();tiempo=0;t=j;i=0;nivel=0;log=[];modo='';fin=false
-   root.innerHTML='<nav aria-label="Espacios del barco">'+lista(tabs,(x,k)=>btn(k,x))+'</nav><article><div class="intro"><div class="atlas"></div><div><h2>'+titulos[t]+'</h2>'+guia[t]+'</div></div><div class="mesa"><div class="vista"></div><div class="panel"></div></div><output aria-live="polite"></output></article>'
+   root.innerHTML='<nav aria-label="Espacios del barco">'+lista(tabs,(x,k)=>btn(k,x))+'</nav><article><div class="intro"><div class="atlas"></div><div><h2>'+titulos[t]+'</h2>'+guia[t]+'</div></div><p class="nota" role="note"><b>Recuerda.</b> '+notas[t]+'</p><div class="mesa"><div class="vista"></div><div class="panel"></div></div><output aria-live="polite"></output></article>'
    q('nav').children[t].setAttribute('aria-current','page')
    if(!t)ronda()
    if(t===1||t===2)caso()
@@ -72,7 +80,7 @@
   }
   function menu(){
    modo=''
-   panel('<h3>Seis islas · 12 preguntas</h3>'+M.islas.join(' · '),'<h3>Elige tu travesía</h3>'+btn('practica','Práctica con corrección inmediata')+btn('simulacro','Simulacro con revisión final')+'<p>Sin límite de tiempo. Cambiar de espacio reinicia la sesión.</p>')
+   panel('<h3>Seis islas · 12 preguntas</h3>'+M.islas.join(' · '),'<h3>Elige tu travesía</h3>'+btn('practica','Práctica con corrección inmediata')+btn('simulacro','Simulacro con revisión final')+'<p>El simulacro se aprueba con al menos '+minimo+' de 12 aciertos (80 %) y sin pistas ni soluciones. Sin límite de tiempo. Cambiar de espacio reinicia la sesión.</p>')
   }
   function examen(){
    const a=serie[i]
@@ -81,7 +89,14 @@
   function avanzar(){
    if(++i<serie.length){examen();foco();return}
    const puntos=log.filter(a=>a.ok).length
-   panel('<h3>'+puntos+' de 12 aciertos</h3>'+lista(M.islas,s=>'<p>'+s+' · '+log.filter(a=>a.ok&&a.isla===s).length+' de 2</p>')+btn('menu','Otra travesía'),
+   const aprobado=modo==='simulacro'&&puntos>=minimo
+   if(aprobado)alAprobar('barco')
+   const criterio=modo==='simulacro'
+    ?(aprobado
+      ?'<p>¡Barco aprobado! Has llegado al 80 % o más sin pistas ni soluciones.</p>'
+      :'<p>Aún no apruebas el barco. Necesitas al menos '+minimo+' de 12 aciertos (80 %) sin pistas ni soluciones. Repite el simulacro.</p>')
+    :'<p>Para aprobar el barco, haz el simulacro y consigue al menos '+minimo+' de 12 aciertos (80 %) sin pistas ni soluciones.</p>'
+   panel('<h3>'+puntos+' de 12 aciertos</h3>'+criterio+lista(M.islas,s=>'<p>'+s+' · '+log.filter(a=>a.ok&&a.isla===s).length+' de 2</p>')+btn('menu','Otra travesía'),
     '<h3>Revisa tus respuestas</h3>'+lista(log,a=>'<details><summary>'+(a.ok?'✓':'Revisar')+' · '+a.q+'</summary><p>Tu respuesta fue '+a.respuesta+'. '+a.h+'. Resultado: '+a.v+'.</p></details>'))
    foco()
   }

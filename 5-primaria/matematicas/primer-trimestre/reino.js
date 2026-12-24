@@ -10,6 +10,14 @@
  'Busca los dos múltiplos vecinos. Elige el más cercano. Si están a la misma distancia, elige el mayor. Basta mirar la primera cifra a la derecha del orden elegido.',
  'I vale 1, V vale 5, X vale 10, L vale 50, C vale 100, D vale 500 y M vale 1 000. Suma de mayor a menor. Solo se resta en IV, IX, XL, XC, CD y CM. V, L y D no se repiten. I, X, C y M admiten hasta tres seguidas.'
  ]
+ const notas=[
+  'Cada paso a la izquierda vale diez veces más.',
+  'Lee en grupos de tres: millones, miles y unidades.',
+  'Deja un cero en cada posición que no tenga pieza.',
+  'Compara primero el número de cifras y luego desde la izquierda.',
+  'Si la cifra siguiente es 5 o más, sube al siguiente múltiplo.',
+  'Solo se resta en IV, IX, XL, XC, CD y CM.'
+ ]
  const posiciones=['centenas de millón','decenas de millón','unidades de millón','centenas de millar','decenas de millar','unidades de millar','centenas','decenas','unidades']
  const siglas=['CMi','DMi','UMi','CM','DM','UM','C','D','U']
  const boton=(s,a)=>'<button type="button" data-a="'+a+'">'+s+'</button>'
@@ -53,7 +61,7 @@
    return reto(modo?'Descifra la inscripción.<strong>'+romano(n)+'</strong>':'Graba el año en números romanos.<strong>'+n+'</strong>',modo?n:romano(n),['Separa millares, centenas, decenas y unidades.','El primer bloque es '+partes[0][1]+' = '+partes[0][0]+'.'],romano(n)+' = '+partes.map(p=>p[0]).join(' + ')+' = '+n,!modo)
   }
   function pintar(){
-   root.innerHTML='<nav aria-label="Talleres del reino">'+nombres.map((x,j)=>boton(x,'tab'+j)).join('')+'</nav><article><div class="atlas" aria-hidden="true"></div><h2>'+titulos[t]+'</h2><p>'+teoria[t]+'</p><div class="juego">'+contenido()+'</div><output aria-live="polite"></output><div class="acciones">'+([1,2,5].includes(t)?boton(['','Cambiar lectura y escritura','Cambiar composición y descomposición','','','Cambiar idioma numérico'][t],'modo'):'')+boton('Nuevo reto','nuevo')+'</div></article>'
+   root.innerHTML='<nav aria-label="Talleres del reino">'+nombres.map((x,j)=>boton(x,'tab'+j)).join('')+'</nav><article><div class="atlas" aria-hidden="true"></div><h2>'+titulos[t]+'</h2><p>'+teoria[t]+'</p><p class="nota" role="note"><b>Recuerda.</b> '+notas[t]+'</p><div class="juego">'+contenido()+'</div><output aria-live="polite"></output><div class="acciones">'+([1,2,5].includes(t)?boton(['','Cambiar lectura y escritura','Cambiar composición y descomposición','','','Cambiar idioma numérico'][t],'modo'):'')+boton('Nuevo reto','nuevo')+'</div></article>'
    root.querySelectorAll('nav button')[t].setAttribute('aria-current','true')
    root.querySelectorAll('select').forEach((el,j)=>el.onchange=()=>{
     const d=digitos(n);d[j]=Number(el.value);n=Number(d.join(''));seleccion=-1;pintar();root.querySelectorAll('select')[j].focus()

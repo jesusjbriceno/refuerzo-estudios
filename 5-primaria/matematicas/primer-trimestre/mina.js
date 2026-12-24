@@ -1,6 +1,14 @@
 (() => {
  const motor=globalThis.Mat5Operaciones
  const tabs=['Multiplicar','Dividir','Comprobar','Repartir','Distributiva','Jerarquía']
+ const notas=[
+  'Empieza por la derecha y no olvides la llevada.',
+  'Si el divisor no cabe, escribe 0 en el cociente.',
+  'Producto = divisor × cociente + resto.',
+  'Si sobran cristales, necesitas una caja más para enviarlos todos.',
+  'Multiplica cada parte por el mismo factor.',
+  'Paréntesis → × y ÷ → + y −.'
+ ]
  function montar(host){
   const root=document.createElement('section')
   root.className='mina5'
@@ -10,7 +18,7 @@
   const btn=(a,s)=>'<button type="button" data-id="'+a+'">'+s+'</button>'
   function iniciar(actividad){
    f=actividad;k=0
-   root.innerHTML='<nav aria-label="Talleres de la mina">'+tabs.map((x,j)=>btn(j,x)).join('')+'</nav><article><div class="guia"><div class="atlas"></div><div><h2>'+f.titulo+'</h2>'+f.regla+'</div></div><div class="mesa"><pre></pre><div class="reto"></div></div><div class="mandos">'+btn('nuevo','Nuevo reto')+([1,4].includes(t)?btn('modo',t===1?(modo?'Usar 2 cifras':'Usar 3 cifras'):(modo?'Usar suma':'Usar resta')):'')+(t<2?'<details><summary>Elegir números</summary><form class="libre"><input aria-label="'+(t?'Dividendo':'Multiplicando')+'" required type="number" min="0" max="999999"> '+(t?'÷':'×')+' <input aria-label="'+(t?'Divisor':'Multiplicador')+'" type="number" min="'+(t?10:1)+'" max="999" required><button>Empezar</button></form></details>':'')+'</div><details class="hist"><summary>Revisar mis pasos</summary><ol></ol></details></article>'
+   root.innerHTML='<nav aria-label="Talleres de la mina">'+tabs.map((x,j)=>btn(j,x)).join('')+'</nav><article><div class="guia"><div class="atlas"></div><div><h2>'+f.titulo+'</h2>'+f.regla+'</div></div><p class="nota" role="note"><b>Recuerda.</b> '+notas[t]+'</p><div class="mesa"><pre></pre><div class="reto"></div></div><div class="mandos">'+btn('nuevo','Nuevo reto')+([1,4].includes(t)?btn('modo',t===1?(modo?'Usar 2 cifras':'Usar 3 cifras'):(modo?'Usar suma':'Usar resta')):'')+(t<2?'<details><summary>Elegir números</summary><form class="libre"><input aria-label="'+(t?'Dividendo':'Multiplicando')+'" required type="number" min="0" max="999999"> '+(t?'÷':'×')+' <input aria-label="'+(t?'Divisor':'Multiplicador')+'" type="number" min="'+(t?10:1)+'" max="999" required><button>Empezar</button></form></details>':'')+'</div><details class="hist"><summary>Revisar mis pasos</summary><ol></ol></details></article>'
    q('nav').children[t].setAttribute('aria-current','page')
    pintar()
   }

@@ -10,6 +10,14 @@
   'El 2 abre si la última cifra es par. El 5 necesita un 0 o un 5. El 10 necesita un 0. Una misma llave puede abrir varias puertas.',
   'Suma las cifras. Si el resultado es múltiplo de 3, el número también lo es. Aplica la misma regla con el 9. Todo múltiplo de 9 es múltiplo de 3.'
  ]
+ const notas=[
+  'El 0 también es múltiplo: avanza siempre la misma distancia.',
+  'Reparto exacto = resto 0; lo que sobra queda fuera.',
+  'Cada pareja de factores es un rectángulo; girarlo no crea otro.',
+  'Un primo solo tiene dos divisores: 1 y él mismo.',
+  '2: última cifra par. 5: acaba en 0 o 5. 10: acaba en 0.',
+  'Suma las cifras para descubrir el 3 y el 9.'
+ ]
  const btn=(id,s)=>'<button type="button" data-id="'+id+'">'+s+'</button>'
  const rango=(id,s,min,max,v)=>'<label>'+s+' <b data-num="'+id+'">'+v+'</b><input type="range" min="'+min+'" max="'+max+'" value="'+v+'" data-var="'+id+'"></label>'
  const serie=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
@@ -27,7 +35,7 @@
     btn('menos','Paso anterior')+btn('mas','Avanzar')+btn('reset','Reiniciar'),
     ...[4,5].map(()=>'<label>Llave de 0 a 999 999<input class="llave" inputmode="numeric" maxlength="6" value="'+n+'"></label>'+btn('probar','Probar selección')+btn('azar','Otra llave'))
    ]
-   root.innerHTML='<nav aria-label="Talleres de la isla">'+nombres.map((x,i)=>btn(i,x)).join('')+'</nav><article><div class="intro"><div class="atlas"></div><div><h2>'+titulos[t]+'</h2>'+teoria[t]+'</div></div><div class="mesa"><div class="vista"><div class="modelo"></div><div class="dato" aria-live="polite"></div></div><div class="panel"><div class="ajustes">'+controles[t]+'</div><form><small>RETO DE ATLAS</small><label><span></span><input inputmode="numeric" maxlength="6" autocomplete="off" placeholder="Tu respuesta"></label><button>Comprobar</button>'+btn('pista','Pista')+btn('nuevo','Otro reto')+'<output aria-live="polite"></output></form></div></div></article>'
+   root.innerHTML='<nav aria-label="Talleres de la isla">'+nombres.map((x,i)=>btn(i,x)).join('')+'</nav><article><div class="intro"><div class="atlas"></div><div><h2>'+titulos[t]+'</h2>'+teoria[t]+'</div></div><p class="nota" role="note"><b>Recuerda.</b> '+notas[t]+'</p><div class="mesa"><div class="vista"><div class="modelo"></div><div class="dato" aria-live="polite"></div></div><div class="panel"><div class="ajustes">'+controles[t]+'</div><form><small>RETO DE ATLAS</small><label><span></span><input inputmode="numeric" maxlength="6" autocomplete="off" placeholder="Tu respuesta"></label><button>Comprobar</button>'+btn('pista','Pista')+btn('nuevo','Otro reto')+'<output aria-live="polite"></output></form></div></div></article>'
    q('nav').children[t].setAttribute('aria-current','page')
    dibujar();nuevo()
   }

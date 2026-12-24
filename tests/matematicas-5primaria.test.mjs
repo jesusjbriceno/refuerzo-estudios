@@ -50,7 +50,7 @@ function arrancar({estado=null,actividades=IDS}={}){
  const Materia={iniciar:null}
  runInNewContext(leer('adaptador.js'),{Materia,Mat5Archipielago,console,window})
  const limpiar=Materia.iniciar(escenario,contexto)
- for(const m of montajes)m.opciones={...m.opciones,completadas:[...m.opciones.completadas]}
+ for(const m of montajes)m.opciones={...m.opciones,completadas:[...m.opciones.completadas],misiones:structuredClone(m.opciones.misiones)}
  return {host,escenario,contexto,Materia,montajes,llamadas,oyentes,limpiar,
   montaje:()=>montajes.at(-1),
   navegar:ruta=>montajes.at(-1).api.abrir(ruta),
@@ -63,7 +63,7 @@ test('Materia.iniciar monta la experiencia en .archipielago5 sin marcar progreso
  assert.equal(prueba.montaje().host,prueba.host)
  assert.deepEqual(prueba.montaje().opciones.completadas,[])
  assert.deepEqual(prueba.montaje().abiertas,[])
- assert.deepEqual(prueba.llamadas.aprobadas,[],'T6 aún no marca actividades aprobadas')
+ assert.deepEqual(prueba.llamadas.aprobadas,[],'leer el estado no marca actividades aprobadas')
  assert.deepEqual(prueba.llamadas.guardados,[],'montar en el mapa no reescribe el estado')
 })
 test('La navegación interna guarda la ruta y activa la actividad correspondiente',()=>{
@@ -93,6 +93,38 @@ test('Las misiones completadas se guardan una vez y se ignoran ids inválidos',(
  assert.deepEqual(prueba.llamadas.guardados.at(-1).completadas,['cifras'])
  alCompletar('templo')
  assert.deepEqual(prueba.llamadas.guardados.at(-1).completadas,['cifras','templo'])
+})
+test('Una misión con ayuda queda completada pero no aprobada; sin ayuda se aprueba una vez por sesión',()=>{
+ const prueba=arrancar()
+ const {alCompletar}=prueba.montaje().opciones
+ alCompletar('cifras', false)
+ assert.deepEqual(prueba.llamadas.aprobadas,[])
+ assert.deepEqual(prueba.llamadas.guardados.at(-1).completadas,['cifras'])
+ alCompletar('cifras', true)
+ assert.deepEqual(prueba.llamadas.aprobadas,['cifras'])
+ alCompletar('cifras', true)
+ alCompletar('cifras', true)
+ assert.deepEqual(prueba.llamadas.aprobadas,['cifras'],'se marca como mucho una vez por sesión')
+ const barco=arrancar()
+ barco.montaje().opciones.alAprobar('barco')
+ barco.montaje().opciones.alAprobar('barco')
+ assert.deepEqual(barco.llamadas.aprobadas,['barco'])
+})
+test('El estado guardado antiguo no aprueba nada al leerse',()=>{
+ const prueba=arrancar({estado:{ruta:'mapa',completadas:['cifras','mina','volcan','templo','ciudad','puerto'],misiones:{cifras:{v:2,a:false}}}})
+ assert.deepEqual(prueba.llamadas.aprobadas,[])
+ assert.deepEqual(prueba.montaje().abiertas,[])
+})
+test('El avance y la ayuda de cada misión se guardan y se validan al leer',()=>{
+ const prueba=arrancar()
+ prueba.montaje().opciones.alCambiarMision('cifras',{v:1,a:true})
+ const guardado=prueba.llamadas.guardados.at(-1)
+ assert.deepEqual(guardado.misiones,{cifras:{v:1,a:true}})
+ assert.ok(JSON.stringify(guardado).length<4096)
+ const leido=arrancar({estado:{ruta:'mision/cifras',completadas:[],
+  misiones:{cifras:{v:1,a:true},mina:{v:99,a:'sí'},volcan:'mal',templo:{v:2,a:false},
+   puerto:{v:1,a:true},barco:{v:0,a:false},desconocida:{v:0,a:true}}}})
+ assert.deepEqual(leido.montaje().opciones.misiones,{cifras:{v:1,a:true},templo:{v:2,a:false},puerto:{v:1,a:true}})
 })
 test('Recupera la ruta y las misiones guardadas después de validarlas',()=>{
  const prueba=arrancar({estado:{ruta:'mision/ciudad',completadas:['cifras','ciudad','cifras','barco','desconocida',42]}})
@@ -143,13 +175,13 @@ test('cuerpo.html declara el escenario y carga los scripts en orden',()=>{
  const fuentes=[...cuerpo.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m=>m[1])
  assert.deepEqual(fuentes,['mapa.js','numeros.js','reino.js','operaciones.js','mina.js',
   'potencias.js','cubos.js','volcan.js','divisibilidad.js','isla.js','geometria.js','cuerpos.js',
-  'ciudad.js','decimales.js','puerto.js','travesia.js','barco.js','misiones.js','archipielago.js','adaptador.js'])
+  'ciudad.js','decimales.js','puerto.js','travesia.js','barco.js','misiones.js','teoria.js','archipielago.js','adaptador.js'])
  assert.ok(cuerpo.trim().endsWith('<script src="adaptador.js"></script>'))
 })
 test('cabecera.html solo enlaza las hojas del paquete y el adaptador',()=>{
  const cabecera=leer('cabecera.html')
  assert.deepEqual([...cabecera.matchAll(/href="([^"]+\.css)"/g)].map(m=>m[1]),
-  ['mapa.css','reino.css','mina.css','volcan.css','isla.css','ciudad.css','puerto.css','barco.css','archipielago.css','adaptador.css'])
+  ['mapa.css','reino.css','mina.css','volcan.css','isla.css','ciudad.css','puerto.css','barco.css','teoria.css','archipielago.css','adaptador.css'])
  assert.ok(!cabecera.includes('<head>')&&!cabecera.includes('<title>'))
 })
 test('El paquete no conoce el núcleo, la red ni el almacenamiento',()=>{
