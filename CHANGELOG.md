@@ -2,6 +2,8 @@
 
 ## [No publicado]
 
+## [0.9.0] - 2026-12-24
+
 - Se abre el pasillo de Primaria: desde el vestíbulo se avanza una parada por curso, de 1.º a 5.º, con el mismo ritmo que en Secundaria. La barrera «SUELO MOJADO» desaparece de las cuatro vistas de acceso y del modelo de Blender. Las puertas de 1.º a 4.º siguen cerradas y 6.º se anuncia como «Próximamente».
 - Aula propia de 5.º de Primaria, con la estantería de Matemáticas en la pared del frente y las demás áreas del curso dibujadas y sin acceso. El enlace `#aula5p` lleva al aula y `#matematicas-5primaria`, a la estantería.
 - Nueva materia: Matemáticas de 5.º de Primaria (primer trimestre), «El archipiélago», con seis islas y un barco de repaso: 41 talleres sobre numeración, operaciones, potencias, divisibilidad, geometría y decimales. Cada isla tiene su hoja de apuntes y una misión final con tres variantes. La isla se aprueba al completar su misión sin pistas ni soluciones; el barco, con al menos 10 de 12 aciertos en el simulacro.
