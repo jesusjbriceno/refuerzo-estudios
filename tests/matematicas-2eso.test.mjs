@@ -1,17 +1,17 @@
-// Prueba de Node de Matemáticas de 1.º ESO · La fábrica de números.
+// Prueba de Node de Matemáticas de 2.º ESO · La fábrica de números.
 // Cubre el motor del ascensor (pruebas portadas del paquete) y la regla de dominio
 // del adaptador (D5) cargándolo con node:vm contra un escenario y un contexto falsos.
-//   node --test tests/matematicas-1eso.test.mjs
+//   node --test tests/matematicas-2eso.test.mjs
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {dirname,join} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {runInNewContext} from 'node:vm'
-import motor from '../1-eso/matematicas/primer-trimestre/motor.js'
+import motor from '../2-eso/matematicas/primer-trimestre/motor.js'
 
 const raiz=dirname(dirname(fileURLToPath(import.meta.url)))
-const entrega=join(raiz,'1-eso','matematicas','primer-trimestre')
+const entrega=join(raiz,'2-eso','matematicas','primer-trimestre')
 const leer=nombre=>readFileSync(join(entrega,nombre),'utf8')
 
 // ─── Motor del ascensor: pruebas portadas de motor.test.mjs ──────────────────

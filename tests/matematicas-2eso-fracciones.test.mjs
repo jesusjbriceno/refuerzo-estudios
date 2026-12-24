@@ -1,10 +1,10 @@
 // Bancos de retos del tema 2 (Fracciones y decimales): pruebas portadas del paquete.
-//   node --test tests/matematicas-1eso-fracciones.test.mjs
+//   node --test tests/matematicas-2eso-fracciones.test.mjs
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import motor from '../1-eso/matematicas/primer-trimestre/fracciones.js'
-import geo from '../1-eso/matematicas/primer-trimestre/geometria.js'
-import mercado from '../1-eso/matematicas/primer-trimestre/mercado.js'
+import motor from '../2-eso/matematicas/primer-trimestre/fracciones.js'
+import geo from '../2-eso/matematicas/primer-trimestre/geometria.js'
+import mercado from '../2-eso/matematicas/primer-trimestre/mercado.js'
 const {caja,ticket,leer,conversiones}=mercado
 
 // 01–03 · Obrador

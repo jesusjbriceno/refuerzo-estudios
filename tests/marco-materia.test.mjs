@@ -50,7 +50,7 @@ function idsDeRetos(m){
   // API: el id declarado es la plantilla data-actividad; la experiencia aprueba con el contexto.
   const plantillas=[...readFileSync(join(dir,'cuerpo.html'),'utf8').matchAll(/<template data-actividad="([^"]+)">/g)].map(c=>c[1])
   if(plantillas.length)return plantillas
-  // Escenario libre sin plantillas (Matemáticas de 1.º ESO): la tabla de máquinas
+  // Escenario libre sin plantillas (Matemáticas de 2.º ESO): la tabla de máquinas
   // del adaptador es la contrapartida del manifiesto en el código que aprueba.
   const bloque=readFileSync(join(dir,'adaptador.js'),'utf8').match(/const MAQUINAS = \{([^}]*)\}/)
   return [...bloque[1].matchAll(/^\s*'?([a-z-]+)'?:/gm)].map(c=>c[1])

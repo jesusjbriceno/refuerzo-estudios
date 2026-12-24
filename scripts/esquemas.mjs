@@ -86,7 +86,8 @@ export const esquemaInteracciones=z.object({
 const compatibilidad=z.discriminatedUnion('tipo',[
   z.object({tipo:z.literal('indices'),claves:z.array(texto),orden:z.array(texto)}),
   z.object({tipo:z.literal('lista'),claves:z.array(texto)}),
-  z.object({tipo:z.literal('niveles')})
+  z.object({tipo:z.literal('niveles')}),
+  z.object({tipo:z.literal('traslado'),claves:z.array(texto)})
 ])
 
 export const esquemaCatalogo=z.object({

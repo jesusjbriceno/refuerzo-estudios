@@ -157,7 +157,7 @@ body[data-vista="uno-90"] .pin span{display:block;bottom:120%}
 
 .pin[data-action="mates"]{background:#17dfdc}
 .pin[data-action="bio"]{background:#75ef97}
-.pin[data-action="bio"] span,.pin[data-action="mates"] span,.pin[data-action="mates1"] span,body[data-vista="3-0"] .pin span{display:block;font-size:clamp(11px,1.3vw,16px);padding:5px 8px}
+.pin[data-action="bio"] span,.pin[data-action="mates"] span,.pin[data-action="mates2"] span,body[data-vista="3-0"] .pin span{display:block;font-size:clamp(11px,1.3vw,16px);padding:5px 8px}
 
 body:is([data-vista="2-0"],[data-vista="3-0"],[data-vista="2-90"],[data-vista="ciencias-90"],[data-vista="2-270"]) .pin:is([data-action="girarDer"],[data-action="girarIzq"]) span{
  display:block;font-size:clamp(11px,1vw,15px);max-width:23vw;white-space:normal;text-align:center;line-height:1.2;padding:6px 9px

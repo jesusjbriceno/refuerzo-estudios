@@ -43,11 +43,11 @@
       "atajo": [8, 50]
     },
     {
-      "materia": "1-eso/matematicas",
-      "nodo": "estante1",
+      "materia": "2-eso/matematicas",
+      "nodo": "estante2",
       "rumbo": 90,
       "pin": [50, 51],
-      "accion": "mates1"
+      "accion": "mates2"
     },
     {
       "materia": "5-primaria/matematicas",
