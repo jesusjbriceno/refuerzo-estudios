@@ -192,7 +192,7 @@ test('El aula de 2.º ESO es una sala propia con la puerta en dos',()=>{
     {materia:'2-eso/matematicas',nodo:'estante2',rumbo:90,pin:[50,51],accion:'mates2'})
   assert.equal(navegacion.alias.aula2,'aula2')
   assert.equal(navegacion.alias['matematicas-1eso'],'estante2')
-  assert.equal(navegacion.alias.aula1,undefined)
+  assert.equal(navegacion.alias.aula1,'aula2','el enlace antiguo del aula de 1.º lleva a la de 2.º')
   assert.equal(catalogo.cursos.find(c=>c.id==='1-eso'),undefined)
   assert.deepEqual(catalogo.cursos.find(c=>c.id==='2-eso'),{id:'2-eso',nombre:'2.º de ESO'})
   assert.equal(catalogo.materias.find(m=>m.curso==='2-eso'&&m.id==='matematicas').hash,'matematicas-2eso')

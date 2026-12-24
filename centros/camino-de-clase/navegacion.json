@@ -2,7 +2,7 @@
   "version": 1,
   "titulo": "Camino de Clase",
   "inicio": {"nodo": "salida", "rumbo": 90},
-  "alias": {"pasillo": "0", "aula": "2", "aula2": "aula2", "aula5p": "aula5p", "matematicas-1eso": "estante2"},
+  "alias": {"pasillo": "0", "aula": "2", "aula1": "aula2", "aula2": "aula2", "aula5p": "aula5p", "matematicas-1eso": "estante2"},
   "salas": [
     {
       "id": "aula",

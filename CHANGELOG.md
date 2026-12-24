@@ -3,7 +3,7 @@
 ## [No publicado]
 
 - Matemáticas deja de estar en 1.º ESO y se traslada a 2.º ESO: la carpeta, el catálogo, la URL y el aula pasan a 2.º; la puerta de 1.º ESO del patio vuelve a estar cerrada y la de 2.º ESO entra en su aula.
-- El traslado conserva el progreso guardado y los enlaces compartidos: la clave antigua `caminodeclase:1-eso:matematicas:primer-trimestre:v2` se recupera y se guarda en la clave nueva de 2.º ESO, `#matematicas-1eso` aterriza en la estantería de 2.º y Nginx redirige las URL antiguas de `/1-eso/matematicas/primer-trimestre/` a `/2-eso/matematicas/primer-trimestre/`.
+- El traslado conserva el progreso guardado y los enlaces compartidos: la clave antigua `caminodeclase:1-eso:matematicas:primer-trimestre:v2` se recupera y se guarda en la clave nueva de 2.º ESO, `#matematicas-1eso` aterriza en la estantería de 2.º, `#aula1` en su aula y Nginx redirige las URL antiguas de `/1-eso/matematicas/primer-trimestre/` a `/2-eso/matematicas/primer-trimestre/`.
 - En el aula de 2.º ESO se reutiliza la pared frontal y en las paredes laterales cambian tres estanterías: «Física y Química», «Tecnología» y «Valores Cívicos» sustituyen a «Biología y Geología», «Computación» y «Música», editadas con la misma ayuda de IA (Codex, OpenAI) que las ilustraciones anteriores.
 
 ## [0.9.0] - 2026-12-24
