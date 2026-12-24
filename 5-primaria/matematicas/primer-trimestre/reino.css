@@ -9,6 +9,11 @@ main>.reino5:only-child{min-height:100dvh}
 .reino5 .atlas{float:left;width:clamp(85px,15%,138px);aspect-ratio:1;background:url(atlas.webp) center/contain no-repeat;margin:-8px 18px 10px -8px}
 .reino5 .juego{clear:both;text-align:center;padding-top:10px;border-top:1px solid #ddb978}
 .reino5 strong{display:block;font:700 clamp(19px,2.1vw,30px)/1.25 Georgia;color:#125f67;margin:10px auto}
+.reino5 .hueco{display:inline-block;width:3.4em;height:1.5em;vertical-align:middle;border:2px dashed #a8661b;border-radius:10px;background:#fff}
+.reino5 .puente{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 10px;font-size:clamp(17px,1.7vw,24px)}
+.reino5 .puente i{font-style:normal}
+.reino5 .puente>span{display:inline-block;min-width:7em;height:auto;min-height:1.9em;padding:.25em .5em;border-radius:10px}
+.reino5 .puente>span:not(.hueco){background:#ffd379;border:2px solid #a8661b;color:#172f46}
 .reino5 .torres{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;margin:6px auto}
 .reino5 .torre{background:#185475;border-radius:10px;border-bottom:5px solid #113248}
 .reino5 .torre:nth-child(n+4){background:#146962}

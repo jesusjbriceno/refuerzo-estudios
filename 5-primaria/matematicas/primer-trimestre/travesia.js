@@ -12,8 +12,8 @@
  function mental(nivel,i,r=Math.random){
   const a=int(2,9,r),b=int(2,9,r),x=int(11,49,r),y=int(101,399,r)
   const lista=[
-   [['Doble de '+x,2*x,x+' + '+x],['Mitad de '+2*x,x,'Divide '+2*x+' en dos partes iguales.'],['Completa '+x+' + □ = 100',100-x,'Resta '+x+' a 100.'],[a+' × '+b,a*b,'Recuerda la tabla del '+a+'.'],[a*b+' ÷ '+a,b,'¿Qué número multiplicado por '+a+' da '+a*b+'?']],
-   [[x+' × 10',x*10,'Cada cifra pasa una posición a la izquierda.'],[x*100+' ÷ 100',x,'Desplaza las cifras dos posiciones a la derecha.'],[y+' + 99',y+99,'Suma 100 y resta 1.'],[y+' − 99',y-99,'Resta 100 y suma 1.'],['Completa '+y+' + □ = 1 000',1000-y,'Calcula 1 000 − '+y+'.']],
+   [['Doble de '+x,2*x,x+' + '+x],['Mitad de '+2*x,x,'Divide '+2*x+' en dos partes iguales.'],['Completa '+x+' + ? = 100',100-x,'Resta '+x+' a 100.'],[a+' × '+b,a*b,'Recuerda la tabla del '+a+'.'],[a*b+' ÷ '+a,b,'¿Qué número multiplicado por '+a+' da '+a*b+'?']],
+   [[x+' × 10',x*10,'Cada cifra pasa una posición a la izquierda.'],[x*100+' ÷ 100',x,'Desplaza las cifras dos posiciones a la derecha.'],[y+' + 99',y+99,'Suma 100 y resta 1.'],[y+' − 99',y-99,'Resta 100 y suma 1.'],['Completa '+y+' + ? = 1 000',1000-y,'Calcula 1 000 − '+y+'.']],
    [[a+' × 102',a*102,a+' × 100 + '+a+' × 2'],[x+' × 5',x*5,'Multiplica por 10 y divide entre 2.'],[a*4+' × 25',a*100,'Agrupa de cuatro en cuatro. 4 × 25 = 100.'],['Estima '+y+' + '+x+' redondeando primero ambos a decenas.',(Math.round(y/10)+Math.round(x/10))*10,'Suma '+Math.round(y/10)*10+' y '+Math.round(x/10)*10+'.'],[x+' × 1 000',x*1000,'Desplaza las cifras tres posiciones a la izquierda.']]
   ][nivel]
   return lista[i%lista.length]

@@ -106,6 +106,25 @@ async function run(){
         }
       }
 
+      // Los huecos del puente se dibujan y se rellenan uno a uno, sin símbolos sueltos.
+      await page.locator('.escenario .mat5-mapa button[data-isla="cifras"]').click()
+      await esperarRuta('cifras')
+      await cerrarTeoria()
+      await page.locator('.reino5 nav button',{hasText:'Puente'}).click()
+      const puente=()=>page.locator('.reino5 .puente > span').evaluateAll(l=>l.map(x=>x.classList.contains('hueco')?'hueco':x.textContent))
+      assert.deepEqual(await puente(),Array(4).fill('hueco'),'el puente empieza con cuatro huecos a '+medida)
+      const piedra=page.locator('.reino5 .opciones button').first(),valor=await piedra.innerText()
+      await piedra.click()
+      assert.deepEqual(await puente(),[valor,'hueco','hueco','hueco'],'la piedra ocupa el primer hueco a '+medida)
+      for(let k=0;k<3;k++)await page.locator('.reino5 .opciones button').first().click()
+      assert.equal((await puente()).filter(x=>x==='hueco').length,0,'el puente queda completo a '+medida)
+      await revisar('puente completo')
+      await page.locator('.reino5 [data-a="des"]').click()
+      assert.equal((await puente())[3],'hueco','deshacer devuelve el hueco a '+medida)
+      await page.evaluate(()=>sessionStorage.clear())
+      await page.reload()
+      await page.waitForSelector('.escenario .mat5-mapa')
+
       // Apuntes: la primera visita abre la hoja, Escape la cierra y devuelve el foco;
       // el botón visible la reabre sin perder el ejercicio en curso.
       await page.locator('.escenario .mat5-mapa button[data-isla="ciudad"]').click()
