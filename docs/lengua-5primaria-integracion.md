@@ -26,6 +26,7 @@ Los borradores y la partida de la cámara duran hasta cerrar la materia; la inte
 3. En el cómic, la primera viñeta del reto usaba una posición inexistente y Vera no se dibujaba. Ahora aparece a la derecha. Su explicación inicial pasa a los apuntes.
 4. El foco de teclado lo pinta el núcleo, y las casillas y la velocidad de lectura miden al menos 24 px.
 5. El acento pasa de `#176458` a `#8fd9b6`, porque el núcleo escribe sobre él con tinta oscura.
+6. La mesa, el oráculo, el pergamino, el diccionario y la cámara comparten el aspecto de los talleres: Tilo, post-it en la mesa, opciones claras con el acierto en verde y campos con el mismo borde. El contenedor del selector ya no hereda el fondo de los botones de respuesta.
 
 `arte.js` y `laminas.js` llevan imágenes incrustadas a propósito: el cómic y la leyenda se exportan a PNG y, al abrir la web desde el ZIP (`file://`), el navegador bloquea esa exportación si las imágenes son archivos sueltos.
 

@@ -28,7 +28,7 @@
 .len5 .bosque{background-image:url(bosque.webp)}
 .len5 .mesa{background-image:url(mesa.webp)}
 .len5 .camara{background-image:url(camara.webp)}
-.len5 textarea{display:block;font:inherit;width:100%;box-sizing:border-box;padding:.6em;margin:.6em 0}
+.len5 textarea{display:block;font:inherit;width:100%;box-sizing:border-box;padding:.6em;margin:.6em 0;background:white;color:#182f39;border:1px solid #18554f;border-radius:8px}
 .len5 summary{cursor:pointer;padding:10px 0;font-weight:bold}
 .len5 section button{margin:3px}
 @container(max-width:540px){.len5 .lmap button.lextra{top:2%;height:30%;width:23%}.len5 .lextra .lobj{width:7cqw}.len5 .lsaludo{left:1%;width:34%}}
@@ -156,13 +156,19 @@
 .len5 .lr2{background-position:right top}
 .len5 .lr3{background-position:left bottom}
 .len5 .lr4{background-position:right bottom}
-.len5 .lop :is(select,input){display:block;width:100%;box-sizing:border-box;font:inherit;padding:8px;border-radius:8px;margin:6px 0}
+.len5 .lpage div.lop{width:auto;color:inherit;background:none;font:1rem/1.5 system-ui}
+.len5 .lop :is(select,input){background:white;color:#182f39;border:1px solid #18554f;display:block;width:100%;box-sizing:border-box;font:inherit;padding:8px;border-radius:8px;margin:6px 0}
 .len5 .lr button{margin:3px}
-.len5 .lr details{border-bottom:1px solid #c9ab7f;padding:10px 0}
+.len5 .lfichas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.len5 .lfichas details{background:#fffdf6;border:1px solid #c9ab7f;border-radius:10px;padding:0 12px}
+.len5 .lfichas details[open]{grid-column:1/-1;padding-bottom:12px}
 .len5 .lr summary{cursor:pointer;font-weight:bold;color:#15554d}
-.len5 .lr .lresp button{display:block;width:100%;margin:8px 0}
+.len5 .lr .lresp button{display:block;width:100%;margin:8px 0;text-align:left;background:white;color:#163d3b}
+.len5 .lr .lresp button:is(.lacierto,:hover:enabled){background:#c9eed7}
+.len5 .lr .lresp button:disabled{cursor:default}
 @container(max-width:640px){.len5 .lrepaso{grid-template-columns:repeat(2,1fr)}}
-.len5 .lcatorce .lpiezas button{display:block;width:100%;margin:8px 0;text-align:left}
+.len5 .lcatorce .lpiezas button{display:block;width:100%;margin:8px 0;text-align:left;background:white;color:#163d3b}
+.len5 .lcatorce .lpiezas button:hover:enabled{background:#c9eed7}
 .len5 .lcatorce .lpiezas [aria-pressed=true]{background:#ffe5a0;color:#34213b;border:2px solid #995411}
 .len5 .lcatorce .lmandos button{margin:4px}
 .len5 .lcatorce .lmandos button:disabled{opacity:.55}
@@ -187,6 +193,7 @@
 .len5 .lpostit{margin:12px 0;padding:.6em .9em;background:#ffe88a;color:#302036;border-radius:4px;box-shadow:2px 4px 7px #30203640;font:400 1.05rem/1.4 var(--manuscrita,cursive);overflow-wrap:anywhere}
 .len5 .lcrea input[type=range]{min-height:24px}
 @container(max-width:440px){
+ .len5 .lfichas{grid-template-columns:1fr}
  .len5 .lhojateoria{padding:10px}
  .len5 .lhojateoria table{font-size:.84em}
  .len5 .lhojateoria :is(th,td){padding:.3em}

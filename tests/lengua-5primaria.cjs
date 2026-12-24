@@ -86,6 +86,25 @@ async function run(){
       }
       for(let i=0;i<6;i++){
         await caja.locator('.lextra,.lrepaso button').nth(i).click()
+        // El contenedor del selector no hereda el aspecto de los botones de respuesta.
+        for(const fondo of await caja.locator('div.lop').evaluateAll(xs=>xs.map(x=>getComputedStyle(x).backgroundColor)))
+          assert.equal(fondo,'rgba(0, 0, 0, 0)','fondo del selector en el espacio '+i)
+        // Los espacios de repaso comparten Tilo, post-it y opciones con los talleres.
+        if(i===0){
+          assert.equal(await caja.locator('.lpostit').count(),1,'post-it de la mesa')
+          for(let t=0;t<8;t++){await caja.locator('select').selectOption({index:t});await revisar('Mesa '+t);assert.doesNotMatch(await caja.innerText(),/undefined/)}
+          await caja.locator('select').selectOption({index:0})
+        }
+        if(i===2||i===3){
+          const opciones=caja.locator('.lresp button')
+          for(let n=0;n<3&&!await caja.locator('.lresp .lacierto').count();n++)await opciones.nth(n).click()
+          assert.equal(await caja.locator('.lresp .lacierto').count(),1,'acierto marcado en el repaso')
+          assert.equal(await caja.locator('.ltilo').count(),1)
+        }
+        if(i===5){
+          await caja.locator('.lfichas summary').first().click()
+          assert.equal(await caja.locator('.lfichas details').count(),36)
+        }
         await revisar('Extra '+i);await captura('extra'+i);await volver();await mapa()
       }
       assert.equal(vistos.size,21,'actividades con apuntes: '+[...vistos])

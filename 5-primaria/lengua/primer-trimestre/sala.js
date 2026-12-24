@@ -16,7 +16,7 @@ Materia.iniciar = function(escenario, contexto) {
       else Len5Maquina(box,j,figura,volver,ok,[Len5Talleres,Len5Pueblo,Len5Bosque][u][j])
       box.querySelector('.lsala').textContent='Diccionario'
     }
-    Len5Repaso(box,k,memoria,salir,abrir)
+    Len5Repaso(box,k,memoria,salir,abrir,figura)
   }
   function extra(k){
     if(!k)return repaso(0)

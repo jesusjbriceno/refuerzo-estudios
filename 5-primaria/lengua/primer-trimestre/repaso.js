@@ -1,5 +1,8 @@
 const Len5Espacios=['Mesa del escritor','Oráculo de las palabras','Pergamino encantado','Pequeño teatro','Diccionario mágico']
-function Len5Repaso(box,k,mem,salir,abrir){
+// Regla que acompaña a cada plantilla de la mesa: la de su hoja de apuntes o una propia.
+const Len5Consejos=['diario','predicciones','cuento-novela','leyendas','instrucciones','comic',
+ 'Describe en orden, de lo general a los detalles, y usa los cinco sentidos.','Un desenlace es consecuencia de lo que ha ocurrido antes.']
+function Len5Repaso(box,k,mem,salir,abrir,figura){
  const q=s=>box.querySelector(s)
  if(k===3){
    Len5Radio(box,salir,()=>{},[
@@ -29,7 +32,7 @@ function Len5Repaso(box,k,mem,salir,abrir){
    s.onchange()
  }
  if(!k)return elegir('Elige qué escribir',Len5Plantillas,([titulo,reto,inicio,revision],i)=>{
-    panel.innerHTML='<h3>'+titulo+'</h3><label>'+reto+'<textarea rows="8" maxlength="2400"></textarea></label><small>Usa personajes inventados. Los borradores se pierden al cerrar la materia.</small><details><summary>Revisar mi texto</summary><p>'+revision+'</p><p>Lee en voz alta. ¿Has revisado las tildes, las mayúsculas y los puntos?</p></details>'
+    panel.innerHTML='<h3>'+titulo+'</h3>'+figura(1,'ltilo')+'<p class="lpostit"><b>Recuerda.</b> '+(Len5Apuntes[Len5Consejos[i]]?.regla??Len5Consejos[i])+'</p><label>'+reto+'<textarea rows="8" maxlength="2400"></textarea></label><small>Usa personajes inventados. Los borradores se pierden al cerrar la materia.</small><h4>Revisa tu texto</h4>'+[revision,'Lo he leído en voz alta. ¿He revisado las tildes, las mayúsculas y los puntos?'].map(x=>'<label><input type="checkbox"> '+x+'</label>').join('')
     const a=q('textarea');a.placeholder=inicio;a.value=mem['texto'+i]||''
     a.oninput=()=>mem['texto'+i]=a.value
  })
@@ -39,14 +42,14 @@ function Len5Repaso(box,k,mem,salir,abrir){
     function buscar(letra=''){
       mem.busca=input.value;mem.letra=letra
       const lista=Len5Glosario.filter(x=>letra?x[0][0]===letra:normal(x.slice(0,3).join(' ')).includes(normal(input.value.trim())))
-      panel.innerHTML='<p role="status">'+lista.length+' entradas'+(letra?' con '+letra:'')+'</p>'
+      panel.innerHTML='<p role="status">'+lista.length+(lista.length===1?' entrada':' entradas')+(letra?' con '+letra:'')+'</p><div class="lfichas"></div>'
       lista.forEach(([t,d,e,u,j,r])=>{
         const item=document.createElement('details')
         item.innerHTML='<summary>'+t+'</summary><p>'+d+'</p><p><em>'+e+'</em></p>'
         item.open=lista.length===1||mem.termino===t
         boton(item,'Ver '+r,()=>{input.value=r;mem.termino=r;buscar();q('details[open] summary').focus()})
         boton(item,'Practicar '+t,()=>{mem.termino=t;abrir(u,j)})
-        panel.append(item)
+        q('.lfichas').append(item)
       })
     }
     input.oninput=()=>buscar()
@@ -75,11 +78,14 @@ function Len5Repaso(box,k,mem,salir,abrir){
       let n=0
       function paso(){
         const [titulo,pregunta,ops,ok,pista,exp]=retos[n]
-        panel.innerHTML='<small>'+nombre+' · '+(n+1)+' de '+total+'</small><h3 tabindex="-1">'+titulo+'</h3><p>'+pregunta+'</p><div class="lresp"></div><p role="status"></p>'
+        panel.innerHTML='<small>'+nombre+' · '+(n+1)+' de '+total+'</small><h3 tabindex="-1">'+titulo+'</h3>'+figura(2,'ltilo')+'<p>'+pregunta+'</p><div class="lresp"></div><p role="status"></p>'
         if(n||repetir)q('h3').focus()
-        ops.forEach((x,i)=>boton(q('.lresp'),x,()=>{
-          if(i!==ok){q('[role=status]').textContent='Pista · '+pista;return}
-          q('[role=status]').textContent='¡Bien! '+exp
+        const tilo=n=>q('.ltilo').outerHTML=figura(n,'ltilo')
+        ops.forEach((x,i)=>boton(q('.lresp'),x,e=>{
+          tilo(i===ok?4:5)
+          if(i!==ok){q('[role=status]').textContent='Pista de Tilo. '+pista;return}
+          e.currentTarget.classList.add('lacierto')
+          q('[role=status]').textContent='¡Bien visto! '+exp
           q('.lresp').querySelectorAll('button').forEach(btn=>btn.disabled=true)
           n++
           boton(panel,n===total?'Otra ronda':'Siguiente',n===total?()=>empezar(true):paso).focus()
