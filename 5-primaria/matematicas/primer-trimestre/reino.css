@@ -1,0 +1,27 @@
+.reino5{background:#145270 url(reino.webp) center/cover;min-height:100%;box-sizing:border-box;padding:clamp(8px,2vw,28px);font:clamp(15px,1.3vw,19px)/1.44 system-ui;color:#153b50;container-type:inline-size}
+main>.reino5:only-child{min-height:100dvh}
+.reino5 *{box-sizing:border-box}
+.reino5 nav,.reino5 .acciones,.reino5 .opciones{display:flex;justify-content:center;flex-wrap:wrap;gap:6px}
+.reino5 :is(button,input,select){font:inherit;font-weight:650;cursor:pointer;min-height:44px;border-radius:12px;border:2px solid #d69739;padding:6px 12px;color:#fff9de;background:#103e58}
+.reino5 :is(button:hover,[aria-current],.activa button){background:#ffd379;color:#172f46}
+.reino5 :focus-visible{outline:3px solid #009eb0;outline-offset:2px}
+.reino5 article{margin:clamp(15px,11vh,120px) auto 0;background:#fff8e9f7;border:3px solid #e8ba6e;border-radius:23px;padding:clamp(12px,2.2vw,32px);width:min(100%,890px);box-shadow:0 10px 32px #05243669}
+.reino5 h2{font:700 clamp(23px,3vw,38px)/1.1 Georgia;margin:0;color:#133956}
+.reino5 .atlas{float:left;width:clamp(85px,15%,138px);aspect-ratio:1;background:url(atlas.webp) center/contain no-repeat;margin:-8px 18px 10px -8px}
+.reino5 .juego{clear:both;text-align:center;padding-top:10px;border-top:1px solid #ddb978}
+.reino5 strong{display:block;font:700 clamp(19px,2.1vw,30px)/1.25 Georgia;color:#125f67;margin:10px auto}
+.reino5 .torres{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;margin:6px auto}
+.reino5 .torre{background:#185475;border-radius:10px;border-bottom:5px solid #113248}
+.reino5 .torre:nth-child(n+4){background:#146962}
+.reino5 .torre:nth-child(n+7){background:#974322}
+.reino5 .torre button,.reino5 select{width:100%;padding:0;border:none;text-align:center}
+.reino5 .torre button:not(:hover){background:transparent}
+.reino5 .activa button:not(:hover){background:#ffcf66}
+.reino5 select{font-size:1.55em;background:#fff7d9;color:#13374a;border-radius:5px}
+.reino5 input{width:12em;max-width:100%;background:white;color:#162d40;cursor:text;margin:6px}
+.reino5 output{display:block;text-align:center;color:#8b3716;font-weight:700;min-height:2em;margin:8px 0}
+.reino5 .linea{position:relative;height:9px;background:linear-gradient(to right,#087d85 49.7%,#142c4c 49.7% 50.3%,#cb7629 50.3%);margin:24px 6px 10px}
+.reino5 .linea b{position:absolute;background:#ffd271;width:24px;height:24px;transform:translate(-50%,-33%);border:4px solid #123349;border-radius:50%}
+.reino5 .extremos{display:flex;justify-content:space-between}
+@media(max-height:600px){.reino5 article{margin-top:8px;padding:10px}.reino5 p{margin:5px}.reino5 .atlas{width:76px;margin:0 8px}.reino5{padding:6px}}
+@container(max-width:620px){.reino5 nav button{padding:3px 6px}.reino5 .torres{gap:2px;font-size:12px}.reino5 .torre select{font-size:16px}.reino5 article{margin-top:10px}}

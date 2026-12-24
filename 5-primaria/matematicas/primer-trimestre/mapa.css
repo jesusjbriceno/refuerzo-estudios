@@ -1,0 +1,4 @@
+.mat5-mapa{position:relative;aspect-ratio:16/9;background:#087387 url(mapa.webp) center/100% 100% no-repeat;container-type:inline-size}
+.mat5-mapa button{position:absolute;transform:translate(-50%,-50%);background:#053949;color:#fff8df;border:2px solid #ffc96a;border-radius:2em;padding:.48em .8em;min-height:44px;max-width:31%;font:700 clamp(12px,1.65cqw,22px)/1.1 system-ui;cursor:pointer;box-shadow:0 3px 6px #00243988}
+.mat5-mapa button:is(:hover,:focus-visible){background:#ffe5a2;color:#042e40;outline:3px solid #042e40;outline-offset:2px;z-index:1}
+@container (width < 560px){.mat5-mapa button{padding:3px;min-height:32px;font-size:11px}}

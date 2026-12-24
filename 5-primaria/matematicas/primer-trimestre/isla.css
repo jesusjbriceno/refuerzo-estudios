@@ -1,0 +1,46 @@
+.isla5{container-type:inline-size;background:#283751 url(templo.webp) center top/cover;padding:clamp(7px,2vw,28px);font:clamp(15px,1.22vw,18px)/1.4 system-ui;color:#154b44}
+.isla5,.isla5 *{box-sizing:border-box}
+.isla5 nav,.isla5 .ajustes{display:flex;justify-content:center;flex-wrap:wrap;gap:5px}
+.isla5 :is(button,input){font:inherit;font-weight:650;cursor:pointer;min-height:44px;border:2px solid #dcb464;padding:6px 12px;border-radius:12px}
+.isla5 button{background:#104346;color:white}
+.isla5 :is([aria-current],button:hover,form button:first-of-type){background:#ffda8b;color:#372142}
+.isla5 :focus-visible{outline:3px solid #00a49d;outline-offset:2px}
+.isla5 article{margin:12vh auto 0;background:#fff9edfa;max-width:1040px;border:3px solid #e8c479;padding:clamp(10px,1.6vw,24px);border-radius:24px;box-shadow:0 12px 40px #18183688}
+.isla5 .intro{display:flex;align-items:center;gap:14px}
+.isla5 .atlas{flex:0 0 11%;aspect-ratio:1;background:url(atlas.webp) center/contain no-repeat}
+.isla5 h2{font:bold clamp(23px,2.4vw,36px) Georgia;margin:0 0 5px}
+.isla5 .mesa{display:grid;grid-template-columns:46% 52%;gap:2%;margin-top:12px}
+.isla5 .vista{border-radius:16px;background:radial-gradient(ellipse at 50% 40%,#245858,#092e31);color:white;display:flex;flex-direction:column;justify-content:center;padding:10px}
+.isla5 .modelo{display:grid;place-items:center}
+.isla5 .dato{text-align:center;color:#ffdf91;font-weight:bold;margin:8px 0}
+.isla5 .ajustes b{float:right;color:#154b44}
+.isla5 input[type=range]{display:block;width:100%;accent-color:#154b44;padding:0;margin:0;min-height:32px}
+.isla5 small{color:#154b44;font-weight:800;letter-spacing:.12em}
+.isla5 form :is(span,input,output){display:block;margin:6px 0}
+.isla5 output{color:#185853;font-weight:bold}
+
+.isla5 .ajustes label{width:100%}
+.isla5 input:not([type=range]){display:block;width:100%;margin:6px 0;background:white;color:#103131}
+.isla5 form{border-top:1px solid #d5b875;margin-top:14px;padding-top:12px}
+.isla5 button{margin:2px}
+.isla5 button:disabled{opacity:.55;cursor:default}
+.isla5 :is(.criba,.tiendas,.piedras,.suelo){display:grid;gap:3px;width:100%;text-align:center}
+.isla5 .criba{grid-template-columns:repeat(10,1fr);font-variant-numeric:tabular-nums}
+.isla5 .criba span{padding:3px 0;background:#386063;border-radius:4px}
+.isla5 .criba :is(.uno,.tachado){background:#173739;color:#becbc7;text-decoration:line-through}
+.isla5 .piedras{grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}
+.isla5 .piedras b{border-radius:42% 38%;background:#52716a;box-shadow:0 4px #0e292b;padding:12px 2px}
+.isla5 .piedras .pasado,.isla5 .criba .primo{background:#94eac7;color:#093e37}
+.isla5 :is(.criba,.piedras) .aqui{background:#ffcf72;color:#143c3d}
+.isla5 .suelo{grid-template-columns:repeat(var(--cols),1fr);width:min(100%,calc(275px * var(--cols) / var(--filas)),calc(70px * var(--cols)));gap:1px}
+.isla5 .suelo i{aspect-ratio:1;border-radius:15%;background:linear-gradient(140deg,#adf8d3,#2db6aa);box-shadow:inset 0 -2px #007875}
+.isla5 .suelo .suelta{background:#ffa463}
+.isla5 .tiendas{grid-template-columns:repeat(3,minmax(0,1fr))}
+.isla5 .tiendas>div:only-child{grid-column:1/-1}
+.isla5 .tiendas>div{border:1px solid #71ab93;border-radius:9px;padding:5px;color:#99f2c5;overflow-wrap:anywhere}
+.isla5 .fuera{color:#ffb574;margin-top:12px}
+.isla5 .puertas button{font-size:1.55em;border-radius:50px 50px 5px 5px;width:clamp(68px,10cqw,100px);height:130px;background:linear-gradient(#9b5b26,#653617);box-shadow:inset 0 0 0 5px #391f13}
+.isla5 .puertas [aria-pressed=true]{background:#86f4c5;color:#103732}
+.isla5 .puertas button:hover{border-color:white}
+@media(max-height:650px){.isla5 article{margin-top:8px}.isla5 .atlas{flex-basis:9%}}
+@container(max-width:660px){.isla5 .mesa{display:block}.isla5 .vista{margin-bottom:10px}.isla5 article{margin-top:10px}.isla5 button{padding:5px 7px}.isla5 .criba{font-size:13px}}

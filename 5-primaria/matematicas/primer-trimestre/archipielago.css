@@ -1,0 +1,34 @@
+.arch08{background:#0b3645;color:#fff4d5;font:16px/1.45 system-ui;isolation:isolate}
+.arch08 .mat5-mapa{width:min(100%,177.7778dvh);margin:auto}
+.arch08 .ruta08:not([hidden]){display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;padding:5px 10px}
+.arch08 .ruta08 strong{margin-right:auto;font:700 20px Georgia}
+.arch08 :is(.ruta08,.mision08) :is(button,input){font:inherit;font-weight:650;cursor:pointer;min-height:44px;border:2px solid #e8ba6e;border-radius:12px;padding:6px 12px;color:#fff6e3;background:#123d4c}
+.arch08 :is(.ruta08,.mision08) button:hover{background:#ffdf95;color:#17394a}
+.arch08 .escena08>section{min-height:calc(100dvh - 54px)}
+.arch08 .escena08 button:focus-visible,.arch08 .ruta08 button:focus-visible{outline:3px solid #ffdc7b;outline-offset:1px;box-shadow:0 0 0 6px #082c3e}
+.arch08 .escena08 article{color:#163d4b}
+.arch08 .escena08 .atlas[data-gesto]{background-image:url(gestos.webp);background-repeat:no-repeat;background-size:300% 200%;background-position:0 0;aspect-ratio:1}
+.arch08 .escena08 .atlas[data-gesto=bien]{background-position:50% 0}
+.arch08 .escena08 .atlas[data-gesto=sorpresa]{background-position:100% 0}
+.arch08 .escena08 .atlas[data-gesto=mapa]{background-position:0 100%}
+.arch08 .escena08 .atlas[data-gesto=pista]{background-position:50% 100%}
+.arch08 .escena08 .atlas[data-gesto=fallo]{background-position:100% 100%}
+.arch08 .mision08{background:center/cover;box-sizing:border-box;padding:clamp(12px,7vw,100px) 12px}
+.arch08 .fondo-cifras{background-image:url(reino.webp)}
+.arch08 .fondo-mina{background-image:url(mina.webp)}
+.arch08 .fondo-volcan{background-image:url(volcan.webp)}
+.arch08 .fondo-templo{background-image:url(templo.webp)}
+.arch08 .fondo-ciudad{background-image:url(ciudad.webp)}
+.arch08 .fondo-puerto{background-image:url(puerto.webp)}
+.mision08 article{margin:auto;max-width:680px;background:#fff9edf7;border:3px solid #e3b46e;padding:clamp(14px,3vw,34px);border-radius:24px;box-shadow:0 8px 26px #001c3155}
+.mision08 h2{font:700 clamp(24px,3vw,38px) Georgia;margin:5px 0}
+.mision08 small{letter-spacing:.14em;font-weight:800}
+.mision08 .atlas{float:right;width:24%;margin:0 0 10px 12px}
+.mision08 .sellos{display:flex;gap:8px;margin:12px 0;clear:both}
+.mision08 .sellos b{background:#dbedea;padding:7px 15px;border-radius:40px}
+.mision08 .sellos .hecho{background:#126250;color:white}
+.arch08 .mision08 input{display:block;width:100%;margin:12px 0;box-sizing:border-box;background:white;color:#163d4b;cursor:text}
+.mision08 button{margin:4px}
+.mision08 output:not(:empty){display:block;background:#d7eee6;padding:12px;margin-top:8px;border-radius:12px}
+@media(max-height:520px){.arch08 .mision08{padding:8px}.arch08 .ruta08 strong{font-size:16px}.arch08 .ruta08 button{padding:2px 6px}.arch08 .mision08 .atlas{width:14%}}
+@media(max-width:580px){.arch08 .mat5-mapa{display:grid;grid-template-columns:1fr 1fr;gap:6px;aspect-ratio:auto;padding:0 0 10px;box-sizing:border-box;background:#0b3645}.arch08 .mat5-mapa::before{content:'';grid-column:1/-1;aspect-ratio:16/9;background:url(mapa.webp) center/100% 100% no-repeat}.arch08 .mat5-mapa button{position:static;transform:none;max-width:100%;min-height:44px;padding:6px 8px;font-size:13px}}
