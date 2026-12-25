@@ -2,6 +2,11 @@
 
 ## [No publicado]
 
+- El sitio se usa con el móvil en vertical o en horizontal, sin avisos que obliguen a girarlo. En vertical, el recorrido muestra la escena entera arriba y, debajo, el lugar y los botones para avanzar, girar y retroceder. En Física de 4.º ESO, la escena queda a la vista mientras se mueven los controles.
+- Las vistas del pasillo mirando a Secundaria enseñan lo mismo desde cualquier parada: desde Primaria se ven al fondo la salida al patio y el pasillo de Bachillerato, y el cartel colgado indica «← PATIO» y «BACHILLERATO →» (también en el modelo de Blender). El mural de Bachillerato es siempre el de Ciencias. En el vestíbulo, la salida al patio ya no tiene una barandilla atravesada.
+- En sentido contrario, el reverso del cartel de Secundaria y el cartel de Primaria indican «← BACHILLERATO» y «PATIO →». La puerta que sigue a la de 2.º ESO vuelve a ser la de 3.º, y el mural de Primaria visto desde el patio es el del mar. En la parada de 1.º ESO, la flecha al patio señala la salida abierta y no una ventana.
+- El modo sin conexión guarda por separado cada versión de las vistas del recorrido, para no mostrar una antigua justo después de publicar. Quien ya tuviera el sitio guardado aún puede ver una vista antigua la primera vez que entre tras esta actualización.
+
 ## [0.10.0] - 2026-12-25
 
 - Nueva materia: Lengua de 5.º de Primaria (primer trimestre), «La biblioteca de los mundos perdidos». Tres libros reúnen tres lecturas y 18 talleres de vocabulario, gramática, ortografía, comunicación y escritura, con una hoja de apuntes por actividad. La biblioteca añade espacios de repaso, un diccionario y una cámara secreta que no suman al progreso. Se abre desde la estantería de Lengua del aula de 5.º o con `#lengua-5primaria`.

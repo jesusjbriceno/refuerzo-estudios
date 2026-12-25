@@ -195,7 +195,7 @@ async function run(){
     assert.equal(await p.evaluate(()=>localStorage.length),0)
     await cerrarCuaderno(p)
     await p.setViewportSize({width:390,height:844})
-    assert.ok(await p.locator('.giro').isVisible())
+    assert.ok(await p.locator('#lab').isVisible(),'Física se usa en vertical')
     await p.setViewportSize({width:844,height:390})
     await sala('movimiento').click()
     await p.click('#step')

@@ -36,3 +36,16 @@
  .escena-materia #stats span{font-size:13px}
 }
 .escena-materia #reading{color:#8ef7df;font-weight:700;font-size:14px;margin:0 0 10px}
+/* Móvil en vertical: la escena acompaña a los controles mientras se mueven. */
+@media(orientation:portrait) and (max-width:650px){
+ .escena-materia #scene{margin:8px 0}
+ .escena-materia #scene text{font-size:27px}
+ .escena-materia main{width:100%;padding:12px 5px}
+ .escena-materia article{padding:9px 6px}
+ .escena-materia article .row>div{grid-template-columns:1fr .75fr 1.35fr 1.15fr;gap:6px}
+ .escena-materia article button{font-size:12px;line-height:1.1;min-height:44px;letter-spacing:-.02em}
+}
+@media(orientation:portrait) and (max-width:650px) and (min-height:700px){
+ .escena-materia #lab{overflow:visible}
+ .escena-materia article{position:sticky;top:0;z-index:1}
+}

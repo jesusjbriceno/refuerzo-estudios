@@ -228,10 +228,23 @@ def study_wing(name,origin,angle,width,topics,colors):
 def sign(x,y,z,t,a,w,c=ink):
  cube(x,y,z,w,.09,.55,c).rotation_euler.z=a
  label(x+.06*math.sin(a),y-.06*math.cos(a),z,t,min(.32,1.4*w/len(t)),white,a)
+# Dos destinos en un cartel colgado; rot 0 se lee mirando al norte y pi, al sur.
+def indicaciones(y,z,izquierda,derecha,rot,size=.2,borde=1.33):
+ k=math.cos(rot)
+ for texto,x in [('← '+izquierda,-borde),(derecha+' →',borde)]:
+  label(x*k,y,z,texto,size,white,rot)
+  b.context.object.data.align_x='LEFT' if x<0 else 'RIGHT'
 for x,y,a,t,msg in [(0,-.96,math.pi,'PRIMARIA',''),(3.12,.8,-math.pi/2,'BACHILLERATO','EN OBRAS')]:
  sign(x,y,2.24 if y<0 else 2.55,t,a,2.9)
+ if y<0:
+  rotulo=b.context.object
+  rotulo.location.z=2.36;rotulo.data.size=.22
  # Primaria está abierta: conserva el cartel colgado y pierde la barrera.
- if y<0:continue
+ if y<0:
+  # El anverso orienta a quien llega de Secundaria; el reverso, a quien vuelve de Primaria.
+  indicaciones(y+.06,2.09,'BACHILLERATO','PATIO',a,.15)
+  indicaciones(y-.06,2.24,'PATIO','BACHILLERATO',0)
+  continue
  for j in [-1,1]:
   cube(x+j*math.cos(a),y+j*math.sin(a),.58,.12,.12,1.16,ink)
  for j in range(-6,7):
@@ -240,6 +253,8 @@ for x,y,a,t,msg in [(0,-.96,math.pi,'PRIMARIA',''),(3.12,.8,-math.pi/2,'BACHILLE
 sign(-3,4,2.95,'PATIO',math.pi/2,2,green)
 # Cabecera de Secundaria, después del acceso al patio. Se lee mirando al norte.
 sign(0,6.30,2.62,'SECUNDARIA',0,2.55)
+# El reverso, para quien vuelve de las aulas de Secundaria.
+indicaciones(6.36,2.62,'BACHILLERATO','PATIO',math.pi,.17,1.17)
 for side in [-1,1]:
  cube(side*1.02,6.30,3.34,.025,.025,.92,ink)
 cube(-3,4,3.45,.16,2,.75,cream)

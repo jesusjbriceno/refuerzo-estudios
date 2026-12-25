@@ -44,9 +44,9 @@
       "nombre": "Secundaria",
       "xy": [0, 0],
       "vistas": {
-        "0": "vistas/Vista-0-0.webp?v=3",
-        "90": "vistas/Vista-0-90.webp?v=3",
-        "180": "vistas/Vista-0-180.webp?v=4",
+        "0": "vistas/Vista-0-0.webp?v=4",
+        "90": "vistas/Vista-0-90.webp?v=4",
+        "180": "vistas/Vista-0-180.webp?v=5",
         "270": "vistas/Vista-0-270.webp?v=2"
       },
       "salidas": {
@@ -60,7 +60,7 @@
       "nombre": "1.º de Primaria",
       "xy": [0, -1],
       "vistas": {
-        "0": "vistas/Vista-primaria-0.webp?v=1",
+        "0": "vistas/Vista-primaria-0.webp?v=2",
         "90": "vistas/Vista-primaria-90.webp?v=1",
         "180": "vistas/Vista-primaria-180.webp?v=2",
         "270": "vistas/Vista-primaria-270.webp?v=1"
@@ -76,7 +76,7 @@
       "nombre": "2.º de Primaria",
       "xy": [0, -2],
       "vistas": {
-        "0": "vistas/Vista-prim2-0.webp?v=1",
+        "0": "vistas/Vista-prim2-0.webp?v=2",
         "90": "vistas/Vista-prim2-90.webp?v=1",
         "180": "vistas/Vista-prim2-180.webp?v=1",
         "270": "vistas/Vista-prim2-270.webp?v=1"
@@ -92,7 +92,7 @@
       "nombre": "3.º de Primaria",
       "xy": [0, -3],
       "vistas": {
-        "0": "vistas/Vista-prim3-0.webp?v=1",
+        "0": "vistas/Vista-prim3-0.webp?v=2",
         "90": "vistas/Vista-prim3-90.webp?v=1",
         "180": "vistas/Vista-prim3-180.webp?v=1",
         "270": "vistas/Vista-prim3-270.webp?v=1"
@@ -108,7 +108,7 @@
       "nombre": "4.º de Primaria",
       "xy": [0, -4],
       "vistas": {
-        "0": "vistas/Vista-prim4-0.webp?v=1",
+        "0": "vistas/Vista-prim4-0.webp?v=2",
         "90": "vistas/Vista-prim4-90.webp?v=1",
         "180": "vistas/Vista-prim4-180.webp?v=1",
         "270": "vistas/Vista-prim4-270.webp?v=1"
@@ -124,7 +124,7 @@
       "nombre": "5.º de Primaria",
       "xy": [0, -5],
       "vistas": {
-        "0": "vistas/Vista-prim5-0.webp?v=1",
+        "0": "vistas/Vista-prim5-0.webp?v=2",
         "90": "vistas/Vista-prim5-90.webp?v=1",
         "180": "vistas/Vista-prim5-180.webp?v=1",
         "270": "vistas/Vista-prim5-270.webp?v=1"
@@ -155,9 +155,9 @@
       "nombre": "1.º ESO · Patio",
       "xy": [0, 1],
       "vistas": {
-        "0": "vistas/Vista-uno-0.webp?v=3",
+        "0": "vistas/Vista-uno-0.webp?v=5",
         "90": "vistas/Vista-uno-90.webp?v=3",
-        "180": "vistas/Vista-uno-180.webp?v=4",
+        "180": "vistas/Vista-uno-180.webp?v=6",
         "270": "vistas/Vista-uno-270.webp?v=2"
       },
       "bloqueos": {"90": "1.º ESO · Aula cerrada"},
@@ -174,7 +174,7 @@
       "vistas": {
         "0": "vistas/Vista-dos-0.webp?v=2",
         "90": "vistas/Vista-dos-90.webp?v=2",
-        "180": "vistas/Vista-dos-180.webp?v=4",
+        "180": "vistas/Vista-dos-180.webp?v=5",
         "270": "vistas/Vista-dos-270.webp?v=2"
       },
       "salidas": {
@@ -190,7 +190,7 @@
       "vistas": {
         "0": "vistas/Vista-1-0.webp?v=2",
         "90": "vistas/Vista-1-90.webp?v=2",
-        "180": "vistas/Vista-1-180.webp?v=4",
+        "180": "vistas/Vista-1-180.webp?v=5",
         "270": "vistas/Vista-1-270.webp?v=2"
       },
       "bloqueos": {"90": "3.º ESO · Aula cerrada"},
@@ -207,7 +207,7 @@
       "xy": [-1, 1],
       "vistas": {
         "0": "vistas/Vista-salida-0.webp?v=2",
-        "90": "vistas/Vista-salida-90.webp?v=3",
+        "90": "vistas/Vista-salida-90.webp?v=4",
         "180": "vistas/Vista-salida-180.webp?v=3",
         "270": "vistas/Vista-salida-270.webp?v=2"
       },
