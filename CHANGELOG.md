@@ -2,6 +2,8 @@
 
 ## [No publicado]
 
+## [0.11.0] - 2026-12-25
+
 - Las 33 actividades de 4.º ESO tienen apuntes completos: la idea, un dibujo o tabla, la regla, un ejemplo resuelto paso a paso, un error frecuente y qué hacer en la actividad. En Filosofía, el ejemplo es un argumento analizado. Una nota adhesiva queda a la vista mientras se practica y su botón «Ver apuntes» abre la hoja sin perder el ejercicio ni contar como pista.
 - Los apuntes son un componente común (`comun/apuntes.js`) disponible para todas las materias.
 - En 4.º ESO, con el móvil en vertical, los botones y deslizadores son más grandes, los textos de los dibujos se leen y «Hilos de significado» ya no parte palabras.
