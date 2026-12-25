@@ -1,6 +1,10 @@
 <div class="escena-materia">
 <main><h1>Física<span style="color:#ffb723">.</span></h1>Elige un tema para explorar la teoría y ponerla a prueba.
-<nav aria-label="Salas"></nav><div id="lesson"></div><section id="lab"><article><div class="row"><small id="room"></small><div><button id="slow" aria-pressed="false">Cámara lenta</button> <button id="step">Paso</button> <button id="pause">Pausa</button> <button id="reset">Reiniciar</button></div></div>
+<nav aria-label="Salas"></nav>
+<details id="notebook" open><summary><span id="unit"></span> · Teoría y ejemplo resuelto</summary><div id="notes"></div></details>
+<div id="nota"></div>
+<a class="experiment" href="#lab">Experimentar →</a>
+<section id="lab"><article><div class="row"><small id="room"></small><div><button id="slow" aria-pressed="false">Cámara lenta</button> <button id="step">Paso</button> <button id="pause">Pausa</button> <button id="reset">Reiniciar</button></div></div>
 <svg viewBox="0 0 640 360" role="img" id="scene"><g id="sky"></g><g id="motion"></g></svg><div id="reading" hidden></div><div id="stats"></div></article>
 <aside><span class="tag">EXPERIMENTA</span><h2 id="title"></h2><p id="desc"></p><div id="controls"></div><div id="math"></div><details><summary>Cómo se calcula</summary><p id="steps"></p></details></aside></section>
 <div id="quiz"><span class="tag">RETO DE SALA</span><h2 id="question" tabindex="-1"></h2><div id="choices"></div><div id="answer" aria-live="polite"></div><button id="next" hidden></button></div>
@@ -21,7 +25,7 @@ const rooms=[
 let r=6371+h,v=Math.sqrt(398600/r),T=2*pi*r/v,a=398600000/r**2,R=80*r/6371
 return [['Velocidad',v,'km/s','Periodo',T/60,'min','Peso gravitatorio',a*m,'N'],'r = R + h = '+r+' km<br>v = √(GM/r) · T = 2πr/v','El radio terrestre es la mitad del diámetro de 12 742 km. Con GM ≈ 398 600 km³/s², g = GM/r². En superficie g ≈ 9,82 m/s². Aquí g = '+fmt(a)+' m/s². El peso es mg, aunque en caída libre la báscula marque cero.',t=>{
 let u=t*900/T-1,x=320+R*Math.cos(u),y=180+R*Math.sin(u)
-return ring(320,180,R)+line(320,180,x,y,gold)+dot(320,180,4,gold)+txt(96,36,'R = 6371 km')+txt(96,64,'h = '+h+' km',gold)+satelite(u,x,y,R)+arrow(x,y,x-67*Math.sin(u),y+67*Math.cos(u),mint)
+return ring(320,180,R)+line(320,180,x,y,gold)+dot(320,180,4,gold)+txt(125,30,'R = 6371 km')+txt(125,70,'h = '+h+' km',gold)+satelite(u,x,y,R)+arrow(x,y,x-67*Math.sin(u),y+67*Math.cos(u),mint)
 }]},'Si duplicas la distancia al centro, ¿qué ocurre con g?',['Se reduce a la mitad','Se divide entre cuatro','Se duplica'],1,'El radio aparece al cuadrado en el denominador. Al duplicarlo, el divisor se multiplica por cuatro.'],
 ['movimiento',1,'Movimiento','¿Llegas a frenar?','Prueba el MRU con aceleración cero o el MRUA con aceleración constante. El área coloreada indica la distancia recorrida. El resumen muestra el resultado final a los 6 s o al detenerse.',[['Velocidad inicial','km/h',18,108,72,9],['Aceleración','m/s²',-5,4,-4,1]],(k,a)=>{
 let v=k/3.6,T=a<0?Math.min(6,-v/a):6,d=v*T+a*T*T/2,V=v+a*T
@@ -83,7 +87,7 @@ function pintarMarcador(){
 function visit(i,review=false){
   reviewing=review
   select(i)
-  const target=review?$('question'):$('lesson')
+  const target=review?$('question'):$('notebook')
   target.tabIndex=-1
   target.focus({preventScroll:true})
   target.scrollIntoView({block:'start'})
@@ -109,8 +113,8 @@ index=i
 const {id,escena,name,title,desc,controles:c,q,options,correct,why}=rooms[i]
 $('reading').hidden=id!=='movimiento'
 $('sky').innerHTML=escenario(escena)
-explain(i,id)
-$('lesson').insertAdjacentHTML('beforeend','<a class="experiment" href="#lab">Experimentar →</a>');document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+showNotes(i)
+document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
 $('title').textContent=title;$('desc').textContent=desc;$('scene').setAttribute('aria-label',name+'. '+desc)
 $('room').textContent='SALA '+String(i+1).padStart(2,'0')+' / '+name.toUpperCase()
 $('controls').innerHTML=c.map(([n,u,min,max,v,step],j)=>`<label><span class="row">${n}<output id="o${j}"></output></span><input aria-label="${n} ${u}" type="range" min="${min}" max="${max}" step="${step}" value="${v}"></label>`).join('')
@@ -128,7 +132,7 @@ options.forEach((v,j)=>{
   $('choices').append(b)
 })
 progress()
-$('pause').hidden=false;document.querySelector('details').open=false;update()
+$('pause').hidden=false;document.querySelector('#lab details').open=false;update()
 }
 rooms.forEach(({name:n},i)=>{let b=document.createElement('button');b.dataset.reto=rooms[i].id;b.textContent=n;b.onclick=()=>{reviewing=false;select(i)};document.querySelector('nav').append(b)})
 $('reset').onclick=()=>select(index)
