@@ -124,12 +124,13 @@
     dialogo.setAttribute('aria-label','Apuntes: '+pagina.titulo.replace(/<[^>]*>/g,''))
     const cuerpo=dialogo.querySelector('.apuntes-dialogo-cuerpo')
     cuerpo.innerHTML=hoja(pagina)
-    cuerpo.scrollTop=0
     dialogo.__apuntesBoton=boton||document.activeElement
     if(!dialogo.open){
       if(typeof dialogo.showModal==='function')dialogo.showModal()
       else dialogo.setAttribute('open','')
     }
+    // Con el diálogo cerrado el navegador ignora el cambio y conservaría el desplazamiento anterior.
+    cuerpo.scrollTop=0
     const cerrarBoton=dialogo.querySelector('.apuntes-cerrar')
     if(cerrarBoton)cerrarBoton.focus()
     return dialogo
