@@ -13,7 +13,7 @@ const sha256=dato=>createHash('sha256').update(dato).digest('hex')
 // Inventario del service worker: entradas relativas a la raíz del sitio.
 // La versión incluye la plantilla, las listas y una huella del contenido de
 // cada archivo para cambiar incluso si un recurso sin hash se modifica.
-export function construirInventario({plantilla,nucleo,materias,archivos}){
+export function construirInventario({plantilla,nucleo,materias,archivos,versiones={}}){
   if(typeof plantilla!=='string'||!Array.isArray(nucleo)||!materias||typeof materias!=='object')
     throw Error('Inventario inválido')
   const buscar=ruta=>{
@@ -23,8 +23,8 @@ export function construirInventario({plantilla,nucleo,materias,archivos}){
   }
   const rutas=[...new Set([...nucleo,...Object.values(materias).flat()])].sort()
   const huellas=Object.fromEntries(rutas.map(ruta=>[ruta,sha256(buscar(ruta))]))
-  const version=sha256(plantilla+'\0'+JSON.stringify({nucleo,materias})+'\0'+JSON.stringify(huellas)).slice(0,12)
-  return {version,nucleo:[...nucleo],materias}
+  const version=sha256(plantilla+'\0'+JSON.stringify({nucleo,materias,versiones})+'\0'+JSON.stringify(huellas)).slice(0,12)
+  return {version,nucleo:[...nucleo],materias,versiones}
 }
 
 export function generarSw(plantilla,inventario){
@@ -59,13 +59,16 @@ mkdirSync(join(destino,'vistas'),{recursive:true})
 const datosCentro=cargarCentro(dirCentro)
 const plano=planoCentro(datosCentro)
 const rutaArchivo=url=>url.split('?')[0].replaceAll('\\','/')
-const vistasPlano=[...new Set([
+const urlsPlano=[
   ...Object.values(plano.motor.nodos).flatMap(nodo=>[
     ...Object.values(nodo.vistas??{}),
     ...Object.values(nodo.intermedias??{})
   ]),
   ...plano.salas.flatMap(sala=>Object.values(sala.fondos))
-].map(rutaArchivo))]
+]
+const vistasPlano=[...new Set(urlsPlano.map(rutaArchivo))]
+// «?v=» de cada imagen: sw.js lo compara con el que pide la página.
+const versiones=Object.fromEntries(urlsPlano.filter(url=>url.includes('?v=')).map(url=>[rutaArchivo(url),url.split('?v=')[1]]))
 const {entregas}=registro
 const files=[
   ...entregas.flatMap(m=>m.recursos.map(name=>join(dirname(m.href),name))),
@@ -130,7 +133,7 @@ for(const ruta of new Set([...nucleo,...Object.values(materiasInventario).flat()
   else if(fuentesMateria.has(ruta)) archivos.set(ruta,fuentesMateria.get(ruta))
   else archivos.set(ruta,readFileSync(join(destino,ruta)))
 }
-const inventario=construirInventario({plantilla:plantillaSw,nucleo,materias:materiasInventario,archivos})
+const inventario=construirInventario({plantilla:plantillaSw,nucleo,materias:materiasInventario,archivos,versiones})
 writeFileSync(join(destino,'sw.js'),generarSw(plantillaSw,inventario))
 
 console.log('Camino de Clase',version,files.length+1,'archivos'+(destino==='dist'?'':' en '+destino))

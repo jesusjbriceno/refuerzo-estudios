@@ -19,6 +19,15 @@ function claveCache(href) {
   return url.href;
 }
 
+// La clave ignora «?v=», así que lo guardado puede ser de otra versión: ocurre
+// tras publicar, mientras el trabajador anterior sigue activo con la página nueva.
+function esVersionVigente(href) {
+  const url = new URL(href);
+  const vista = Object.keys(INVENTARIO.versiones ?? {}).find(ruta => urlDe(ruta) === url.origin + url.pathname);
+  const version = url.searchParams.get('v');
+  return !vista || !version || INVENTARIO.versiones[vista] === version;
+}
+
 async function buscarEnCaches(clave) {
   for (const nombre of [CACHE_NUCLEO, CACHE_MATERIAS]) {
     if (!(await caches.has(nombre))) continue;
@@ -109,19 +118,20 @@ async function recursoEstatico(event) {
   const request = event.request;
   const clave = claveCache(request.url);
   const guardada = await buscarEnCaches(clave);
-  if (guardada) {
+  if (guardada && esVersionVigente(request.url)) {
     if (!HASH_RECURSO.test(new URL(request.url).pathname)) event.waitUntil(refrescar(request, clave));
     return guardada;
   }
   try {
-    const respuesta = await fetch(request);
+    const respuesta = guardada ? await fetchConLimite(request, ESPERA_RED) : await fetch(request);
     if (respuesta.ok && respuesta.type !== 'opaque') {
       const cache = await caches.open(CACHE_NUCLEO);
       await guardarSiValida(cache, clave, respuesta.clone());
+      return respuesta;
     }
-    return respuesta;
+    return guardada ?? respuesta;
   } catch {
-    return Response.error();
+    return guardada ?? Response.error();
   }
 }
 
