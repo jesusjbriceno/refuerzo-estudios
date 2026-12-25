@@ -19,13 +19,14 @@ function claveCache(href) {
   return url.href;
 }
 
-// La clave ignora «?v=», así que lo guardado puede ser de otra versión: ocurre
-// tras publicar, mientras el trabajador anterior sigue activo con la página nueva.
-function esVersionVigente(href) {
+// Versión «?v=» de una vista del recorrido, o null si la dirección no es de una vista.
+// La clave canónica guarda la del inventario. Otra distinta se pide justo después de
+// publicar, con el trabajador anterior aún activo, y se guarda aparte.
+function versionDeVista(href) {
   const url = new URL(href);
   const vista = Object.keys(INVENTARIO.versiones ?? {}).find(ruta => urlDe(ruta) === url.origin + url.pathname);
-  const version = url.searchParams.get('v');
-  return !vista || !version || INVENTARIO.versiones[vista] === version;
+  const pedida = url.searchParams.get('v');
+  return vista && pedida ? {pedida, vigente: INVENTARIO.versiones[vista] === pedida} : null;
 }
 
 async function buscarEnCaches(clave) {
@@ -116,22 +117,28 @@ async function refrescar(request, clave) {
 
 async function recursoEstatico(event) {
   const request = event.request;
-  const clave = claveCache(request.url);
+  const canonica = claveCache(request.url);
+  const version = versionDeVista(request.url);
+  const otraVersion = version !== null && !version.vigente;
+  const clave = otraVersion ? canonica + '?v=' + encodeURIComponent(version.pedida) : canonica;
   const guardada = await buscarEnCaches(clave);
-  if (guardada && esVersionVigente(request.url)) {
-    if (!HASH_RECURSO.test(new URL(request.url).pathname)) event.waitUntil(refrescar(request, clave));
+  if (guardada) {
+    // Una vista con versión no cambia: refrescarla traería la imagen de otra.
+    if (!version && !HASH_RECURSO.test(new URL(request.url).pathname)) event.waitUntil(refrescar(request, clave));
     return guardada;
   }
+  // Sin red, una vista de otra versión es mejor que ninguna.
+  const alternativa = otraVersion ? await buscarEnCaches(canonica) : null;
   try {
-    const respuesta = guardada ? await fetchConLimite(request, ESPERA_RED) : await fetch(request);
+    const respuesta = alternativa ? await fetchConLimite(request, ESPERA_RED) : await fetch(request);
     if (respuesta.ok && respuesta.type !== 'opaque') {
       const cache = await caches.open(CACHE_NUCLEO);
       await guardarSiValida(cache, clave, respuesta.clone());
       return respuesta;
     }
-    return guardada ?? respuesta;
+    return alternativa ?? respuesta;
   } catch {
-    return guardada ?? Response.error();
+    return alternativa ?? Response.error();
   }
 }
 
