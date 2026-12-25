@@ -125,6 +125,7 @@ async function comprobarMateria(page,materia,viewport,errores){
     }else assert.equal(estilos.display,'block',donde+': una columna en móvil')
 
     // Escape cierra, devuelve el foco y no toca el ejercicio ni el almacenamiento.
+    await page.locator('.apuntes-dialogo-cuerpo').evaluate(c=>{c.scrollTop=c.scrollHeight})
     await page.keyboard.press('Escape')
     await page.waitForFunction(()=>!document.querySelector('dialog.apuntes-dialogo')?.open)
     assert.ok(await page.evaluate(()=>document.activeElement===window.__apuntesBoton),donde+': Escape devuelve el foco al botón')
@@ -134,6 +135,7 @@ async function comprobarMateria(page,materia,viewport,errores){
     // El botón de cerrar también cierra y devuelve el foco.
     await page.locator('.apuntes-ver').click()
     await dialogo.waitFor({state:'visible'})
+    assert.equal(await page.locator('.apuntes-dialogo-cuerpo').evaluate(c=>c.scrollTop),0,donde+': al reabrir se empieza por arriba')
     await page.locator('.apuntes-cerrar').click()
     await page.waitForFunction(()=>!document.querySelector('dialog.apuntes-dialogo')?.open)
     assert.ok(await page.evaluate(()=>document.activeElement===window.__apuntesBoton),donde+': el botón cerrar devuelve el foco')
