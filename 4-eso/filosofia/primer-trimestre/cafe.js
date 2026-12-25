@@ -1,5 +1,4 @@
 const main = document.querySelector('.escena-materia main')
-const book = document.querySelector('.escena-materia dialog')
 function element(parent, tag, text, click) {
   const el = document.createElement(tag)
   el.textContent = text
@@ -22,37 +21,6 @@ function start({personajes, mesas, nodos}) {
   const redibujar=()=>{if(location.hash!=='#examen')window.dispatchEvent(new HashChangeEvent('hashchange'))}
   const persistir=cuaderno(progreso,redibujar,()=>{},{conservarAlBorrar:true})
   if(avisoInicial){const estado=document.getElementById('storage');if(estado)estado.textContent=avisoInicial}
-  document.querySelector('#notes').onclick = () => {
-    const page = book.querySelector('section')
-    page.replaceChildren()
-    const topics=paradas.flatMap(stop=>stop.inicio==='cafe'
-      ? mesas.map((m,i)=>({...m,titulo:personajes[i]||'Debate',row:i}))
-      : [stop])
-    topics.push(...apuntes.map(([titulo,nota])=>({titulo,nota})))
-    topics.forEach(m=>{
-      const i=m.row
-      const entry = element(page,'div','')
-      if(personajes[i]){
-        const sketch = element(entry,'span','')
-        sketch.className = 'sketch'
-        sketch.style.backgroundPositionX = i*50+'%'
-      }
-      const title = element(entry,'h3',m.titulo)
-      if(done.has(m.inicio)) element(title,'span',' ✓').setAttribute('aria-label','Completado')
-      const note = element(entry,'p','')
-      const split = m.nota.indexOf(' · ')
-      if(split < 0) note.textContent = m.nota
-      else {
-        element(note,'mark',m.nota.slice(0,split))
-        note.append(m.nota.slice(split))
-      }
-    })
-    book.showModal()
-    book.scrollTop = 0
-    const id=location.hash.slice(1)
-    const index=topics.findIndex(m=>m.inicio===(id==='cafe'?'m':id))
-    if(index>0)book.scrollTop=page.children[index].offsetTop-65
-  }
   function home() {
     main.replaceChildren()
     volverLinea()
@@ -75,6 +43,8 @@ function start({personajes, mesas, nodos}) {
     const node = nodos[id]
     main.replaceChildren()
     volverLinea()
+    const apuntes=bloqueApuntes(m.inicio)
+    if(apuntes)main.append(apuntes)
     const card = element(main,'article','')
     portrait(card,node.personaje,node.expresion)
     const panel = element(card,'div','')
@@ -84,7 +54,9 @@ function start({personajes, mesas, nodos}) {
       element(panel,'button',opt.texto,()=>visit(m,opt.destino))
     if (!node.opciones.length) {
       complete(m.inicio)
-      element(panel,'button','✓ Repasar en mi cuaderno',()=>document.querySelector('#notes').click()).className='gold'
+      const repasar=element(panel,'button','✓ Repasar en mi cuaderno',()=>{})
+      repasar.className='gold'
+      repasar.onclick=()=>Apuntes.abrir(paginasApuntes[m.inicio],repasar)
     }
     element(main,'button','← Volver a las mesas',home)
     main.focus()
