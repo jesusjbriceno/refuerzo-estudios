@@ -67,8 +67,7 @@ async function guardarEn(browser,raiz,id){
   const url=pathToFileURL(join(raiz,'dist','4-eso',id,'primer-trimestre','index.html')).href
   await page.goto(url)
   await page.waitForSelector('.escena-materia')
-  if(id!=='filosofia')await actividad(page,id)
-  else await actividad(page,id)
+  await actividad(page,id)
   const datos=await guardar(page,async p=>{
     if(id==='filosofia'){
       await p.click('#notes')

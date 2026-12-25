@@ -1,15 +1,19 @@
 *{box-sizing:border-box}
 .escena-materia{min-height:100%;display:flex;flex-direction:column;color:#fff9e8;font:17px/1.45 system-ui}
-.escena-materia header{display:flex;justify-content:space-between;padding:18px 4vw}
-.escena-materia button,.escena-materia a,.escena-materia dialog,.escena-materia article{font:inherit;text-decoration:none;background:#fff9e8;color:#112039;border:3px solid #101930;border-radius:12px;box-shadow:4px 5px #101930;padding:10px 16px}
-.escena-materia button,.escena-materia a{cursor:pointer;font-weight:800}
+.escena-materia button,.escena-materia a,.escena-materia article{font:inherit;text-decoration:none;background:#fff9e8;color:#112039;border:3px solid #101930;border-radius:12px;box-shadow:4px 5px #101930;padding:10px 16px}
+.escena-materia button,.escena-materia a{cursor:pointer;font-weight:800;min-height:44px;min-width:44px}
 .escena-materia button:hover,.escena-materia a:hover,.escena-materia .gold{background:#ffda24}
 .escena-materia main{width:min(94%,950px);margin:auto;text-align:center;outline:none;padding:18px 0}
 .escena-materia h1,.escena-materia h2{font:bold italic clamp(32px,6vw,72px)/1 Georgia;margin:12px 0 25px;letter-spacing:-.04em}
 .escena-materia h1{text-shadow:3px 4px #101930,-2px -2px #101930,0 0 18px #101930}
 .escena-materia h2{font-size:clamp(28px,4vw,44px)}
 .escena-materia small{background:#102039;color:#ffdf49;padding:6px 12px;font-weight:900;letter-spacing:.08em}
-.escena-materia .volver-experiencia{display:inline-block;margin:8px 0 16px;font-size:15px}
+.escena-materia .volver-experiencia{display:inline-flex;align-items:center;justify-content:center;margin:8px 0 16px;font-size:15px}
+.escena-materia .ficha-teoria{width:100%;margin:0 auto 16px;text-align:left}
+.escena-materia .ficha-teoria details{margin:0}
+.escena-materia .ficha-teoria summary{display:list-item;list-style-position:inside;min-height:44px;padding:11px 14px;font:800 16px/1.3 system-ui;color:#112039;background:#fff9e8;border:3px solid #101930;border-radius:12px;box-shadow:4px 5px #101930;cursor:pointer}
+.escena-materia .ficha-teoria details[open] summary{border-radius:12px 12px 0 0;box-shadow:none}
+.escena-materia .ficha-teoria #notes{margin-top:12px}
 .escena-materia .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:0 auto 24px;max-width:780px}
 .escena-materia .grid button{padding:7px 7px 14px;font-size:15px}
 .escena-materia b{display:block;font:bold italic 25px Georgia;margin:7px 0}
@@ -17,9 +21,7 @@
 .escena-materia article{display:grid;grid-template-columns:36% 1fr;gap:24px;padding:22px;text-align:left;align-items:center;margin-bottom:22px}
 .escena-materia article button{display:block;width:100%;margin-top:12px;text-align:left;font-size:16px;background:#d7f6ef}
 .escena-materia article p{font-size:clamp(17px,2vw,21px)}
-.escena-materia dialog::backdrop{background:#091731bb}
 @media(max-width:680px){
- .escena-materia header{padding:12px}
  .escena-materia button,.escena-materia a{font-size:15px;padding:10px}
  .escena-materia .grid,.escena-materia article{grid-template-columns:1fr;gap:12px}
  .escena-materia .grid button{display:grid;grid-template-columns:90px 1fr;align-items:center;text-align:left;gap:12px;padding:6px}
@@ -27,38 +29,7 @@
  .escena-materia article{padding:14px}
  .escena-materia article i{width:min(44vw,180px);margin:auto}
  .escena-materia h2{margin:0}
- .escena-materia main{padding:8px 0}
-}
-.escena-materia dialog{
-  --line:30px;--edge:70px;
-  width:min(94%,850px);max-width:96vw;max-height:92dvh;
-  padding:0 0 20px;border:6px solid #12494e;border-radius:12px;
-  box-shadow:0 3px #fffbed,0 6px #b5aa90,0 9px #fffbed,0 15px #10373c,0 25px 55px #060e21aa;
-  color:#153970;font:21px/var(--line) var(--manuscrita);
-  --ring:26px;
-  background:
-    linear-gradient(transparent 11px,#202936 11px,#bbc9d3 13px,#697a8c 15px,#1c2633 18px,transparent 18px) 0 0/var(--ring) var(--line) repeat-y,
-    linear-gradient(90deg,transparent calc(var(--edge) - 2px),#ed8e8e var(--edge),transparent calc(var(--edge) + 1px)),
-    radial-gradient(circle at 23px 15px,#142a36 5px,#baa78d 6px,transparent 7px) 0 0/100% var(--line),
-    linear-gradient(90deg,#d9ceaf,transparent 38px),#fffcf0;
-  overscroll-behavior:contain
-}
-.escena-materia dialog form{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;margin-left:var(--edge);padding:8px 16px;background:#fffcf0;color:#a63737}
-.escena-materia dialog button{font:700 14px/1.3 system-ui;min-height:42px;padding:8px 12px;border-width:2px;box-shadow:2px 2px #112039;background:#ffdf60}
-.escena-materia dialog h2,.escena-materia dialog section,.escena-materia dialog>button{margin:0 0 0 calc(var(--edge) + 16px);max-width:calc(100% - var(--edge) - 34px)}
-.escena-materia dialog h2{font:clamp(29px,4vw,42px)/1.15 var(--manuscrita);letter-spacing:-.03em;color:#142e5b;text-decoration:underline wavy #35afa5 2px;text-underline-offset:5px;margin-block:12px 20px}
-.escena-materia dialog section{background:linear-gradient(transparent calc(100% - 1px),#bed4e8 1px) 0 -3px/100% var(--line)}
-.escena-materia dialog section div{display:flow-root;padding-bottom:var(--line)}
-.escena-materia dialog h3{margin:0;font:1.28em/var(--line) var(--manuscrita);color:#ac333d}
-.escena-materia dialog h3 span{color:#00765c}
-.escena-materia dialog p{margin:0}
-.escena-materia dialog mark{color:inherit;background:linear-gradient(176deg,transparent 21%,#ffe95b99 23% 78%,transparent 80%)}
-.escena-materia .sketch{float:right;width:calc(3 * var(--line));aspect-ratio:1;margin:0 0 0 12px;background:url(dibujos.jpg) 0 0/300% auto;mix-blend-mode:multiply}
-@media(max-width:600px){
- .escena-materia dialog{--line:27px;--edge:32px;font-size:18px;border-width:4px;--ring:19px;background-position:0 0,0 0,-7px 0,0 0}
- .escena-materia dialog form{font-size:16px;padding:6px 8px}
- .escena-materia dialog h2,.escena-materia dialog section,.escena-materia dialog>button{margin-left:42px;max-width:calc(100% - 52px)}
- .escena-materia .sketch{width:54px;margin-left:5px}
+ .escena-materia main{padding:8px 0 64px}
 }
 .escena-materia.mapa{background-image:linear-gradient(#12183188,#101730cc),url(../../../pasillo-anime.jpg)}
 .escena-materia.mapa h1{margin:12px auto;color:#fff9e8;text-shadow:none;font-size:clamp(26px,4vw,54px);text-wrap:balance}
@@ -80,6 +51,8 @@
 .escena-materia article .correct{background:#9df2b9;color:#102e21}
 .escena-materia article .miss{background:#ffd6c9;color:#6b2619}
 .escena-materia article label{display:block;margin:10px 0}
+.escena-materia label.rubrica,.escena-materia .exam label.rubrica{display:flex;align-items:center;gap:12px;min-height:44px;margin:8px 0;padding:4px 0;cursor:pointer;text-align:left}
+.escena-materia label.rubrica input[type=checkbox],.escena-materia .exam label.rubrica input[type=checkbox]{width:44px;height:44px;min-width:44px;min-height:44px;margin:0;flex:0 0 auto;accent-color:#12494e;cursor:pointer}
 .escena-materia textarea{display:block;width:100%;margin-top:12px;min-height:180px;padding:12px;font:inherit;border:2px solid #19425b;border-radius:8px;resize:vertical}
 @media(max-width:900px){
  .escena-materia .timeline{grid-template-columns:1fr;margin:24px auto;width:min(88%,510px);text-align:left}
@@ -91,11 +64,10 @@
  .escena-materia .timeline b{font-size:22px}
 }
 @media(max-width:680px){.escena-materia article .scene{width:min(38vw,155px);margin:auto}}
-.escena-materia.mapa #notes{display:none}
 .escena-materia .tablet{position:relative;background:linear-gradient(145deg,#10213b 25%,#164956 100%);border:16px solid #0b111c;box-shadow:0 0 0 2px #8e9ba8,0 0 0 4px #243143,0 17px 36px #071021aa;border-radius:34px;padding:12px 2.4% 24px}
 .escena-materia .tablet:before{content:"";position:absolute;top:-11px;left:50%;width:7px;height:7px;border-radius:50%;background:#405776}
 .escena-materia .status{display:flex;justify-content:space-between;color:#91eee4;font:bold 14px system-ui}
-.escena-materia .dock{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.escena-materia .dock{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:0 0 28px}
 .escena-materia .dock a:last-child{background:#ffda24}
 .escena-materia .tablet .timeline a:hover{transform:translateY(-3px)}
 .escena-materia .exam{background:#fffaf0;color:#122546;max-width:780px;margin:auto;padding:clamp(14px,4vw,36px);border:4px solid #101930;border-radius:18px;text-align:left;overflow-wrap:anywhere}
@@ -103,7 +75,7 @@
 .escena-materia .exam button{font-size:15px;margin:6px 8px 8px 0}
 .escena-materia .exam strong{display:block;position:sticky;top:0;background:#112442;color:#ffdf60;padding:10px 14px;border-radius:7px}
 .escena-materia .exam label{display:block;margin:14px 0}
-.escena-materia .exam select{display:block;margin:8px 0;width:100%;padding:10px;border:2px solid #135b6b;background:white;color:#112039;font:inherit;border-radius:8px;white-space:normal}
+.escena-materia .exam select{display:block;margin:8px 0;width:100%;min-height:44px;padding:10px;border:2px solid #135b6b;background:white;color:#112039;font:inherit;border-radius:8px;white-space:normal}
 .escena-materia .exam [aria-pressed=true]{background:#86e6dc}
 .escena-materia .exam .hit{color:#00604f}
 .escena-materia .exam .missed{color:#962b1b}
@@ -117,4 +89,3 @@
  .escena-materia .tablet .timeline strong,.escena-materia .status{font-size:13px}
  .escena-materia .dock>*{font-size:14px;padding:9px}
 }
-.escena-materia dialog small:empty{display:none}
