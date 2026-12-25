@@ -41,6 +41,7 @@ const cuerpoFinal=cuerpoMateria(m,cuerpo,{materia})
 <meta property="og:url" content={url}>
 <meta property="og:image" content={centro.url+'aula-anime.jpg'}>
 <link rel="stylesheet" href={recurso('comun/controles.css')}>
+<link rel="stylesheet" href={recurso('comun/apuntes.css')}>
 {avisoGiro&&<link rel="stylesheet" href={base+nombreRecurso('movil.css')}>}
 <Fragment set:html={bloquesCatalogo(datosCentro)} />
 <script is:inline src={recurso('comun/compatibilidad.js')}></script>
@@ -48,6 +49,7 @@ const cuerpoFinal=cuerpoMateria(m,cuerpo,{materia})
 <script is:inline src={recurso('comun/progreso.js')}></script>
 <script is:inline src={recurso('comun/cuaderno.js')}></script>
 <script is:inline src={recurso('comun/materia.js')}></script>
+<script is:inline src={recurso('comun/apuntes.js')}></script>
 <script is:inline src={recurso('comun/sinconexion.js')} data-base={base}></script>
 <Fragment set:html={cabecera} />
 </head>

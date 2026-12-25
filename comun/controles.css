@@ -177,7 +177,7 @@ footer .credits a:focus-visible{outline:2px solid currentColor;outline-offset:2p
   body.pagina-materia > footer.pie-sitio{padding-bottom:54px}
   .cabecera-materia{padding:9px 10px;align-items:flex-start;gap:8px}
   .migas{font-size:10px;white-space:normal}
-  .nombre-materia{font-size:22px;white-space:normal}
+  .nombre-materia{font-size:clamp(17px,4.8vw,22px);white-space:normal;overflow-wrap:break-word;line-height:1.06}
   .volver{min-height:44px;padding:10px 12px;font-size:13px}
   .marco-materia{margin:8px 10px 10px 8px}
   .escenario{padding:6px;overflow:clip} /* clip permite contenido fijo (sticky) dentro */
@@ -190,9 +190,9 @@ footer .credits a:focus-visible{outline:2px solid currentColor;outline-offset:2p
   .cierre-materia p{font-size:13px}
   .hoja-cuaderno{width:100%;border-left:0;border-top:3px solid var(--ink)}
   .cerrar-hoja{min-width:44px;min-height:44px}
-  .btn-cuaderno{min-height:44px;font-size:15px}
-  .btn-texto{min-height:44px}
-  .privacidad-cuaderno{min-height:44px}
+  #hoja-cuaderno .btn-cuaderno{min-height:44px;font-size:15px}
+  #hoja-cuaderno .btn-texto{min-height:44px}
+  #hoja-cuaderno .privacidad-cuaderno{min-height:44px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
