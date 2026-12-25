@@ -17,6 +17,35 @@ function comprobar(banco){
   const exigir=(ok,detalle)=>{if(!ok)throw Error(detalle)}
   const escenario=document.querySelector('.escenario')
   const chip=()=>document.querySelector('.pestana-cuaderno').textContent.trim()
+  function controles(donde){
+    const visibles=[...document.querySelectorAll('.lengua button, .lengua summary')]
+      .filter(b=>b.getClientRects().length&&b.offsetParent!==null)
+    for(const b of visibles){
+      const r=b.getBoundingClientRect()
+      exigir(r.height>=44,donde+': control de '+r.height.toFixed(1)+' px de alto: '+b.textContent.trim().slice(0,30))
+      exigir(r.width>=44,donde+': control de '+r.width.toFixed(1)+' px de ancho: '+b.textContent.trim().slice(0,30))
+    }
+  }
+  function palabrasPartidas(donde){
+    const panel=document.querySelector('.lengua-espacios > div:not([hidden])')
+    if(!panel||!panel.classList.contains('lengua-hilos'))return
+    const malas=[]
+    const walker=document.createTreeWalker(panel,NodeFilter.SHOW_TEXT)
+    let n
+    while((n=walker.nextNode())){
+      const texto=n.textContent
+      const re=/\S+/g
+      let m
+      while((m=re.exec(texto))){
+        const range=document.createRange()
+        range.setStart(n,m.index)
+        range.setEnd(n,m.index+m[0].length)
+        const tops=new Set([...range.getClientRects()].filter(r=>r.width>0).map(r=>Math.round(r.top)))
+        if(tops.size>1)malas.push(m[0])
+      }
+    }
+    exigir(malas.length===0,donde+': Hilos parte palabras: '+malas.join(', '))
+  }
   function ancho(id){
     exigir(escenario.scrollWidth<=escenario.clientWidth+1,id+' desborda el marco a '+innerWidth+'px')
     exigir(document.documentElement.scrollWidth<=innerWidth+1,'la página desborda a '+innerWidth+'px')
@@ -24,6 +53,8 @@ function comprobar(banco){
     exigir(panel.width>=marco.width-24&&panel.height>=marco.height-24,
       'la experiencia no llena el marco: '+Math.round(panel.width)+'×'+Math.round(panel.height)+
       ' en un marco de '+Math.round(marco.width)+'×'+Math.round(marco.height))
+    controles(id)
+    palabrasPartidas(id)
   }
   exigir(document.querySelector('.lengua'),'la experiencia no está montada')
   exigir(document.querySelector('[aria-current]').dataset.sala==='plumas','sala inicial')
@@ -111,7 +142,7 @@ async function run(){
   const browser=await chromium.launch(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{})
   const url=pathToFileURL(join(__dirname,'..','dist','4-eso','lengua','primer-trimestre','index.html')).href
   try{
-    for(const tam of [[1280,800],[844,390],[390,844]]){
+    for(const tam of [[1366,768],[1280,800],[844,390],[390,844],[360,640]]){
       const contexto=await browser.newContext({viewport:{width:tam[0],height:tam[1]},reducedMotion:'reduce'})
       const page=await contexto.newPage()
       page.setDefaultTimeout(5000)
