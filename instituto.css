@@ -4,7 +4,8 @@ body{margin:0;height:100svh;display:grid;grid-template-rows:minmax(0,1fr) auto;b
 .recorrido{position:relative;display:grid;place-items:center;container-type:size;contain:layout}
 header{position:absolute;inset:3% 3% auto;display:flex;align-items:flex-start;justify-content:space-between;z-index:5;pointer-events:none}
 .marca{width:min(26vw,43svh,410px);height:auto;transform:rotate(-3deg)}
-#view{position:relative;width:min(100%,177.777cqh);aspect-ratio:16/9;overflow:hidden}
+#view{position:relative;width:min(100%,177.777cqh);aspect-ratio:16/9;}
+.foto{position:absolute;inset:0;overflow:hidden}
 #photo{width:100%;height:100%;display:block;object-fit:cover;transition:scale .45s ease,translate .45s ease}
 @media(prefers-reduced-motion:reduce){#photo{transition:none}}
 button,#info,.pad span{background:var(--paper);color:var(--ink);border:3px solid var(--ink);font:bold italic clamp(14px,2svh,20px) system-ui;box-shadow:3px 3px var(--ink)}
@@ -172,3 +173,29 @@ body[data-vista="ciencias-90"] #photo{transform-origin:50% 24%}
 body[data-estante] #pins .pin[data-action^="girar"] span{display:none}
 body[data-estante] #pins .pin[data-action^="girar"]:is(:hover,:focus-visible) span{display:block}
 body[data-vista="2-0"] .pin[data-action="fisica"] span{display:block}
+
+/* Móvil o tableta en vertical: escena entera arriba; debajo, el lugar y los controles. */
+#view{overflow:hidden}
+@media(orientation:portrait) and (max-width:900px){
+  .recorrido{grid-template-rows:auto auto minmax(0,1fr);place-items:start stretch}
+  .recorrido>header{position:relative;inset:auto;padding:14px 14px 18px;min-height:84px;align-items:center}
+  body[data-vista] .marca{width:min(46vw,260px);margin:0}
+  #menu{right:14px;top:14px}
+  #view{overflow:visible;z-index:1}
+  body[data-vista] #info{top:calc(100% + 14px);bottom:auto;left:14px;max-width:calc(100% - 28px);font-size:16px;padding:7px 12px;border-left-width:10px}
+  .pin{width:44px;height:44px}
+  /* Aula de 4.º: cinco accesos en poco ancho. Los rótulos vecinos alternan arriba y abajo. */
+  body[data-vista] .pin[data-action="filo"] span{left:0;transform:none}
+  body[data-vista="2-0"] .pin[data-action="lengua"] span{display:block;font-size:11px;padding:5px 8px;top:112%;bottom:auto}
+  body[data-vista] .pin[data-action="bio"] span{top:112%;bottom:auto;left:auto;right:0;transform:none}
+  .desplazamientos{position:static;align-self:end;padding:72px 14px 20px;width:100%;max-width:520px;margin-inline:auto}
+  .pad{grid-template:repeat(3,clamp(52px,9svh,72px))/1fr 1fr;gap:12px}
+  .pad b{display:none}
+  #go,#back{grid-column:1/-1}
+  #left{grid-area:2/1}
+  #right{grid-area:2/2}
+  #go,#back{display:flex;align-items:center;justify-content:center;gap:12px;padding:0 14px}
+  #go svg,#back svg{flex:none;width:28px;height:28px}
+  #go span,#back span{position:static;padding:0;background:none;border:0;box-shadow:none;white-space:normal;font-size:17px;line-height:1.15;text-align:left}
+  #left,#right{font-size:32px}
+}

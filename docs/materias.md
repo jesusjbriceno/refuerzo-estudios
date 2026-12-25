@@ -54,7 +54,7 @@ Una experiencia que prefiere construir su propio escenario (una línea de tiempo
 {
   "actividades": [
     {"id": "puntuacion", "titulo": "Signos que cambian el sentido", "tipo": "Taller"},
-    {"id": "comentario", "titulo": "Comentar un texto", "tipo": "Sala", "apaisado": true}
+    {"id": "comentario", "titulo": "Comentar un texto", "tipo": "Sala"}
   ],
   "acento": "#8a4b08"
 }
@@ -66,7 +66,7 @@ Una experiencia que prefiere construir su propio escenario (una línea de tiempo
 | `actividades[].id` | texto | Único en la materia y estable para siempre: forma parte de los datos de progreso. Si una actividad pasa a evaluar otro concepto, se asigna un id nuevo. |
 | `actividades[].titulo` | texto | Etiqueta visible de la actividad en el progreso y, si se usa `NavActividades`, en la lista. |
 | `actividades[].tipo` | texto | Texto libre propio de la materia (`Taller`, `Laboratorio`, `Sala`, `Época`, `Experimento`…). Se muestra como etiqueta pequeña cuando la materia lo decide y conserva su identidad; no impone navegación, numeración ni convención de «✓». |
-| `actividades[].apaisado` | booleano | Opcional; por defecto `false`. Si es `true`, la actividad necesita pantalla horizontal y el núcleo muestra `AvisoGiro` mientras esa actividad está activa. Solo se declara cuando la actividad realmente lo pide. |
+| `actividades[].apaisado` | booleano | Opcional; por defecto `false`. Si es `true`, la actividad necesita pantalla horizontal y el núcleo muestra `AvisoGiro` mientras esa actividad está activa. Úsalo solo si la actividad es imposible en vertical: las materias publicadas no lo usan. |
 | `acento` | texto `#rrggbb` | Opcional. Es el único color que puede fijar una materia; el núcleo lo aplica a una propiedad de sus tokens. Si falta, el núcleo usa su color de acento por defecto. |
 
 El núcleo lee `materia.json` al compilar e incrusta su contenido en la página, igual que hace con el catálogo y los puestos. Por eso `materia.json` no se declara en `entregas[].recursos` y no se publica como archivo suelto.
@@ -148,7 +148,7 @@ La referencia es la entrega de Matemáticas de 2.º ESO (`teoria.js` y las clase
 | --- | --- |
 | Scripts clásicos | `<script src="…"></script>` sin `type="module"`, sin `import`/`export` y sin `await` de nivel superior. Debe funcionar abierto desde `file://`. |
 | Experiencia y navegación | La materia diseña su experiencia y su navegación interna dentro del escenario; puede usar `NavActividades` o no. No reestiliza el envoltorio ni sustituye el anillo de foco del núcleo. |
-| Orientación | Solo las actividades con `"apaisado": true` en `materia.json` piden pantalla horizontal; el núcleo muestra `AvisoGiro` y la materia no añade su propio aviso. Las materias de la API indican la actividad activa con `contexto.activar(id)`; las históricas la indican al llamar a `persistir(i)`. |
+| Orientación | Todo debe funcionar en vertical (desde 360 px de ancho) y en horizontal. `"apaisado": true` en `materia.json` queda para actividades imposibles en vertical; el núcleo muestra `AvisoGiro` y la materia no añade su propio aviso. Las materias de la API indican la actividad activa con `contexto.activar(id)`; las históricas la indican al llamar a `persistir(i)`. |
 | Sin red | Prohibidos CDN, fuentes externas, frameworks, analítica, píxeles de seguimiento y cookies. Los recursos propios viven en la carpeta o en el núcleo. |
 | Rutas relativas | Todas las rutas son relativas a la carpeta de la entrega. Nada de `/…` ni `http(s)://…` para recursos. La compilación versiona CSS y JS. |
 | Imágenes | En WebP; los gráficos pueden ser SVG en línea. Guía razonable: ilustraciones de hasta 1600 px de ancho y 200 KB por archivo; miniaturas de hasta 400 px y 60 KB. Todas necesitan texto alternativo. |
@@ -237,6 +237,6 @@ Si la materia aparecía en `proximas`, el recorrido deja de anunciarla en cuanto
 4. Apuntes: cada actividad tiene su hoja de teoría o su post-it, los ejemplos están recalculados y no repiten los ejercicios, y se consultan sin perder lo hecho.
 5. Navegación: el volver a la estantería es el mismo en todas las materias y es idéntico arriba y en el cierre; la navegación interna es la de la experiencia y vive dentro del escenario; si se usa `NavActividades`, la lista respeta el orden, la numeración y el «✓», y anterior y siguiente funcionan con teclado y foco visible.
 6. Progreso: el chip sube al aprobar una actividad con su id; `PanelCuaderno` ofrece «En este dispositivo · Guardar mi progreso», Recuperar y Borrar; el control «Sin conexión · Llevarme la materia para estudiar sin conexión» es distinto y descarga la entrega; borrar no afecta a otra materia.
-7. Pantalla: `AvisoGiro` aparece solo cuando la actividad activa declara `apaisado` (la materia de la API lo indica con `contexto.activar(id)`), no hay desbordamiento horizontal, las imágenes tienen texto alternativo, el contraste es suficiente, el anillo de foco es el del núcleo y con movimiento reducido no hay animaciones innecesarias.
+7. Pantalla: la actividad se usa entera en vertical; `AvisoGiro` aparece solo cuando la actividad activa declara `apaisado` (la materia de la API lo indica con `contexto.activar(id)`), no hay desbordamiento horizontal, las imágenes tienen texto alternativo, el contraste es suficiente, el anillo de foco es el del núcleo y con movimiento reducido no hay animaciones innecesarias.
 8. Consola y red: no hay errores, ni peticiones a otros dominios, ni cookies. Abre la compilación desde `file://` si la prueba lo permite.
 9. Licencias: los recursos no originales están registrados en [NOTICE](../NOTICE) con fuente, autoría y licencia, y las imágenes creadas con IA están indicadas.

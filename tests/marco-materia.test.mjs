@@ -96,17 +96,10 @@ test('Los ids de materia.json coinciden con los Retos de cada materia',()=>{
   }
 })
 
-test('Las actividades apaisadas piden pantalla horizontal y ninguna materia trae su propio aviso',()=>{
+test('Ninguna materia publicada obliga a girar el móvil ni trae su propio aviso',()=>{
   for(const m of entregas){
     const datos=cargarMateria(carpeta(m))
-    const apaisadas=datos.actividades.filter(a=>a.apaisado)
-    if(m.id==='fisica'){
-      assert.equal(apaisadas.length,datos.actividades.length,m.href)
-    }else if(['matematicas-b','biologia','filosofia','lengua','matematicas'].includes(m.id)){
-      assert.equal(apaisadas.length,0,m.href)
-    }else{
-      assert.fail(m.href+': falta fijar aquí qué actividades de la materia son apaisadas')
-    }
+    assert.deepEqual(datos.actividades.filter(a=>a.apaisado),[],m.href)
     assert.ok(!readFileSync(join(carpeta(m),'cuerpo.html'),'utf8').includes('class="giro"'),m.href+' trae su propio aviso')
     assert.ok(!readFileSync(join(carpeta(m),'cabecera.html'),'utf8').includes('movil.css'),m.href+' enlaza movil.css')
   }
@@ -132,7 +125,7 @@ test('El envoltorio común envuelve la experiencia con cabecera, marco, pestaña
     for(const texto of ['En este dispositivo','Guardar mi progreso','Recuperar','Borrar','Sin conexión','Llevarme la materia para estudiar sin conexión'])
       assert.ok(html.includes(texto),m.href+' falta '+texto)
     assert.ok(html.includes('<script type="application/json" id="materia">'),m.href+' materia incrustada')
-    assert.equal(html.includes('class="giro"'),m.id==='fisica'||datos.actividades.some(a=>a.apaisado),m.href+' AvisoGiro')
+    assert.equal(html.includes('class="giro"'),false,m.href+' AvisoGiro')
     assert.equal((html.match(/<footer class="pie-sitio">/g)??[]).length,1,m.href+' pie')
   }
 })
@@ -169,8 +162,10 @@ test('Los tokens comunes y el acento viven en el CSS del núcleo',()=>{
 
 test('El aviso de girar no se oculta a los lectores de pantalla',()=>{
   const m=entregas.find(e=>e.id==='fisica')
-  const html=cuerpoMateria(m,readFileSync(join(carpeta(m),'cuerpo.html'),'utf8'))
+  const materia=cargarMateria(carpeta(m))
+  materia.actividades[0].apaisado=true
+  const html=cuerpoMateria(m,readFileSync(join(carpeta(m),'cuerpo.html'),'utf8'),{materia})
   const aviso=html.match(/<aside class="giro"[^>]*>/)?.[0]
-  assert.ok(aviso,'Física declara actividades apaisadas')
+  assert.ok(aviso,'el núcleo conserva el aviso para las materias que declaran apaisado')
   assert.ok(!aviso.includes('aria-hidden'),aviso)
 })

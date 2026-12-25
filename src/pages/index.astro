@@ -16,7 +16,6 @@ const descripcion='Recorre un instituto ilustrado y estudia Matemáticas, Físic
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{titulo}</title>
 <link rel="icon" href="favicon.svg">
-<link rel="stylesheet" href={recurso('movil.css')}>
 <link rel="canonical" href={centro.url}>
 <meta name="description" content={descripcion}>
 <meta property="og:site_name" content={centro.nombre}>
@@ -29,7 +28,6 @@ const descripcion='Recorre un instituto ilustrado y estudia Matemáticas, Físic
 <link rel="stylesheet" href={recurso('instituto.css')}>
 </head>
 <body>
-<aside class="giro"><div><strong>Gira el móvil</strong><p>Para explorar Camino de Clase, coloca la pantalla en horizontal.</p></div></aside>
 <div class="recorrido">
 <header><img class="marca" src={'logo.webp?v='+versionLogo} width="960" height="320" alt={centro.nombre}><details id="menu"><summary><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="2" width="16" height="20" rx="2"/><path d="M2 7h6M2 12h6M2 17h6M12 7h5M12 11h3"/></svg>Accesos</summary>
 <nav aria-label="Cuaderno de accesos">
@@ -43,7 +41,7 @@ const descripcion='Recorre un instituto ilustrado y estudia Matemáticas, Físic
   </div>
 </nav>
 </details></header>
-<main id="view"><img id="photo" alt=""><div id="info" aria-live="polite"></div><div id="pins"></div><div id="msg" role="status"></div></main>
+<main id="view"><div class="foto"><img id="photo" alt=""></div><div id="info" aria-live="polite"></div><div id="pins"></div><div id="msg" role="status"></div></main>
 <div id="teclas"><span aria-hidden="true"><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd></span>Usa los cursores<br>para moverte y girar</div>
 <nav class="desplazamientos" aria-label="Desplazamientos">
 <div class="pad"><button id="go"></button>

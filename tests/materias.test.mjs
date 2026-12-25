@@ -281,7 +281,7 @@ test('Cada entrega del registro se compila en dist en su URL con el layout de ma
         assert.ok(html.includes(texto),m.href+' hoja '+texto)
       assert.ok(html.includes('<script type="application/json" id="materia">'),m.href+' materia')
       assert.deepEqual(leer('materia'),manifiesto,m.href+' manifiesto incrustado')
-      assert.equal(html.includes('class="giro"'),m.id==='fisica'||manifiesto.actividades.some(a=>a.apaisado),m.href+' AvisoGiro')
+      assert.equal(html.includes('class="giro"'),false,m.href+' AvisoGiro')
       assert.equal((html.match(/data-cuaderno/g)??[]).length,1,m.href+' un solo cuaderno')
       assert.equal((html.match(/class="cabecera-materia"/g)??[]).length,1,m.href+' una cabecera')
       if(m.id==='fisica'){

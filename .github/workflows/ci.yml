@@ -40,6 +40,7 @@ jobs:
           node tests/biologia.cjs --dist
           node tests/compatibilidad.cjs
           node tests/acceso.cjs
+          node tests/vertical.cjs
           node tests/materia-api.cjs
           node tests/lengua.cjs
           node tests/matematicas-2eso.cjs

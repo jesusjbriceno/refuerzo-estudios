@@ -21,7 +21,7 @@ const rooms=[
 let r=6371+h,v=Math.sqrt(398600/r),T=2*pi*r/v,a=398600000/r**2,R=80*r/6371
 return [['Velocidad',v,'km/s','Periodo',T/60,'min','Peso gravitatorio',a*m,'N'],'r = R + h = '+r+' km<br>v = √(GM/r) · T = 2πr/v','El radio terrestre es la mitad del diámetro de 12 742 km. Con GM ≈ 398 600 km³/s², g = GM/r². En superficie g ≈ 9,82 m/s². Aquí g = '+fmt(a)+' m/s². El peso es mg, aunque en caída libre la báscula marque cero.',t=>{
 let u=t*900/T-1,x=320+R*Math.cos(u),y=180+R*Math.sin(u)
-return ring(320,180,R)+line(320,180,x,y,gold)+dot(320,180,4,gold)+txt(85,36,'R = 6371 km')+txt(85,62,'h = '+h+' km',gold)+satelite(u,x,y,R)+arrow(x,y,x-67*Math.sin(u),y+67*Math.cos(u),mint)
+return ring(320,180,R)+line(320,180,x,y,gold)+dot(320,180,4,gold)+txt(96,36,'R = 6371 km')+txt(96,64,'h = '+h+' km',gold)+satelite(u,x,y,R)+arrow(x,y,x-67*Math.sin(u),y+67*Math.cos(u),mint)
 }]},'Si duplicas la distancia al centro, ¿qué ocurre con g?',['Se reduce a la mitad','Se divide entre cuatro','Se duplica'],1,'El radio aparece al cuadrado en el denominador. Al duplicarlo, el divisor se multiplica por cuatro.'],
 ['movimiento',1,'Movimiento','¿Llegas a frenar?','Prueba el MRU con aceleración cero o el MRUA con aceleración constante. El área coloreada indica la distancia recorrida. El resumen muestra el resultado final a los 6 s o al detenerse.',[['Velocidad inicial','km/h',18,108,72,9],['Aceleración','m/s²',-5,4,-4,1]],(k,a)=>{
 let v=k/3.6,T=a<0?Math.min(6,-v/a):6,d=v*T+a*T*T/2,V=v+a*T
