@@ -1,12 +1,224 @@
-const lessons={
-  orbitas:['Por qué un satélite no cae al suelo','Un satélite sí cae. La Tierra tira de él hacia su centro, pero el satélite avanza lateralmente tan deprisa que la superficie se curva bajo su trayectoria. En una órbita circular, la gravedad cambia la dirección de la velocidad sin cambiar su módulo.','De la atracción a la órbita','Dos masas se atraen con F = GMm/r². Al dividir por la masa m del satélite obtenemos g = GM/r². La aceleración necesaria para girar es v²/r. Al igualarlas y despejar resulta v = √(GM/r). Una vuelta mide 2πr. Dividiendo esa longitud por la rapidez obtenemos el periodo.','Un satélite a 400 km de altura','El diámetro de la Tierra es 12 742 km. Divide entre dos y suma la altura. El radio orbital es 6371 + 400 = 6771 km.|Usa GM ≈ 398 600 km³/s². La rapidez es √(398 600 / 6771) ≈ 7,67 km/s.|La vuelta tarda 2π × 6771 / 7,6726 ≈ 5545 s, unos 92,4 min.','Prueba a subir hasta 6000 km. ¿Por qué aumenta el periodo? El camino es más largo y el satélite se mueve más despacio.'],
-  movimiento:['Cómo leer el movimiento','La posición dice dónde estás. La velocidad indica cuánto cambia esa posición por segundo y hacia dónde. La aceleración mide cuánto cambia la velocidad cada segundo. Elegimos el avance como sentido positivo.','Una recta que cuenta una historia','En MRU la velocidad es constante. La gráfica v–t es horizontal y el área del rectángulo es v·t. En MRUA la velocidad cambia a ritmo constante. Al rectángulo inicial se añade el área con signo de un triángulo, ½at². Así se obtiene el desplazamiento. Si se invierte el sentido, distancia y desplazamiento pueden diferir.','Una frenada desde 72 km/h','Convierte primero. 72 km/h son 72 000 m en 3600 s, es decir, 20 m/s.|Cada segundo pierde 4 m/s. Cuando se detiene, 0 = 20 − 4t, de donde t = 5 s.|Recorre 20 × 5 − ½ × 4 × 5² = 50 m. También puedes medir el triángulo de la gráfica, 5 × 20 / 2.','Pon a = 0 y prueba primero 36 km/h y después 18 km/h. En 6 s recorres 60 m y 30 m, respectivamente. ¿Por qué se reduce a la mitad el área bajo la gráfica?'],
-  caida:['Caer no es ir a velocidad constante','En ausencia de aire una pelota y una pesa soltadas juntas caen con la misma aceleración. Sobre la más pesada actúa una fuerza mayor, pero también cuesta más acelerarla. Al dividir el peso mg por la masa queda g.','Elegir el sentido antes de calcular','Aquí el sentido positivo apunta hacia abajo. Se deja caer significa velocidad inicial cero. Si la lanzas hacia arriba, su velocidad inicial es negativa. En el punto más alto se anula la velocidad durante un instante, pero la aceleración sigue apuntando hacia abajo.','Desde una plataforma de 45 m','Parte del reposo. Con g = 9,8 m/s², la altura recorrida cumple 45 = 4,9t².|Divide por 4,9 y toma la raíz positiva. El tiempo es aproximadamente 3,03 s.|La rapidez al llegar es 9,8 × √(90/9,8) ≈ 29,70 m/s.','En el primer segundo cae 4,9 m. En dos segundos cae 19,6 m en total. Durante el segundo segundo recorre 14,7 m.'],
-  fuerzas:['Qué fuerzas actúan sobre la caja','Aísla la caja e identifica qué la toca y qué la atrae. El peso apunta hacia abajo y la normal es perpendicular al suelo. El rozamiento cinético se opone al deslizamiento relativo. La fuerza neta es la suma vectorial de todas las fuerzas.','Separa los ejes','Sin aceleración vertical, las fuerzas verticales se compensan. En horizontal, si la caja desliza hacia la derecha, ΣF = F − μN. La segunda ley de Newton da a = ΣF/m. Una fuerza neta nula permite que la caja siga moviéndose a velocidad constante.','Una caja de 5 kg con empuje de 30 N','Sobre suelo horizontal y sin otras fuerzas verticales, N = 5 × 9,8 = 49 N.|Con μ = 0,3, la fuerza de rozamiento vale 0,3 × 49 = 14,7 N.|Quedan 15,3 N hacia la derecha. Divide por 5 kg para obtener 3,06 m/s².','Si tiras con una fuerza inclinada hacia arriba, su componente vertical ayuda a sostener la caja. Mientras siga apoyada, N = mg − F·sen θ.'],
-  polea:['Una cuerda conecta dos movimientos','Cuando una masa baja, la otra sube la misma distancia. La cuerda ideal no se estira y transmite la misma tensión en ambos lados. Las dos aceleraciones tienen igual módulo y sentidos opuestos.','Dos cuerpos, dos ecuaciones','Elige positivo hacia arriba en la izquierda y hacia abajo en la derecha. Escribe T − m₁g = m₁a y m₂g − T = m₂a. Al sumar desaparece T. La diferencia de pesos acelera a la masa total. Una aceleración negativa indica que desde el reposo bajará la izquierda.','Tres kilos frente a cinco','Los pesos son 29,4 N y 49 N. La diferencia es 19,6 N.|La masa total es 8 kg. La derecha baja con aceleración 19,6 / 8 = 2,45 m/s².|La tensión es 3 × (9,8 + 2,45) = 36,75 N. Compruébalo con 5 × (9,8 − 2,45).','Iguala las masas. La cuerda sigue sosteniendo cada cuerpo aunque la aceleración sea cero.'],
-  muelle:['Cómo medir la rigidez','La elongación x es el cambio de longitud respecto al muelle sin deformar. Si medía 20 cm y ahora mide 28 cm, se ha estirado 8 cm. Un muelle más rígido necesita más fuerza para estirarse lo mismo.','El signo de la ley de Hooke','Dentro del intervalo elástico lineal, el muelle intenta recuperar su longitud. Su fuerza es −kx. Para mantenerlo estirado en reposo aplicamos una fuerza opuesta de módulo kx. La pendiente de la gráfica fuerza aplicada frente a elongación es k, en N/m.','Estirar 8 cm con una rigidez de 150 N/m','Resta las longitudes y pasa a metros. 8 cm / 100 = 0,08 m.|Multiplica 150 N/m × 0,08 m = 12 N. Los metros se cancelan.|Si duplicas la elongación a 16 cm, necesitas 24 N mientras siga siendo válido el modelo.','Fija 8 cm y cambia la rigidez. ¿Puedes conseguir 20 N? Despeja k = 20 / 0,08 = 250 N/m.'],
-  giro:['Girar también es acelerar','En movimiento circular uniforme el módulo de la velocidad permanece constante. Su dirección cambia continuamente. La velocidad apunta por la tangente y la aceleración centrípeta hacia el centro. Sin esa fuerza neta, el objeto saldría por la tangente.','De vueltas a radianes','La frecuencia f cuenta vueltas por segundo. El periodo T = 1/f mide segundos por vuelta. Una vuelta son 360° o 2π radianes. Todos los puntos de una rueda comparten ω = 2πf, pero los más alejados recorren una circunferencia mayor en el mismo tiempo.','Una rueda de 90 cm de diámetro a 30 rpm','El radio es 45 cm = 0,45 m. La frecuencia es 30/60 = 0,5 Hz y el periodo es 2 s.|La velocidad angular es π rad/s. En el borde, v = π × 0,45 ≈ 1,41 m/s.|La aceleración centrípeta es ω²r = π² × 0,45 ≈ 4,44 m/s².','Duplica las rpm manteniendo el radio. La rapidez se duplica y la aceleración centrípeta se multiplica por cuatro.']}
-function explain(i,id){
-const [title,intro,sub,why,example,steps,tip]=lessons[id]
-document.getElementById('lesson').innerHTML=`<div><span class="tag">CUADERNO · ${String(i+1).padStart(2,'0')} / ${String(rooms.length).padStart(2,'0')}</span><h2>${title}</h2><p>${intro}</p><b>${sub}</b><p>${why}</p></div><div class="paper"><span class="tag">EJEMPLO RESUELTO</span><h2>${example}</h2><ol>${steps.split('|').map(s=>'<li>'+s+'</li>').join('')}</ol></div><div class="try"><b>En el laboratorio → </b>${tip}</div>`
+// Apuntes de las siete salas de Física. Los datos van al componente común Apuntes.
+const paginasApuntes={
+  orbitas:{
+    id:'orbitas',
+    titulo:'¿Por qué un satélite no cae al suelo?',
+    idea:'Un satélite sí cae continuamente hacia la Tierra, pero avanza en horizontal lo bastante rápido para que la superficie se curve bajo su trayectoria. En una órbita circular, la gravedad solo cambia la dirección de la velocidad; su módulo se mantiene constante. La masa del satélite no aparece en la velocidad orbital porque se cancela al dividir entre ella.',
+    dibujo:`<svg viewBox="0 0 320 190" role="img" aria-label="Órbita circular de un satélite alrededor de la Tierra: el radio orbital r va del centro al satélite, la velocidad v es tangente a la órbita y la gravedad apunta hacia el centro.">
+      <circle cx="120" cy="95" r="78" fill="none" stroke="#4f74a8" stroke-width="2" stroke-dasharray="6 5"/>
+      <circle cx="120" cy="95" r="33" fill="#9cc7e8" stroke="#091435" stroke-width="2"/>
+      <text x="120" y="90" text-anchor="middle" font-size="15" font-weight="700" fill="#091435">Tierra</text>
+      <line x1="120" y1="95" x2="170" y2="155" stroke="#091435" stroke-width="2"/>
+      <circle cx="120" cy="95" r="3" fill="#091435" stroke="#091435" stroke-width="2"/>
+      <text x="180" y="172" text-anchor="start" font-size="15" font-weight="700" fill="#091435">r = R + h</text>
+      <line x1="198" y1="95" x2="198" y2="50" stroke="#0b5f74" stroke-width="3"/><polygon points="198,38 192,51 204,51" fill="#0b5f74"/>
+      <text x="210" y="52" text-anchor="start" font-size="15" font-weight="700" fill="#0b5f74">v</text>
+      <line x1="198" y1="95" x2="172" y2="95" stroke="#a62b4d" stroke-width="3"/>
+      <polygon points="160,95 173,89 173,101" fill="#a62b4d"/>
+      <text x="178" y="83" text-anchor="middle" font-size="15" font-weight="700" fill="#a62b4d">F</text>
+      <circle cx="198" cy="95" r="7" fill="#ffda00" stroke="#091435" stroke-width="2"/>
+      <text x="212" y="100" text-anchor="start" font-size="15" font-weight="700" fill="#091435">satélite</text>
+    </svg>`,
+    regla:'La gravedad da la aceleración centrípeta: GM/r² = v²/r, así que v = √(GM/r).',
+    ejemplo:'Un satélite orbita la Tierra a 1000 km de altura. Calcula su radio orbital, su velocidad y su periodo.',
+    pasos:[
+      'El radio de la Tierra es 6371 km. Suma la altura: r = 6371 + 1000 = 7371 km.',
+      'Aplica v = √(GM/r) con GM ≈ 398 600 km³/s². Queda v = √(398 600 / 7371) ≈ 7,35 km/s.',
+      'El periodo es la longitud de una vuelta dividida entre la velocidad: T = 2π × 7371 / 7,35 ≈ 6298 s. Son unos 105 min, es decir, 1 h 45 min.'
+    ],
+    ojo:'No confundas la altura h con el radio orbital r: el radio se mide desde el centro de la Tierra, así que r = R + h.',
+    ahora:'Mueve la altura y la masa del astronauta. Compara la velocidad, el periodo y el peso gravitatorio; después responde al reto de la sala.',
+    nota:'El satélite está en caída continua hacia la Tierra, pero avanza lo bastante rápido para no acercarse más.'
+  },
+  movimiento:{
+    id:'movimiento',
+    titulo:'¿Cómo leer el movimiento?',
+    idea:'La posición dice dónde está un cuerpo. La velocidad indica cómo cambia la posición cada segundo y hacia dónde se mueve. La aceleración mide cuánto cambia la velocidad cada segundo. Si eliges el avance como sentido positivo, los valores negativos de la velocidad indican retroceso; una aceleración de signo contrario a la velocidad indica frenada.',
+    dibujo:`<svg viewBox="0 0 320 190" role="img" aria-label="Gráfica velocidad-tiempo de un movimiento acelerado: la recta sube con el tiempo y el área sombreada bajo la recta representa la distancia recorrida.">
+      <polygon points="50,150 50,120 260,50 260,150" fill="#d8eaf7"/>
+      <line x1="50" y1="150" x2="296" y2="150" stroke="#091435" stroke-width="2"/>
+      <polygon points="304,150 292,145 292,155" fill="#091435"/>
+      <line x1="50" y1="150" x2="50" y2="28" stroke="#091435" stroke-width="2"/>
+      <polygon points="50,20 45,32 55,32" fill="#091435"/>
+      <line x1="50" y1="120" x2="260" y2="50" stroke="#0b5f74" stroke-width="3"/>
+      <text x="58" y="20" font-size="15" font-weight="700" fill="#091435">v (m/s)</text>
+      <text x="272" y="174" font-size="15" font-weight="700" fill="#091435">t (s)</text>
+      <text x="36" y="126" text-anchor="end" font-size="15" font-weight="700" fill="#0b5f74">v₀</text>
+      <text x="248" y="40" text-anchor="end" font-size="15" font-weight="700" fill="#0b5f74">aceleración a</text>
+      <text x="178" y="128" text-anchor="middle" font-size="15" font-weight="700" fill="#091435">área = distancia</text>
+    </svg>`,
+    regla:'El área bajo la gráfica v–t es el desplazamiento. Si a es constante, v = v₀ + a·t.',
+    ejemplo:'Un tren viaja a 54 km/h y frena con una aceleración de −2 m/s². ¿Cuánto tarda en pararse y qué distancia recorre?',
+    pasos:[
+      'Pasa la velocidad inicial a m/s: 54 km/h ÷ 3,6 = 15 m/s.',
+      'La velocidad final es cero. Despeja el tiempo en v = v₀ + a·t: t = (0 − 15) / (−2) = 7,5 s.',
+      'La distancia es el área del triángulo de la gráfica: d = ½ × 15 m/s × 7,5 s = 56,25 m. También sale con x = v₀t + ½at².'
+    ],
+    ojo:'No mezcles unidades: pasa la velocidad a m/s antes de operar con tiempos en segundos y aceleraciones en m/s².',
+    ahora:'Prueba con aceleración cero y con aceleración negativa. Observa el área de la gráfica v–t y comprueba cómo cambia la distancia recorrida.',
+    nota:'En la gráfica v–t, el área entre la recta y el eje de tiempos es el desplazamiento recorrido.'
+  },
+  caida:{
+    id:'caida',
+    titulo:'Caer no es ir a velocidad constante',
+    idea:'Sin aire, una pelota y una pesa sueltas a la vez caen con la misma aceleración. La pesa sufre más fuerza, pero también cuesta más acelerarla; al dividir el peso entre la masa queda g. Si el cuerpo parte del reposo, su rapidez aumenta cada segundo y la distancia recorrida crece con el cuadrado del tiempo.',
+    dibujo:`<svg viewBox="0 0 320 190" role="img" aria-label="Dos cuerpos de distinta masa caen desde la misma altura sin aire con la misma aceleración g y llegan a la vez al suelo.">
+      <text x="160" y="24" text-anchor="middle" font-size="16" font-weight="700" fill="#091435">Sin aire</text>
+      <line x1="25" y1="158" x2="295" y2="158" stroke="#091435" stroke-width="3"/>
+      <circle cx="105" cy="60" r="13" fill="#ffda00" stroke="#091435" stroke-width="2"/>
+      <circle cx="195" cy="60" r="21" fill="#a199ff" stroke="#091435" stroke-width="2"/>
+      <line x1="138" y1="52" x2="138" y2="125" stroke="#0b5f74" stroke-width="3"/>
+      <polygon points="138,138 131,124 145,124" fill="#0b5f74"/>
+      <text x="151" y="98" font-size="15" font-weight="700" fill="#0b5f74">g</text>
+      <line x1="235" y1="52" x2="235" y2="125" stroke="#0b5f74" stroke-width="3"/>
+      <polygon points="235,138 228,124 242,124" fill="#0b5f74"/>
+      <text x="248" y="98" font-size="15" font-weight="700" fill="#0b5f74">g</text>
+      <text x="160" y="180" text-anchor="middle" font-size="15" font-weight="700" fill="#091435">Caen a la vez</text>
+    </svg>`,
+    regla:'Desde el reposo y sin aire: h = ½·g·t² y v = g·t.',
+    ejemplo:'Una sonda suelta una caja desde 80 m de altura en la Luna, donde g = 1,6 m/s². ¿Cuánto tarda en llegar al suelo y con qué rapidez llega?',
+    pasos:[
+      'Parte del reposo. Despeja el tiempo en h = ½·g·t²: t = √(2 × 80 / 1,6) = √100 = 10 s.',
+      'Calcula la rapidez final: v = g × t = 1,6 × 10 = 16 m/s.',
+      'Comprueba: la velocidad media es (0 + 16) / 2 = 8 m/s y, en 10 s, recorre 8 × 10 = 80 m.'
+    ],
+    ojo:'La masa no cambia la aceleración de caída. En la Tierra, es el rozamiento con el aire lo que hace que una pluma caiga más despacio que un martillo.',
+    ahora:'Cambia la altura y la gravedad. Fíjate en el tiempo de caída y en la rapidez con la que llega el objeto al suelo.',
+    nota:'Sin aire, todos los cuerpos caen con la misma aceleración. La masa grande no cae más rápido.'
+  },
+  fuerzas:{
+    id:'fuerzas',
+    titulo:'¿Qué fuerzas actúan sobre la caja?',
+    idea:'Para estudiar una caja, aísla y dibuja las fuerzas que la tocan o la atraen. El peso apunta siempre hacia abajo y la normal es perpendicular al suelo. El rozamiento cinético se opone al deslizamiento. La fuerza neta es la suma vectorial de todas ellas y decide la aceleración.',
+    dibujo:`<svg viewBox="0 0 320 190" role="img" aria-label="Diagrama de fuerzas de una caja sobre suelo horizontal: el peso P apunta hacia abajo, la normal N hacia arriba, el empuje F hacia la derecha y el rozamiento Fr hacia la izquierda.">
+      <line x1="20" y1="124" x2="300" y2="124" stroke="#091435" stroke-width="3"/>
+      <line x1="160" y1="78" x2="160" y2="44" stroke="#0b5f74" stroke-width="3"/>
+      <polygon points="160,32 153,46 167,46" fill="#0b5f74"/>
+      <text x="172" y="44" font-size="15" font-weight="700" fill="#0b5f74">N</text>
+      <line x1="160" y1="122" x2="160" y2="166" stroke="#a62b4d" stroke-width="3"/>
+      <polygon points="160,178 153,164 167,164" fill="#a62b4d"/>
+      <text x="174" y="170" font-size="15" font-weight="700" fill="#a62b4d">P = mg</text>
+      <line x1="195" y1="100" x2="264" y2="100" stroke="#a62b4d" stroke-width="3"/>
+      <polygon points="276,100 262,93 262,107" fill="#a62b4d"/>
+      <text x="232" y="88" text-anchor="middle" font-size="15" font-weight="700" fill="#a62b4d">F</text>
+      <line x1="125" y1="100" x2="60" y2="100" stroke="#0b5f74" stroke-width="3"/>
+      <polygon points="48,100 62,93 62,107" fill="#0b5f74"/>
+      <text x="88" y="88" text-anchor="middle" font-size="15" font-weight="700" fill="#0b5f74">Fr</text>
+      <rect x="125" y="78" width="70" height="44" fill="#fffdf1" stroke="#091435" stroke-width="2"/>
+      <text x="160" y="106" text-anchor="middle" font-size="15" font-weight="700" fill="#091435">m</text>
+    </svg>`,
+    regla:'La suma vectorial de las fuerzas es la masa por la aceleración: ΣF = m·a.',
+    ejemplo:'Un bloque de 4 kg desliza por un suelo horizontal con un empuje hacia la derecha de 26 N y un coeficiente de rozamiento cinético de 0,5. Calcula su aceleración.',
+    pasos:[
+      'En vertical no hay aceleración: N = m·g = 4 × 9,8 = 39,2 N.',
+      'El rozamiento se opone al movimiento: Fᵣ = μ·N = 0,5 × 39,2 = 19,6 N hacia la izquierda.',
+      'Suma en horizontal: ΣF = 26 − 19,6 = 6,4 N. Divide entre la masa: a = 6,4 / 4 = 1,6 m/s² hacia la derecha.'
+    ],
+    ojo:'El peso apunta siempre hacia abajo y la normal es perpendicular a la superficie de apoyo; no dibujes la normal en la dirección del movimiento.',
+    ahora:'Cambia la masa, el empuje y el coeficiente de rozamiento. Observa cómo cambian el rozamiento y la aceleración del bloque.',
+    nota:'Dibuja primero el peso hacia abajo y la normal perpendicular al suelo. El rozamiento apunta en sentido contrario al deslizamiento.'
+  },
+  polea:{
+    id:'polea',
+    titulo:'Una cuerda conecta dos movimientos',
+    idea:'Cuando una masa baja, la otra sube la misma distancia, porque la cuerda ideal no se estira ni tiene masa. La tensión es la misma en los dos lados de la polea ideal. Las dos masas tienen aceleraciones de igual módulo y sentidos opuestos. La diferencia de pesos es la que pone en movimiento el conjunto.',
+    dibujo:`<svg viewBox="0 0 320 190" role="img" aria-label="Polea ideal con dos masas de distinta masa unidas por la misma cuerda: la masa de la derecha baja y la de la izquierda sube con la misma aceleración, y la tensión es igual en los dos lados.">
+      <line x1="120" y1="8" x2="200" y2="8" stroke="#091435" stroke-width="3"/>
+      <line x1="160" y1="8" x2="160" y2="42" stroke="#091435" stroke-width="3"/>
+      <circle cx="160" cy="42" r="30" fill="#fffdf1" stroke="#091435" stroke-width="2"/>
+      <circle cx="160" cy="42" r="3" fill="#091435" stroke="#091435" stroke-width="2"/>
+      <line x1="130" y1="42" x2="130" y2="84" stroke="#091435" stroke-width="2"/>
+      <line x1="190" y1="42" x2="190" y2="108" stroke="#091435" stroke-width="2"/>
+      <rect x="112" y="84" width="36" height="34" fill="#9cc7e8" stroke="#091435" stroke-width="2"/>
+      <text x="130" y="106" text-anchor="middle" font-size="15" font-weight="700" fill="#091435">m₁</text>
+      <rect x="169" y="108" width="42" height="42" fill="#ffda00" stroke="#091435" stroke-width="2"/>
+      <text x="190" y="134" text-anchor="middle" font-size="15" font-weight="700" fill="#091435">m₂</text>
+      <text x="118" y="66" text-anchor="end" font-size="15" font-weight="700" fill="#091435">T</text>
+      <text x="202" y="66" text-anchor="start" font-size="15" font-weight="700" fill="#091435">T</text>
+      <line x1="94" y1="124" x2="94" y2="90" stroke="#0b5f74" stroke-width="3"/><polygon points="94,78 88,91 100,91" fill="#0b5f74"/>
+      <text x="82" y="106" text-anchor="end" font-size="15" font-weight="700" fill="#0b5f74">a</text>
+      <line x1="229" y1="106" x2="229" y2="140" stroke="#a62b4d" stroke-width="3"/><polygon points="229,152 223,139 235,139" fill="#a62b4d"/>
+      <text x="241" y="134" text-anchor="start" font-size="15" font-weight="700" fill="#a62b4d">a</text>
+      <text x="160" y="180" text-anchor="middle" font-size="15" font-weight="700" fill="#091435">m₂ mayor que m₁</text>
+    </svg>`,
+    regla:'Con cuerda y polea ideales, a = (m₂ − m₁)·g / (m₁ + m₂).',
+    ejemplo:'Dos masas de 2 kg y 6 kg cuelgan de una polea ideal. Suelta el sistema desde el reposo y calcula la aceleración y la tensión de la cuerda.',
+    pasos:[
+      'Los pesos valen 2 × 9,8 = 19,6 N y 6 × 9,8 = 58,8 N. La diferencia es 58,8 − 19,6 = 39,2 N.',
+      'La masa total es 2 + 6 = 8 kg. La aceleración vale a = 39,2 / 8 = 4,9 m/s²: la masa de 6 kg baja y la de 2 kg sube.',
+      'En la masa de 2 kg, T − 19,6 = 2 × 4,9, así que T = 29,4 N. Comprueba en la otra: 58,8 − 6 × 4,9 = 29,4 N.'
+    ],
+    ojo:'La tensión no es igual al peso de ninguna de las dos masas cuando el sistema se acelera.',
+    ahora:'Cambia las dos masas y suelta el sistema. Compara la aceleración y la tensión en los dos lados de la cuerda.',
+    nota:'La cuerda ideal no se estira: las dos masas se mueven la misma distancia en el mismo tiempo.'
+  },
+  muelle:{
+    id:'muelle',
+    titulo:'¿Cuánto cuesta estirarlo?',
+    idea:'La elongación x es lo que se estira el muelle respecto a su longitud sin deformar, no la longitud total. Dentro del límite elástico lineal, la fuerza que ejerce el muelle es proporcional a x y apunta hacia el equilibrio. Un muelle más rígido necesita más fuerza para estirarse lo mismo.',
+    dibujo:`<svg viewBox="0 0 320 190" role="img" aria-label="Muelle sujeto a una pared y estirado respecto a su longitud sin deformar: la elongación x es la distancia entre la posición natural y la estirada, y la fuerza aplicada F tira hacia la derecha.">
+      <line x1="25" y1="30" x2="25" y2="150" stroke="#091435" stroke-width="4"/>
+      <line x1="150" y1="40" x2="150" y2="165" stroke="#4f74a8" stroke-width="2" stroke-dasharray="5 4"/>
+      <text x="150" y="28" text-anchor="middle" font-size="15" font-weight="700" fill="#091435">sin deformar</text>
+      <polyline points="25,90 41,78 57,102 73,78 89,102 105,78 121,102 137,78 153,102 169,78 185,90" fill="none" stroke="#0b5f74" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="185" y="68" width="42" height="44" fill="#fffdf1" stroke="#091435" stroke-width="2"/>
+      <text x="206" y="95" text-anchor="middle" font-size="15" font-weight="700" fill="#091435">m</text>
+      <line x1="229" y1="90" x2="281" y2="90" stroke="#a62b4d" stroke-width="3"/>
+      <polygon points="293,90 279,83 279,97" fill="#a62b4d"/>
+      <text x="258" y="76" text-anchor="middle" font-size="15" font-weight="700" fill="#a62b4d">F</text>
+      <line x1="150" y1="160" x2="185" y2="160" stroke="#091435" stroke-width="2"/>
+      <polygon points="144,160 156,155 156,165" fill="#091435"/>
+      <polygon points="191,160 179,155 179,165" fill="#091435"/>
+      <text x="168" y="180" text-anchor="middle" font-size="15" font-weight="700" fill="#091435">x</text>
+    </svg>`,
+    regla:'La fuerza del muelle es proporcional a la elongación y contraria a ella: F = −k·x.',
+    ejemplo:'Se estira un muelle de constante 200 N/m una longitud de 5 cm desde su posición de reposo. ¿Qué fuerza aplicada hace falta y cuánto vale la fuerza que ejerce el muelle?',
+    pasos:[
+      'Pasa la elongación a metros: x = 5 cm = 0,05 m.',
+      'Aplica la ley de Hooke en módulo: F = k·x = 200 N/m × 0,05 m = 10 N.',
+      'La fuerza del muelle vale −10 N: tiene la misma dirección y sentido contrario a la elongación. Si se estira hasta 10 cm (0,10 m), la fuerza aplicada es 20 N.'
+    ],
+    ojo:'No uses la longitud total del muelle: la elongación x es solo lo que se estira respecto a su longitud sin deformar.',
+    ahora:'Mueve la elongación y la rigidez. Compara la fuerza aplicada y observa cuánto se estira el muelle.',
+    nota:'La elongación se mide desde la longitud sin deformar y se pasa a metros antes de multiplicar por k.'
+  },
+  giro:{
+    id:'giro',
+    titulo:'Girar también es acelerar',
+    idea:'En un movimiento circular uniforme, el módulo de la velocidad no cambia, pero su dirección cambia continuamente. La velocidad es tangente a la trayectoria y la aceleración centrípeta apunta al centro. Todos los puntos de una rueda completan una vuelta en el mismo tiempo, aunque los más alejados recorren más distancia.',
+    dibujo:`<svg viewBox="0 0 320 190" role="img" aria-label="Rueda que gira: el punto del borde y el punto intermedio tienen flechas de velocidad tangente en el mismo sentido, pero la flecha del borde mide el doble que la del punto intermedio.">
+      <circle cx="160" cy="88" r="72" fill="none" stroke="#091435" stroke-width="3"/>
+      <circle cx="160" cy="88" r="36" fill="none" stroke="#4f74a8" stroke-width="2" stroke-dasharray="5 4"/>
+      <line x1="160" y1="88" x2="232" y2="88" stroke="#091435" stroke-width="2"/>
+      <line x1="196" y1="88" x2="196" y2="70" stroke="#0b5f74" stroke-width="3"/><polygon points="196,58 190,71 202,71" fill="#0b5f74"/>
+      <line x1="232" y1="88" x2="232" y2="40" stroke="#a62b4d" stroke-width="3"/><polygon points="232,28 226,41 238,41" fill="#a62b4d"/>
+      <circle cx="160" cy="88" r="4" fill="#091435" stroke="#091435" stroke-width="2"/>
+      <circle cx="196" cy="88" r="4" fill="#0b5f74" stroke="#091435" stroke-width="1"/>
+      <circle cx="232" cy="88" r="5" fill="#ffda00" stroke="#091435" stroke-width="2"/>
+      <text x="205" y="72" text-anchor="start" font-size="14" font-weight="700" fill="#0b5f74">v/2</text>
+      <text x="244" y="42" text-anchor="start" font-size="15" font-weight="700" fill="#a62b4d">v</text>
+      <text x="178" y="105" text-anchor="middle" font-size="15" font-weight="700" fill="#091435">r/2</text>
+      <text x="214" y="105" text-anchor="middle" font-size="15" font-weight="700" fill="#091435">r</text>
+      <text x="160" y="184" text-anchor="middle" font-size="15" font-weight="700" fill="#091435">Misma ω, distinta v</text>
+    </svg>`,
+    regla:'Todos los puntos comparten ω = 2π·f; la rapidez de cada uno es v = ω·r.',
+    ejemplo:'Una rueda de 20 cm de diámetro gira a 60 rpm. Calcula su periodo, su velocidad angular, la rapidez del borde y su aceleración centrípeta.',
+    pasos:[
+      'El radio es la mitad del diámetro: r = 20 cm / 2 = 10 cm = 0,10 m.',
+      'La frecuencia es f = 60 rpm / 60 = 1 Hz. El periodo es T = 1/f = 1 s y la velocidad angular es ω = 2π·f ≈ 6,28 rad/s.',
+      'En el borde, v = ω·r ≈ 6,28 × 0,10 ≈ 0,63 m/s. La aceleración centrípeta es ω²·r ≈ 39,48 × 0,10 ≈ 3,95 m/s².'
+    ],
+    ojo:'Las rpm no son vueltas por segundo: para obtener la frecuencia en hercios divide las rpm entre 60.',
+    ahora:'Cambia las rpm y el radio. Compara la rapidez del borde con la del punto intermedio y calcula el periodo.',
+    nota:'El periodo es lo que tarda una vuelta completa. Todos los puntos de la rueda lo comparten, aunque no recorran la misma distancia.'
+  }
+}
+
+if(typeof window!=='undefined')window.CdcApuntesFisica={paginas:paginasApuntes}
+
+function showNotes(i){
+  const item=paginasApuntes[rooms[i].id]
+  $('unit').textContent=rooms[i].name
+  Apuntes.colocarHoja($('notes'),item)
+  Apuntes.colocarNota($('nota'),item)
 }

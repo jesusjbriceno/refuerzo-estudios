@@ -59,5 +59,5 @@ function giro(R,t,f,v){
   const angle=t*f*360
   return group(320,180,angle,rueda(R,0)+ring(0,0,R/2)+line(0,0,R,0,'white',3)+
     dot(R,0,9,mint)+dot(R/2,0,7,gold)+arrow(R,0,R,v*18,mint)+arrow(R/2,0,R/2,v*9,gold))+
-    txt(80,86,'Borde',mint)+txt(80,113,fmt(v)+' m/s')+txt(550,250,'Mitad',gold)+txt(550,277,fmt(v/2)+' m/s')
+    txt(105,78,'Borde',mint)+txt(105,116,fmt(v)+' m/s')+txt(550,242,'Mitad',gold)+txt(550,280,fmt(v/2)+' m/s')
 }
