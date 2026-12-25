@@ -21,7 +21,7 @@
 .escena-materia tr:last-child{border-top:2px solid var(--mint)}
 .escena-materia td:first-child{border-right:2px solid var(--mint)}
 .escena-materia svg{width:100%;height:160px;display:block}
-.escena-materia input{width:100%;accent-color:var(--ink);height:34px;margin:0}
+.escena-materia input{width:100%;accent-color:var(--ink);height:44px;margin:0}
 .escena-materia label,.escena-materia #feedback{font-weight:750}
 .escena-materia #options{display:grid;gap:12px;margin:22px 0}
 .escena-materia #options button{text-align:left}
@@ -63,19 +63,6 @@
 }
 .escena-materia #notebook{margin:20px 0;background:#fff9e9;color:var(--ink);border:3px solid var(--ink);box-shadow:4px 5px var(--ink)}
 .escena-materia #notebook summary{cursor:pointer;background:var(--sun);padding:12px 16px;font-weight:900;font-style:italic}
-.escena-materia #notes{display:grid;grid-template-columns:1fr 1fr;border-top:3px solid var(--ink);font-size:16px;overflow-wrap:anywhere}
-.escena-materia #notes>div{padding:clamp(16px,2vw,26px)}
-.escena-materia #notes h2{margin:0;font-size:clamp(23px,2.1vw,30px)}
-.escena-materia #notes .rule{background:var(--ink);color:var(--sun);font:bold 21px/1.5 Georgia;text-align:center;padding:9px}
-.escena-materia .watch{border-left:5px solid #ee507a;padding-left:12px;margin-bottom:0}
-.escena-materia .paper{border-left:2px dashed #09143555;background:repeating-linear-gradient(white 0 25px,#d8e6fa 25px 26px);line-height:26px}
-.escena-materia .paper h3{margin:14px 0 8px;line-height:1.3}
-.escena-materia .paper ol{margin:0;padding-left:24px}
-.escena-materia .paper li::marker{font-weight:900;color:#aa214d}
-.escena-materia .bridge{grid-column:1/-1;background:var(--mint);border-top:3px solid var(--ink)}
-.escena-materia #notes .bridge{padding-block:12px}
-@media(max-width:760px){
- .escena-materia #notes{grid-template-columns:1fr}
- .escena-materia .paper{border-left:none;border-top:2px dashed #09143555}
-}
+.escena-materia #notes{padding:10px;border-top:3px solid var(--ink)}
+.escena-materia #nota{padding:0 4px}
 .escena-materia > :is(header,main){width:min(1100px,92%);margin-inline:auto}

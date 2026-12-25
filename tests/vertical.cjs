@@ -12,7 +12,7 @@ const paginas=carpeta=>fs.readdirSync(path.join(dist,carpeta),{withFileTypes:tru
   return e.isDirectory()?paginas(ruta):e.name==='index.html'?[ruta]:[]
 })
 const caja=(page,sel)=>page.locator(sel).evaluate(e=>{const {x,y,width,height,right,bottom}=e.getBoundingClientRect();return {x,y,width,height,right,bottom}})
-const desborde=page=>page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)
+const desborde=(page,width)=>page.evaluate(w=>document.documentElement.scrollWidth-w,width)
 async function run(){
   const browser=await chromium.launch(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{})
   try{
@@ -28,7 +28,7 @@ async function run(){
         await page.waitForSelector('body[data-vista="'+vista+'"]')
         const donde=medida+' '+vista
         assert.ok(await page.evaluate(()=>document.documentElement.scrollHeight)<=viewport.height,donde+': la página cabe sin desplazarse')
-        assert.ok(await desborde(page)<=0,donde+' sin desborde')
+        assert.ok(await desborde(page,viewport.width)<=0,donde+' sin desborde')
         const escena=await caja(page,'#view'),logo=await caja(page,'.marca'),info=await caja(page,'#info')
         assert.equal(Math.round(escena.width),viewport.width,donde+' escena a todo el ancho')
         assert.ok(Math.abs(escena.width/escena.height-16/9)<.02,donde+' escena completa')
@@ -71,7 +71,39 @@ async function run(){
         await page.goto(url(ruta))
         assert.ok(await page.locator('.marco-materia').isVisible(),medida+' '+ruta+' visible')
         assert.equal(await page.locator('.giro').count(),0,medida+' '+ruta+' no pide girar')
-        assert.ok(await desborde(page)<=0,medida+' '+ruta+' sin desborde')
+        assert.ok(await desborde(page,viewport.width)<=0,medida+' '+ruta+' sin desborde')
+        const cabecera=await page.locator('.cabecera-materia').evaluate(h=>{
+          const t=h.querySelector('.nombre-materia'),c=h.getBoundingClientRect(),r=t.getBoundingClientRect()
+          return {izq:c.left,der:c.right,tIzq:r.left,tDer:r.right,scroll:t.scrollWidth,client:t.clientWidth}
+        })
+        assert.ok(cabecera.tIzq>=cabecera.izq-1&&cabecera.tDer<=cabecera.der+1,medida+' '+ruta+' título dentro de la cabecera')
+        assert.ok(cabecera.scroll<=cabecera.client+1,medida+' '+ruta+' título sin recortar')
+      }
+
+      // V0 y V1: hoja común de 44 px en móvil, control de Matemáticas B y fracciones táctiles.
+      if(viewport.width<=480){
+        await page.goto(url('4-eso/matematicas-b/primer-trimestre/index.html'))
+        await page.click('.pestana-cuaderno')
+        await page.waitForFunction(()=>document.getElementById('hoja-cuaderno')?.open)
+        for(const id of ['save','resume','erase']){
+          const b=await caja(page,'#'+id)
+          assert.ok(b.height>=44&&b.width>=44,medida+' hoja #'+id+' de 44 px')
+        }
+        await page.keyboard.press('Escape')
+        await page.waitForFunction(()=>!document.getElementById('hoja-cuaderno')?.open)
+        const control=await caja(page,'#control')
+        assert.ok(control.height>=44,medida+' #control de 44 px')
+        await page.evaluate(()=>{Math.random=()=>0})
+        await page.click('nav [data-reto="fracciones"]')
+        await page.click('#train')
+        await page.locator('#work').waitFor({state:'visible'})
+        await page.click('#actions button')
+        assert.match(await page.innerText('#result'),/toca/i,medida+' fracciones explica cómo tocar')
+        const factores=page.locator('#game button').filter({hasText:'x + 2'})
+        await factores.first().click()
+        await factores.last().click()
+        assert.match(await page.innerText('#result'),/Factor cancelado/,medida+' fracciones se resuelve tocando')
+        await page.click('#explore')
       }
 
       // Física: la escena sigue a la vista mientras se mueven los controles.
@@ -79,7 +111,7 @@ async function run(){
       for(const sala of ['orbitas','movimiento','caida','fuerzas','polea','muelle','giro']){
         await page.click('[data-reto="'+sala+'"]')
         const donde=medida+' Física '+sala
-        assert.ok(await desborde(page)<=0,donde+' sin desborde')
+        assert.ok(await desborde(page,viewport.width)<=0,donde+' sin desborde')
         if(viewport.width>650||viewport.height<700)continue
         const texto=await page.locator('#scene').evaluate(e=>parseFloat(getComputedStyle(e.querySelector('text')).fontSize)*e.getBoundingClientRect().width/640)
         assert.ok(texto>=12,donde+' texto legible: '+texto.toFixed(1)+' px')
