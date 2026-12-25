@@ -177,3 +177,25 @@ test('Los apuntes de Matemáticas B no repiten los ejercicios de práctica ni de
   assert.ok(paginas.ruffini.ejemplo.includes('x² − 5x + 6'))
   assert.ok(!paginas.ruffini.ejemplo.includes('x³'))
 })
+
+// tests/apuntes.cjs abre los apuntes de cada actividad de estas listas. Aquí se comprueba
+// que las listas incluyen todas las actividades publicadas de 4.º ESO.
+test('todas las actividades de 4.º ESO están en la prueba de apuntes',async()=>{
+  const {readdirSync,readFileSync,existsSync}=await import('node:fs')
+  const {createRequire}=await import('node:module')
+  const cargar=createRequire(import.meta.url)
+  const raiz=new URL('../',import.meta.url)
+  const probadas=new Map(readdirSync(new URL('tests/apuntes-materias/',raiz)).map(f=>{
+    const m=cargar('./apuntes-materias/'+f)
+    return [m.ruta,m.actividades]
+  }))
+  let total=0
+  for(const materia of readdirSync(new URL('4-eso/',raiz))){
+    const carpeta='4-eso/'+materia+'/primer-trimestre/'
+    if(!existsSync(new URL(carpeta+'materia.json',raiz)))continue
+    const ids=JSON.parse(readFileSync(new URL(carpeta+'materia.json',raiz),'utf8')).actividades.map(a=>a.id)
+    assert.deepEqual([...(probadas.get(carpeta+'index.html')??[])].sort(),[...ids].sort(),carpeta)
+    total+=ids.length
+  }
+  assert.ok(total>=33,'actividades encontradas: '+total)
+})
