@@ -87,6 +87,37 @@ async function run(){
    await cerrarCuaderno(page)
    console.log(width,'OK')
   }
+  // S7: controles táctiles de 44 px, cabida en vertical y textos SVG legibles a 12 px.
+  for(const viewport of [{width:360,height:640},{width:390,height:844}]){
+   const contexto=await browser.newContext({viewport,isMobile:true,hasTouch:true,reducedMotion:'reduce'})
+   const page=await contexto.newPage()
+   page.setDefaultTimeout(4000)
+   page.on('pageerror',e=>{throw e})
+   await page.goto(pathToFileURL('dist/4-eso/biologia/primer-trimestre/index.html').href)
+   await page.waitForSelector('.escena-materia')
+   const donde=viewport.width+'x'+viewport.height
+   for(let i=0;i<8;i++){
+    await page.locator('nav button').nth(i).click()
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),donde+' actividad '+i+' sin desborde')
+    const botones=await page.locator('.escena-materia button:visible').evaluateAll(els=>els.map(e=>{
+     const r=e.getBoundingClientRect()
+     return {texto:(e.textContent||'').trim(),w:r.width,h:r.height}
+    }))
+    for(const b of botones)assert.ok(b.w>=44&&b.h>=44,donde+' «'+b.texto+'» de 44 px: '+b.w+'x'+b.h)
+    if(i===4){
+     const slider=await page.locator('#controls input').boundingBox()
+     assert.ok(slider&&slider.width>=44&&slider.height>=44,donde+' deslizador de 44 px')
+    }
+    if(i===1||i===4){
+     const textos=await page.locator('#view svg text').evaluateAll(ts=>ts.map(t=>{
+      const svg=t.ownerSVGElement.getBoundingClientRect(), vb=t.ownerSVGElement.viewBox.baseVal
+      return parseFloat(getComputedStyle(t).fontSize)*svg.width/vb.width
+     }))
+     assert.ok(textos.length&&textos.every(s=>s>=12),donde+' texto SVG a 12 px o más: '+textos.map(s=>s.toFixed(1)).join(','))
+    }
+   }
+   await contexto.close()
+  }
  }finally{await browser.close()}
 }
 run()
