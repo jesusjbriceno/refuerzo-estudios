@@ -55,6 +55,14 @@ async function run(){
       for(const n of recursos.filter(r=>r.endsWith('.webp')))
         assert.ok(await page.evaluate(async n=>{const i=new Image();i.src=n;await i.decode();return i.naturalWidth},n),n)
 
+      // La pestaña fija del cuaderno no tapa la versión al llegar al final de la página.
+      await page.evaluate(()=>scrollTo(0,document.documentElement.scrollHeight))
+      assert.ok(await page.evaluate(()=>{
+        const v=document.querySelector('.version-sitio').getBoundingClientRect(),t=document.querySelector('.pestana-cuaderno').getBoundingClientRect()
+        return v.bottom<=t.top||v.top>=t.bottom||v.right<=t.left||v.left>=t.right
+      }),'la pestaña tapa la versión a '+medida)
+      await page.evaluate(()=>scrollTo(0,0))
+
       // 1. Navegar por todo no aprueba nada; cada actividad enseña sus apuntes.
       await revisar('Biblioteca');await captura('biblioteca')
       const vistos=new Set()

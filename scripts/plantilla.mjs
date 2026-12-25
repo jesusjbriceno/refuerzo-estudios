@@ -8,6 +8,8 @@ import {cargarMateria,validarPlantillas} from './esquemas.mjs'
 const ORIGEN={nombre:'Camino de Clase',repositorio:'https://github.com/jesusjbriceno/refuerzo-estudios'}
 export {centro}
 const logo=readFileSync('logo.webp')
+// Versión publicada: la misma que comprueba distribuir.mjs contra la etiqueta.
+const version=readFileSync('VERSION','utf8').trim()
 export const versionLogo=createHash('sha1').update('blob '+logo.length+'\0').update(logo).digest('hex').slice(0,8)
 const enlace=(url,texto)=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+texto+'</a>'
 export function pieSitio(base,datos=centro){
@@ -21,7 +23,7 @@ export function pieSitio(base,datos=centro){
     ...datos.repositorio===ORIGEN.repositorio?[]:[enlace(ORIGEN.repositorio,'Basado en '+ORIGEN.nombre)]
   ].join(' · ')
   return `<footer class="pie-sitio">
-<small class="credits">© ${datos.anio} ${creditos}</small>
+<small class="credits">© ${datos.anio} ${creditos} <span class="version-sitio">v${version}</span></small>
 </footer>`
 }
 

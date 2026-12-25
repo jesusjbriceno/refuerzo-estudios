@@ -139,6 +139,13 @@ test('El pie se construye con los datos del centro y enlaza la ayuda',()=>{
   assert.equal(pie.match(/<a /g).length,6)
   assert.ok(!pie.includes('Basado en'),'El proyecto original no se cita a sí mismo')
 })
+test('El pie muestra la versión de VERSION después de los créditos',()=>{
+  const version=readFileSync('VERSION','utf8').trim()
+  for(const base of ['','../','/'])
+    assert.match(pieSitio(base),new RegExp('</a> <span class="version-sitio">v'+version.replaceAll('.','\\.')+'</span></small>'))
+  for(const archivo of ['package.json','package-lock.json'])
+    assert.equal(JSON.parse(readFileSync(archivo,'utf8')).version,version,archivo+' y VERSION coinciden')
+})
 test('Un fork muestra su centro y conserva la referencia a Camino de Clase',()=>{
   const fork={...centro,nombre:'Aula Abierta',anio:2027,autoria:{nombre:'IES Ejemplo',url:'https://ies.example.org'},repositorio:'https://github.com/ejemplo/aula'}
   const pie=pieSitio('',fork)
