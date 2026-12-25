@@ -2,6 +2,9 @@
 
 ## [No publicado]
 
+- Las 33 actividades de 4.º ESO tienen apuntes completos: la idea, un dibujo o tabla, la regla, un ejemplo resuelto paso a paso, un error frecuente y qué hacer en la actividad. En Filosofía, el ejemplo es un argumento analizado. Una nota adhesiva queda a la vista mientras se practica y su botón «Ver apuntes» abre la hoja sin perder el ejercicio ni contar como pista.
+- Los apuntes son un componente común (`comun/apuntes.js`) disponible para todas las materias.
+- En 4.º ESO, con el móvil en vertical, los botones y deslizadores son más grandes, los textos de los dibujos se leen y «Hilos de significado» ya no parte palabras.
 - El sitio se usa con el móvil en vertical o en horizontal, sin avisos que obliguen a girarlo. En vertical, el recorrido muestra la escena entera arriba y, debajo, el lugar y los botones para avanzar, girar y retroceder. En Física de 4.º ESO, la escena queda a la vista mientras se mueven los controles.
 - Las vistas del pasillo mirando a Secundaria enseñan lo mismo desde cualquier parada: desde Primaria se ven al fondo la salida al patio y el pasillo de Bachillerato, y el cartel colgado indica «← PATIO» y «BACHILLERATO →» (también en el modelo de Blender). El mural de Bachillerato es siempre el de Ciencias. En el vestíbulo, la salida al patio ya no tiene una barandilla atravesada.
 - En sentido contrario, el reverso del cartel de Secundaria y el cartel de Primaria indican «← BACHILLERATO» y «PATIO →». La puerta que sigue a la de 2.º ESO vuelve a ser la de 3.º, y el mural de Primaria visto desde el patio es el del mar. En la parada de 1.º ESO, la flecha al patio señala la salida abierta y no una ventana.
