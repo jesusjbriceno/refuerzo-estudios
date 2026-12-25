@@ -134,8 +134,11 @@ test('el service worker no sirve una vista guardada si la página pide otra vers
   const nueva=trabajador({guardadas,red:{texto:'nueva'}})
   assert.equal(await nueva.pedir('vistas/a.webp?v=2'),'nueva')
   assert.deepEqual(nueva.pedidas,['https://ejemplo.test/vistas/a.webp?v=2'])
-  // Lo descargado queda guardado para cuando no haya red.
-  assert.equal(await nueva.pedir('vistas/a.webp?v=1'),'nueva')
+  // Cada versión se guarda aparte: repetir no vuelve a la red y la página anterior,
+  // aún abierta en otra pestaña, conserva su vista.
+  assert.equal(await nueva.pedir('vistas/a.webp?v=2'),'nueva')
+  assert.equal(await nueva.pedir('vistas/a.webp?v=1'),'antigua')
+  assert.equal(nueva.pedidas.length,1)
 })
 
 test('sin red o con un error del servidor, sirve la vista guardada aunque sea de otra versión',async()=>{
