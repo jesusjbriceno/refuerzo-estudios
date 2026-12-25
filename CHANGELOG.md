@@ -2,6 +2,12 @@
 
 ## [No publicado]
 
+## [0.10.0] - 2026-12-25
+
+- Nueva materia: Lengua de 5.º de Primaria (primer trimestre), «La biblioteca de los mundos perdidos». Tres libros reúnen tres lecturas y 18 talleres de vocabulario, gramática, ortografía, comunicación y escritura, con una hoja de apuntes por actividad. La biblioteca añade espacios de repaso, un diccionario y una cámara secreta que no suman al progreso. Se abre desde la estantería de Lengua del aula de 5.º o con `#lengua-5primaria`.
+- El pie de todas las páginas muestra el número de versión publicado, tomado de `VERSION`. En el móvil, la pestaña «Cuaderno» ya no tapa el final del pie de las materias.
+- La hoja de ruta incluye la corrección de las incoherencias visuales del recorrido y la galería «Arte de Camino de Clase».
+
 ## [0.9.1] - 2026-12-24
 
 - Matemáticas deja de estar en 1.º ESO y se traslada a 2.º ESO: la carpeta, el catálogo, la URL y el aula pasan a 2.º; la puerta de 1.º ESO del patio vuelve a estar cerrada y la de 2.º ESO entra en su aula.

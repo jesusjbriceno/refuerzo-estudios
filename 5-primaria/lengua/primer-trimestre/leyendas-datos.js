@@ -1,0 +1,72 @@
+const Len5Leyendas=[
+ {titulo:'El guardián de las estrellas',x:15,y:32,alt:'Un muchacho lanza una chispa dorada desde una colina bajo las estrellas.',
+ texto:[
+ 'Mi abuela decía que, cuando era niña, las estrellas no se movían jamás. Ni siquiera cuando un caminante se perdía en el monte y pedía una señal.',
+ 'Una noche de niebla, el pequeño guardián del cielo oyó a su hermana llamarlo desde el valle. Quiso bajar a buscarla, pero, si abandonaba su puesto, ¿quién encendería la luna?',
+ 'Se quitó una hebra de luz de la manga, la hizo un ovillo y la lanzó con su honda. La chispa dibujó una raya sobre el sendero de casa. Su hermana la siguió hasta la puerta.',
+ 'Desde entonces, cuando una estrella cruza el cielo, mi abuela deja una lámpara en la ventana. Dice que al guardián también le vendrá bien una señal para volver.'],
+ pregunta:'¿Qué relación hay entre la chispa y la lámpara de la abuela?',
+ pista:'Piensa en quién necesita encontrar el camino en cada momento.',
+ respuesta:'Las dos luces sirven de guía. La abuela devuelve al guardián el favor que él hizo a su hermana.',
+ tierra:'Una familia deja una lámpara en la ventana.',magia:'El guardián convierte la luz de su manga en una estrella fugaz.',
+ oral:'Cuéntala desde el punto de vista de la hermana. ¿Qué pudo ver desde el valle?'},
+ {titulo:'La lágrima de la montaña',x:32,y:37,alt:'Una lágrima azul cae del rostro de piedra de una montaña y se convierte en cascada.',
+ texto:[
+ 'En el pueblo llaman a la peña la Dormida. Si la miras desde el molino, verás su nariz de piedra y una ceja de pinos.',
+ 'Un verano se secó el arroyo. Los vecinos recogieron sus cosas y emprendieron el camino hacia otro valle. Solo Inés volvió sobre sus pasos. Había olvidado despedirse de la montaña.',
+ '—Gracias por guardarnos del viento —le dijo, y apoyó la mejilla en la roca.',
+ 'La Dormida, que llevaba siglos sin escuchar una palabra de agradecimiento, derramó una sola lágrima. Era tan grande que todavía está cayendo.',
+ 'Así nació la cascada. Cada verano, los niños suben al molino y le dan las gracias en voz baja, por si la despiertan.'],
+ pregunta:'¿Por qué regresa Inés si todo el pueblo se marcha?',
+ pista:'Busca lo que Inés había olvidado. ¿Se puede guardar en una maleta?',
+ respuesta:'Vuelve a despedirse y agradecer la protección de la montaña. Su gesto provoca la emoción que explica el origen de la cascada.',
+ tierra:'Un arroyo puede secarse durante el verano.',magia:'La montaña llora una lágrima que nunca termina de caer.',
+ oral:'Imagina que eres Inés. Cuenta la despedida y deja una pausa antes de revelar qué cayó de la roca.'},
+ {titulo:'El último susurro del bosque',x:49,y:33,alt:'Hilos plateados de viento pasan entre las copas de árboles muy antiguos.',
+ texto:[
+ 'A la salida de la escuela, los niños corrían al roble para escuchar a Elia. Nadie contaba historias como ella. Hasta las ardillas dejaban de roer.',
+ 'La víspera de mudarse, Elia empezó su último cuento. Cuando llegó al final, pasó el tren con un silbido tan largo que nadie oyó la última frase. A la mañana siguiente, Elia ya se había ido.',
+ '—Yo sí la escuché —crujió el roble. Pero hablaba tan despacio que tardó todo el otoño en decir la primera palabra.',
+ 'El viento, impaciente, recogió las demás y las repartió entre las hojas. Por eso, cuando sopla, los árboles susurran todos a la vez.',
+ 'Mi padre asegura que el final decía «y volvió». Mi tía insiste en que decía «y voló». Yo sigo escuchando.'],
+ pregunta:'¿Por qué la familia conserva dos finales distintos?',
+ pista:'Recuerda el ruido del tren y cómo hablan ahora las hojas.',
+ respuesta:'El tren tapó la frase y las hojas la repiten a la vez. Cada oyente pudo entender algo distinto, como sucede cuando una historia se transmite de boca en boca.',
+ tierra:'Un tren puede impedir que se escuche una voz.',magia:'El roble habla y el viento reparte palabras entre las hojas.',
+ oral:'Cuenta a otra persona uno de los dos finales. Pídele que lo repita con sus palabras y compara las versiones.'},
+ {titulo:'El puente de las cinco luces',x:66,y:44,alt:'Cinco luces de colores brillan sobre un puente al anochecer.',
+ texto:[
+ 'Antes de que hubiera tablones, el río separaba dos aldeas. Una tarde, una niña vio que su abuelo la esperaba en la otra orilla. Abrió la boca para llamarlo, pero el río le robó la voz.',
+ 'De su bolsillo salieron cinco semillas. La roja cantó A, la verde E y la naranja O. Cada una hizo brotar una tabla. La azul, que cantaba I, y la violeta, que cantaba U, se preguntaron si cabrían junto a las demás.',
+ '—Probemos —dijo la niña. Dijo «aire» y la A y la I compartieron una tabla. Dijo «río» y la I, que sonó con fuerza, pidió una tabla para ella sola.',
+ 'Palabra a palabra, el puente alcanzó la otra orilla. Cuando el abuelo gritó «¡Aquí!», la niña ya estaba en sus brazos.',
+ 'Dicen que, al anochecer, los cinco guardianes encienden sus luces para que ninguna palabra se quede a medio camino.'],
+ pregunta:'¿Por qué la I comparte una tabla en «aire» y ocupa otra en «río»?',
+ pista:'Prueba a separar las dos palabras en sílabas como en el puente de las vocales.',
+ respuesta:'En ai-re la i átona forma diptongo con la a. En rí-o la í tónica forma hiato con la o. Cada tabla representa una sílaba.',
+ tierra:'Un río puede separar dos aldeas.',magia:'Las semillas cantan y hacen brotar los tablones del puente.',
+ oral:'Cuenta la leyenda sustituyendo «aire» y «río» por «baile» y «país». Explica cómo se colocan las vocales.'}
+]
+const Len5Opciones=[
+ ['Lugar','el valle de las antenas','la aldea del molino','el bosque del norte'],
+ ['Protagonista','Vera','Leo','Tilo'],
+ ['Objeto extraordinario','una brújula de luna','una pluma de cristal','una campana de niebla'],
+ ['Suceso fantástico','se abrió una grieta en la noche','las sombras empezaron a cantar','el tiempo se detuvo durante un suspiro'],
+ ['Fenómeno','Estrellas fugaces','Cascada','Susurro de las hojas','Luces del puente'],
+ ['Desenlace','Guardar el secreto','Contarlo en la plaza','Dejar una señal']]
+Len5Bosque.push({
+ id:'leyendas',titulo:'La cueva de las leyendas',fondo:'cueva',destino:'El claro del bosque',experimento:Len5Cueva,editor:Len5EditorLeyenda,
+ teoria:'Una leyenda es una narración que una comunidad transmite y relaciona con un lugar, una persona o una costumbre. Mezcla detalles reconocibles con sucesos extraordinarios. Al contarla de boca en boca pueden aparecer versiones distintas. Algunas leyendas imaginan cómo surgió un fenómeno.',
+ ejemplo:'Una laguna existe en el paisaje. Imaginar que es un espejo que perdió la luna es una explicación fantástica. En Experimenta encontrarás cuatro leyendas originales creadas para esta biblioteca. No proceden de una tradición documentada.',
+ retos:[
+ ['El paisaje','¿Qué detalle del relato de la Dormida podría ocurrir en la realidad?',['Un arroyo se seca.','Una montaña siente gratitud.','Una lágrima cae durante siglos.'],0,'Piensa en lo que puede suceder durante un verano sin lluvia.','La sequía es posible. El llanto de la montaña pertenece a la fantasía.'],
+ ['La explicación','Una montaña llora al escuchar a Inés y su lágrima se convierte en cascada. ¿Qué intenta explicar la leyenda?',['Cómo se construyó el molino.','El origen de la cascada.','Cómo se llega a la escuela.'],1,'Fíjate en lo que aparece después de la lágrima.','La emoción de la montaña explica de forma imaginaria el nacimiento de la cascada.'],
+ ['La tradición','Cada verano los niños dan las gracias a la peña. ¿Qué representa este gesto?',['Un parte meteorológico.','Una instrucción de viaje.','Una costumbre del pueblo del relato.'],2,'¿Qué acción se repite de un año a otro?','El gesto compartido mantiene vivo el recuerdo de Inés.'],
+ ['De boca en boca','Un familiar recuerda «y volvió» y otro «y voló». ¿Qué muestran esos finales?',['Una historia puede tener variantes.','Una leyenda siempre debe rimar.','Solo existe una forma de contarla.'],0,'Piensa en cómo cambia un relato cuando alguien lo vuelve a contar.','La transmisión oral puede modificar detalles.'],
+ ['El narrador','«Mi abuela decía que las estrellas no se movían». ¿Quién transmite aquí lo que oyó?',['Una estrella.','Alguien que recuerda a su abuela.','La montaña.'],1,'Fíjate en «mi abuela».','La voz narradora recuerda lo que le contaba una persona de su familia.'],
+ ['Una causa fantástica','¿Qué detalle convierte el puente en un lugar mágico?',['Une dos aldeas.','Tiene tablones.','Las vocales cantan y crean el camino.'],2,'Busca algo imposible en un puente corriente.','El canto de las semillas hace aparecer el puente.'],
+ ['Cuento y leyenda','¿Qué pista apunta especialmente a una leyenda?',['El pueblo cuenta desde hace generaciones cómo nació su lago.','El texto es corto.','Aparece un animal.'],0,'Busca un vínculo entre un relato compartido y un lugar.','La tradición y el paisaje son pistas más útiles que la longitud.'],
+ ['Novela y leyenda','¿Puede una novela incluir una leyenda?',['No, porque tiene capítulos.','Sí, un personaje puede contar la leyenda de su pueblo.','Solo si está escrita en verso.'],1,'Una narración puede contener otra.','Un relato transmitido en la comunidad puede formar parte de una trama más larga.'],
+ ['Arte y palabra','¿Cómo mostrarías en una ilustración que el viento lleva palabras?',['Dibujando un tren parado.','Copiando una lista de árboles.','Pintando letras que vuelan de hoja en hoja.'],2,'Busca una imagen que una el movimiento y el lenguaje.','Las letras en movimiento convierten una idea fantástica en una imagen.'],
+ ['Reto final','¿Qué final relaciona un hecho mágico con una costumbre?',['Desde que el guardián lanzó su chispa, cada noche dejamos una lámpara en la ventana.','El pueblo tenía diez casas.','El guardián abrió la ventana.'],0,'Busca la relación entre el pasado y lo que sigue ocurriendo.','Desde que conecta la chispa del guardián con un gesto que se repite.']]
+})

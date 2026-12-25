@@ -4,7 +4,7 @@ Camino de Clase tiene cuatro materias, una página de ayuda y una de privacidad,
 
 ## Núcleo y centro
 
-El proyecto es un centro virtual de refuerzo de estudios. Hoy incluye el primer trimestre de Matemáticas de 5.º de Primaria y de varias materias de 2.º y 4.º de ESO, y está pensado para crecer con más cursos y materias. Cualquier docente o centro puede hacer un fork y publicar su propio centro virtual.
+El proyecto es un centro virtual de refuerzo de estudios. Hoy incluye el primer trimestre de Lengua y Matemáticas de 5.º de Primaria y de varias materias de 2.º y 4.º de ESO, y está pensado para crecer con más cursos y materias. Cualquier docente o centro puede hacer un fork y publicar su propio centro virtual.
 
 El **núcleo** es común a todos los centros:
 

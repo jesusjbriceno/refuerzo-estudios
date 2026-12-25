@@ -16,6 +16,7 @@ const acentos={
   biologia: '#83dfca',
   filosofia: '#ffda00',
   lengua: undefined,
+  '5-primaria/lengua': '#8fd9b6',
   matematicas: '#ffca59'
 }
 
@@ -42,6 +43,11 @@ function idsDeRetos(m){
     const mesas=leerJson(join(dir,'cafe.json')).mesas.map(m=>m.inicio)
     return [...epocas,...mesas]
   }
+  if(m.curso==='5-primaria'&&m.id==='lengua'){
+    // Tres lecturas y tres unidades de talleres: los apuntes declaran una hoja por actividad.
+    const fuente=readFileSync(join(dir,'teoria.js'),'utf8')
+    return [...fuente.matchAll(/^ '?([a-z-]+)'?:\{$/gm)].map(c=>c[1])
+  }
   if(m.curso==='5-primaria'){
     // El mapa del archipiélago declara los destinos que abre y aprueba la experiencia.
     const fuente=readFileSync(join(dir,'mapa.js'),'utf8')
@@ -63,7 +69,8 @@ test('materia.json existe en todas las entregas y valida con el esquema del núc
     const datos=leerJson(ruta)
     assert.equal(esquemaMateria.safeParse(datos).success,true,m.href)
     assert.deepEqual(cargarMateria(carpeta(m)),datos,m.href)
-    assert.equal(datos.acento,acentos[m.id],m.href+' acento')
+    const propio=m.curso+'/'+m.id
+    assert.equal(datos.acento,acentos[propio in acentos?propio:m.id],m.href+' acento')
     assert.ok(datos.actividades.length>0,m.href)
     assert.equal(new Set(datos.actividades.map(a=>a.id)).size,datos.actividades.length,m.href+' ids únicos')
     assert.ok(!m.recursos.includes('materia.json'),m.href+' materia.json no va en recursos')

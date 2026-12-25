@@ -163,6 +163,8 @@ body > footer.pie-sitio{
   padding:4px;text-decoration:underline;text-underline-offset:3px;font:inherit
 }
 .pie-sitio .credits a:is(:hover,:focus-visible){color:#ffda00}
+/* Referencia discreta de lo publicado: más pequeña y tenue que los créditos. */
+.pie-sitio .version-sitio{margin-left:6px;font-size:11px;color:#a9b6cc;white-space:nowrap}
 footer .credits a,button:is(#save,#resume,#erase,#review),#menu button,#menu a,#menu summary{
   min-height:24px;min-width:24px;box-sizing:border-box;
 }
@@ -171,6 +173,8 @@ footer .credits a:focus-visible{outline:2px solid currentColor;outline-offset:2p
 
 @media (max-width:767px){
   body.pagina-materia{margin:8px auto 10px;width:calc(100% - 16px);min-height:calc(100svh - 18px);box-shadow:4px 4px var(--ink)}
+  /* La pestaña del cuaderno queda fija abajo: se reserva su hueco para no tapar el pie. */
+  body.pagina-materia > footer.pie-sitio{padding-bottom:54px}
   .cabecera-materia{padding:9px 10px;align-items:flex-start;gap:8px}
   .migas{font-size:10px;white-space:normal}
   .nombre-materia{font-size:22px;white-space:normal}

@@ -307,7 +307,7 @@
     },
     {
       "id": "estante5p",
-      "nombre": "Estantería · Matemáticas",
+      "nombre": "Estantería · Lengua y Matemáticas",
       "xy": [2, -5],
       "sala": "aula5p",
       "estante": true,

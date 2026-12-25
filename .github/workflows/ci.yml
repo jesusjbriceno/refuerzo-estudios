@@ -45,6 +45,7 @@ jobs:
           node tests/matematicas-2eso.cjs
           node tests/matematicas-2eso-temas.cjs
           node tests/matematicas-5primaria.cjs
+          node tests/lengua-5primaria.cjs
           node tests/foco.cjs --dist
       - name: Validar el sitio servido
         run: |
