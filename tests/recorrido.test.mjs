@@ -46,6 +46,14 @@ test('La puerta de cada aula invita a entrar y no anuncia materias',()=>{
   assert.equal(esperado.poses['estante2-90'].botones.go.texto,'Repaso de Matemáticas')
 })
 
+test('La estantería de 5.º incluye Ciencias Sociales',()=>{
+  const esperado=JSON.parse(readFileSync('tests/recorrido.esperado.json','utf8'))
+  const pin=esperado.poses['aula5p-90'].pines.find(p=>p.accion==='sociales5p')
+  assert.deepEqual(pin,{texto:'Ciencias Sociales',accion:'sociales5p',x:'44%',y:'11%'})
+  assert.equal(esperado.poses['estante5p-90'].botones.left.titulo,'Ir a Ciencias Sociales')
+  assert.equal(esperado.enlaces['#sociales-5primaria'],'estante5p-90')
+})
+
 test('La puerta de 1.º ESO sigue cerrada en el patio',()=>{
   const esperado=JSON.parse(readFileSync('tests/recorrido.esperado.json','utf8'))
   assert.equal(esperado.poses['uno-90'].botones.go.texto,'1.º ESO · Aula cerrada')

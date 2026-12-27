@@ -17,6 +17,7 @@ const acentos={
   filosofia: '#ffda00',
   lengua: undefined,
   '5-primaria/lengua': '#8fd9b6',
+  '5-primaria/sociales': '#9fd8ff',
   matematicas: '#ffca59'
 }
 
@@ -47,6 +48,11 @@ function idsDeRetos(m){
     // Tres lecturas y tres unidades de talleres: los apuntes declaran una hoja por actividad.
     const fuente=readFileSync(join(dir,'teoria.js'),'utf8')
     return [...fuente.matchAll(/^ '?([a-z-]+)'?:\{$/gm)].map(c=>c[1])
+  }
+  if(m.curso==='5-primaria'&&m.id==='sociales'){
+    // Los apuntes declaran una página por cada uno de los ocho identificadores.
+    const fuente=readFileSync(join(dir,'teoria.js'),'utf8')
+    return [...fuente.matchAll(/^\s{2}([a-z-]+):\{$/gm)].map(c=>c[1])
   }
   if(m.curso==='5-primaria'){
     // El mapa del archipiélago declara los destinos que abre y aprueba la experiencia.

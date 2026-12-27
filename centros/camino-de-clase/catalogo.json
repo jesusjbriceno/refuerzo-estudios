@@ -178,6 +178,40 @@
           ]
         }
       ]
+    },
+    {
+      "curso": "5-primaria",
+      "id": "sociales",
+      "nombre": "Ciencias Sociales",
+      "marca": "CSoc.",
+      "descripcion": "El primer trimestre en Los guardianes del tiempo: siete viajes por la Edad Media con reliquias, apuntes y un desafío final.",
+      "hash": "sociales-5primaria",
+      "entregas": [
+        {
+          "trimestre": "primer-trimestre",
+          "recursos": [
+            "atlas.css", "atlas.js", "camino.css", "camino.js", "canteria.css", "canteria.js",
+            "centinelas.css", "centinelas.js", "consejo.js", "cordoba.css", "cordoba.js", "cotidiana.js",
+            "datos.js", "etapas.js", "fronteras.css", "fronteras.js", "mapas.js", "mayrit.css",
+            "mayrit.js", "montaje.js", "paradoja.css", "paradoja.js", "reinos.css", "reinos.js",
+            "retos.js", "rutas.js", "soc5.css", "talleres.css", "talleres.js", "telar.css",
+            "telar.js", "teoria.js", "toledo.css", "toledo.js", "torre.css", "torre.js",
+            "vecinos.js", "vida.css", "vida.js", "villa.css", "villa.js", "soc5-abadesa.webp",
+            "soc5-aldea.webp", "soc5-alfonso.webp", "soc5-astrolabio.webp", "soc5-ayer.webp", "soc5-banos.webp", "soc5-biblioteca.webp",
+            "soc5-caballero.webp", "soc5-camara.webp", "soc5-campesina.webp", "soc5-casa.webp", "soc5-catolico.webp", "soc5-ceca.webp",
+            "soc5-chico.webp", "soc5-claustro.webp", "soc5-comida.webp", "soc5-consejo.webp", "soc5-corona.webp", "soc5-cronos-celebracion.webp",
+            "soc5-cronos-neutral.webp", "soc5-estrecho.webp", "soc5-excavar.webp", "soc5-fernando.webp", "soc5-fibula.webp", "soc5-forja.webp",
+            "soc5-gotic.webp", "soc5-granada.webp", "soc5-herrero.webp", "soc5-hogar.webp", "soc5-hoy.webp", "soc5-huerta.webp",
+            "soc5-isabel.webp", "soc5-jaime.webp", "soc5-leo-curiosidad.webp", "soc5-leo-duda.webp", "soc5-leovigildo.webp", "soc5-llave.webp",
+            "soc5-lucerna.webp", "soc5-lugar0.webp", "soc5-lugar1.webp", "soc5-lugar2.webp", "soc5-lugar3.webp", "soc5-lugar4.webp",
+            "soc5-lugar5.webp", "soc5-medina.webp", "soc5-mercader.webp", "soc5-mezquita.webp", "soc5-moneda.webp", "soc5-naveG.webp",
+            "soc5-naveR.webp", "soc5-noble.webp", "soc5-pelayo.webp", "soc5-peregrino.webp", "soc5-plaza.webp", "soc5-puerta.webp",
+            "soc5-recaredo.webp", "soc5-recesvinto.webp", "soc5-roman.webp", "soc5-sala.webp", "soc5-salon.webp", "soc5-sello.webp",
+            "soc5-taller.webp", "soc5-tejidos.webp", "soc5-toledo.webp", "soc5-torre.webp", "soc5-valle.webp", "soc5-vega-descubrimiento.webp",
+            "soc5-zoco.webp"
+          ]
+        }
+      ]
     }
   ]
 }

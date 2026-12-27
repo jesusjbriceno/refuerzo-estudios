@@ -152,6 +152,13 @@ async function run(){
       assert.match(await page.locator('#go').innerText(),/Repaso de Lengua/)
       await page.locator('#go').click()
       await page.waitForURL('**/5-primaria/lengua/primer-trimestre/index.html')
+      await page.goto(home+'#aula5p')
+      await page.waitForSelector('body[data-vista="aula5p-90"]')
+      await page.locator('#pins [data-action="sociales5p"]').click()
+      await page.waitForSelector('body[data-vista="estante5p-90"]')
+      assert.match(await page.locator('#go').innerText(),/Repaso de Ciencias Sociales/)
+      await page.locator('#go').click()
+      await page.waitForURL('**/5-primaria/sociales/primer-trimestre/index.html')
       console.log('Primaria: cinco paradas, aula de 5.º y vuelta OK')
     }catch(error){fallos.push('Primaria: '+error.message.split('\n')[0])}
     // La entrada de 4.º sigue mostrando solo sus materias.

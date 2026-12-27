@@ -1,0 +1,36 @@
+
+/* Presentación añadida al integrar: torre en vertical, apuntes comunes y contraste. */
+.torre .torre-mapa{position:absolute;inset:0;background:center/cover url(soc5-torre.webp);border-radius:12px;overflow:hidden}
+.torre .torre-lista{display:none}
+.soc5 .soc5-apuntes-boton{min-height:44px;min-width:44px;padding:6px 12px;margin:3px;border:2px solid #14213e;border-radius:8px;background:#fff6dd;color:#14213e;font:700 14px/1.2 system-ui;cursor:pointer;white-space:nowrap}
+.soc5 .soc5-postit{padding:0 4px}
+.soc5 .soc5-postit .apuntes-nota{margin:8px 4px 12px}
+.soc5 .apuntes-nota.apuntes-nota{min-height:0;height:auto;max-height:none;position:relative}
+.torre .torre-lista .torre-lista-grupo{display:grid;gap:8px}
+.torre .torre-lista-zonas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.torre .torre-lista h3{margin:4px 0 0;font:700 15px system-ui;color:#ffda90}
+.torre .torre-lista button{display:flex;align-items:center;justify-content:flex-start;width:100%;min-height:44px;min-width:44px;text-align:left;white-space:normal;line-height:1.25;padding:8px 12px}
+.torre .torre-lista button.lleno{background:#155453;color:#fff4d6}
+.torre dialog{max-width:min(980px,96vw);overflow:auto}
+.torre dialog button[aria-pressed="true"]{background:#ffe0a2;color:#302013}
+@media (orientation:portrait),(max-width:600px){
+ .torre{aspect-ratio:auto;background:none;display:block;padding:0}
+ .torre .torre-mapa{position:relative;inset:auto;width:100%;aspect-ratio:16/9;background:center/cover url(soc5-torre.webp);border-radius:12px;overflow:hidden}
+ .torre .torre-mapa .hueco,.torre .torre-mapa .zona,.torre .torre-mapa .guia{display:none}
+ .torre .torre-lista{display:grid;gap:10px;margin-top:10px;padding:10px 46px 10px 10px;background:#141e35f5;border:1px solid #e8ba6f;border-radius:12px}
+}
+@media (max-width:600px){
+ .torre dialog{width:min(680px,96vw);padding:14px;font-size:14px}
+ .torre dialog h2{font-size:22px}
+ .torre .retrato{width:32%;max-height:26vh}
+}
+/* Contraste AA en los textos auxiliares de los viajes. */
+.taller9 .pista9,.taller9 small{color:#b9f5e8}
+.viaje6 .aviso,.viaje8 small,.vida12 .par12 small,.vida12 .nota12{color:#bff4e8}
+.fin17 button{color:#fff}
+.fin17 button:hover{color:#26203a}
+
+.soc5 .ruta14 header,.soc5 .fin17 header{flex-wrap:wrap;gap:6px}
+@media (max-width:600px){
+ .soc5 .ruta14 header b,.soc5 .fin17 header b{flex:1 1 100%}
+}
