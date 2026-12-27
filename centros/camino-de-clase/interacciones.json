@@ -62,6 +62,13 @@
       "rumbo": 90,
       "pin": [24, 51],
       "accion": "lengua5p"
+    },
+    {
+      "materia": "5-primaria/sociales",
+      "nodo": "estante5p",
+      "rumbo": 90,
+      "pin": [44, 11],
+      "accion": "sociales5p"
     }
   ],
   "proximas": [],

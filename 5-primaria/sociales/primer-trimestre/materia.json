@@ -1,0 +1,13 @@
+{
+  "actividades": [
+    {"id": "toledo", "titulo": "El último legado de Roma", "tipo": "Viaje"},
+    {"id": "fronteras", "titulo": "El ascenso de al-Ándalus", "tipo": "Viaje"},
+    {"id": "cordoba", "titulo": "Los secretos de Córdoba", "tipo": "Viaje"},
+    {"id": "reinos", "titulo": "Los reinos del norte", "tipo": "Viaje"},
+    {"id": "villa", "titulo": "Un día en la Edad Media", "tipo": "Viaje"},
+    {"id": "camino", "titulo": "El camino de las catedrales", "tipo": "Viaje"},
+    {"id": "mayrit", "titulo": "El misterio de Mayrit", "tipo": "Viaje"},
+    {"id": "paradoja", "titulo": "La paradoja del tiempo", "tipo": "Desafío"}
+  ],
+  "acento": "#9fd8ff"
+}
