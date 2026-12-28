@@ -268,3 +268,37 @@ test('Atrasar el reloj no revierte una corrección',async()=>{
   a.local.visitar('uno');await esperar(100)
   for(const t of [a,b])assert.deepEqual(aciertos(t),{uno:false,dos:true})
 })
+
+test('Restaurar y recuperar una copia anterior no repone lo que esta quitó',async()=>{
+  const {a,b}=await dosPestanas()
+  const copia=a.localStorage.getItem(a.progreso.clave)
+  responder(a,'uno');await esperar(40)
+  a.localStorage.setItem(a.progreso.clave,copia)
+  await esperar(40)
+  for(const t of [a,b])t.progreso.recuperar(t.progreso.leer())
+  responder(b,'dos');await esperar(100)
+  for(const t of [a,b])assert.deepEqual(aciertos(t),{dos:true})
+})
+
+test('Una copia restaurada no recibe de vuelta lo quitado desde otra pestaña sin Recuperar',async()=>{
+  const {a,b}=await dosPestanas()
+  const copia=a.localStorage.getItem(a.progreso.clave)
+  responder(a,'uno');await esperar(40)
+  b.localStorage.setItem(b.progreso.clave,copia)
+  await esperar(40)
+  b.progreso.recuperar(b.progreso.leer())
+  responder(b,'dos');await esperar(100)
+  for(const t of [a,b])assert.deepEqual(aciertos(t),{dos:true})
+})
+
+test('La pestaña que borró no vuelve a borrar una copia restaurada a mano',async()=>{
+  const {a,b}=await dosPestanas()
+  const copia=a.localStorage.getItem(a.progreso.clave)
+  a.local.ejecutar(()=>a.progreso.borrar())
+  await esperar(40)
+  b.localStorage.setItem(b.progreso.clave,copia)
+  await esperar(40)
+  b.progreso.recuperar(b.progreso.leer())
+  responder(b,'dos');await esperar(100)
+  for(const t of [a,b])assert.deepEqual(aciertos(t),{dos:true})
+})

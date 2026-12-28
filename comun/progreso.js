@@ -81,7 +81,7 @@ class Progreso {
     this.retos.cargar(dato.results)
     this.last=this.retos.ids.includes(dato.last)?dato.last:this.retos.ids[0]
     this.practica=structuredClone(dato.practica)
-    if(dato.sello!==this.base?.sello)this.cambios=[]
+    this.cambios=[] // La copia elegida se acepta tal cual.
     this.base=dato
     this.borrado=false
     this.activo=true
@@ -95,7 +95,7 @@ class Progreso {
   // copia, y cada pestaña repone solo sus cambios que falten. `sello` cambia en cada sustitución
   // deliberada, que se respeta.
   guardar(){
-    const datos=this.datos(),{activo,cambios,base}=this
+    const datos=this.datos(),{activo,cambios}=this
     let copia={...datos,sello:azar()},turno=this.siguiente()
     this.cambios=activo?[...cambios]:[]
     if(activo){
@@ -105,10 +105,7 @@ class Progreso {
         throw new CambioExterno()
       }
       turno=this.siguiente(copia)
-      if(copia.sello!==this.base.sello){
-        this.cambios=[]
-        this.base={...this.base,sello:copia.sello}
-      }
+      if(copia.sello!==this.base.sello)this.cambios=[]
       for(const id of this.retos.ids){
         this.anotar(turno,this.base.results[id],datos.results[id],id)
         for(const campo of Object.keys(datos.practica[id]??{}))
@@ -119,10 +116,12 @@ class Progreso {
     }
     try{this.escribir(copia,turno)}catch(e){
       // Lo que no se guardó se vuelve a comparar en el próximo intento.
-      Object.assign(this,{cambios,base})
+      this.cambios=cambios
       throw e
     }
+    const propios=this.cambios
     this.recuperar(copia)
+    this.cambios=propios
   }
   // Siempre por encima de lo visto, aunque el reloj del equipo se atrase.
   siguiente(copia){
@@ -158,7 +157,15 @@ class Progreso {
   // Tras un aviso de otra pestaña. Solo toca el almacenamiento, no la sesión abierta.
   reponer(){
     const copia=this.activo||this.borrado?this.leer():null
-    if(!copia||copia.sello!==this.base?.sello||!this.novedad(copia))return
+    if(!copia||copia.sello!==this.base?.sello)return
+    if(!this.novedad(copia)){
+      // Sin nada nuevo y sin lo último de aquí: alguien restauró una copia anterior.
+      if(this.borrado||(copia.visto?.[this.pestana]??0)<this.turno){
+        this.cambios=[]
+        this.borrado=false
+      }
+      return
+    }
     if(this.borrado)return this.borrar()
     if(this.aplicar(copia,copia.visto[this.pestana]??0))this.escribir(copia,this.siguiente(copia))
     else Object.assign(this.visto,copia.visto)
