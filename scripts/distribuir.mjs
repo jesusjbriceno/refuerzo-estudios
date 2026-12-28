@@ -1,6 +1,6 @@
 import registro from '../comun/materias.js'
 import {cargarCentro,planoCentro} from './esquemas.mjs'
-import {centro,dirCentro} from './centro.mjs'
+import {centro,dirCentro,idCentro} from './centro.mjs'
 import {archivosArte,cargarArte,rutaArte} from './arte.mjs'
 import {datosPrivacidad} from './privacidad.mjs'
 import {createHash} from 'node:crypto'
@@ -74,6 +74,17 @@ for(const [campo,ruta] of Object.entries(centro.imagenes))
   if(!existsSync(ruta))throw Error('centro.imagenes.'+campo+': no existe el archivo '+ruta)
 const imagenes=[...new Set([...vistasPlano,centro.imagenes.portada,centro.imagenes.materia])]
 const {entregas}=registro
+// Todo lo que nombran los datos del centro se comprueba junto, antes de leer o copiar nada.
+const necesarios=[
+  ...vistasPlano.map(ruta=>[ruta,'navegacion.json']),
+  ...entregas.flatMap(m=>[
+    ...['materia.json','cuerpo.html','cabecera.html'].map(nombre=>[nombre,'obligatorio en cada entrega']),
+    ...m.recursos.map(nombre=>[nombre,'catalogo.json, recursos']),
+    ...(m.datos??[]).map(id=>[id+'.json','catalogo.json, datos'])
+  ].map(([nombre,origen])=>[aPosix(join(dirname(m.href),nombre)),origen]))
+]
+const faltan=[...new Map(necesarios.filter(([ruta])=>!existsSync(ruta)))]
+if(faltan.length)throw Error('Faltan archivos del centro «'+idCentro+'»:\n'+faltan.map(([ruta,origen])=>'- '+ruta+' ('+origen+')').join('\n'))
 const files=[
   ...entregas.flatMap(m=>m.recursos.map(name=>join(dirname(m.href),name))),
   'comun/documento.css','comun/arte.css','comun/arte.js',
