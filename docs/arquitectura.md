@@ -129,7 +129,7 @@ El contrato de una materia (archivos, manifiesto `materia.json`, API `Materia.in
 3. Declara cada CSS, JS, imagen, JSON o fuente en `recursos`, pero no `materia.json`. Las listas son explícitas para evitar incluir archivos de trabajo. Para los apuntes usa el componente común `Apuntes` ([docs/materias.md](materias.md#apuntes-de-teoría)): aporta los datos de cada actividad desde la materia y no copies su CSS ni su diálogo; el layout ya carga `comun/apuntes.css` y `comun/apuntes.js`, y `scripts/distribuir.mjs` los versiona e incluye en el inventario sin conexión. Para previsualizar las materias, ejecuta `npm run dev` como se explica en [Compilación con Astro](#compilación-con-astro-en-transición).
 4. Prueba la actividad, la hoja del cuaderno y el regreso desde su estantería. El cuaderno de accesos, la distribución y las rutas de CI se obtienen del catálogo y de los puestos. La compilación valida los datos y los incrusta en las páginas. Añade pruebas específicas del contenido si procede.
 
-El [catálogo](../catalogo.mjs) valida los planes didácticos. El registro describe las experiencias navegables; la compilación con Astro está en transición (ver arriba).
+El [catálogo](../scripts/catalogo.mjs) valida los planes didácticos. El registro describe las experiencias navegables; la compilación con Astro está en transición (ver arriba).
 
 ## Cursos, periodos y plano
 

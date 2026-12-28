@@ -1,4 +1,4 @@
-import {catalogo} from './catalogo.mjs'
+import {catalogo} from '../scripts/catalogo.mjs'
 import plan from './plan.ejemplo.json' with {type:'json'}
 import assert from 'node:assert/strict'
 const resultado = catalogo(plan,new Set(['base','ampliacion']))

@@ -29,7 +29,7 @@ jobs:
         with:
           node-version: 24
       - run: npm ci
-      - run: node --test catalogo.test.mjs "tests/*.test.mjs"
+      - run: node --test "tests/*.test.mjs"
       - name: Probar el recorrido y los laboratorios
         run: |
           npm install --prefix "$RUNNER_TEMP/qa" --ignore-scripts --no-audit --no-fund playwright@1.56.1
@@ -67,7 +67,7 @@ jobs:
           done
           aviso=$(curl -fsS "$base/privacidad/")
           if grep -q '{{' <<< "$aviso"; then exit 1; fi
-          for ruta in Dockerfile DESPLIEGUE.privado.md tests/navegador.cjs docs/img/aula.jpg .git/config src/pages/privacidad/index.astro 4-eso/fisica/primer-trimestre/cuerpo.html 4-eso/fisica/primer-trimestre/cabecera.html 4-eso/fisica/primer-trimestre/materia.json; do
+          for ruta in Dockerfile docs/despliegue.md modelo/mapa.py tests/navegador.cjs docs/img/aula.jpg .git/config src/pages/privacidad/index.astro 4-eso/fisica/primer-trimestre/cuerpo.html 4-eso/fisica/primer-trimestre/cabecera.html 4-eso/fisica/primer-trimestre/materia.json; do
             test "$(curl -sS -o /dev/null -w '%{http_code}' "$base/$ruta")" = 404
           done
       - name: Preparar la distribución estática

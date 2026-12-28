@@ -12,7 +12,7 @@ const CLAVES_PRIVACIDAD=['PRIVACIDAD_RESPONSABLE','PRIVACIDAD_NIF','PRIVACIDAD_D
 
 export function copiarProyecto(){
   const tmp=mkdtempSync(join(tmpdir(),'compilacion-'))
-  const omitir=new Set(['.git','node_modules','dist','.compilado','.astro','odd','.local','tests','docs'])
+  const omitir=new Set(['.git','node_modules','dist','.compilado','.astro','odd','.local','tests','docs','modelo'])
   cpSync('.',tmp,{
     recursive:true,
     filter:origen=>{
