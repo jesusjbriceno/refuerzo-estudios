@@ -30,5 +30,5 @@ Siete actividades en `materia.json`: las seis islas (`cifras`, `mina`, `volcan`,
 
 ## Pruebas
 
-- `node --test tests/matematicas-5primaria*.test.mjs` cubre el adaptador, las variantes de misión y sus respuestas recalculadas, la ayuda y las hojas de apuntes.
-- `node tests/matematicas-5primaria.cjs` recorre el mapa, las siete rutas, las misiones, el barco, los apuntes y el estado a 1366×768 y 390×844: sin errores de página, sin peticiones externas ni `localStorage`, con objetivos de al menos 24 px y sin desbordes horizontales.
+- `node --test tests/camino-de-clase/matematicas-5primaria*.test.mjs` cubre el adaptador, las variantes de misión y sus respuestas recalculadas, la ayuda y las hojas de apuntes.
+- `node tests/camino-de-clase/matematicas-5primaria.cjs` recorre el mapa, las siete rutas, las misiones, el barco, los apuntes y el estado a 1366×768 y 390×844: sin errores de página, sin peticiones externas ni `localStorage`, con objetivos de al menos 24 px y sin desbordes horizontales.

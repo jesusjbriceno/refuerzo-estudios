@@ -6,7 +6,7 @@ import {rutaArte} from './arte.mjs'
 import {cargarMateria,validarPlantillas} from './esquemas.mjs'
 
 // Núcleo: el proyecto del que parte cualquier centro. Cada fork cambia centros/<id>/centro.json, no esto.
-const ORIGEN={nombre:'Camino de Clase',repositorio:'https://github.com/jesusjbriceno/refuerzo-estudios'}
+export const ORIGEN={nombre:'Camino de Clase',repositorio:'https://github.com/jesusjbriceno/refuerzo-estudios'}
 export {centro}
 const logo=readFileSync('logo.webp')
 // Versión publicada: la misma que comprueba distribuir.mjs contra la etiqueta.
@@ -61,10 +61,10 @@ function pestanaCuaderno(materia){
   return `<button type="button" class="pestana-cuaderno" aria-label="Cuaderno 0/${total}: abrir la hoja con el progreso y las acciones de guardado">Cuaderno 0/${total}</button>`
 }
 
+const avisoGiroSitio=`<aside class="giro"><div><strong>Gira el móvil</strong><p>Para explorar ${centro.nombre}, coloca la pantalla en horizontal.</p></div></aside>`
+
 function avisoGiro(materia){
-  if(!materia.actividades.some(a=>a.apaisado))return ''
-  return `<aside class="giro"><div><strong>Gira el móvil</strong><p>Para explorar Camino de Clase, coloca la pantalla en horizontal.</p></div></aside>
-`
+  return materia.actividades.some(a=>a.apaisado)?avisoGiroSitio+'\n':''
 }
 
 function hojaCuaderno(m,materia,base){

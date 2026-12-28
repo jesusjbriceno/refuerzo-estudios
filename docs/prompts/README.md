@@ -26,9 +26,7 @@ El orden importa: el plano dice qué vistas hay que dibujar y el catálogo, qué
 
 ## Qué queda fuera de los datos del centro
 
-Estos textos e imágenes todavía están en el código y se cambian a mano en un fork:
+La descripción de la portada, las imágenes (`centro.imagenes`), los textos de la ayuda y la privacidad (`centro.ayuda` y `centro.privacidad`), y la ayuda de cada materia viven en `centros/<id>/centro.json` y `catalogo.json`. Estos elementos siguen en el código y se cambian a mano en un fork:
 
-- La descripción de la portada, en `src/pages/index.astro`.
-- La ayuda y la política de privacidad, en `src/pages/ayuda/` y `src/pages/privacidad/`.
-- Los avisos de giro (`scripts/plantilla.mjs`) y de falta de conexión (`scripts/sw.template.js`).
-- El logotipo (`logo.webp`), el icono (`favicon.svg`) y la imagen de los errores y las redes (`vistas/pasillo-anime.jpg`).
+- El texto del aviso de giro (`scripts/plantilla.mjs`) y los avisos de falta de conexión (`scripts/sw.template.js`).
+- El logotipo (`logo.webp`) y el icono (`favicon.svg`).

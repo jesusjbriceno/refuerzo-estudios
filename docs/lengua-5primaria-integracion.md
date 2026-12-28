@@ -32,7 +32,7 @@ Los borradores y la partida de la cámara duran hasta cerrar la materia; la inte
 
 ## Pruebas
 
-- `node --test tests/lengua-5primaria.test.mjs` comprueba los retos, los apuntes, el orden de los talleres que usa el repaso y la ausencia de red y almacenamiento propio.
-- `node tests/lengua-5primaria.cjs` recorre todas las salas y resuelve las 21 actividades a 1366×768 y 390×844.
+- `node --test tests/camino-de-clase/lengua-5primaria.test.mjs` comprueba los retos, los apuntes, el orden de los talleres que usa el repaso y la ausencia de red y almacenamiento propio.
+- `node tests/camino-de-clase/lengua-5primaria.cjs` recorre todas las salas y resuelve las 21 actividades a 1366×768 y 390×844.
 
 Pendiente: probar la grabación con un micrófono real y la revisión docente de la correspondencia curricular.

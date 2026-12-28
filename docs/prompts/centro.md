@@ -13,6 +13,9 @@ Actúas como diseñador de recorridos y vas a preparar los datos de un centro vi
 - Identificador: `<id en minúsculas y con guiones>`
 - Nombre, web y año: `<nombre>`, `<https://…/>`, `<año>`
 - Autoría y repositorio: `<nombre y web>`, `<https://github.com/…>`
+- Descripción de la portada: `<una frase para buscadores y redes>`
+- Imágenes de portada y materia: `<ruta relativa de la imagen de portada>`, `<ruta relativa de la imagen de las materias>`
+- Ayuda y privacidad opcionales: `<alcance>, <referencia curricular> y <si hay bloqueos en días de partido>`; `<texto propio sobre el progreso>`
 - Ambientación: `<instituto, castillo, museo, barco…>`
 - Paradas y cómo se conectan: `<por ejemplo: patio → vestíbulo → pasillo → aula de 1.º>`
 - Zonas que se ven pero están cerradas: `<…>`
@@ -28,6 +31,7 @@ Actúas como diseñador de recorridos y vas a preparar los datos de un centro vi
 - `bloqueos` explica por qué no se puede pasar. No pongas salida y bloqueo en el mismo rumbo.
 - Los textos de `etiqueta` y `atras` son órdenes breves: «Entrar en la biblioteca», «Volver al patio».
 - Los nombres de las imágenes son `vistas/<id>-<parada>-<rumbo>.webp` y `aulas/<id>-<aula>-<rumbo>.webp`.
+- `descripcion` e `imagenes` (`portada` y `materia`) son obligatorios en `centro.json`; `ayuda` y `privacidad` son opcionales. Cada materia del catálogo puede llevar su texto `ayuda`; si falta, la ayuda usa su `descripcion`. Opcionalmente, `ayudaTitulo` y `ayudaOrden` permiten fijar el título y el orden con que aparece en la página de ayuda.
 
 ### Reglas de los puestos y del catálogo
 
@@ -55,7 +59,12 @@ Un centro mínimo: un vestíbulo, un aula y la estantería de una materia.
   "url": "https://valleverde.example.org/",
   "anio": 2027,
   "autoria": {"nombre": "Equipo docente", "url": "https://valleverde.example.org/"},
-  "repositorio": "https://github.com/ejemplo/valle-verde"
+  "repositorio": "https://github.com/ejemplo/valle-verde",
+  "descripcion": "Un centro virtual de ejemplo con un aula y una materia.",
+  "imagenes": {
+    "portada": "vistas/valle-verde-vestibulo-0.webp",
+    "materia": "aulas/valle-verde-aula1-90.webp"
+  }
 }
 ```
 
@@ -142,6 +151,7 @@ Un centro mínimo: un vestíbulo, un aula y la estantería de una materia.
       "nombre": "Ciencias",
       "marca": "Cie.",
       "descripcion": "Experimentos breves sobre la materia y la energía.",
+      "ayuda": "Experimentos breves con una hoja de apuntes y un reto final.",
       "hash": "ciencias-1eso",
       "entregas": [{"trimestre": "primer-trimestre", "recursos": ["ciencias.css", "ciencias.js"]}]
     }

@@ -1,10 +1,10 @@
 import registro from '../comun/materias.js'
 import {cargarCentro,planoCentro} from './esquemas.mjs'
-import {dirCentro} from './centro.mjs'
+import {centro,dirCentro} from './centro.mjs'
 import {archivosArte,cargarArte,rutaArte} from './arte.mjs'
 import {datosPrivacidad} from './privacidad.mjs'
 import {createHash} from 'node:crypto'
-import {copyFileSync, mkdirSync, readdirSync, readFileSync, writeFileSync} from 'node:fs'
+import {copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync} from 'node:fs'
 import {join, dirname, normalize, resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
 
@@ -70,14 +70,16 @@ const urlsPlano=[
 const vistasPlano=[...new Set(urlsPlano.map(rutaArchivo))]
 // «?v=» de cada imagen: sw.js lo compara con el que pide la página.
 const versiones=Object.fromEntries(urlsPlano.filter(url=>url.includes('?v=')).map(url=>[rutaArchivo(url),url.split('?v=')[1]]))
+for(const [campo,ruta] of Object.entries(centro.imagenes))
+  if(!existsSync(ruta))throw Error('centro.imagenes.'+campo+': no existe el archivo '+ruta)
+const imagenes=[...new Set([...vistasPlano,centro.imagenes.portada,centro.imagenes.materia])]
 const {entregas}=registro
 const files=[
   ...entregas.flatMap(m=>m.recursos.map(name=>join(dirname(m.href),name))),
   'comun/documento.css','comun/arte.css','comun/arte.js',
   'comun/controles.css','comun/movil.css','comun/apuntes.css','comun/compatibilidad.js','comun/materias.js','comun/progreso.js','comun/cuaderno.js','comun/materia.js','comun/apuntes.js','comun/sinconexion.js',
   'comun/fuentes/Kalam-Regular.ttf','comun/fuentes/OFL.txt',
-  ...vistasPlano,'recorrido/recorrido.js','recorrido/instituto.css','recorrido/motor.js','logo.webp','favicon.svg',
-  'vistas/pasillo-anime.jpg',
+  ...imagenes,'recorrido/recorrido.js','recorrido/instituto.css','recorrido/motor.js','logo.webp','favicon.svg',
   'LICENSE','LICENSE-CONTENT.md','NOTICE','VERSION'
 ]
 const arte=cargarArte(dirCentro,entregas)
@@ -108,8 +110,7 @@ const nucleo=unicos([
   ...comunAssets,
   'recorrido/instituto.css','logo.webp','favicon.svg',
   ...fuentesCss,
-  ...vistasPlano,
-  'vistas/pasillo-anime.jpg',
+  ...imagenes,
   'ayuda/index.html','privacidad/index.html',
   ...arte?[rutaArte]:[]
 ].map(salidaDe))
@@ -130,7 +131,7 @@ const fuentesMateria=new Map(entregas.map(m=>[aPosix(m.href),leerFuentes([
   ...datosCentroFuentes
 ])]))
 const fuentesPortada=leerFuentes(['src/pages/index.astro','scripts/plantilla.mjs','scripts/esquemas.mjs',...datosCentroFuentes])
-const fuentesAyuda=leerFuentes(['src/pages/ayuda/index.astro','src/layouts/Documento.astro','scripts/plantilla.mjs',...datosCentroFuentes])
+const fuentesAyuda=leerFuentes(['src/pages/ayuda/index.astro','src/layouts/Documento.astro','scripts/plantilla.mjs','scripts/esquemas.mjs',...datosCentroFuentes])
 // La política publicada depende también de sus datos y su fecha: si cambian, cambia la versión de sw.js.
 const fuentesPrivacidad=leerFuentes(['src/pages/privacidad/index.astro','scripts/privacidad.mjs','scripts/plantilla.mjs',...datosCentroFuentes])+'\0'+JSON.stringify(privacidad)
 const fuentesArte=arte&&leerFuentes(['src/pages/[arte]/index.astro','src/layouts/Documento.astro','scripts/arte.mjs','scripts/plantilla.mjs',join(dirCentro,'arte.json'),...datosCentroFuentes])
@@ -144,9 +145,9 @@ for(const ruta of new Set([...nucleo,...Object.values(materiasInventario).flat()
   else archivos.set(ruta,readFileSync(join(destino,ruta)))
 }
 const inventario=construirInventario({plantilla:plantillaSw,nucleo,materias:materiasInventario,archivos,versiones})
-writeFileSync(join(destino,'sw.js'),generarSw(plantillaSw,inventario))
+writeFileSync(join(destino,'sw.js'),generarSw(plantillaSw,{...inventario,nombre:centro.nombre}))
 
-console.log('Camino de Clase',version,files.length+1,'archivos'+(destino==='dist'?'':' en '+destino))
+console.log(centro.nombre,version,files.length+1,'archivos'+(destino==='dist'?'':' en '+destino))
 }
 
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))main()

@@ -79,13 +79,13 @@ Las simulaciones usan modelos ideales. Algunas escalas de espacio y tiempo se ad
 
 ### Progreso y privacidad
 
-En Física, Matemáticas B y Biología y Geología, pulsa **Guardar en este navegador** para activar el guardado en la página. Al volver, pulsa **Recuperar progreso**. Se conservan el último tema y los resultados de los retos. **Repasar fallos** lleva a un reto pendiente de corrección. Matemáticas también guarda los niveles superados y los talleres completados del desafío. Al reanudar, el ejercicio se genera de nuevo.
+En Física, Matemáticas B y Biología y Geología, pulsa **Guardar mi progreso** para activar el guardado en la página. Al volver, pulsa **Recuperar**. Se conservan el último tema y los resultados de los retos. **Repasar fallos** lleva a un reto pendiente de corrección. Matemáticas también guarda los niveles superados y los talleres completados del desafío. Al reanudar, el ejercicio se genera de nuevo.
 
 En Filosofía activa el guardado desde **Mi cuaderno**. Las actividades completadas se recuperan automáticamente al volver. Las respuestas del simulacro y los textos libres son temporales.
 
-El navegador guarda además una copia de las páginas y archivos que visitas para abrirlos sin conexión. En cada materia, **Guardar para estudiar sin conexión** descarga la materia completa; si la red falla o tarda unos segundos, la web abre lo guardado. Esa copia es local, no se envía a ningún servidor y puedes borrarla desde los datos del sitio en tu navegador.
+El navegador guarda además una copia de las páginas y archivos que visitas para abrirlos sin conexión. En cada materia, **Llevarme la materia para estudiar sin conexión** descarga la materia completa; si la red falla o tarda unos segundos, la web abre lo guardado. Esa copia es local, no se envía a ningún servidor y puedes borrarla desde los datos del sitio en tu navegador.
 
-**Borrar progreso** solo afecta a la materia abierta. La versión 0.5.0 reconoce los datos de Física y Filosofía de la 0.4.0 en el mismo perfil y origen. Si alternas entre versiones, la 0.5.0 da prioridad a su propia copia (v2). Los avances hechos después con la 0.4.0 en la copia antigua (v1) no se incorporan automáticamente.
+**Borrar** solo afecta a la materia abierta. La versión 0.5.0 reconoce los datos de Física y Filosofía de la 0.4.0 en el mismo perfil y origen. Si alternas entre versiones, la 0.5.0 da prioridad a su propia copia (v2). Los avances hechos después con la 0.4.0 en la copia antigua (v1) no se incorporan automáticamente.
 
 Si una copia está dañada, **Guardar** te permite sustituirla tras pedir confirmación. Cancelar la conserva. Cuando dos pestañas guardan el mismo tema, se combinan los cambios por actividad. Si borras el progreso, el guardado se detiene en las demás pestañas. Evita abrir varias copias del ZIP desde carpetas distintas si quieres conservar el mismo progreso.
 
@@ -112,7 +112,7 @@ Para añadir una materia o cambiar su curso, trimestre, recursos y compatibilida
 | [lecciones.js](4-eso/fisica/primer-trimestre/lecciones.js) | Explicaciones, ejemplos resueltos y propuestas de experimentación. |
 | [arte.js](4-eso/fisica/primer-trimestre/arte.js) y [manga.css](4-eso/fisica/primer-trimestre/manga.css) | Fondos WebP, objetos SVG y presentación del cuaderno y el laboratorio. |
 | [scripts/catalogo.mjs](scripts/catalogo.mjs) y [tests/plan.ejemplo.json](tests/plan.ejemplo.json) | Prototipo de agrupación de temas por periodos y entregas. |
-| [centros/camino-de-clase/centro.json](centros/camino-de-clase/centro.json) | Identidad del centro virtual: nombre, dirección web, año, autoría y repositorio. Es lo que cambia un fork. |
+| [centros/camino-de-clase/centro.json](centros/camino-de-clase/centro.json) | Identidad del centro virtual: nombre, dirección web, año, autoría, repositorio, descripción, imágenes y textos opcionales de ayuda y privacidad. Es lo que cambia un fork. |
 | [centros/camino-de-clase/catalogo.json](centros/camino-de-clase/catalogo.json) e [interacciones.json](centros/camino-de-clase/interacciones.json) | Catálogo académico (cursos, periodos, materias, entregas y compatibilidad) y puestos espaciales (nodo, rumbo, pin, acción y orden de la estantería). |
 | [scripts/plantilla.mjs](scripts/plantilla.mjs) | Lee `centros/<id>/centro.json` (por defecto `camino-de-clase`) y genera el pie y las piezas de las materias; las páginas de Astro reutilizan sus piezas. En un fork añade el enlace al proyecto original. |
 | [src/layouts/Materia.astro](src/layouts/Materia.astro) y [src/pages/[...materia]/index.astro](src/pages/[...materia]/index.astro) | Layout y ruta dinámica de cada entrega: metadatos, scripts y estilos con hash, `#catalogo`, `#puestos`, volver, cierre y pie alrededor del cuerpo HTML de la materia. |
@@ -140,9 +140,9 @@ npm ci
 npm test
 ```
 
-`npm test` ejecuta `node --test "tests/*.test.mjs"`.
+`npm test` ejecuta las pruebas del núcleo (`tests/`) y las del centro elegido con `CENTRO` (`tests/<id>/`, por defecto `tests/camino-de-clase/`).
 
-La suite comprueba catálogo, navegación, enlaces, créditos, diálogos y banco de examen. La [prueba en Chrome](tests/navegador.cjs) recorre las siete salas, comprueba los resultados iniciales y los extremos de los controles y verifica el repaso y el borrado. También abre el café y el examen sin conexión, y compara el plano, los enlaces directos y lo que muestra cada posición del recorrido con [una referencia](tests/recorrido.esperado.json). La [prueba de Biología](tests/biologia.cjs) recorre las ocho actividades en dos tamaños de pantalla. La [prueba sin conexión](tests/sinconexion.cjs) sirve `dist` en local, guarda Física, simula una red caída o colgada y comprueba que lo visitado y lo guardado siguen abriéndose sin conexión. Consulta [cómo ejecutarla y actualizar las capturas](CONTRIBUTING.md). El [flujo de integración](.github/workflows/ci.yml) instala dependencias, compila con `npm ci && npm run build`, añade la comprobación de la imagen Docker y prepara un ZIP del sitio. La prueba de navegador también abre la ayuda desde `file://` y comprueba sus estilos y enlaces.
+La suite comprueba catálogo, navegación, enlaces, créditos, diálogos y banco de examen. La [prueba en Chrome](tests/camino-de-clase/navegador.cjs) recorre las siete salas, comprueba los resultados iniciales y los extremos de los controles y verifica el repaso y el borrado. También abre el café y el examen sin conexión, y compara el plano, los enlaces directos y lo que muestra cada posición del recorrido con [una referencia](tests/camino-de-clase/recorrido.esperado.json). La [prueba de Biología](tests/camino-de-clase/biologia.cjs) recorre las ocho actividades en dos tamaños de pantalla. La [prueba sin conexión](tests/camino-de-clase/sinconexion.cjs) sirve `dist` en local, guarda Física, simula una red caída o colgada y comprueba que lo visitado y lo guardado siguen abriéndose sin conexión. Consulta [cómo ejecutarla y actualizar las capturas](CONTRIBUTING.md). El [flujo de integración](.github/workflows/ci.yml) instala dependencias, compila con `npm ci && npm run build`, añade la comprobación de la imagen Docker y prepara un ZIP del sitio. La prueba de navegador también abre la ayuda desde `file://` y comprueba sus estilos y enlaces.
 
 Antes de enviar cambios:
 

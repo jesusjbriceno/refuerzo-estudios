@@ -5,7 +5,7 @@ import {datosPrivacidad} from '../../../scripts/privacidad.mjs'
 const privacidad=datosPrivacidad()
 const recurso=ruta=>'../'+ruta.slice(0,ruta.lastIndexOf('/')+1)+nombreRecurso(ruta)
 const canonica=new URL('privacidad/',centro.url).href
-const descripcion='Política de privacidad de Camino de Clase: sitio educativo sin cuentas, sin cookies de seguimiento y con el progreso guardado solo en el navegador.'
+const descripcion='Política de privacidad de '+centro.nombre+': sitio educativo sin cuentas, sin cookies de seguimiento y con el progreso guardado solo en el navegador.'
 ---
 <!doctype html>
 <html lang="es">
@@ -19,7 +19,7 @@ const descripcion='Política de privacidad de Camino de Clase: sitio educativo s
 <link rel="stylesheet" href={recurso('comun/controles.css')}>
 </head>
 <body>
-<div class="contenido"><header><a href="../index.html">← Camino de Clase</a></header>
+<div class="contenido"><header><a href="../index.html">← {centro.nombre}</a></header>
 <main>
 <h1>Privacidad y protección de datos</h1>
 <p>Última actualización: {privacidad.FECHA_ACTUALIZACION}.</p>
@@ -28,9 +28,9 @@ const descripcion='Política de privacidad de Camino de Clase: sitio educativo s
 <p>{privacidad.PRIVACIDAD_RESPONSABLE}, con NIF {privacidad.PRIVACIDAD_NIF} y domicilio en {privacidad.PRIVACIDAD_DOMICILIO}. Para cualquier cuestión sobre esta política puedes escribir a <a href={'mailto:'+privacidad.PRIVACIDAD_EMAIL}>{privacidad.PRIVACIDAD_EMAIL}</a>.</p>
 
 <h2>Qué datos se tratan y para qué</h2>
-<p>Camino de Clase es un sitio educativo estático e informativo. No tiene formularios, cuentas de usuario, comentarios ni publicidad, y no utiliza cookies propias ni de terceros para analítica o seguimiento.</p>
+<p>{centro.nombre} es un sitio educativo estático e informativo. No tiene formularios, cuentas de usuario, comentarios ni publicidad, y no utiliza cookies propias ni de terceros para analítica o seguimiento.</p>
 <ul>
-<li><strong>Progreso de las actividades.</strong> En Física, Matemáticas B y Biología y Geología puedes pulsar «Guardar en este navegador» o «Recuperar progreso» para conservar el último tema y los resultados de tus retos. En Matemáticas se guardan también los niveles y los talleres superados. En Filosofía, «Mi cuaderno» permite guardar las actividades completadas y recuperarlas automáticamente al volver. El progreso se guarda en el navegador (<code>localStorage</code>) y se comparte con quienes usen el mismo perfil. No se envía al servidor. Las respuestas del examen y los textos libres no se guardan. Puedes borrar el progreso de cada materia desde su página o eliminar los datos del sitio en el navegador.</li>
+<li><strong>Progreso de las actividades.</strong> En cada materia puedes abrir el cuaderno y pulsar «Guardar mi progreso» para conservar el último tema y los resultados de tus retos, y «Recuperar» para volver a cargarlos. {centro.privacidad?.progreso} El progreso se guarda en el navegador (<code>localStorage</code>) y se comparte con quienes usen el mismo perfil. No se envía al servidor. Puedes borrar el progreso de cada materia desde su cuaderno o eliminar los datos del sitio en el navegador.</li>
 <li><strong>Copia sin conexión.</strong> El navegador guarda una copia de las páginas y archivos del sitio que visitas, y de las materias que decides guardar, para poder abrirlas sin conexión. Esa copia no contiene datos personales ni se envía a ningún servidor; puedes borrarla en cualquier momento desde los datos del sitio en tu navegador.</li>
 <li><strong>Registros del servidor.</strong> Al visitar el sitio, el servidor de alojamiento registra datos técnicos (dirección IP, fecha y hora, dirección solicitada y agente de usuario) con la finalidad de mantener la seguridad, prevenir abusos y diagnosticar errores. La base jurídica es el interés legítimo de garantizar el funcionamiento del sitio (art. 6.1.f RGPD).</li>
 </ul>

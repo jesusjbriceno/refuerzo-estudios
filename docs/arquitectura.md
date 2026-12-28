@@ -17,10 +17,10 @@ El **núcleo** es común a todos los centros:
 
 Cada **centro** personaliza:
 
-- [centros/camino-de-clase/centro.json](../centros/camino-de-clase/centro.json): nombre, dirección web, año, autoría y repositorio de cada centro en `centros/<id>/centro.json`. `pieSitio` genera el pie de todas las páginas y las metaetiquetas de cada materia a partir de ese archivo.
+- [centros/camino-de-clase/centro.json](../centros/camino-de-clase/centro.json): nombre, dirección web, año, autoría, repositorio, descripción e imágenes de portada y materia; `ayuda` y `privacidad` son opcionales. `pieSitio` genera el pie, las metaetiquetas y la ayuda y la privacidad leen los textos de ese archivo.
 - El catálogo académico en [centros/camino-de-clase/catalogo.json](../centros/camino-de-clase/catalogo.json) y los puestos espaciales en [centros/camino-de-clase/interacciones.json](../centros/camino-de-clase/interacciones.json). [comun/materias.js](../comun/materias.js) solo deriva el registro a partir de ambos.
 - Los contenidos de `4-eso/…`, las imágenes y las vistas.
-- [src/pages/ayuda/index.astro](../src/pages/ayuda/index.astro), [src/layouts/Documento.astro](../src/layouts/Documento.astro), [comun/documento.css](../comun/documento.css) y los datos de privacidad en `.env.prod`.
+- Los datos de privacidad en `.env.prod`.
 
 Si `centro.repositorio` no coincide con `ORIGEN.repositorio`, el pie añade el enlace «Basado en Camino de Clase» al repositorio original. Es coherente con [NOTICE](../NOTICE) y la licencia CC BY 4.0. El sitio original no lo muestra. El pie enlaza la autoría, la ayuda, la privacidad, el repositorio y las dos licencias.
 
@@ -32,10 +32,10 @@ Todas las páginas se compilan con Astro: la portada en `src/pages/index.astro`,
 
 Cada centro describe sus datos en `centros/<id>/` con cuatro archivos JSON, y un quinto opcional para la [galería de arte](#galería-de-arte):
 
-- [centro.json](../centros/camino-de-clase/centro.json): identidad del centro (nombre, dirección web, año, autoría y repositorio).
+- [centro.json](../centros/camino-de-clase/centro.json): identidad del centro (nombre, dirección web, año, autoría y repositorio), `descripcion` e `imagenes` (`portada` y `materia`) obligatorios, y `ayuda` y `privacidad` opcionales.
 - [navegacion.json](../centros/camino-de-clase/navegacion.json): plano del recorrido, salas, nodos, vistas, bloqueos y etiquetas de sus salidas.
 - [interacciones.json](../centros/camino-de-clase/interacciones.json): dónde se sitúa cada materia en el espacio, los puestos próximos y los pines de navegación.
-- [catalogo.json](../centros/camino-de-clase/catalogo.json): cursos, periodos y materias (datos académicos, entregas y compatibilidad del progreso). Los planes didácticos viven junto al contenido, en `4-eso/<materia>/plan.json`, y el catálogo los referencia.
+- [catalogo.json](../centros/camino-de-clase/catalogo.json): cursos, periodos y materias (datos académicos, entregas, compatibilidad del progreso y texto opcional `ayuda` de cada materia, con `ayudaTitulo` y `ayudaOrden` opcionales para la página de ayuda). Los planes didácticos viven junto al contenido, en `4-eso/<materia>/plan.json`, y el catálogo los referencia.
 
 El núcleo (`recorrido/*`, `comun/*` y `scripts/*`) no contiene datos de un centro concreto: los esquemas y el adaptador están en [scripts/esquemas.mjs](../scripts/esquemas.mjs), y `src/content.config.ts` los carga como colección de Astro. [src/pages/index.astro](../src/pages/index.astro) usa `cargarCentro(dirCentro)` y `planoCentro` para incrustar en la portada, dentro de `<script type="application/json" id="plano">`, el motor de `aMotor(navegacion)`, las salas y sus fondos, las salidas con sus etiquetas y retrocesos, las zonas, los pines de navegación y las próximas. El plano escapa `<` y funciona desde `file://` sin `fetch`. `npm run build` rechaza con un mensaje en español que nombra la ruta cualquier dato inválido o incoherente del centro seleccionado. El registro de materias se construye en `comun/materias.js` a partir de `catalogo.json` y de los `puestos` de `interacciones.json`. La portada incrusta el catálogo y los puestos con `bloquesCatalogo(datosCentro)` y el plano con `bloquePlano(plano)`, y el layout `Materia.astro` los incrusta en cada página de entrega; así funcionan también desde `file://` sin `fetch`.
 
@@ -84,7 +84,7 @@ El service worker (`scope` en la raíz del sitio) precarga `nucleo` en `caminode
 
 Lo visitado se guarda en la caché de la versión actual y se renueva al visitar. Lo que el usuario guarda con **Llevarme la materia para estudiar sin conexión** (en la hoja del cuaderno) vive en `caminodeclase-materias`: esa caché no se borra al activar una versión nueva y conserva también los recursos compartidos de la versión en que se guardó, de modo que la materia sigue disponible sin conexión aunque cambie el sitio; al guardarla de nuevo se actualiza. El mensaje `guardar-materia` descarga la lista completa e informa del progreso, y `estado-materia` responde si todos sus archivos están guardados. La versión nueva no llama a `skipWaiting`: espera a que no queden pestañas abiertas con la anterior para no borrar recursos que esas páginas aún pueden pedir.
 
-El registro (`comun/sinconexion.js`) solo se activa con `serviceWorker` disponible y protocolo HTTP o HTTPS; abierto desde `file://`, el ZIP funciona igual que antes y no muestra el botón. La prueba `tests/sinconexion.cjs --dist` cubre la precarga, el guardado, la red colgada, el modo sin conexión y `file://`.
+El registro (`comun/sinconexion.js`) solo se activa con `serviceWorker` disponible y protocolo HTTP o HTTPS; abierto desde `file://`, el ZIP funciona igual que antes y no muestra el botón. La prueba `tests/camino-de-clase/sinconexion.cjs --dist` cubre la precarga, el guardado, la red colgada, el modo sin conexión y `file://`.
 
 ### Procedimiento de emergencia (kill switch)
 
@@ -114,7 +114,7 @@ Con `skipWaiting` la retirada se activa en la siguiente navegación sin esperar 
 
 ## Ejemplo de cambio con alcance pequeño
 
-Para cambiar la pista de frenada, edita la segunda fila de [lecciones.js](../4-eso/fisica/primer-trimestre/lecciones.js). La estructura es `[título, introducción, subtítulo, explicación, ejemplo, pasos, propuesta]`. Separa los pasos con `|`. Si cambias la respuesta del reto, revisa también su índice y explicación en `rooms` y la prueba de repaso en [navegador.cjs](../tests/navegador.cjs).
+Para cambiar la pista de frenada, edita la segunda fila de [lecciones.js](../4-eso/fisica/primer-trimestre/lecciones.js). La estructura es `[título, introducción, subtítulo, explicación, ejemplo, pasos, propuesta]`. Separa los pasos con `|`. Si cambias la respuesta del reto, revisa también su índice y explicación en `rooms` y la prueba de repaso en [navegador.cjs](../tests/camino-de-clase/navegador.cjs).
 
 ## Contrato de una simulación
 

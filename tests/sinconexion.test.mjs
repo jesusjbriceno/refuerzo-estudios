@@ -61,11 +61,11 @@ test('distribuir genera sw.js con inventario completo y nombre estable',()=>{
       assert.ok(entrada,'núcleo con hash: '+base)
       assert.ok(existsSync(join(destino,entrada)),entrada)
     }
-    for(const vista of readdirSync('vistas').filter(nombre=>nombre.endsWith('.webp')))
-      assert.ok(nucleo.has('vistas/'+vista),'núcleo: vistas/'+vista)
     const {navegacion}=cargarCentro(dirCentro)
+    for(const nodo of navegacion.nodos)
+      for(const url of [...Object.values(nodo.vistas??{}),...Object.values(nodo.intermedias??{})])
+        assert.ok(nucleo.has(url.split('?')[0]),'núcleo: '+url)
     const conVersion=navegacion.nodos.flatMap(nodo=>Object.values(nodo.vistas??{})).filter(url=>url.includes('?v='))
-    assert.ok(conVersion.length>0,'hay vistas con versión')
     assert.deepEqual(inventario.versiones,Object.fromEntries(conVersion.map(url=>url.split('?v='))),'versión de cada vista')
     for(const sala of navegacion.salas)
       for(const fondo of new Set(Object.values(sala.fondos)))
@@ -74,7 +74,7 @@ test('distribuir genera sw.js con inventario completo y nombre estable',()=>{
       if(['index.html','ayuda/index.html','arte/index.html','privacidad/index.html'].includes(ruta))continue // las genera Astro después de distribuir
       assert.ok(existsSync(join(destino,ruta)),'núcleo existente: '+ruta)
     }
-    assert.deepEqual(Object.keys(inventario.materias).sort(),['arte/index.html',...registro.entregas.map(m=>m.href)].sort())
+    assert.deepEqual(Object.keys(inventario.materias).sort(),[...existsSync(join(dirCentro,'arte.json'))?['arte/index.html']:[],...registro.entregas.map(m=>m.href)].sort())
     for(const m of registro.entregas){
       const lista=inventario.materias[m.href]
       assert.ok(lista.includes(m.href),m.href+' contiene su página')

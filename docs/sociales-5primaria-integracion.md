@@ -37,7 +37,7 @@ El cuaderno del núcleo guarda, recupera y borra el progreso de las ocho activid
 
 ## Pruebas
 
-- `node --test tests/sociales-5primaria.test.mjs` comprueba las ocho actividades, los apuntes completos, los recursos publicados, las imágenes WebP, la ausencia de red, almacenamiento propio, modo de prueba o archivos de trabajo, y el banco de 14 preguntas del desafío final.
-- `node tests/sociales-5primaria.cjs` recorre los siete viajes, la ceca, los apuntes, el desafío final, el estado, el borrado y el acceso desde la estantería a 1366×768, 390×844 y 360×740: sin errores de página, sin peticiones externas ni `localStorage`, con objetivos de al menos 24 px y sin desbordes horizontales.
+- `node --test tests/camino-de-clase/sociales-5primaria.test.mjs` comprueba las ocho actividades, los apuntes completos, los recursos publicados, las imágenes WebP, la ausencia de red, almacenamiento propio, modo de prueba o archivos de trabajo, y el banco de 14 preguntas del desafío final.
+- `node tests/camino-de-clase/sociales-5primaria.cjs` recorre los siete viajes, la ceca, los apuntes, el desafío final, el estado, el borrado y el acceso desde la estantería a 1366×768, 390×844 y 360×740: sin errores de página, sin peticiones externas ni `localStorage`, con objetivos de al menos 24 px y sin desbordes horizontales.
 
 Pendiente: revisión docente de la correspondencia curricular y pruebas en dispositivos físicos.

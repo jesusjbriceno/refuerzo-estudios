@@ -16,6 +16,8 @@ Cada asignatura define sus periodos libremente. Se permiten solapamientos, etiqu
 
 El compilador generará las páginas con getStaticPaths y comprobará referencias, identificadores únicos por ámbito, fechas y rutas. Solo se publicarán los temas referenciados por entregas publicadas. Una fecha futura por sí sola no programa el despliegue.
 
+Los datos de cada centro viven en `centros/<id>/`: `centro.json` declara la identidad, la descripción y las imágenes (`portada` y `materia`), con textos opcionales de `ayuda` y `privacidad`; `catalogo.json` puede añadir el texto `ayuda` de cada materia, con `ayudaTitulo` y `ayudaOrden` opcionales para ordenar la ayuda. Las pruebas del núcleo están en `tests/` y las propias de Camino de Clase, en `tests/camino-de-clase/`.
+
 ## Experiencia de estudio
 
 Fondo marfil, tinta azul noche, acentos vivos por materia, ilustraciones y tarjetas con tiempo estimado y objetivo. En móvil, una columna y acceso directo a continuar. Navegación con teclado, foco visible, movimiento reducido y estados acompañados de texto.

@@ -2,6 +2,10 @@
 
 ## [No publicado]
 
+- Los textos y las imágenes propios de un centro salen de sus datos y no del núcleo: `centro.json` añade `descripcion` e `imagenes` (obligatorios), `ayuda` y `privacidad` (opcionales), y cada materia del catálogo puede llevar su texto `ayuda`, con título y orden propios (`ayudaTitulo`, `ayudaOrden`). La ayuda lista las materias del catálogo y el aviso sobre los bloqueos en días de partido solo aparece si el centro lo activa. La atribución «Basado en Camino de Clase» se mantiene.
+- Las pruebas propias de este centro pasan a `tests/camino-de-clase/`; `npm test`, la integración continua y la imagen Docker aceptan otro centro con `CENTRO`.
+- La ayuda y la privacidad usan los nombres actuales de los botones del cuaderno.
+
 ## [0.13.0] - 2026-12-28
 
 - Nueva página «Arte de Camino de Clase», enlazada desde el pie: 127 ilustraciones del instituto y de las materias, por curso y asignatura, con su autoría y un visor que se maneja con teclado. Se puede guardar para verla sin conexión y funciona en el ZIP. Si una ilustración no carga, el visor lo explica y permite reintentarlo. Cada centro describe la suya en `centros/<id>/arte.json`, que es opcional.

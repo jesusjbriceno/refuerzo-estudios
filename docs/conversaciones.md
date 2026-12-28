@@ -9,7 +9,7 @@ El [café](../4-eso/filosofia/primer-trimestre/cafe.json) usa JSON UTF-8 y se ca
 - `nodos` asocia identificadores estables con `personaje` (fila), `expresion` (columna 0 pensativa, 1 escéptica o 2 sonriente), `texto` y `opciones`. Cada opción contiene `texto` y `destino`. Una lista vacía termina la conversación.
 - El lector actual usa una lámina de tres filas y tres columnas. El progreso guarda únicamente identificadores de inicio completados si el alumno lo solicita.
 
-Ejecutar `node --test tests/filosofia.test.mjs` para comprobar referencias, accesibilidad de cada nodo y existencia de caminos de salida.
+Ejecutar `node --test tests/camino-de-clase/filosofia.test.mjs` para comprobar referencias, accesibilidad de cada nodo y existencia de caminos de salida.
 
 ## Futuro editor independiente
 

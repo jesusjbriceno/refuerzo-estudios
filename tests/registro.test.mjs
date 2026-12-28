@@ -5,22 +5,10 @@ import {dirname,join} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import registro from '../comun/materias.js'
 import compat from '../comun/compatibilidad.js'
-import esperado from './registro-esperado.cjs'
 import {dirCentro} from '../scripts/centro.mjs'
 import {cargarCentro} from '../scripts/esquemas.mjs'
 
 const raiz=dirname(dirname(fileURLToPath(import.meta.url)))
-
-function renombrarOrden(valor){
-  if(Array.isArray(valor))return valor.map(renombrarOrden)
-  if(valor&&typeof valor==='object'){
-    const salida={}
-    for(const [clave,contenido] of Object.entries(valor))
-      salida[clave==='centro'?'orden':clave]=renombrarOrden(contenido)
-    return salida
-  }
-  return valor
-}
 
 function valorDe(fn,dato){
   try{return {ok:true,valor:fn(dato)}}
@@ -39,12 +27,6 @@ test('El núcleo no contiene datos de un centro concreto',()=>{
       if(fuente.includes(dato))apariciones.push(archivo+': '+dato)
   }
   assert.deepEqual(apariciones,[],'El núcleo contiene datos del centro: '+apariciones.join(', '))
-})
-
-test('El registro derivado del catálogo equivale a la instantánea actualizada en T8',()=>{
-  assert.deepEqual(Object.keys(registro).sort(),['entregas','materias','prepararMaterias'])
-  const actual=JSON.parse(JSON.stringify({materias:registro.materias,entregas:registro.entregas}))
-  assert.deepEqual(actual,renombrarOrden(esperado))
 })
 
 test('La portada incrusta catálogo, puestos y plano; las fuentes de materia no llevan cromo',()=>{

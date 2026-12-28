@@ -46,12 +46,13 @@ function registrarMateria(tmp){
 }
 
 async function run(){
-  const {copiarProyecto,construir}=await import('./compilacion.mjs')
+  const {copiarProyecto,construir,ENV_PRIVACIDAD}=await import('./compilacion.mjs')
   const tmp=copiarProyecto()
   const browser=await chromium.launch(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{})
   try{
     registrarMateria(tmp)
-    construir(tmp)
+    // La entrega se monta en el centro de referencia, sea cual sea el elegido.
+    construir(tmp,{...ENV_PRIVACIDAD,CENTRO:'camino-de-clase'})
     const url=pathToFileURL(path.join(tmp,'dist',FIJA,ID,TRIMESTRE,'index.html')).href
     const contexto=await browser.newContext({reducedMotion:'reduce'})
     const page=await contexto.newPage()

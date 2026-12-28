@@ -33,11 +33,11 @@ Move with ↑ and ↓ and turn with ← and →. Start at the courtyard entrance
 
 ![Orbit simulation showing altitude, speed and orbital period](docs/img/orbita.jpg)
 
-The seven labs cover orbits, motion, free fall, forces, pulleys, springs and circular motion. Each includes a worked example and a question with feedback. **Repasar fallos** revisits mistakes. **Borrar progreso** resets this term’s results.
+The seven labs cover orbits, motion, free fall, forces, pulleys, springs and circular motion. Each includes a worked example and a question with feedback. **Repasar fallos** revisits mistakes. **Borrar** resets this term’s results.
 
 Biology has eight activities with optional local progress. Philosophy offers a timeline, dialogues and a timed mock exam. Its notebook can save and restore completed activities locally. Exam answers are temporary.
 
-In physics, maths and biology, only after selecting **Guardar en este navegador** or **Recuperar progreso**, the last room and results are stored in localStorage for this browser profile and origin. They are shared on a shared profile and do not sync across devices. Version 0.5.0 reads older saves until a v2 copy exists. Later changes made in 0.4.0 are not imported into v2. The app does not submit answers. Solutions are public. Use the activities for practice.
+In physics, maths and biology, only after selecting **Guardar mi progreso** or **Recuperar**, the last room and results are stored in localStorage for this browser profile and origin. They are shared on a shared profile and do not sync across devices. Version 0.5.0 reads older saves until a v2 copy exists. Later changes made in 0.4.0 are not imported into v2. The app does not submit answers. Solutions are public. Use the activities for practice.
 
 ## Help build the next lesson
 
@@ -51,6 +51,6 @@ Run `npm ci` and `npm test` with Node 24. The optional Playwright suite checks n
 
 ## Attribution
 
-The site identity lives in [centros/camino-de-clase/centro.json](centros/camino-de-clase/centro.json): name, URL, year, author and repository. Edit it in a fork to change the footer and page metadata. Forks also show a “Basado en Camino de Clase” link to the original repository. The original site does not show it. To add a subject, follow [the architecture guide](docs/arquitectura.md) (in Spanish), which separates the shared core from what each centre customises.
+The site identity lives in [centros/camino-de-clase/centro.json](centros/camino-de-clase/centro.json): name, URL, year, author, repository, description, cover and subject images, and optional help and privacy texts. Edit it in a fork to change the footer, page metadata, help and privacy. Forks also show a “Basado en Camino de Clase” link to the original repository. The original site does not show it. To add a subject, follow [the architecture guide](docs/arquitectura.md) (in Spanish), which separates the shared core from what each centre customises.
 
 [Camino de Clase — Refuerzo Estudios](https://github.com/jesusjbriceno/refuerzo-estudios) © 2026 Jesús Briceño. Code is licensed under [Apache 2.0](LICENSE). Keep applicable [NOTICE](NOTICE) credits and mark changed files when redistributing. Educational material and illustrations are covered by [CC BY 4.0](LICENSE-CONTENT.md) to the extent rights are held. Credit the author, link to the source where reasonably practicable, include the licence and indicate changes. Some artwork was created with AI assistance.

@@ -7,7 +7,7 @@ const datosCentro=cargarCentro(dirCentro)
 const plano=planoCentro(datosCentro)
 const recurso=ruta=>ruta.slice(0,ruta.lastIndexOf('/')+1)+nombreRecurso(ruta)
 const titulo=centro.nombre+' · Instituto'
-const descripcion='Recorre un instituto ilustrado y estudia Matemáticas, Física, Biología y Geología, Filosofía y Lengua con actividades interactivas gratuitas, sin cuenta y con código abierto.'
+const descripcion=centro.descripcion
 ---
 <!doctype html>
 <html lang="es">
@@ -23,7 +23,7 @@ const descripcion='Recorre un instituto ilustrado y estudia Matemáticas, Físic
 <meta property="og:description" content={descripcion}>
 <meta property="og:type" content="website">
 <meta property="og:url" content={centro.url}>
-<meta property="og:image" content={centro.url+'vistas/pasillo-anime.jpg'}>
+<meta property="og:image" content={centro.url+centro.imagenes.portada}>
 <link rel="stylesheet" href={recurso('comun/controles.css')}>
 <link rel="stylesheet" href={recurso('recorrido/instituto.css')}>
 </head>
