@@ -36,7 +36,7 @@ cd refuerzo-estudios
 
 Usa ↑ y ↓ para desplazarte y ← y → para girar 90°. Empiezas en la puerta del patio. Pulsa ↑ para entrar en Secundaria y ← para mirar hacia 4.º. [Modelo de Blender](modelo/instituto.blend) · [Guía del recorrido](docs/demo.md) · [Privacidad del despliegue](docs/privacidad.md)
 
-La página de [Ayuda](src/pages/ayuda/index.astro) explica el recorrido, cómo estudiar, el progreso y cómo montar tu propio centro virtual.
+La galería [Arte de Camino de Clase](https://caminodeclase.es/arte/) reúne las ilustraciones por curso y asignatura. La página de [Ayuda](src/pages/ayuda/index.astro) explica el recorrido, cómo estudiar, el progreso y cómo montar tu propio centro virtual.
 
 Para estudiar sin conexión, descomprime el ZIP de la distribución y abre su index.html. Las páginas de las materias ya no se abren directamente desde sus fuentes: se compilan con Astro (ver [Desarrollo](#desarrollo)). Conserva la estructura de carpetas para que se carguen los recursos. Puedes pulsar **Accesos → 4.º de ESO → Física → Primer trimestre** para saltarte el recorrido. En móvil, gira el dispositivo en horizontal. Desde la lección, **Volver a la estantería** recupera la carpeta de Física.
 

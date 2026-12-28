@@ -136,7 +136,9 @@ test('El pie se construye con los datos del centro y enlaza la ayuda',()=>{
   assert.ok(pie.includes('>'+centro.autoria.nombre+'</a>'))
   assert.ok(pie.includes('<a href="../ayuda/index.html" target="_blank" rel="noopener noreferrer">Ayuda</a>'))
   assert.ok(pie.includes('<a href="'+centro.repositorio+'"'))
-  assert.equal(pie.match(/<a /g).length,6)
+  assert.ok(pie.includes('<a href="../arte/index.html" target="_blank" rel="noopener noreferrer">Arte de Camino de Clase</a>'))
+  assert.equal(pie.match(/<a /g).length,7)
+  assert.equal(pieSitio('../',centro,false).match(/<a /g).length,6,'sin galería no hay enlace')
   assert.ok(!pie.includes('Basado en'),'El proyecto original no se cita a sí mismo')
 })
 test('El pie muestra la versión de VERSION después de los créditos',()=>{
@@ -153,7 +155,8 @@ test('Un fork muestra su centro y conserva la referencia a Camino de Clase',()=>
   assert.ok(pie.includes('<a href="https://github.com/ejemplo/aula"'))
   assert.ok(pie.includes('<a href="'+original+'" target="_blank" rel="noopener noreferrer">Basado en Camino de Clase</a>'))
   assert.ok(!pie.includes('Jesús J. Briceño'))
-  assert.equal(pie.match(/<a /g).length,7)
+  assert.ok(pie.includes('>Arte de Aula Abierta</a>'))
+  assert.equal(pie.match(/<a /g).length,8)
 })
 test('El cierre de cada materia solo la identifica, sin avisos curriculares',()=>{
   for(const m of entregas){

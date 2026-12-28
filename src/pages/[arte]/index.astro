@@ -1,0 +1,62 @@
+---
+import {readFileSync} from 'node:fs'
+import {createRequire} from 'node:module'
+import {join} from 'node:path'
+import {imageMetadata} from 'astro/assets/utils'
+import Documento from '../../layouts/Documento.astro'
+import {centro,nombreRecurso} from '../../../scripts/plantilla.mjs'
+import {dirCentro} from '../../../scripts/centro.mjs'
+import {cargarArte,rutaArte} from '../../../scripts/arte.mjs'
+
+// Sin centros/<id>/arte.json no se genera ninguna página.
+export function getStaticPaths(){
+  const {entregas}=createRequire(join(process.cwd(),'package.json'))('./comun/materias.js')
+  const galeria=cargarArte(dirCentro,entregas)
+  return galeria?[{params:{arte:rutaArte.split('/')[0]},props:{galeria}}]:[]
+}
+const {galeria}=Astro.props
+const titulo='Arte de '+centro.nombre
+const total=galeria.grupos.reduce((n,g)=>n+g.obras.length,0)
+// Las medidas reservan el hueco de cada imagen antes de que se cargue.
+const grupos=await Promise.all(galeria.grupos.map(async g=>({...g,obras:await Promise.all(g.obras.map(async o=>{
+  const {width,height}=await imageMetadata(readFileSync(o.archivo),o.archivo)
+  const forma=width/height>3?'panorama':width/height<1.2?'retrato':'escena'
+  return {...o,width,height,forma}
+}))})))
+---
+<Documento titulo={titulo} descripcion={'Galería con '+total+' ilustraciones de '+centro.nombre+', por curso y asignatura.'} canonica={new URL('./',new URL(rutaArte,centro.url)).href}>
+<Fragment slot="cabeza">
+<meta property="og:title" content={titulo}>
+<meta property="og:image" content={centro.url+galeria.grupos[0].obras[0].archivo}>
+<link rel="stylesheet" href={'../comun/'+nombreRecurso('comun/arte.css')}>
+<script is:inline defer src={'../comun/'+nombreRecurso('comun/arte.js')}></script>
+</Fragment>
+<div class="contenido arte"><header><a href="../index.html">← {centro.nombre}</a></header>
+<main>
+<div class="arte-intro">
+<h1>{titulo}</h1>
+{galeria.introduccion.map(parrafo=><p>{parrafo}</p>)}
+<div class="arte-guardar">
+<button type="button" class="guardar-materia" hidden data-pagina={rutaArte} data-etiqueta="Guardar la galería para verla sin conexión" data-guardado="La galería está guardada para verla sin conexión."><span>Guardar la galería para verla sin conexión</span></button>
+<span class="estado-guardado" role="status" aria-live="polite"></span>
+</div>
+<nav class="indice" aria-label="Salas de la galería">{grupos.map(g=><a href={'#'+g.id}>{g.titulo}</a>)}</nav>
+</div>
+{grupos.map(g=><section aria-labelledby={g.id}>
+<h2 id={g.id}>{g.titulo}</h2>
+{g.componente&&<p class="arte-componente">{g.componente}</p>}
+<ul class="arte-obras">
+{g.obras.map(o=><li class={'obra '+o.forma}><a href={'../'+o.archivo} data-obra>
+<img src={'../'+o.archivo} width={o.width} height={o.height} alt={o.alt} loading="lazy" decoding="async">
+<span class="obra-titulo">{o.titulo}</span></a></li>)}
+</ul>
+<p class="nota">{g.creditos}{g.href&&<Fragment> <a href={'../'+g.href}>Ir a la materia</a></Fragment>}</p>
+</section>)}
+<p class="nota arte-licencia">Las ilustraciones se pueden compartir y adaptar con la licencia <a href="../LICENSE-CONTENT.md">CC BY 4.0</a>: cita la autoría e indica los cambios.</p>
+</main></div>
+<dialog class="visor" aria-labelledby="visor-titulo">
+<div class="visor-barra"><h2 id="visor-titulo"></h2><button type="button" data-visor="cerrar" aria-label="Cerrar">✕</button></div>
+<img alt="">
+<div class="visor-barra"><button type="button" data-visor="-1">← Anterior</button><span class="visor-cuenta" aria-live="polite"></span><button type="button" data-visor="1">Siguiente →</button></div>
+</dialog>
+</Documento>

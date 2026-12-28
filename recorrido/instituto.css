@@ -199,3 +199,8 @@ body[data-vista="2-0"] .pin[data-action="fisica"] span{display:block}
   #go span,#back span{position:static;padding:0;background:none;border:0;box-shadow:none;white-space:normal;font-size:17px;line-height:1.15;text-align:left}
   #left,#right{font-size:32px}
 }
+/* En móviles bajos, el pie de tres líneas deja menos sitio a los botones. */
+@media(orientation:portrait) and (max-width:900px) and (max-height:700px){
+  .desplazamientos{padding-bottom:10px}
+  .pad{grid-template-rows:repeat(3,50px);gap:8px}
+}

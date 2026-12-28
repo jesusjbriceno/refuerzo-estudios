@@ -1,0 +1,200 @@
+{
+  "introduccion": [
+    "Camino de Clase nació para reforzar la Física de 4.º de ESO con experimentos que se pudieran tocar, repetir y llevar a casa sin conexión. Después llegaron otras materias y otros cursos, y hacía falta un lugar donde encontrarlos: un instituto por el que pasear.",
+    "Para dar con ese entorno visual, su autor se apoyó en ChatGPT. Lo que empezó como una búsqueda de fondos para las actividades acabó en pasillos, bibliotecas, islas y ciudades medievales con vida propia.",
+    "El resultado es tan bonito que merecía un sitio donde mirarlo con calma. Por eso existe esta galería."
+  ],
+  "grupos": [
+    {
+      "id": "centro",
+      "titulo": "El instituto",
+      "componente": "El recorrido",
+      "creditos": "Ilustraciones de Jesús Briceño creadas con ayuda de IA. Las del pasillo de Primaria y las aulas de 5.º de Primaria y 2.º de ESO se hicieron con ChatGPT y Codex (OpenAI).",
+      "obras": [
+        {"archivo": "vistas/pasillo-anime.jpg", "titulo": "El pasillo de Secundaria", "alt": "Pasillo de instituto al atardecer con la puerta amarilla de 4.º de ESO al fondo, taquillas verdes y plantas"},
+        {"archivo": "vistas/Vista-salida-270.webp", "titulo": "El patio", "alt": "Pista de baloncesto con dos bancos de madera, árboles y un muro cubierto de hiedra"},
+        {"archivo": "vistas/Vista-uno-270.webp", "titulo": "La puerta del patio", "alt": "Salida acristalada al patio, con el cartel «Patio», dos macetas y la canasta al fondo"},
+        {"archivo": "vistas/Vista-primaria-0.webp", "titulo": "El vestíbulo", "alt": "Cruce de pasillos con carteles hacia el patio y Bachillerato, y una barrera de «En obras»"},
+        {"archivo": "vistas/Vista-primaria-90.webp", "titulo": "El mural del océano", "alt": "Mural con delfines, una tortuga y peces entre corales, junto a la puerta de 1.º de Primaria"},
+        {"archivo": "vistas/Vista-prim2-90.webp", "titulo": "El mural de la selva", "alt": "Puerta de 2.º de Primaria junto a un mural con un flamenco entre hojas tropicales"},
+        {"archivo": "vistas/Vista-prim3-90.webp", "titulo": "El mural del espacio", "alt": "Puerta de 3.º de Primaria junto a un mural con Saturno, la Tierra y un cometa"},
+        {"archivo": "vistas/Vista-prim4-90.webp", "titulo": "El mural de los inventos", "alt": "Puerta de 4.º de Primaria junto a un mural con un telescopio, un cohete, engranajes y una bombilla"},
+        {"archivo": "vistas/Vista-prim4-0.webp", "titulo": "El pasillo de Primaria", "alt": "Pasillo largo de Primaria con luz de tarde, ventanales al jardín y murales en la pared"},
+        {"archivo": "vistas/Vista-bachillerato-90.webp", "titulo": "El pasillo de Bachillerato", "alt": "Pasillo con un mural de ciencias a la izquierda y un átomo dibujado a la derecha"},
+        {"archivo": "aulas/aula-5primaria.webp", "titulo": "El aula de 5.º de Primaria", "alt": "Estanterías de Lengua, Matemáticas e Inglés con un teatrillo, un dragón y un autobús rojo"},
+        {"archivo": "aulas/aula-5primaria-este.webp", "titulo": "Ciencias y valores en 5.º", "alt": "Estanterías de Ciencias de la Naturaleza, Ciencias Sociales y Valores Cívicos con un volcán, un castillo y una balanza"},
+        {"archivo": "aulas/aula-2eso.webp", "titulo": "El aula de 2.º de ESO", "alt": "Estanterías de Lengua, Matemáticas e Inglés con una máquina de escribir, un robot y una cabina roja"},
+        {"archivo": "aulas/aula-anime.jpg", "titulo": "El aula de 4.º de ESO", "alt": "Estanterías de Lengua, Física y Matemáticas iluminadas por el sol de la tarde"},
+        {"archivo": "aulas/aula-ciencias.webp", "titulo": "El rincón de ciencias", "alt": "Estanterías de Geografía, Biología y Geología y Tecnología con un globo terráqueo, minerales y un robot"},
+        {"archivo": "aulas/aula-filosofia.jpg", "titulo": "El rincón de humanidades", "alt": "Estanterías de Historia, Filosofía y Arte con un velero, un busto clásico y una paleta de pintor"}
+      ]
+    },
+    {
+      "id": "lengua-5primaria",
+      "materia": "5-primaria/lengua",
+      "componente": "La biblioteca de los mundos perdidos",
+      "creditos": "Ilustraciones de Jesús Briceño creadas con ayuda de IA (ChatGPT).",
+      "obras": [
+        {"archivo": "biblioteca.webp", "titulo": "La biblioteca", "alt": "Tres libros grandes sobre atriles en una biblioteca de noche, con páginas que vuelan"},
+        {"archivo": "manana.webp", "titulo": "El libro del mañana", "alt": "Azotea con macetas en flor frente a una ciudad blanca con cascadas y un tren elevado"},
+        {"archivo": "recuerdos.webp", "titulo": "El libro de los recuerdos", "alt": "Estación antigua en otoño con un tren de vapor entre arces rojos"},
+        {"archivo": "bosque.webp", "titulo": "El libro del bosque", "alt": "Fuente de piedra al pie de un gran árbol, con nenúfares, cascadas y mariposas azules"},
+        {"archivo": "central.webp", "titulo": "La central de comunicaciones", "alt": "Mesa de mando con un globo terráqueo de luz azul, un micrófono y una antena al fondo"},
+        {"archivo": "teatro.webp", "titulo": "El teatro de las emociones", "alt": "Tres personajes disfrazados en un escenario: una ríe, otro se asusta y otro se seca la frente"},
+        {"archivo": "generador.webp", "titulo": "El generador de sílabas", "alt": "Máquina dorada con tres cubos de energía, uno naranja entre dos de color turquesa"},
+        {"archivo": "laboratorio.webp", "titulo": "El laboratorio de las palabras gemelas", "alt": "Libro abierto entre dos columnas de cristal, una de luz dorada y otra turquesa"},
+        {"archivo": "observatorio.webp", "titulo": "La máquina de las predicciones", "alt": "Observatorio con esferas y un barómetro ante una ciudad con sol a un lado y tormenta al otro"},
+        {"archivo": "dibujo.webp", "titulo": "El taller del dibujante", "alt": "Mesa de dibujo con una página de cómic, lápices, tinta y una ventana a la ciudad"},
+        {"archivo": "emisora.webp", "titulo": "La emisora del mañana", "alt": "Estudio de radio con micrófono, auriculares y mesa de mezclas al atardecer"},
+        {"archivo": "relojero.webp", "titulo": "El relojero del tiempo", "alt": "Taller con un gran reloj de péndulo, engranajes y un tren que pasa tras la ventana"},
+        {"archivo": "fabrica.webp", "titulo": "La fábrica de palabras", "alt": "Cintas transportadoras con bloques de colores alrededor de un libro del que crece un árbol"},
+        {"archivo": "casa.webp", "titulo": "La casa de las mil historias", "alt": "Casa abierta en sección, con biblioteca, teatro, despacho y salón, rodeada de otoño"},
+        {"archivo": "mimo.webp", "titulo": "El teatro sin palabras", "alt": "Dos marionetas actúan en un teatrillo de estación ante un público infantil"},
+        {"archivo": "desvan.webp", "titulo": "El diario del desván", "alt": "Diario en blanco sobre un baúl, con fotografías, una pluma y un tren al fondo"},
+        {"archivo": "montana.webp", "titulo": "La montaña de las tildes", "alt": "Sendero luminoso que sube desde un campamento hasta una cumbre nevada"},
+        {"archivo": "puente.webp", "titulo": "El puente de las vocales", "alt": "Puente colgante de madera sobre un río que lleva a una cueva de cristales azules"},
+        {"archivo": "alquimia.webp", "titulo": "El taller del alquimista", "alt": "Mesa mágica con un libro abierto, un cuenco de estrellas y una ventana redonda al bosque"},
+        {"archivo": "cueva.webp", "titulo": "La cueva de las leyendas", "alt": "Cueva con dibujos dorados que brillan en la roca junto a un río"},
+        {"archivo": "tiempo.webp", "titulo": "El árbol del tiempo", "alt": "Árbol enorme con un reloj en el tronco y hojas de varias estaciones"},
+        {"archivo": "vivero.webp", "titulo": "El vivero de los verbos", "alt": "Cuatro macetas que muestran cómo crece una planta, del brote a la flor"},
+        {"archivo": "mesa.webp", "titulo": "La mesa de lectura", "alt": "Escritorio con un libro en blanco, una lámpara de vidriera y un castillo bajo la luna"},
+        {"archivo": "camara.webp", "titulo": "La cámara secreta", "alt": "Puerta redonda de oro con piedras preciosas en una torre iluminada por la luna"},
+        {"archivo": "repaso.webp", "titulo": "El rincón de repaso", "alt": "Cuatro escenas de biblioteca: una bola de cristal, un pergamino, un escenario y un libro abierto"}
+      ]
+    },
+    {
+      "id": "matematicas-5primaria",
+      "materia": "5-primaria/matematicas",
+      "componente": "El archipiélago",
+      "creditos": "Ilustraciones de Jesús Briceño creadas con ayuda de IA (ChatGPT).",
+      "obras": [
+        {"archivo": "mapa.webp", "titulo": "El archipiélago", "alt": "Mapa con seis islas y un velero en el centro: castillo, mina, volcán, templo, ciudad y puerto"},
+        {"archivo": "reino.webp", "titulo": "El reino", "alt": "Ciudad de torres blancas y tejados azules vista desde un balcón con un libro abierto"},
+        {"archivo": "mina.webp", "titulo": "La mina", "alt": "Vagonetas con cristales turquesa, una torre de madera y un teleférico sobre el valle"},
+        {"archivo": "volcan.webp", "titulo": "El volcán", "alt": "Volcán de cristales violetas entre cascadas, con un catalejo en primer plano"},
+        {"archivo": "templo.webp", "titulo": "El templo", "alt": "Templo escalonado con un sol dorado entre cascadas y plantas tropicales"},
+        {"archivo": "ciudad.webp", "titulo": "La ciudad", "alt": "Ciudad con cúpulas, una pirámide y un acueducto, vista desde una mesa de arquitecto"},
+        {"archivo": "puerto.webp", "titulo": "El puerto", "alt": "Velero con un sol en la vela, un faro y puestos de fruta en el muelle"},
+        {"archivo": "barco.webp", "titulo": "El barco", "alt": "Cubierta de un velero con timón, brújula y un mapa del archipiélago"}
+      ]
+    },
+    {
+      "id": "sociales-5primaria",
+      "materia": "5-primaria/sociales",
+      "componente": "Los guardianes del tiempo",
+      "creditos": "Ilustraciones de Jesús Briceño creadas con ayuda de IA (ChatGPT). Los retratos y los lugares son recreaciones artísticas.",
+      "obras": [
+        {"archivo": "soc5-torre.webp", "titulo": "La torre del tiempo", "alt": "Sala con un gran reloj solar dorado, un mapa de la península, globos terráqueos y estanterías"},
+        {"archivo": "soc5-excavar.webp", "titulo": "La excavación", "alt": "Yacimiento arqueológico con cuadrículas de cuerda, herramientas y muros antiguos"},
+        {"archivo": "soc5-toledo.webp", "titulo": "Toledo", "alt": "Ciudad amurallada sobre un cerro, con un puente de piedra y el río"},
+        {"archivo": "soc5-taller.webp", "titulo": "El taller del orfebre", "alt": "Mesa con láminas de oro, perlas, gemas y un pequeño yunque junto al fuego"},
+        {"archivo": "soc5-estrecho.webp", "titulo": "El Estrecho", "alt": "Barcos de vela frente al peñón de Gibraltar entre la niebla"},
+        {"archivo": "soc5-puerta.webp", "titulo": "La puerta de la ciudad", "alt": "Puerta con arco de herradura en una muralla andalusí, con dos guardias"},
+        {"archivo": "soc5-medina.webp", "titulo": "La medina", "alt": "Calle estrecha de casas blancas con flores y un hombre que lleva una vasija"},
+        {"archivo": "soc5-zoco.webp", "titulo": "El zoco", "alt": "Mercado andalusí con higos, telas y cerámica, y un alminar al fondo"},
+        {"archivo": "soc5-huerta.webp", "titulo": "La huerta", "alt": "Huerta regada por una acequia, con una noria y la ciudad al fondo"},
+        {"archivo": "soc5-casa.webp", "titulo": "La casa andalusí", "alt": "Patio con un limonero y una fuente donde una mujer teje en un telar"},
+        {"archivo": "soc5-banos.webp", "titulo": "Los baños", "alt": "Sala de baños con vapor y luz que entra por lucernas en forma de estrella"},
+        {"archivo": "soc5-biblioteca.webp", "titulo": "La biblioteca de Córdoba", "alt": "Un copista escribe junto a una ventana al patio, entre estanterías llenas"},
+        {"archivo": "soc5-mezquita.webp", "titulo": "La mezquita de Córdoba", "alt": "Bosque de columnas con arcos rojos y blancos"},
+        {"archivo": "soc5-sala.webp", "titulo": "La sala de los mapas", "alt": "Mesa con pergaminos y una esfera armilar ante una vista de Córdoba"},
+        {"archivo": "soc5-ceca.webp", "titulo": "La ceca", "alt": "Taller donde se acuñan monedas, con martillo, cuños, balanza y horno"},
+        {"archivo": "soc5-valle.webp", "titulo": "El valle del norte", "alt": "Aldea de tejados de paja entre montañas verdes con niebla"},
+        {"archivo": "soc5-consejo.webp", "titulo": "El consejo del rey", "alt": "Mesa con un mapa y velas en una sala de piedra con vistas a las montañas"},
+        {"archivo": "soc5-granada.webp", "titulo": "Granada", "alt": "La Alhambra al atardecer con Sierra Nevada al fondo"},
+        {"archivo": "soc5-aldea.webp", "titulo": "La aldea", "alt": "Aldea medieval con un molino de agua, campos de trigo y huertos"},
+        {"archivo": "soc5-plaza.webp", "titulo": "La plaza del mercado", "alt": "Plaza de una villa con puestos de fruta, un burro y mucha gente"},
+        {"archivo": "soc5-forja.webp", "titulo": "La forja", "alt": "Un herrero golpea el hierro en el yunque mientras un aprendiz lo mira"},
+        {"archivo": "soc5-tejidos.webp", "titulo": "El puesto de tejidos", "alt": "Telas bordadas, una capa y lana en un puesto del mercado"},
+        {"archivo": "soc5-salon.webp", "titulo": "El salón del castillo", "alt": "Salón con chimenea, tapices y una mesa larga junto a ventanales góticos"},
+        {"archivo": "soc5-camara.webp", "titulo": "La cámara del castillo", "alt": "Dormitorio con una cama con dosel rojo, un arcón pintado y un tapiz"},
+        {"archivo": "soc5-hogar.webp", "titulo": "La casa campesina", "alt": "Habitación humilde con el fuego encendido, un camastro y pocos muebles"},
+        {"archivo": "soc5-comida.webp", "titulo": "La comida", "alt": "Pan, lentejas, uvas, cebollas y una jarra sobre una mesa de madera"},
+        {"archivo": "soc5-claustro.webp", "titulo": "El claustro", "alt": "Una monja copia un manuscrito iluminado junto a un jardín con fuente"},
+        {"archivo": "soc5-roman.webp", "titulo": "La iglesia románica", "alt": "Iglesia de piedra con muros gruesos, ábside redondo y torre baja"},
+        {"archivo": "soc5-naveR.webp", "titulo": "El interior románico", "alt": "Nave en penumbra con arcos de medio punto y pequeñas ventanas"},
+        {"archivo": "soc5-gotic.webp", "titulo": "La catedral gótica", "alt": "Catedral con arbotantes, un gran rosetón y torres puntiagudas"},
+        {"archivo": "soc5-naveG.webp", "titulo": "El interior gótico", "alt": "Nave altísima con vidrieras de colores y bóvedas de crucería"},
+        {"archivo": "soc5-peregrino.webp", "titulo": "El Camino de Santiago", "alt": "Peregrino con bastón y concha ante un puente de piedra al atardecer"},
+        {"archivo": "soc5-ayer.webp", "titulo": "Mayrit, ayer", "alt": "Muralla de Mayrit en el siglo IX sobre un cerro con caminantes"},
+        {"archivo": "soc5-hoy.webp", "titulo": "Madrid, hoy", "alt": "Restos de la muralla en un parque con flores y la catedral de la Almudena al fondo"},
+        {"archivo": "soc5-leovigildo.webp", "titulo": "Leovigildo", "alt": "Retrato imaginado de Leovigildo, con melena gris, diadema y capa roja"},
+        {"archivo": "soc5-recaredo.webp", "titulo": "Recaredo", "alt": "Retrato imaginado de Recaredo, con diadema, capa verde y una cruz dorada"},
+        {"archivo": "soc5-recesvinto.webp", "titulo": "Recesvinto", "alt": "Retrato imaginado de Recesvinto, con capa morada y un códice en la mano"},
+        {"archivo": "soc5-pelayo.webp", "titulo": "Pelayo", "alt": "Retrato imaginado de Pelayo, con barba oscura y capa verde"},
+        {"archivo": "soc5-alfonso.webp", "titulo": "Alfonso VI", "alt": "Retrato imaginado de Alfonso VI, con barba gris, corona y capa roja"},
+        {"archivo": "soc5-fernando.webp", "titulo": "Fernando III", "alt": "Retrato imaginado de Fernando III, con corona y capa azul con castillos"},
+        {"archivo": "soc5-jaime.webp", "titulo": "Jaime I", "alt": "Retrato imaginado de Jaime I, con melena rubia, cota de malla y barras rojas y doradas"},
+        {"archivo": "soc5-isabel.webp", "titulo": "Isabel I", "alt": "Retrato imaginado de Isabel I, con corona y velo blanco bordado"},
+        {"archivo": "soc5-catolico.webp", "titulo": "Fernando II", "alt": "Retrato imaginado de Fernando II, con gorra negra, pieles y collar de oro"},
+        {"archivo": "soc5-noble.webp", "titulo": "La señora de la villa", "alt": "Mujer noble con velo de encaje, collar y vestido rojo bordado"},
+        {"archivo": "soc5-abadesa.webp", "titulo": "La abadesa", "alt": "Abadesa con hábito negro y un libro entre las manos"},
+        {"archivo": "soc5-caballero.webp", "titulo": "El caballero", "alt": "Caballero joven con cota de malla y un castillo bordado en la túnica"},
+        {"archivo": "soc5-mercader.webp", "titulo": "La mercader", "alt": "Mujer con tocado blanco que lleva telas dobladas"},
+        {"archivo": "soc5-herrero.webp", "titulo": "El herrero", "alt": "Herrero con barba, delantal de cuero y un martillo al hombro"},
+        {"archivo": "soc5-campesina.webp", "titulo": "La campesina", "alt": "Campesina con trenza y un haz de trigo"},
+        {"archivo": "soc5-chico.webp", "titulo": "El chico de la aldea", "alt": "Niño sonriente con capucha de color ocre"},
+        {"archivo": "soc5-lugar0.webp", "titulo": "Castillo de los Mendoza", "alt": "Castillo de Manzanares el Real con torres redondas y una galería de arcos"},
+        {"archivo": "soc5-lugar1.webp", "titulo": "La villa amurallada", "alt": "Muralla de Buitrago del Lozoya reflejada en el río"},
+        {"archivo": "soc5-lugar2.webp", "titulo": "Castillo de la Coracera", "alt": "Torre del homenaje del castillo de San Martín de Valdeiglesias entre pinos"},
+        {"archivo": "soc5-lugar3.webp", "titulo": "Alcalá la Vieja", "alt": "Restos de una torre andalusí sobre el valle del Henares"},
+        {"archivo": "soc5-lugar4.webp", "titulo": "La atalaya de El Vellón", "alt": "Torre de vigilancia redonda sobre unas rocas"},
+        {"archivo": "soc5-lugar5.webp", "titulo": "Santa María de El Paular", "alt": "Monasterio con una torre de aguja entre los bosques de la sierra"}
+      ]
+    },
+    {
+      "id": "matematicas-2eso",
+      "materia": "2-eso/matematicas",
+      "componente": "La fábrica de números",
+      "creditos": "Ilustraciones de Jesús Briceño creadas con ayuda de IA (ChatGPT).",
+      "obras": [
+        {"archivo": "fabrica.webp", "titulo": "La fábrica", "alt": "Nave de fábrica con un ascensor amarillo, una mesa de fichas y una máquina roja de multiplicar y dividir"},
+        {"archivo": "cabina.webp", "titulo": "El ascensor", "alt": "Interior amarillo de un ascensor con un pequeño robot flotando ante las puertas"},
+        {"archivo": "mesa.webp", "titulo": "La mesa de fichas", "alt": "Mesa verde con fichas rojas de restar y fichas verdes de sumar"},
+        {"archivo": "signos.webp", "titulo": "La máquina de los signos", "alt": "Máquina roja con dos engranajes dorados, uno de multiplicar y otro de dividir"},
+        {"archivo": "clasificacion.webp", "titulo": "La sala de clasificación", "alt": "Tres máquinas en fila: un reloj azul, un túnel turquesa y una criba amarilla"},
+        {"archivo": "produccion.webp", "titulo": "La sala de producción", "alt": "Un árbol de tuberías, una cinta con cajas y un mecanismo de engranajes"},
+        {"archivo": "obrador.webp", "titulo": "El obrador", "alt": "Cocina con horno de leña, masa, tomates y un panel de barras de colores"},
+        {"archivo": "geometria.webp", "titulo": "El taller de geometría", "alt": "Mesa de taller con una balanza, piezas geométricas y azulejos decorados"},
+        {"archivo": "mercado.webp", "titulo": "El mercado", "alt": "Mercado cubierto con una caja registradora, un microscopio y depósitos de colores"},
+        {"archivo": "central.webp", "titulo": "La central de energía", "alt": "Reactor de luz turquesa en una central de estilo modernista"}
+      ]
+    },
+    {
+      "id": "fisica-4eso",
+      "materia": "4-eso/fisica",
+      "componente": "El laboratorio",
+      "creditos": "Ilustraciones de Jesús Briceño creadas con ayuda de IA.",
+      "obras": [
+        {"archivo": "escena-0.webp", "titulo": "El espacio", "alt": "Nebulosa azul y violeta con una estrella brillante"},
+        {"archivo": "escena-1.webp", "titulo": "El circuito", "alt": "Pista de carreras al atardecer junto a una bahía, con un castillo y una montaña nevada"},
+        {"archivo": "escena-2.webp", "titulo": "El acantilado", "alt": "Pradera entre dos paredes de roca con un valle profundo al fondo"},
+        {"archivo": "escena-3.webp", "titulo": "El taller del robot", "alt": "Banco de trabajo con un brazo robótico amarillo y luz de tarde"},
+        {"archivo": "escena-4.webp", "titulo": "El gimnasio", "alt": "Pabellón de baloncesto con grandes ventanales y rayos de sol"},
+        {"archivo": "escena-5.webp", "titulo": "La mesa del laboratorio", "alt": "Mesa de madera con una regla metálica ante una pizarra y material de vidrio"},
+        {"archivo": "escena-6.webp", "titulo": "El taller de bicicletas", "alt": "Taller con cuadros de bicicleta de colores colgados en la pared"}
+      ]
+    },
+    {
+      "id": "filosofia-4eso",
+      "materia": "4-eso/filosofia",
+      "componente": "El café filosófico",
+      "creditos": "Ilustraciones de Jesús Briceño creadas con ayuda de IA. Los retratos son recreaciones artísticas.",
+      "obras": [
+        {"archivo": "0.jpg", "titulo": "El café", "alt": "Café de época con mesas de mármol, sillas verdes, plantas y una biblioteca"},
+        {"archivo": "epocas.jpg", "titulo": "Cuatro épocas", "alt": "Cuatro viñetas: pensadores griegos, un estudioso ante una tormenta, una persona que examina su móvil con una lupa y una asamblea en clase"},
+        {"archivo": "1.jpg", "titulo": "Los tres de la sospecha", "alt": "Lámina con tres gestos de cada pensador: Marx, Nietzsche y Freud"},
+        {"archivo": "dibujos.jpg", "titulo": "Marx, Nietzsche y Freud a boli", "alt": "Tres retratos a línea azul de Marx, Nietzsche y Freud"}
+      ]
+    },
+    {
+      "id": "lengua-4eso",
+      "materia": "4-eso/lengua",
+      "componente": "Nueve plumas",
+      "creditos": "Ilustraciones de Jesús Briceño creadas con ayuda de IA (ChatGPT). Los retratos son recreaciones artísticas.",
+      "obras": [
+        {"archivo": "autores.jpg", "titulo": "Nueve plumas", "alt": "Lámina con los retratos de Moratín, Espronceda, Bécquer, Rosalía de Castro, Larra, Zorrilla, Galdós, Pardo Bazán y Clarín"}
+      ]
+    }
+  ]
+}
