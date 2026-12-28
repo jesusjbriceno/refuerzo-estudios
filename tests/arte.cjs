@@ -48,7 +48,8 @@ async function visor(browser){
   await page.waitForFunction(()=>document.querySelector('.visor img').naturalWidth>0)
   await page.keyboard.press('Escape')
   await page.waitForFunction(()=>!document.querySelector('.visor').open)
-  assert.equal(await cuadros.nth(1).evaluate(a=>a===document.activeElement),true,'el foco vuelve al último cuadro visto')
+  // El foco vuelve al último cuadro visto; el evento close llega después de cerrarse.
+  await page.waitForFunction(()=>document.querySelectorAll('[data-obra]')[1]===document.activeElement,null,{timeout:5000})
   // Todas las imágenes cargan y ninguna desborda en un móvil de 360 px.
   await page.setViewportSize({width:360,height:740})
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'sin desbordamiento a 360 px')
