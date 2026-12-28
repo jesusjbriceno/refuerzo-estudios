@@ -57,6 +57,7 @@ const grupos=await Promise.all(galeria.grupos.map(async g=>({...g,obras:await Pr
 <dialog class="visor" aria-labelledby="visor-titulo">
 <div class="visor-barra"><h2 id="visor-titulo"></h2><button type="button" data-visor="cerrar" aria-label="Cerrar">✕</button></div>
 <img alt="">
+<div class="visor-fallo" role="alert" hidden><p>No se ha podido cargar esta ilustración. Si no tienes conexión, inténtalo de nuevo cuando la recuperes.</p><button type="button" data-visor="0">Reintentar</button></div>
 <div class="visor-barra"><button type="button" data-visor="-1">← Anterior</button><span class="visor-cuenta" aria-live="polite"></span><button type="button" data-visor="1">Siguiente →</button></div>
 </dialog>
 </Documento>

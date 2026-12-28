@@ -61,6 +61,35 @@ async function visor(browser){
   await page.close()
 }
 
+// Una ilustración que no carga se explica y se puede reintentar sin cerrar el visor.
+async function falloDeCarga(browser){
+  const srv=await servir()
+  const contexto=await browser.newContext({viewport:{width:360,height:740},reducedMotion:'reduce',serviceWorkers:'block'})
+  try{
+    const page=await contexto.newPage()
+    await page.goto(srv.base+'arte/index.html')
+    const cuadros=page.locator('[data-obra]')
+    const aviso=page.locator('.visor-fallo')
+    await cuadros.first().click()
+    await page.waitForFunction(()=>document.querySelector('.visor img').naturalWidth>0)
+    assert.equal(await aviso.isVisible(),false)
+    await contexto.setOffline(true)
+    await page.keyboard.press('ArrowLeft')
+    await aviso.waitFor()
+    assert.equal(await aviso.locator('p').innerText(),'No se ha podido cargar esta ilustración. Si no tienes conexión, inténtalo de nuevo cuando la recuperes.')
+    assert.equal(await page.locator('.visor img').isVisible(),false,'no se ve la imagen rota')
+    if(process.env.CAPTURA)await page.screenshot({path:process.env.CAPTURA})
+    await contexto.setOffline(false)
+    const titulo=await page.innerText('.visor h2')
+    await aviso.locator('button').click()
+    await page.locator('.visor img').waitFor()
+    assert.equal(await aviso.isVisible(),false)
+    assert.equal(await page.innerText('.visor h2'),titulo,'reintenta la misma ilustración')
+    await page.keyboard.press('ArrowRight')
+    assert.match(await page.innerText('.visor-cuenta'),/^1 de /,'el teclado sigue funcionando tras reintentar')
+  }finally{await contexto.close();await srv.cerrar()}
+}
+
 async function sinConexion(browser){
   const srv=await servir()
   const contexto=await browser.newContext({reducedMotion:'reduce'})
@@ -83,6 +112,6 @@ async function sinConexion(browser){
 
 (async()=>{
   const browser=await chromium.launch({executablePath:process.env.CHROME_PATH})
-  try{await visor(browser);await sinConexion(browser);console.log('Galería de arte comprobada')}
+  try{await visor(browser);await falloDeCarga(browser);await sinConexion(browser);console.log('Galería de arte comprobada')}
   finally{await browser.close()}
 })().catch(error=>{console.error(error);process.exitCode=1})

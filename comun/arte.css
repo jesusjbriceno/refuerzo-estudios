@@ -27,6 +27,9 @@
 .visor::backdrop{background:#050b10e0}
 .visor h2{margin:0;font-size:18px;color:inherit}
 .visor img{display:block;flex:0 1 auto;min-height:0;max-width:100%;max-height:calc(96dvh - 170px);margin:auto;object-fit:contain}
+.visor [hidden]{display:none}
+.visor-fallo{margin:auto;padding:32px 12px;text-align:center}
+.visor-fallo p{max-width:44ch;margin:0 auto 16px;color:inherit}
 .visor-barra{display:flex;align-items:center;justify-content:space-between;gap:12px}
 
 @media(max-width:899px){.obra{grid-column:span 6}.obra.retrato{grid-column:span 3}}
