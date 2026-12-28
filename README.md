@@ -79,7 +79,7 @@ Las simulaciones usan modelos ideales. Algunas escalas de espacio y tiempo se ad
 
 ### Progreso y privacidad
 
-En Física, Matemáticas B y Biología y Geología, pulsa **Guardar en este navegador** para activar el guardado en la página. Al volver, pulsa **Recuperar progreso**. Se conservan el último tema y los resultados de los retos. **Repasar fallos** lleva a un reto pendiente de corrección. Matemáticas también guarda los niveles superados y los talleres completados del desafío. Al reanudar, el ejercicio se genera de nuevo.
+En Física, Matemáticas B y Biología y Geología, pulsa **Guardar mi progreso** para activar el guardado en la página. Al volver, pulsa **Recuperar**. Se conservan el último tema y los resultados de los retos. **Repasar fallos** lleva a un reto pendiente de corrección. Matemáticas también guarda los niveles superados y los talleres completados del desafío. Al reanudar, el ejercicio se genera de nuevo.
 
 En Filosofía activa el guardado desde **Mi cuaderno**. Las actividades completadas se recuperan automáticamente al volver. Las respuestas del simulacro y los textos libres son temporales.
 

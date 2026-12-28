@@ -91,15 +91,12 @@ test('Las pruebas del núcleo sirven para otro centro',t=>{
   const tmp=copiarProyecto()
   t.after(()=>rmSync(tmp,{recursive:true,force:true}))
   crearCentro(tmp)
-  // Una materia propia elige su acento.
-  const manifiesto=join(tmp,MATERIA,'primer-trimestre/materia.json')
-  writeFileSync(manifiesto,JSON.stringify({...JSON.parse(readFileSync(manifiesto,'utf8')),acento:'#123456'}))
-  // Y otra materia nueva, escrita con la API, que pide girar el móvil.
+  // Su única materia es nueva, escrita con la API: ninguna prueba puede depender de las de este centro.
   cpSync('tests/fixtures/materia-api',join(tmp,'4-eso/musica/primer-trimestre'),{recursive:true})
-  editarCentro(tmp,'catalogo.json',c=>c.materias.push({curso:'4-eso',id:'musica',nombre:'Arte & Música',marca:'Mús.',
+  editarCentro(tmp,'catalogo.json',c=>{c.materias=[{curso:'4-eso',id:'musica',nombre:'Arte & Música',marca:'Mús.',
     descripcion:'Ritmo & «compás».',hash:'musica',
-    entregas:[{trimestre:'primer-trimestre',datos:['banco'],recursos:['api.css','experiencia.js','banco.json']}]}))
-  editarCentro(tmp,'interacciones.json',i=>i.puestos.push({materia:'4-eso/musica',nodo:'3',rumbo:0,pin:[10,90],accion:'musica',orden:90}))
+    entregas:[{trimestre:'primer-trimestre',datos:['banco'],recursos:['api.css','experiencia.js','banco.json']}]}]})
+  editarCentro(tmp,'interacciones.json',i=>{i.puestos=[{materia:'4-eso/musica',nodo:'3',rumbo:0,pin:[10,90],accion:'musica',orden:90}]})
   for(const ruta of ['tests','docs','modelo','.env.example'])cpSync(ruta,join(tmp,ruta),{recursive:true,filter:origen=>!origen.includes('node_modules')})
   const nucleo=readdirSync('tests').filter(n=>n.endsWith('.test.mjs')&&n!=='centro-propio.test.mjs').map(n=>'tests/'+n)
   const env=entorno({CENTRO:ID})

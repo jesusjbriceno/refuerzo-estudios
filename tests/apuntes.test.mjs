@@ -177,6 +177,3 @@ test('Los apuntes de Matemáticas B no repiten los ejercicios de práctica ni de
   assert.ok(paginas.ruffini.ejemplo.includes('x² − 5x + 6'))
   assert.ok(!paginas.ruffini.ejemplo.includes('x³'))
 })
-
-// tests/camino-de-clase/apuntes.cjs abre los apuntes de cada actividad de estas listas. Aquí se comprueba
-// que las listas incluyen todas las actividades publicadas de 4.º ESO.

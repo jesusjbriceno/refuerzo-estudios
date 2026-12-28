@@ -68,6 +68,7 @@ test('El modo sin conexión versiona las vistas y usa todas las ilustraciones de
 })
 
 test('Física no conserva el panel propio que sustituyó el cuaderno',()=>{
-  const cuerpo=read('4-eso/fisica/primer-trimestre/cuerpo.html')
+  const m=entregas.find(e=>e.id==='fisica')
+  const cuerpo=cuerpoMateria(m,read('4-eso/fisica/primer-trimestre/cuerpo.html'))
   for(const id of ['progress','meter','score'])assert.ok(!cuerpo.includes('id="'+id+'"'),id)
 })
