@@ -30,7 +30,7 @@ Todas las páginas se compilan con Astro: la portada en `src/pages/index.astro`,
 
 ## Datos de un centro
 
-Cada centro describe sus datos en `centros/<id>/` con cuatro archivos JSON:
+Cada centro describe sus datos en `centros/<id>/` con cuatro archivos JSON, y un quinto opcional para la [galería de arte](#galería-de-arte):
 
 - [centro.json](../centros/camino-de-clase/centro.json): identidad del centro (nombre, dirección web, año, autoría y repositorio).
 - [navegacion.json](../centros/camino-de-clase/navegacion.json): plano del recorrido, salas, nodos, vistas, bloqueos y etiquetas de sus salidas.
@@ -38,6 +38,16 @@ Cada centro describe sus datos en `centros/<id>/` con cuatro archivos JSON:
 - [catalogo.json](../centros/camino-de-clase/catalogo.json): cursos, periodos y materias (datos académicos, entregas y compatibilidad del progreso). Los planes didácticos viven junto al contenido, en `4-eso/<materia>/plan.json`, y el catálogo los referencia.
 
 El núcleo (`recorrido/*`, `comun/*` y `scripts/*`) no contiene datos de un centro concreto: los esquemas y el adaptador están en [scripts/esquemas.mjs](../scripts/esquemas.mjs), y `src/content.config.ts` los carga como colección de Astro. [src/pages/index.astro](../src/pages/index.astro) usa `cargarCentro(dirCentro)` y `planoCentro` para incrustar en la portada, dentro de `<script type="application/json" id="plano">`, el motor de `aMotor(navegacion)`, las salas y sus fondos, las salidas con sus etiquetas y retrocesos, las zonas, los pines de navegación y las próximas. El plano escapa `<` y funciona desde `file://` sin `fetch`. `npm run build` rechaza con un mensaje en español que nombra la ruta cualquier dato inválido o incoherente del centro seleccionado. El registro de materias se construye en `comun/materias.js` a partir de `catalogo.json` y de los `puestos` de `interacciones.json`. La portada incrusta el catálogo y los puestos con `bloquesCatalogo(datosCentro)` y el plano con `bloquePlano(plano)`, y el layout `Materia.astro` los incrusta en cada página de entrega; así funcionan también desde `file://` sin `fetch`.
+
+### Galería de arte
+
+`centros/<id>/arte.json` es opcional. Si existe, la compilación genera `/arte/` con [src/pages/[arte]/index.astro](../src/pages/[arte]/index.astro) y el pie de todas las páginas enlaza «Arte de <nombre del centro>». Sin el archivo no hay página ni enlace.
+
+- `introduccion`: lista de párrafos.
+- `grupos`: cada sala de la galería, con `id`, `creditos`, `obras` y, si quieres, `componente`. Un grupo indica `materia` (`<curso>/<id>`) y toma de ahí su título y su enlace, o indica `titulo` si no pertenece a ninguna materia.
+- `obras`: `archivo`, `titulo` y `alt`. La ruta es relativa a la carpeta de la primera entrega de la materia; en los grupos con `titulo`, a la raíz del repositorio.
+
+[scripts/arte.mjs](../scripts/arte.mjs) valida los datos. La galería solo enseña imágenes que ya se publican: si falta alguna en los `recursos` de su materia o en el plano, la compilación se detiene y la nombra. La página se precarga con el núcleo, pero sus ilustraciones solo se descargan al pulsar **Guardar la galería para verla sin conexión**.
 
 ## Compilación con Astro (en transición)
 
@@ -68,7 +78,7 @@ Las páginas de error se generan con enlaces absolutos porque Nginx las sirve en
 
 ## Uso sin conexión
 
-`scripts/distribuir.mjs` genera `sw.js` en la raíz de la salida combinando la plantilla `scripts/sw.template.js` con un inventario incrustado: `version`, `nucleo` (el recorrido, las hojas y los recursos del pasillo, además de la portada, la ayuda y la privacidad) y `materias` (la página de cada entrega y sus recursos declarados, con los nombres con hash de CSS y JS). La versión resume la plantilla, las listas y una huella del contenido de cada archivo, así que cambia aunque se modifique un recurso sin hash. `sw.js` conserva siempre la URL estable `/sw.js` y Nginx la sirve con `Cache-Control: no-cache`.
+`scripts/distribuir.mjs` genera `sw.js` en la raíz de la salida combinando la plantilla `scripts/sw.template.js` con un inventario incrustado: `version`, `nucleo` (el recorrido, las hojas y los recursos del pasillo, además de la portada, la ayuda, la galería y la privacidad) y `materias` (las imágenes de la galería, y la página de cada entrega y sus recursos declarados, con los nombres con hash de CSS y JS). La versión resume la plantilla, las listas y una huella del contenido de cada archivo, así que cambia aunque se modifique un recurso sin hash. `sw.js` conserva siempre la URL estable `/sw.js` y Nginx la sirve con `Cache-Control: no-cache`.
 
 El service worker (`scope` en la raíz del sitio) precarga `nucleo` en `caminodeclase-<version>` al instalarse, incluidos los recursos compartidos `comun/apuntes.*` y el resto de hojas y scripts del núcleo. Las navegaciones y el HTML usan red primero con un límite de 4 segundos: si la red falla o se queda colgada, abre la copia guardada; sin copia devuelve un aviso mínimo que enlaza a la ayuda. Las hojas y scripts con hash, imágenes, fuentes y JSON usan caché primero y luego red, guardando solo respuestas correctas del mismo origen. No intercepta peticiones de otro origen, métodos distintos de GET ni `/salud`.
 

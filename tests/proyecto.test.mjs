@@ -40,7 +40,7 @@ test('el plan publicado de Física apunta a recursos reales',()=>{
   for(const id of temas) assert.ok(existsSync(path+plan.recursos[id]),id)
 })
 test('los enlaces locales de las guías y las imágenes existen',()=>{
-  for(const file of ['README.md','README.en.md','CONTRIBUTING.md','ROADMAP.md','SECURITY.md','CODE_OF_CONDUCT.md','docs/arquitectura.md','docs/demo.md','docs/despliegue.md','docs/privacidad.md','docs/releases.md']){
+  for(const file of ['README.md','README.en.md','CONTRIBUTING.md','ROADMAP.md','SECURITY.md','CODE_OF_CONDUCT.md','docs/arquitectura.md','docs/demo.md','docs/prompts/README.md','docs/despliegue.md','docs/privacidad.md','docs/releases.md']){
     for(const [,link] of read(file).matchAll(/\]\(([^)#]+)(?:#[^)]*)?\)/g)){
       if(!link.includes('://')) assert.ok(existsSync(resolve(dirname(file),link)),file+' → '+link)
     }

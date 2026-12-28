@@ -71,10 +71,10 @@ test('distribuir genera sw.js con inventario completo y nombre estable',()=>{
       for(const fondo of new Set(Object.values(sala.fondos)))
         assert.ok(nucleo.has(fondo),'núcleo: '+fondo)
     for(const ruta of inventario.nucleo){
-      if(['index.html','ayuda/index.html','privacidad/index.html'].includes(ruta))continue // las genera Astro después de distribuir
+      if(['index.html','ayuda/index.html','arte/index.html','privacidad/index.html'].includes(ruta))continue // las genera Astro después de distribuir
       assert.ok(existsSync(join(destino,ruta)),'núcleo existente: '+ruta)
     }
-    assert.deepEqual(Object.keys(inventario.materias).sort(),registro.entregas.map(m=>m.href).sort())
+    assert.deepEqual(Object.keys(inventario.materias).sort(),['arte/index.html',...registro.entregas.map(m=>m.href)].sort())
     for(const m of registro.entregas){
       const lista=inventario.materias[m.href]
       assert.ok(lista.includes(m.href),m.href+' contiene su página')

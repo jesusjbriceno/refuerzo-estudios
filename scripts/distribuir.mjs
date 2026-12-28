@@ -1,6 +1,7 @@
 import registro from '../comun/materias.js'
 import {cargarCentro,planoCentro} from './esquemas.mjs'
 import {dirCentro} from './centro.mjs'
+import {archivosArte,cargarArte,rutaArte} from './arte.mjs'
 import {datosPrivacidad} from './privacidad.mjs'
 import {createHash} from 'node:crypto'
 import {copyFileSync, mkdirSync, readdirSync, readFileSync, writeFileSync} from 'node:fs'
@@ -72,13 +73,17 @@ const versiones=Object.fromEntries(urlsPlano.filter(url=>url.includes('?v=')).ma
 const {entregas}=registro
 const files=[
   ...entregas.flatMap(m=>m.recursos.map(name=>join(dirname(m.href),name))),
-  'comun/documento.css',
+  'comun/documento.css','comun/arte.css','comun/arte.js',
   'comun/controles.css','comun/movil.css','comun/apuntes.css','comun/compatibilidad.js','comun/materias.js','comun/progreso.js','comun/cuaderno.js','comun/materia.js','comun/apuntes.js','comun/sinconexion.js',
   'comun/fuentes/Kalam-Regular.ttf','comun/fuentes/OFL.txt',
   ...vistasPlano,'recorrido/recorrido.js','recorrido/instituto.css','recorrido/motor.js','logo.webp','favicon.svg',
   'vistas/pasillo-anime.jpg',
   'LICENSE','LICENSE-CONTENT.md','NOTICE','VERSION'
 ]
+const arte=cargarArte(dirCentro,entregas)
+const publicados=new Set(files.map(file=>aPosix(normalize(file))))
+const sinPublicar=archivosArte(arte).filter(archivo=>!publicados.has(archivo))
+if(sinPublicar.length)throw Error('La galería usa imágenes que no se publican: '+sinPublicar.join(', '))
 for(const file of files)mkdirSync(join(destino,dirname(file)),{recursive:true})
 // Cada cambio de CSS o JS recibe una URL nueva incluso si el proxy ignora la query.
 const salidas=new Map()
@@ -105,12 +110,15 @@ const nucleo=unicos([
   ...fuentesCss,
   ...vistasPlano,
   'vistas/pasillo-anime.jpg',
-  'ayuda/index.html','privacidad/index.html'
+  'ayuda/index.html','privacidad/index.html',
+  ...arte?[rutaArte]:[]
 ].map(salidaDe))
 const materiasInventario=Object.fromEntries(entregas.map(m=>[
   aPosix(m.href),
   unicos([salidaDe(m.href),...m.recursos.map(name=>salidaDe(join(dirname(m.href),name)))])
 ]))
+// Las ilustraciones de la galería solo se descargan si alguien pulsa su botón, como las materias.
+if(arte)materiasInventario[rutaArte]=[rutaArte,...archivosArte(arte)]
 const plantillaSw=readFileSync('scripts/sw.template.js','utf8')
 const datosCentroFuentes=['centro.json','navegacion.json','interacciones.json','catalogo.json'].map(nombre=>join(dirCentro,nombre))
 const leerFuentes=rutas=>rutas.map(ruta=>readFileSync(ruta,'utf8')).join('\0')
@@ -125,11 +133,13 @@ const fuentesPortada=leerFuentes(['src/pages/index.astro','scripts/plantilla.mjs
 const fuentesAyuda=leerFuentes(['src/pages/ayuda/index.astro','src/layouts/Documento.astro','scripts/plantilla.mjs',...datosCentroFuentes])
 // La política publicada depende también de sus datos y su fecha: si cambian, cambia la versión de sw.js.
 const fuentesPrivacidad=leerFuentes(['src/pages/privacidad/index.astro','scripts/privacidad.mjs','scripts/plantilla.mjs',...datosCentroFuentes])+'\0'+JSON.stringify(privacidad)
+const fuentesArte=arte&&leerFuentes(['src/pages/[arte]/index.astro','src/layouts/Documento.astro','scripts/arte.mjs','scripts/plantilla.mjs',join(dirCentro,'arte.json'),...datosCentroFuentes])
 const archivos=new Map()
 for(const ruta of new Set([...nucleo,...Object.values(materiasInventario).flat()])){
   if(ruta==='index.html') archivos.set(ruta,fuentesPortada)
   else if(ruta==='ayuda/index.html') archivos.set(ruta,fuentesAyuda)
   else if(ruta==='privacidad/index.html') archivos.set(ruta,fuentesPrivacidad)
+  else if(ruta===rutaArte) archivos.set(ruta,fuentesArte)
   else if(fuentesMateria.has(ruta)) archivos.set(ruta,fuentesMateria.get(ruta))
   else archivos.set(ruta,readFileSync(join(destino,ruta)))
 }
