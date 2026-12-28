@@ -1,7 +1,8 @@
 import {createHash} from 'node:crypto'
 import {readFileSync} from 'node:fs'
 import {basename,dirname,join,normalize} from 'node:path'
-import {centro} from './centro.mjs'
+import {centro,hayArte} from './centro.mjs'
+import {rutaArte} from './arte.mjs'
 import {cargarMateria,validarPlantillas} from './esquemas.mjs'
 
 // Núcleo: el proyecto del que parte cualquier centro. Cada fork cambia centros/<id>/centro.json, no esto.
@@ -12,10 +13,11 @@ const logo=readFileSync('logo.webp')
 const version=readFileSync('VERSION','utf8').trim()
 export const versionLogo=createHash('sha1').update('blob '+logo.length+'\0').update(logo).digest('hex').slice(0,8)
 const enlace=(url,texto)=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+texto+'</a>'
-export function pieSitio(base,datos=centro){
+export function pieSitio(base,datos=centro,arte=hayArte){
   const creditos=[
     enlace(datos.autoria.url,datos.autoria.nombre),
     enlace(base+'ayuda/index.html','Ayuda'),
+    ...arte?[enlace(base+rutaArte,'Arte de '+datos.nombre)]:[],
     enlace(base+'privacidad/index.html','Privacidad'),
     enlace(datos.repositorio,'GitHub'),
     enlace(base+'LICENSE','Apache 2.0'),

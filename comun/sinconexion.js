@@ -14,7 +14,9 @@
     return new URL(base || './', location.href).href;
   }
 
-  function hrefMateria() {
+  // La galería indica su página en data-pagina; una materia, en data-entrega.
+  function hrefMateria(boton) {
+    if (boton && boton.dataset.pagina) return boton.dataset.pagina;
     const fuente = document.querySelector('script[data-entrega]');
     if (fuente && fuente.dataset.entrega) return fuente.dataset.entrega;
     if (document.body && document.body.classList.contains('pagina-materia')) {
@@ -65,7 +67,8 @@
   function iniciar() {
     const boton = document.querySelector('.guardar-materia');
     const estado = document.querySelector('.estado-guardado');
-    const etiqueta = 'Llevarme la materia para estudiar sin conexión';
+    const etiqueta = (boton && boton.dataset.etiqueta) || 'Llevarme la materia para estudiar sin conexión';
+    const guardado = (boton && boton.dataset.guardado) || 'La materia está guardada para estudiar sin conexión.';
     const ponerBoton = texto => {
       if (!boton) return;
       const span = boton.querySelector('span');
@@ -84,7 +87,7 @@
       registro.catch(() => {});
       return;
     }
-    const href = hrefMateria();
+    const href = hrefMateria(boton);
     const activar = () => {
       boton.hidden = false;
       if (!href) return;
@@ -113,7 +116,7 @@
         boton.disabled = false;
         if (datos && datos.ok) {
           ponerBoton('Disponible sin conexión ✓');
-          ponerEstado('La materia está guardada para estudiar sin conexión.');
+          ponerEstado(guardado);
         } else {
           ponerBoton(etiqueta);
           ponerEstado('No se ha podido guardar. Inténtalo con conexión.');
