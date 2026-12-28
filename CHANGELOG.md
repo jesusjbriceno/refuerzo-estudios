@@ -4,6 +4,7 @@
 
 - Nueva materia: Ciencias Sociales de 5.º de Primaria (primer trimestre), «Los guardianes del tiempo». Siete viajes por la Edad Media (Toledo, al-Ándalus, Córdoba, los reinos del norte, la villa, el Camino de Santiago y Mayrit) reúnen siete reliquias en una torre y un desafío final de 14 preguntas. Cada actividad tiene sus apuntes con el componente común `Apuntes` y la torre ofrece un repaso libre. Se abre desde la estantería de 5.º de Primaria, sobre el globo terráqueo, o con `#sociales-5primaria`. Las ilustraciones se crearon con ayuda de IA (ChatGPT).
 - La torre de Ciencias Sociales se usa entera en vertical desde 360 px: la ilustración queda arriba y los siete viajes y las zonas, en una lista con controles de 44 px. La ceca exige girar la moneda para ver las dos caras, y el foco de teclado y los apuntes comunes se comportan como en el resto de materias.
+- Al responder casi a la vez en dos pestañas de la misma materia, el progreso guardado conserva los dos aciertos. Antes, a veces una pestaña sobrescribía lo que acababa de guardar la otra o recuperaba un progreso recién borrado.
 - `contexto.aprobadas()` en la API de materias: devuelve las actividades superadas según el cuaderno, para que una materia pueda reflejar lo recuperado o borrado.
 
 ## [0.11.0] - 2026-12-25
