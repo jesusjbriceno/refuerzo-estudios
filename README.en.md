@@ -45,6 +45,8 @@ Teachers can [suggest an activity](https://github.com/jesusjbriceno/refuerzo-est
 
 Subject pages are plain HTML bodies compiled by Astro: each subject keeps `cuerpo.html` (body) and `cabecera.html` (its own head styles), and `src/layouts/Materia.astro` adds metadata, common scripts, the back link, credits and footer; no subject keeps a source `index.html`. `npm run dev` generates `.compilado` and runs `astro dev`, serving `/`, `/ayuda/`, `/privacidad/` and the subjects; see [the architecture guide](docs/arquitectura.md) (in Spanish).
 
+To build your own centre from a fork, start with the [prompt collection](docs/prompts/README.md) (in Spanish).
+
 Run `npm ci` and `npm test` with Node 24. The optional Playwright suite checks navigation, all four subjects, offline exam loading, saved progress and mobile layout. See [conduct](CODE_OF_CONDUCT.md), [security reporting](SECURITY.md) and [changes](CHANGELOG.md).
 
 ## Attribution
