@@ -9,7 +9,7 @@
       "id": "centro",
       "titulo": "El instituto",
       "componente": "El recorrido",
-      "creditos": "Ilustraciones de Jesús Briceño creadas con ayuda de IA. Las del pasillo de Primaria y las aulas de 5.º de Primaria y 2.º de ESO se hicieron con ChatGPT y Codex (OpenAI).",
+      "creditos": "Ilustraciones de Jesús Briceño creadas con ayuda de IA (ChatGPT). En las del pasillo de Primaria y las aulas de 5.º de Primaria y 2.º de ESO también se usó Codex (OpenAI).",
       "obras": [
         {"archivo": "vistas/pasillo-anime.jpg", "titulo": "El pasillo de Secundaria", "alt": "Pasillo de instituto al atardecer con la puerta amarilla de 4.º de ESO al fondo, taquillas verdes y plantas"},
         {"archivo": "vistas/Vista-salida-270.webp", "titulo": "El patio", "alt": "Pista de baloncesto con dos bancos de madera, árboles y un muro cubierto de hiedra"},
@@ -164,7 +164,7 @@
       "id": "fisica-4eso",
       "materia": "4-eso/fisica",
       "componente": "El laboratorio",
-      "creditos": "Ilustraciones de Jesús Briceño creadas con ayuda de IA.",
+      "creditos": "Ilustraciones de Jesús Briceño creadas con ayuda de IA (ChatGPT).",
       "obras": [
         {"archivo": "escena-0.webp", "titulo": "El espacio", "alt": "Nebulosa azul y violeta con una estrella brillante"},
         {"archivo": "escena-1.webp", "titulo": "El circuito", "alt": "Pista de carreras al atardecer junto a una bahía, con un castillo y una montaña nevada"},
@@ -179,7 +179,7 @@
       "id": "filosofia-4eso",
       "materia": "4-eso/filosofia",
       "componente": "El café filosófico",
-      "creditos": "Ilustraciones de Jesús Briceño creadas con ayuda de IA. Los retratos son recreaciones artísticas.",
+      "creditos": "Ilustraciones de Jesús Briceño creadas con ayuda de IA (ChatGPT). Los retratos son recreaciones artísticas.",
       "obras": [
         {"archivo": "0.jpg", "titulo": "El café", "alt": "Café de época con mesas de mármol, sillas verdes, plantas y una biblioteca"},
         {"archivo": "epocas.jpg", "titulo": "Cuatro épocas", "alt": "Cuatro viñetas: pensadores griegos, un estudioso ante una tormenta, una persona que examina su móvil con una lupa y una asamblea en clase"},
