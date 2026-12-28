@@ -96,7 +96,9 @@ test('El layout añade volver, cierre, pie y datos sin tocar el cuerpo',()=>{
 })
 
 test('cuerpoMateria rechaza cromo duplicado o estructura incompleta',()=>{
-  const m=materias[0],html=readFileSync(cuerpoDe(m),'utf8')
+  // Cuerpo propio: un centro puede tener solo materias de la API, sin escena-materia.
+  const m=entregas[0],html='<div class="escena-materia">\n<p>Actividad</p>\n</div>\n'
+  assert.ok(cuerpoMateria(m,html).includes('<p>Actividad</p>'))
   assert.throws(()=>cuerpoMateria(m,html.replace('<div class="escena-materia">','<a class="volver" href="#">x</a><div class="escena-materia">')),/volver/)
   assert.throws(()=>cuerpoMateria(m,html.replace('<div class="escena-materia">','<div class="cierre-materia"></div><div class="escena-materia">')),/créditos|cierre/)
   assert.throws(()=>cuerpoMateria(m,html.replace('<div class="escena-materia">','<div>')),/escena-materia/)
@@ -111,15 +113,16 @@ test('El instituto comparte el pie del sitio fuera del recorrido',()=>{
 
 const original='https://github.com/jesusjbriceno/refuerzo-estudios'
 test('El pie se construye con los datos del centro y enlaza la ayuda',()=>{
-  const pie=pieSitio('../')
+  const pie=pieSitio('../'),conArte=pieSitio('../',centro,true),fork=centro.repositorio!==original
+  assert.equal(pie,existsSync(join(dirCentro,'arte.json'))?conArte:pieSitio('../',centro,false),'la galería es opcional')
   assert.ok(pie.includes('© '+centro.anio+' <a href="'+centro.autoria.url+'"'))
   assert.ok(pie.includes('>'+centro.autoria.nombre+'</a>'))
   assert.ok(pie.includes('<a href="../ayuda/index.html" target="_blank" rel="noopener noreferrer">Ayuda</a>'))
   assert.ok(pie.includes('<a href="'+centro.repositorio+'"'))
-  assert.ok(pie.includes('<a href="../arte/index.html" target="_blank" rel="noopener noreferrer">Arte de Camino de Clase</a>'))
-  assert.equal(pie.match(/<a /g).length,7)
-  assert.equal(pieSitio('../',centro,false).match(/<a /g).length,6,'sin galería no hay enlace')
-  assert.ok(!pie.includes('Basado en'),'El proyecto original no se cita a sí mismo')
+  assert.ok(conArte.includes('<a href="../arte/index.html" target="_blank" rel="noopener noreferrer">Arte de '+centro.nombre+'</a>'))
+  assert.equal(conArte.match(/<a /g).length,7+fork)
+  assert.equal(pieSitio('../',centro,false).match(/<a /g).length,6+fork,'sin galería no hay enlace')
+  assert.equal(pie.includes('Basado en'),fork,'solo un fork cita el proyecto original')
 })
 test('El pie muestra la versión de VERSION después de los créditos',()=>{
   const version=readFileSync('VERSION','utf8').trim()
@@ -130,11 +133,11 @@ test('El pie muestra la versión de VERSION después de los créditos',()=>{
 })
 test('Un fork muestra su centro y conserva la referencia a Camino de Clase',()=>{
   const fork={...centro,nombre:'Aula Abierta',anio:2027,autoria:{nombre:'IES Ejemplo',url:'https://ies.example.org'},repositorio:'https://github.com/ejemplo/aula'}
-  const pie=pieSitio('',fork)
+  const pie=pieSitio('',fork,true)
   assert.ok(pie.includes('© 2027 <a href="https://ies.example.org" target="_blank" rel="noopener noreferrer">IES Ejemplo</a>'))
   assert.ok(pie.includes('<a href="https://github.com/ejemplo/aula"'))
   assert.ok(pie.includes('<a href="'+original+'" target="_blank" rel="noopener noreferrer">Basado en Camino de Clase</a>'))
-  assert.ok(!pie.includes('Jesús J. Briceño'))
+  if(centro.autoria.nombre!==fork.autoria.nombre)assert.ok(!pie.includes(centro.autoria.nombre))
   assert.ok(pie.includes('>Arte de Aula Abierta</a>'))
   assert.equal(pie.match(/<a /g).length,8)
 })
@@ -237,7 +240,7 @@ test('Cada entrega del registro se compila en dist en su URL con el layout de ma
       assert.ok(existsSync(ruta),m.href)
       const html=readFileSync(ruta,'utf8')
       const titulo=[m.nombre,m.cursoNombre,m.periodo,centro.nombre].join(' · ')
-      assert.ok(html.includes('<title>'+titulo+'</title>'),m.href+' título')
+      assert.ok(descodificar(html).includes('<title>'+titulo+'</title>'),m.href+' título')
       const url=centro.url+m.href.replace('index.html','')
       assert.ok(html.includes('<link rel="canonical" href="'+url+'">'),m.href+' canonical')
       assert.match(html,new RegExp('src="[^"]*comun/materias\\.[0-9a-f]{12}\\.js" data-entrega="'+escapar(m.href)+'"'),m.href+' data-entrega')

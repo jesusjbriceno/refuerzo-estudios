@@ -20,7 +20,7 @@ Cada **centro** personaliza:
 - [centros/camino-de-clase/centro.json](../centros/camino-de-clase/centro.json): nombre, dirección web, año, autoría, repositorio, descripción e imágenes de portada y materia; `ayuda` y `privacidad` son opcionales. `pieSitio` genera el pie, las metaetiquetas y la ayuda y la privacidad leen los textos de ese archivo.
 - El catálogo académico en [centros/camino-de-clase/catalogo.json](../centros/camino-de-clase/catalogo.json) y los puestos espaciales en [centros/camino-de-clase/interacciones.json](../centros/camino-de-clase/interacciones.json). [comun/materias.js](../comun/materias.js) solo deriva el registro a partir de ambos.
 - Los contenidos de `4-eso/…`, las imágenes y las vistas.
-- [src/pages/ayuda/index.astro](../src/pages/ayuda/index.astro), [src/layouts/Documento.astro](../src/layouts/Documento.astro), [comun/documento.css](../comun/documento.css) y los datos de privacidad en `.env.prod`.
+- Los datos de privacidad en `.env.prod`.
 
 Si `centro.repositorio` no coincide con `ORIGEN.repositorio`, el pie añade el enlace «Basado en Camino de Clase» al repositorio original. Es coherente con [NOTICE](../NOTICE) y la licencia CC BY 4.0. El sitio original no lo muestra. El pie enlaza la autoría, la ayuda, la privacidad, el repositorio y las dos licencias.
 

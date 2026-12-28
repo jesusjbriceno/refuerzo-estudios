@@ -33,7 +33,7 @@ Move with ↑ and ↓ and turn with ← and →. Start at the courtyard entrance
 
 ![Orbit simulation showing altitude, speed and orbital period](docs/img/orbita.jpg)
 
-The seven labs cover orbits, motion, free fall, forces, pulleys, springs and circular motion. Each includes a worked example and a question with feedback. **Repasar fallos** revisits mistakes. **Borrar progreso** resets this term’s results.
+The seven labs cover orbits, motion, free fall, forces, pulleys, springs and circular motion. Each includes a worked example and a question with feedback. **Repasar fallos** revisits mistakes. **Borrar** resets this term’s results.
 
 Biology has eight activities with optional local progress. Philosophy offers a timeline, dialogues and a timed mock exam. Its notebook can save and restore completed activities locally. Exam answers are temporary.
 

@@ -2,22 +2,24 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {cpSync,readFileSync,readdirSync,rmSync,statSync,writeFileSync} from 'node:fs'
 import {join} from 'node:path'
-import {copiarProyecto,construir,ENV_PRIVACIDAD} from './compilacion.mjs'
+import {spawnSync} from 'node:child_process'
+import {copiarProyecto,construir,entorno,ENV_PRIVACIDAD} from './compilacion.mjs'
 
 // Un fork solo toca centros/<id>/ y las materias: ni los nombres ni los textos
 // del centro original deben quedar escritos en el núcleo.
 const ID='aula-ejemplo'
 const MATERIA='4-eso/biologia'
 
+function editarCentro(tmp,nombre,cambio){
+  const ruta=join(tmp,'centros',ID,nombre),datos=JSON.parse(readFileSync(ruta,'utf8'))
+  cambio(datos)
+  writeFileSync(ruta,JSON.stringify(datos,null,2))
+}
 function crearCentro(tmp){
   const base=join(tmp,'centros',ID)
   cpSync(join(tmp,'centros/camino-de-clase'),base,{recursive:true})
   rmSync(join(base,'arte.json'),{force:true})
-  const editar=(nombre,cambio)=>{
-    const ruta=join(base,nombre),datos=JSON.parse(readFileSync(ruta,'utf8'))
-    cambio(datos)
-    writeFileSync(ruta,JSON.stringify(datos,null,2))
-  }
+  const editar=(nombre,cambio)=>editarCentro(tmp,nombre,cambio)
   writeFileSync(join(base,'centro.json'),JSON.stringify({
     nombre:'Aula Ejemplo',url:'https://aula.example.org/',anio:2027,
     autoria:{nombre:'IES Ejemplo',url:'https://ies.example.org'},
@@ -25,6 +27,8 @@ function crearCentro(tmp){
     descripcion:'Un centro de prueba con una materia.',
     imagenes:{portada:'aulas/aula-anime.jpg',materia:'vistas/pasillo-anime.jpg'}
   }))
+  const ruta=join(base,'navegacion.json')
+  writeFileSync(ruta,readFileSync(ruta,'utf8').replace(/\?v=[0-9a-z]+/g,''))
   editar('navegacion.json',n=>{n.titulo='Aula Ejemplo'})
   editar('catalogo.json',c=>{
     c.materias=c.materias.filter(m=>m.curso+'/'+m.id===MATERIA)
@@ -81,4 +85,26 @@ test('Un centro propio se compila sin textos del centro original en el núcleo',
   await t.test('la página sin conexión se presenta con el nombre del centro',()=>{
     assert.ok(sw.includes('"nombre":"Aula Ejemplo"'))
   })
+})
+
+test('Las pruebas del núcleo sirven para otro centro',t=>{
+  const tmp=copiarProyecto()
+  t.after(()=>rmSync(tmp,{recursive:true,force:true}))
+  crearCentro(tmp)
+  // Una materia propia elige su acento.
+  const manifiesto=join(tmp,MATERIA,'primer-trimestre/materia.json')
+  writeFileSync(manifiesto,JSON.stringify({...JSON.parse(readFileSync(manifiesto,'utf8')),acento:'#123456'}))
+  // Y otra materia nueva, escrita con la API, que pide girar el móvil.
+  cpSync('tests/fixtures/materia-api',join(tmp,'4-eso/musica/primer-trimestre'),{recursive:true})
+  editarCentro(tmp,'catalogo.json',c=>c.materias.push({curso:'4-eso',id:'musica',nombre:'Arte & Música',marca:'Mús.',
+    descripcion:'Ritmo & «compás».',hash:'musica',
+    entregas:[{trimestre:'primer-trimestre',datos:['banco'],recursos:['api.css','experiencia.js','banco.json']}]}))
+  editarCentro(tmp,'interacciones.json',i=>i.puestos.push({materia:'4-eso/musica',nodo:'3',rumbo:0,pin:[10,90],accion:'musica',orden:90}))
+  for(const ruta of ['tests','docs','modelo','.env.example'])cpSync(ruta,join(tmp,ruta),{recursive:true,filter:origen=>!origen.includes('node_modules')})
+  const nucleo=readdirSync('tests').filter(n=>n.endsWith('.test.mjs')&&n!=='centro-propio.test.mjs').map(n=>'tests/'+n)
+  const env=entorno({CENTRO:ID})
+  delete env.NODE_TEST_CONTEXT // Si se hereda, el proceso hijo no informa de sus fallos.
+  const {status,stdout}=spawnSync(process.execPath,['--test','--test-reporter=tap',...nucleo],{cwd:tmp,env,encoding:'utf8'})
+  assert.equal(status,0,stdout.split('\n').filter(l=>/^\s*(?:not ok|error:|Error:)/.test(l)).join('\n'))
+  assert.match(stdout,/^# pass [1-9]\d+$/m)
 })

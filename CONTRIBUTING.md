@@ -42,7 +42,7 @@ Las pruebas de compatibilidad usan las etiquetas locales v0.1.0 y v0.4.0 con per
 
 El registro de materias no se edita en `comun/materias.js`: se deriva de `centros/<id>/catalogo.json` (datos académicos, entregas y compatibilidad) y de los `puestos` de `centros/<id>/interacciones.json` (posición y orden en el aula). Las páginas de Astro incrustan ambos datos al compilar para que el navegador funcione también desde `file://`.
 
-La prueba en Chrome incluye la [caracterización del recorrido](tests/camino-de-clase/recorrido.cjs). Compara el inicio, los enlaces directos y lo que muestra cada una de las 48 poses (zona, botones y pines) con `tests/camino-de-clase/recorrido.esperado.json`. Si cambias el recorrido a propósito, ejecuta `node tests/camino-de-clase/recorrido.cjs --dist --actualizar` y revisa el diff de la referencia antes de confirmarlo.
+La prueba en Chrome incluye la [caracterización del recorrido](tests/camino-de-clase/recorrido.cjs). Compara el inicio, los enlaces directos y lo que muestra cada una de las 80 poses (zona, botones y pines) con `tests/camino-de-clase/recorrido.esperado.json`. Si cambias el recorrido a propósito, ejecuta `node tests/camino-de-clase/recorrido.cjs --dist --actualizar` y revisa el diff de la referencia antes de confirmarlo.
 
 Si usas Chrome instalado, define `CHROME_PATH` con la ruta del ejecutable en lugar de instalar Chromium. Para actualizar las capturas ejecuta `node tests/camino-de-clase/navegador.cjs --dist --capturas` y revisa las diferencias en [la demo](docs/demo.md). Usa un perfil de prueba.
 

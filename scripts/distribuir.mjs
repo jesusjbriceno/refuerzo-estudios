@@ -4,7 +4,7 @@ import {centro,dirCentro} from './centro.mjs'
 import {archivosArte,cargarArte,rutaArte} from './arte.mjs'
 import {datosPrivacidad} from './privacidad.mjs'
 import {createHash} from 'node:crypto'
-import {copyFileSync, mkdirSync, readdirSync, readFileSync, writeFileSync} from 'node:fs'
+import {copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync} from 'node:fs'
 import {join, dirname, normalize, resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
 
@@ -70,6 +70,8 @@ const urlsPlano=[
 const vistasPlano=[...new Set(urlsPlano.map(rutaArchivo))]
 // «?v=» de cada imagen: sw.js lo compara con el que pide la página.
 const versiones=Object.fromEntries(urlsPlano.filter(url=>url.includes('?v=')).map(url=>[rutaArchivo(url),url.split('?v=')[1]]))
+for(const [campo,ruta] of Object.entries(centro.imagenes))
+  if(!existsSync(ruta))throw Error('centro.imagenes.'+campo+': no existe el archivo '+ruta)
 const imagenes=[...new Set([...vistasPlano,centro.imagenes.portada,centro.imagenes.materia])]
 const {entregas}=registro
 const files=[

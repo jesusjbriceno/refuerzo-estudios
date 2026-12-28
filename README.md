@@ -83,9 +83,9 @@ En Física, Matemáticas B y Biología y Geología, pulsa **Guardar en este nave
 
 En Filosofía activa el guardado desde **Mi cuaderno**. Las actividades completadas se recuperan automáticamente al volver. Las respuestas del simulacro y los textos libres son temporales.
 
-El navegador guarda además una copia de las páginas y archivos que visitas para abrirlos sin conexión. En cada materia, **Guardar para estudiar sin conexión** descarga la materia completa; si la red falla o tarda unos segundos, la web abre lo guardado. Esa copia es local, no se envía a ningún servidor y puedes borrarla desde los datos del sitio en tu navegador.
+El navegador guarda además una copia de las páginas y archivos que visitas para abrirlos sin conexión. En cada materia, **Llevarme la materia para estudiar sin conexión** descarga la materia completa; si la red falla o tarda unos segundos, la web abre lo guardado. Esa copia es local, no se envía a ningún servidor y puedes borrarla desde los datos del sitio en tu navegador.
 
-**Borrar progreso** solo afecta a la materia abierta. La versión 0.5.0 reconoce los datos de Física y Filosofía de la 0.4.0 en el mismo perfil y origen. Si alternas entre versiones, la 0.5.0 da prioridad a su propia copia (v2). Los avances hechos después con la 0.4.0 en la copia antigua (v1) no se incorporan automáticamente.
+**Borrar** solo afecta a la materia abierta. La versión 0.5.0 reconoce los datos de Física y Filosofía de la 0.4.0 en el mismo perfil y origen. Si alternas entre versiones, la 0.5.0 da prioridad a su propia copia (v2). Los avances hechos después con la 0.4.0 en la copia antigua (v1) no se incorporan automáticamente.
 
 Si una copia está dañada, **Guardar** te permite sustituirla tras pedir confirmación. Cancelar la conserva. Cuando dos pestañas guardan el mismo tema, se combinan los cambios por actividad. Si borras el progreso, el guardado se detiene en las demás pestañas. Evita abrir varias copias del ZIP desde carpetas distintas si quieres conservar el mismo progreso.
 

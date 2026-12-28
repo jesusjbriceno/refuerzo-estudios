@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {existsSync,readFileSync} from 'node:fs'
+import {existsSync,readFileSync,readdirSync} from 'node:fs'
 import {dirname,join} from 'node:path'
 import {catalogo} from '../../scripts/catalogo.mjs'
 import registro from '../../comun/materias.js'
@@ -45,6 +45,26 @@ test('La ayuda conserva los textos de este centro',()=>{
   assert.match(textos.filosofia,/Diálogos ficticios con fines educativos/)
   for(const m of materias)assert.ok(textos[m.id],m.nombre)
   assert.equal(centro.ayuda.bloqueosFutbol,true,'este centro se sirve con Cloudflare')
+})
+
+test('El pie enlaza la galería y no cita el proyecto original',()=>{
+  const pie=pieSitio('../')
+  assert.ok(pie.includes('>Arte de Camino de Clase</a>'))
+  assert.equal(pie.match(/<a /g).length,7)
+  assert.ok(!pie.includes('Basado en'))
+})
+
+test('La ayuda conserva los títulos y el orden de las materias',()=>{
+  const materias=cargarCentro(dirCentro).catalogo.materias.sort((a,b)=>a.ayudaOrden-b.ayudaOrden)
+  assert.deepEqual(materias.map(m=>m.ayudaTitulo),['Lengua de 5.º de Primaria','Matemáticas de 5.º de Primaria',
+    'Ciencias Sociales de 5.º de Primaria','Matemáticas de 2.º ESO','Física','Matemáticas B','Biología y Geología','Filosofía','Lengua'])
+})
+
+test('El modo sin conexión versiona las vistas y usa todas las ilustraciones de vistas/',()=>{
+  const urls=cargarCentro(dirCentro).navegacion.nodos.flatMap(n=>[...Object.values(n.vistas??{}),...Object.values(n.intermedias??{})])
+  assert.ok(urls.some(url=>url.includes('?v=')),'hay vistas con versión')
+  const usadas=new Set(urls.map(url=>url.split('?')[0]))
+  for(const vista of readdirSync('vistas').filter(n=>n.endsWith('.webp')))assert.ok(usadas.has('vistas/'+vista),vista)
 })
 
 test('Física no conserva el panel propio que sustituyó el cuaderno',()=>{
