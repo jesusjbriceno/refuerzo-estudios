@@ -34,7 +34,7 @@ const salida=z.object({
 })
 
 // Una sala agrupa los nodos interiores. Girar dentro de ella devuelve a su
-// entrada (recorrido.js:168); sus fondos son las vistas por defecto de esos nodos.
+// entrada (recorrido/recorrido.js); sus fondos son las vistas por defecto de esos nodos.
 export const esquemaNavegacion=z.object({
   version:z.literal(1),
   titulo:texto,

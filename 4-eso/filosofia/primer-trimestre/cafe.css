@@ -31,7 +31,7 @@
  .escena-materia h2{margin:0}
  .escena-materia main{padding:8px 0 64px}
 }
-.escena-materia.mapa{background-image:linear-gradient(#12183188,#101730cc),url(../../../pasillo-anime.jpg)}
+.escena-materia.mapa{background-image:linear-gradient(#12183188,#101730cc),url(../../../vistas/pasillo-anime.jpg)}
 .escena-materia.mapa h1{margin:12px auto;color:#fff9e8;text-shadow:none;font-size:clamp(26px,4vw,54px);text-wrap:balance}
 @media(max-width:500px){.escena-materia.mapa h1{padding:10px 8px}}
 .escena-materia.mapa main{width:min(95%,1180px)}

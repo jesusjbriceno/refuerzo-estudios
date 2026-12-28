@@ -106,8 +106,8 @@ Para añadir una materia o cambiar su curso, trimestre, recursos y compatibilida
 
 | Archivo | Responsabilidad |
 | --- | --- |
-| [src/pages/index.astro](src/pages/index.astro) e [instituto.css](instituto.css) | Portada y recorrido: escenarios, puntos interactivos, transiciones y acceso al aula. |
-| [motor.js](motor.js) | Valida el escenario con `preparar`, resuelve movimientos con `resolver` y elige las vistas con `seleccionar`. |
+| [src/pages/index.astro](src/pages/index.astro) e [recorrido/instituto.css](recorrido/instituto.css) | Portada y recorrido: escenarios, puntos interactivos, transiciones y acceso al aula. |
+| [recorrido/motor.js](recorrido/motor.js) | Valida el escenario con `preparar`, resuelve movimientos con `resolver` y elige las vistas con `seleccionar`. |
 | [Física · cuerpo.html](4-eso/fisica/primer-trimestre/cuerpo.html) | Cuerpo HTML de la página de Física, con las salas en `rooms`, los cálculos, la animación, los controles, los retos y el progreso. El layout `Materia.astro` añade la cabecera, el volver, los créditos y el pie. |
 | [lecciones.js](4-eso/fisica/primer-trimestre/lecciones.js) | Explicaciones, ejemplos resueltos y propuestas de experimentación. |
 | [arte.js](4-eso/fisica/primer-trimestre/arte.js) y [manga.css](4-eso/fisica/primer-trimestre/manga.css) | Fondos WebP, objetos SVG y presentación del cuaderno y el laboratorio. |
