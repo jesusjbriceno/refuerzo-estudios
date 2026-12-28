@@ -1,4 +1,4 @@
-import {cpSync,mkdtempSync,symlinkSync} from 'node:fs'
+import {cpSync,mkdirSync,mkdtempSync,readdirSync,symlinkSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join,relative,sep} from 'node:path'
 import {spawnSync} from 'node:child_process'
@@ -22,7 +22,14 @@ export function copiarProyecto(){
       return !omitir.has(primero)&&!primero.startsWith('.env')
     }
   })
-  symlinkSync(join(process.cwd(),'node_modules'),join(tmp,'node_modules'),'dir')
+  // Cada copia enlaza los paquetes pero tiene sus propias cachés (.astro y .vite):
+  // las pruebas compilan en paralelo y con una caché común chocarían entre sí.
+  const paquetes=join(process.cwd(),'node_modules')
+  mkdirSync(join(tmp,'node_modules'))
+  for(const nombre of readdirSync(paquetes)){
+    if(nombre.startsWith('.')&&nombre!=='.bin')continue
+    symlinkSync(join(paquetes,nombre),join(tmp,'node_modules',nombre))
+  }
   return tmp
 }
 
