@@ -10,6 +10,7 @@ const {pathToFileURL}=require('node:url')
 
 const ENTREGA='5-primaria/sociales/primer-trimestre'
 const CLAVE_ESTADO='caminodeclase:5-primaria:sociales:primer-trimestre:estado'
+const CLAVE_PROGRESO='caminodeclase:5-primaria:sociales:primer-trimestre:v2'
 const CAPTURAS=process.env.CAPTURAS
 
 async function probar(browser,url,home,recursos,width,height){
@@ -394,16 +395,25 @@ async function probar(browser,url,home,recursos,width,height){
   assert.ok(await lleno(0),'la reliquia de Toledo se vuelve a ganar a '+medida)
 
   // Recuperar una copia deja en la torre justo los viajes que cuenta el cuaderno.
+  // El contador cambia al instante, pero el núcleo escribe después, dentro de un bloqueo:
+  // hay que esperar a la copia guardada antes de leerla o sustituirla.
+  const guardados=async ids=>page.waitForFunction(([clave,ids])=>{
+    const {results={}}=JSON.parse(localStorage.getItem(clave)||'{}')
+    return ids===Object.keys(results).filter(id=>results[id]).sort().join()
+  },[CLAVE_PROGRESO,ids])
   await accion('#save')
+  await guardados('toledo')
   await page.evaluate(()=>{window.__copia=Object.fromEntries(Object.entries(localStorage))})
   await resolverReinos()
   await chipEs(2)
+  await guardados('reinos,toledo')
   await page.evaluate(()=>{for(const [k,v] of Object.entries(window.__copia))localStorage.setItem(k,v)})
   await accion('#resume')
   await chipEs(1)
   assert.deepEqual([await lleno(0),await lleno(3)],[true,false],'recuperar conserva Toledo y retira Reinos a '+medida)
   await resolverReinos()
   await chipEs(2)
+  await guardados('reinos,toledo')
   assert.ok(await lleno(3),'Reinos se vuelve a ganar tras recuperar a '+medida)
 
   // Recuperar en una sesión nueva muestra las reliquias guardadas.

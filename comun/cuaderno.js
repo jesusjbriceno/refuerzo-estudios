@@ -9,6 +9,7 @@ function almacenamiento(p,aviso,refrescar=()=>{}){
     refrescar()
   }
   window.addEventListener('storage',e=>{
+    if(e.key===p.clave&&e.newValue)return ejecutar(()=>p.reponer())
     if(!p.activo||e.newValue!==null||(e.key!==null&&!p.claves.includes(e.key)))return
     p.activo=false
     error(new CambioExterno())

@@ -120,7 +120,11 @@ async function run(){
     await page.locator('#storage').filter({hasText:'Guardado automático'}).waitFor()
     const guardado=await page.evaluate(()=>Object.fromEntries(Object.entries(localStorage)))
     assert.deepEqual(Object.keys(guardado),[CLAVE_PROGRESO])
-    assert.equal(guardado[CLAVE_PROGRESO],'{"results":{"uno":true},"last":"uno","practica":{}}')
+    // `sello` y `visto` son las marcas de edición simultánea.
+    const {sello,visto,...copia}=JSON.parse(guardado[CLAVE_PROGRESO])
+    assert.match(sello,/^[a-z0-9]+$/)
+    assert.equal(Object.values(visto).filter(Number.isSafeInteger).length,1)
+    assert.deepEqual(copia,{results:{uno:true},last:'uno',practica:{}})
     await cerrarCuaderno(page)
 
     await page.reload()
