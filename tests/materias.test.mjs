@@ -11,6 +11,9 @@ import {cargarCentro,planoCentro,cargarMateria} from '../scripts/esquemas.mjs'
 
 const {materias,entregas}=registro
 const escapar=texto=>texto.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')
+// Texto visible de un HTML compilado: los datos del centro pueden llevar &, comillas o <.
+const ENTIDADES={amp:'&',lt:'<',gt:'>',quot:'"','#34':'"','#39':"'"}
+const descodificar=html=>html.replace(/&(amp|lt|gt|quot|#34|#39);/g,(_,e)=>ENTIDADES[e])
 const cuerpoDe=m=>join(dirname(m.href),'cuerpo.html')
 // Las materias de la API arrancan con Materia.iniciar desde su JS; las históricas montan escena-materia.
 const esApi=m=>m.recursos.some(r=>r.endsWith('.js')&&readFileSync(join(dirname(m.href),r),'utf8').includes('Materia.iniciar'))
@@ -219,7 +222,7 @@ test('Cada entrega del registro se compila en dist en su URL con el layout de ma
     assert.ok(portada.includes(pieSitio('')),'portada pie')
     assert.ok(portada.indexOf('</nav></div>')<portada.indexOf(pieSitio('')),'portada pie tras el recorrido')
     assert.match(portada,/logo\.webp\?v=[0-9a-f]{8}"/,'portada logo versionado')
-    const ayuda=readFileSync(join(tmp,'dist','ayuda','index.html'),'utf8')
+    const ayuda=descodificar(readFileSync(join(tmp,'dist','ayuda','index.html'),'utf8'))
     for(const m of catalogo.materias)assert.ok(ayuda.includes('<p>'+(m.ayuda??m.descripcion)+'</p>'),'ayuda de '+m.nombre)
     for(const clave of ['referencia','alcance'])if(centro.ayuda?.[clave])assert.ok(ayuda.includes(centro.ayuda[clave]),'ayuda '+clave)
     assert.equal(ayuda.includes('LaLiga'),centro.ayuda?.bloqueosFutbol===true,'aviso de los días de partido')
