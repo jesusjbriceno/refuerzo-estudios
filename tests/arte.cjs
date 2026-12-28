@@ -48,7 +48,8 @@ async function visor(browser){
   await page.waitForFunction(()=>document.querySelector('.visor img').naturalWidth>0)
   await page.keyboard.press('Escape')
   await page.waitForFunction(()=>!document.querySelector('.visor').open)
-  assert.equal(await cuadros.nth(1).evaluate(a=>a===document.activeElement),true,'el foco vuelve al último cuadro visto')
+  // El foco vuelve al último cuadro visto; el evento close llega después de cerrarse.
+  await page.waitForFunction(()=>document.querySelectorAll('[data-obra]')[1]===document.activeElement,null,{timeout:5000})
   // Todas las imágenes cargan y ninguna desborda en un móvil de 360 px.
   await page.setViewportSize({width:360,height:740})
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'sin desbordamiento a 360 px')
@@ -59,6 +60,35 @@ async function visor(browser){
   assert.ok(await page.locator('.visor').evaluate(v=>v.scrollWidth<=v.clientWidth&&v.getBoundingClientRect().right<=innerWidth),'el visor cabe a 360 px')
   assert.deepEqual(errores,[])
   await page.close()
+}
+
+// Una ilustración que no carga se explica y se puede reintentar sin cerrar el visor.
+async function falloDeCarga(browser){
+  const srv=await servir()
+  const contexto=await browser.newContext({viewport:{width:360,height:740},reducedMotion:'reduce',serviceWorkers:'block'})
+  try{
+    const page=await contexto.newPage()
+    await page.goto(srv.base+'arte/index.html')
+    const cuadros=page.locator('[data-obra]')
+    const aviso=page.locator('.visor-fallo')
+    await cuadros.first().click()
+    await page.waitForFunction(()=>document.querySelector('.visor img').naturalWidth>0)
+    assert.equal(await aviso.isVisible(),false)
+    await contexto.setOffline(true)
+    await page.keyboard.press('ArrowLeft')
+    await aviso.waitFor()
+    assert.equal(await aviso.locator('p').innerText(),'No se ha podido cargar esta ilustración. Si no tienes conexión, inténtalo de nuevo cuando la recuperes.')
+    assert.equal(await page.locator('.visor img').isVisible(),false,'no se ve la imagen rota')
+    if(process.env.CAPTURA)await page.screenshot({path:process.env.CAPTURA})
+    await contexto.setOffline(false)
+    const titulo=await page.innerText('.visor h2')
+    await aviso.locator('button').click()
+    await page.locator('.visor img').waitFor()
+    assert.equal(await aviso.isVisible(),false)
+    assert.equal(await page.innerText('.visor h2'),titulo,'reintenta la misma ilustración')
+    await page.keyboard.press('ArrowRight')
+    assert.match(await page.innerText('.visor-cuenta'),/^1 de /,'el teclado sigue funcionando tras reintentar')
+  }finally{await contexto.close();await srv.cerrar()}
 }
 
 async function sinConexion(browser){
@@ -83,6 +113,6 @@ async function sinConexion(browser){
 
 (async()=>{
   const browser=await chromium.launch({executablePath:process.env.CHROME_PATH})
-  try{await visor(browser);await sinConexion(browser);console.log('Galería de arte comprobada')}
+  try{await visor(browser);await falloDeCarga(browser);await sinConexion(browser);console.log('Galería de arte comprobada')}
   finally{await browser.close()}
 })().catch(error=>{console.error(error);process.exitCode=1})

@@ -2,7 +2,9 @@
 
 ## [No publicado]
 
-- Nueva página «Arte de Camino de Clase», enlazada desde el pie: 127 ilustraciones del instituto y de las materias, por curso y asignatura, con su autoría y un visor que se maneja con teclado. Se puede guardar para verla sin conexión y funciona en el ZIP. Cada centro describe la suya en `centros/<id>/arte.json`, que es opcional.
+## [0.13.0] - 2026-12-28
+
+- Nueva página «Arte de Camino de Clase», enlazada desde el pie: 127 ilustraciones del instituto y de las materias, por curso y asignatura, con su autoría y un visor que se maneja con teclado. Se puede guardar para verla sin conexión y funciona en el ZIP. Si una ilustración no carga, el visor lo explica y permite reintentarlo. Cada centro describe la suya en `centros/<id>/arte.json`, que es opcional.
 - Colección de prompts para crear un centro propio en `docs/prompts/`: centro y plano, ilustraciones, materia y auditoría.
 - La raíz del repositorio queda reservada a la configuración, las licencias y la marca. El recorrido pasa a `recorrido/`, los fondos de las aulas a `aulas/`, el modelo de Blender y `mapa.py` a `modelo/`, y las guías de esquema y despliegue a `docs/`. Se retiran cinco ficheros sin uso. Las direcciones de las páginas no cambian; sí las de esas imágenes, hojas y scripts, que se actualizan solas.
 

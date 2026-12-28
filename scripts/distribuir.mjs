@@ -117,7 +117,7 @@ const materiasInventario=Object.fromEntries(entregas.map(m=>[
   aPosix(m.href),
   unicos([salidaDe(m.href),...m.recursos.map(name=>salidaDe(join(dirname(m.href),name)))])
 ]))
-// Las ilustraciones de la galería solo se descargan si alguien pulsa su botón, como las materias.
+// La galería se guarda con su botón, como las materias. Las obras que también son vistas del plano ya van en el núcleo.
 if(arte)materiasInventario[rutaArte]=[rutaArte,...archivosArte(arte)]
 const plantillaSw=readFileSync('scripts/sw.template.js','utf8')
 const datosCentroFuentes=['centro.json','navegacion.json','interacciones.json','catalogo.json'].map(nombre=>join(dirCentro,nombre))
