@@ -7,6 +7,25 @@ import vm from 'node:vm'
 
 const fuente=['progreso.js','cuaderno.js'].map(n=>readFileSync(new URL('../comun/'+n,import.meta.url),'utf8')).join('\n')
 
+// Reloj simulado: las entregas entre pestañas ocurren siempre en su orden. Con tiempos
+// reales, un equipo cargado podía terminar una espera de 40 ms antes que una entrega de 20.
+let reloj=0,pendientes=[]
+const programar=(tarea,ms=0)=>{pendientes.push({cuando:reloj+ms,tarea})}
+const reposo=()=>new Promise(f=>setImmediate(f))
+async function esperar(ms){
+  const hasta=reloj+ms
+  await reposo()
+  for(;;){
+    const siguiente=pendientes.filter(p=>p.cuando<=hasta).sort((a,b)=>a.cuando-b.cuando)[0]
+    if(!siguiente)break
+    pendientes=pendientes.filter(p=>p!==siguiente)
+    reloj=siguiente.cuando
+    siguiente.tarea()
+    await reposo()
+  }
+  reloj=hasta
+}
+
 function navegador(retraso,conBloqueo=true){
   const pestanas=[]
   let cola=Promise.resolve(),orden=0
@@ -29,13 +48,13 @@ function navegador(retraso,conBloqueo=true){
           valor===null?t.copia.delete(clave):t.copia.set(clave,valor)
         }
         aplicar(pestana)
-        for(const otra of pestanas)if(otra!==pestana)setTimeout(()=>{
+        for(const otra of pestanas)if(otra!==pestana)programar(()=>{
           aplicar(otra)
           if(!otra.cerrada)for(const f of otra.oyentes)f({key:clave,newValue:valor})
         },retraso)
       }
       const contexto=vm.createContext({
-        console,setTimeout,structuredClone,confirm:()=>true,
+        console,setTimeout:programar,structuredClone,confirm:()=>true,
         navigator:conBloqueo?{locks}:{},
         window:{addEventListener:(_,f)=>oyentes.push(f)},
         cerrar(){pestana.cerrada=true},
@@ -57,7 +76,6 @@ function navegador(retraso,conBloqueo=true){
     }
   }
 }
-const esperar=ms=>new Promise(f=>setTimeout(f,ms))
 const aciertos=t=>({...t.progreso.leer()?.results})
 
 async function dosPestanas(retraso=20,conBloqueo=true){
