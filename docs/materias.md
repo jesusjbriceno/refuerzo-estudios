@@ -17,7 +17,7 @@ El envoltorio separa la página de la experiencia de cada materia, sin unificar 
 - Cada materia declara sus actividades en `materia.json` para el progreso y puede fijar un único color de acento.
 - La materia arranca su experiencia una sola vez con `Materia.iniciar(escenario, contexto)`.
 
-El envoltorio y el arranque único `Materia.iniciar(escenario, contexto)` se generan desde el núcleo. Las materias históricas no definen `Materia.iniciar` y siguen montando su experiencia con sus scripts y su `<div class="escena-materia">`; Lengua y las materias nuevas usan las plantillas `data-actividad`/`data-escenario` y la API sin escribir cromo ni progreso propios.
+El envoltorio y el arranque único `Materia.iniciar(escenario, contexto)` se generan desde el núcleo. Las materias históricas no definen `Materia.iniciar` y siguen montando su experiencia con sus scripts y su `<div class="escena-materia">`; Lengua y las materias nuevas usan las plantillas `data-actividad`/`data-escenario` y la API sin escribir cromo ni progreso propios. Los apuntes de teoría tienen su propio componente común, `comun/apuntes.js` y `comun/apuntes.css`, que el layout carga en todas las páginas de materia y que entra en el inventario sin conexión.
 
 ## Archivos de una entrega
 
@@ -54,7 +54,7 @@ Una experiencia que prefiere construir su propio escenario (una línea de tiempo
 {
   "actividades": [
     {"id": "puntuacion", "titulo": "Signos que cambian el sentido", "tipo": "Taller"},
-    {"id": "comentario", "titulo": "Comentar un texto", "tipo": "Sala", "apaisado": true}
+    {"id": "comentario", "titulo": "Comentar un texto", "tipo": "Sala"}
   ],
   "acento": "#8a4b08"
 }
@@ -66,7 +66,7 @@ Una experiencia que prefiere construir su propio escenario (una línea de tiempo
 | `actividades[].id` | texto | Único en la materia y estable para siempre: forma parte de los datos de progreso. Si una actividad pasa a evaluar otro concepto, se asigna un id nuevo. |
 | `actividades[].titulo` | texto | Etiqueta visible de la actividad en el progreso y, si se usa `NavActividades`, en la lista. |
 | `actividades[].tipo` | texto | Texto libre propio de la materia (`Taller`, `Laboratorio`, `Sala`, `Época`, `Experimento`…). Se muestra como etiqueta pequeña cuando la materia lo decide y conserva su identidad; no impone navegación, numeración ni convención de «✓». |
-| `actividades[].apaisado` | booleano | Opcional; por defecto `false`. Si es `true`, la actividad necesita pantalla horizontal y el núcleo muestra `AvisoGiro` mientras esa actividad está activa. Solo se declara cuando la actividad realmente lo pide. |
+| `actividades[].apaisado` | booleano | Opcional; por defecto `false`. Si es `true`, la actividad necesita pantalla horizontal y el núcleo muestra `AvisoGiro` mientras esa actividad está activa. Úsalo solo si la actividad es imposible en vertical: las materias publicadas no lo usan. |
 | `acento` | texto `#rrggbb` | Opcional. Es el único color que puede fijar una materia; el núcleo lo aplica a una propiedad de sus tokens. Si falta, el núcleo usa su color de acento por defecto. |
 
 El núcleo lee `materia.json` al compilar e incrusta su contenido en la página, igual que hace con el catálogo y los puestos. Por eso `materia.json` no se declara en `entregas[].recursos` y no se publica como archivo suelto.
@@ -82,6 +82,7 @@ Estas piezas son componentes comunes implementados en T4 y T6. Sus funciones est
 | `NavActividades` | Opcional. Se construye desde `materia.json`: lista ordenada, numeración, «✓» cuando la actividad está superada, anterior y siguiente, teclado y foco. | Usarlo si no encaja: la materia puede construir su propia navegación interna (salas, línea de tiempo, mesas, talleres, laboratorios…). Si lo usa, no inventar otra numeración o marca de progreso dentro de él. |
 | `Materia.iniciar` y `contexto` | [materia.js](../comun/materia.js) define `window.Materia = {iniciar: null}`; si la materia define `Materia.iniciar`, al cargar la página clona `<template data-escenario>` en `.escenario`, crea `Retos` y `Progreso` desde `materia.json`, conecta `cuaderno()` y llama una sola vez a `iniciar(escenario, contexto)` con `actividades`, `datos(nombre)`, `plantilla(id)`, `marcarAprobada(id, aprobada)`, `activar(id)`, `anunciar(texto)`, `leerEstado()`, `guardarEstado(dato)` y `alCambiarProgreso(fn)`. | Escribir su propio `Progreso`, `Retos`, `localStorage` o panel de progreso, ni definir `Materia.iniciar` si conserva sus scripts actuales. |
 | `PanelCuaderno` | Reúne «En este dispositivo · Guardar mi progreso», Recuperar y Borrar. | Añadir botones propios de guardar, recuperar o borrar en este dispositivo, ni otro panel de progreso. |
+| `Apuntes` | [apuntes.js](../comun/apuntes.js) y [apuntes.css](../comun/apuntes.css) pintan la hoja de cuaderno, el post-it con «Ver apuntes» y el diálogo común. La materia solo aporta los datos de cada actividad. | Escribir su propia hoja de cuaderno, post-it o diálogo de apuntes, ni estilos de estos con letra manuscrita fuera del post-it. |
 | Guardado sin conexión | Control separado de `PanelCuaderno`, con la etiqueta «Sin conexión · Llevarme la materia para estudiar sin conexión», que descarga la entrega. | Mezclarlo con `PanelCuaderno`, duplicar botones de guardar o cambiar la etiqueta. |
 | Cierre y pie | Muestran la identificación de la entrega (materia, curso y trimestre), el mismo `VolverEstanteria`, la autoría, la ayuda, la privacidad y las licencias. | Incluir un cierre, créditos o un pie de página. |
 | Lenguaje visual común | Define los tokens de los que parte toda la página: escala tipográfica, tinta / papel / acento, anillo de foco `#075662`, base de botón, radio de 4 px y títulos en `system-ui` itálica 950, además de Kalam con `--manuscrita`. El envoltorio los usa directamente; la experiencia los toma como base. | Cambiar los tokens globales, reestilizar cabecera, volver, panel, cierre o pie, ni sustituir el anillo de foco; solo puede declarar `acento`. |
@@ -121,9 +122,86 @@ Materia.iniciar = function (escenario, contexto) {
 | `contexto.datos(nombre)` | Devuelve el JSON de datos declarado en `entregas[].datos` del catálogo y que el núcleo incrusta al compilar. El nombre es el de la entrada en `datos`; si no está declarado en el catálogo o falta el bloque incrustado, lanza un error claro en español. | El bloque `<script type="application/json" id="datos-<nombre>">` que hoy leen las materias directamente. |
 | `contexto.actividades` | Lista de actividades de `materia.json` (`id`, `titulo`, `tipo` y, si existe, `apaisado`) incrustada por el núcleo al compilar. La materia la usa para etiquetas o su navegación interna. | Los ids y títulos que hoy las materias escriben a mano en su navegación. |
 | `contexto.plantilla(id)` | Devuelve un `DocumentFragment` con una copia nueva del contenido de `<template data-actividad="<id>">`; lanza un error claro en español si la actividad no la declara. La materia decide cuándo clonarla dentro de su experiencia. | El clonado de plantillas por actividad que hace hoy cada materia al abrir. |
+| `contexto.aprobadas()` | Opcional. Devuelve una lista nueva con los ids de las actividades superadas según el cuaderno, en el orden de `materia.json`. Dentro de `alCambiarProgreso` ya refleja el progreso recuperado o borrado. | `Retos` del núcleo. |
 | `contexto.alCambiarProgreso(fn)` | Opcional. Registra una función que el núcleo llama cuando el estudiante pulsa Recuperar, Borrar o «Repasar fallos» en la hoja del cuaderno: el progreso ha cambiado y la materia puede refrescar lo que muestra. Si la materia no la usa, el núcleo actúa igual que antes. | Los avisos de `cuaderno(progreso, abrir, refrescar)` que hoy usan las materias históricas. |
 
 El núcleo deriva la clave de almacenamiento del progreso con `Progreso`: `caminodeclase:<curso>:<id>:<trimestre>:v2`, y la del estado de sesión en `sessionStorage` es `caminodeclase:<curso>:<id>:<trimestre>:estado`. La materia nunca escribe en `localStorage` ni conoce esas claves; el avance se marca con `contexto.marcarAprobada`, el estado propio se guarda con `contexto.guardarEstado` (máximo 4 KB; los datos mayores se ignoran con un aviso en consola y los ilegibles se leen como `null`), y guardar, recuperar, borrar y el guardado sin conexión pasan por `PanelCuaderno`, el control de sin conexión y `cuaderno()` sin código en la materia.
+
+### Apuntes de teoría
+
+Una materia no solo propone práctica: también explica. Toda entrega nueva incluye apuntes de cada actividad, dentro de su escenario y con textos propios. No se mezclan con la hoja «Cuaderno N/M» del núcleo, que es solo de progreso.
+
+| Parte | Qué debe tener |
+| --- | --- |
+| Hoja de cuaderno | La idea explicada con palabras del curso, un dibujo, tabla o esquema, la regla en una frase, un ejemplo resuelto paso a paso, un error frecuente («¡Ojo!») y una indicación de qué hacer en la actividad («Ahora tú»). |
+| Post-it | Una aclaración o un concepto breve que queda a la vista mientras se practica. Puede sustituir a la hoja completa solo si la actividad trabaja un concepto que ya se explicó en otra. |
+
+- Se pueden leer antes de practicar y consultar durante la práctica sin perder el ejercicio. Consultarlos no cuenta como pista.
+- El ejemplo resuelto no es uno de los ejercicios de la actividad.
+- Los términos nuevos se definen la primera vez que aparecen.
+- La letra manuscrita (`--manuscrita`) se reserva para los post-its; el texto largo usa la letra normal.
+- El post-it no tapa el ejercicio en ningún tamaño de pantalla.
+
+#### Componente común `Apuntes`
+
+El componente común es la referencia para las materias nuevas y para las que se adapten a la norma. Se carga solo en todas las páginas de materia, con hash, y forma parte del inventario sin conexión y de los recursos compartidos que el service worker guarda con cada materia descargada. La materia no copia su marcado ni su CSS.
+
+La materia aporta los datos de cada actividad. Todos los campos son obligatorios salvo `id` y `rotuloEjemplo`; si falta un campo, `Apuntes` lanza un error que nombra el campo y la actividad (el `id` si existe o, si no, el título).
+
+| Campo | Tipo | Contenido |
+| --- | --- | --- |
+| `id` | texto | Opcional. Identificador de la actividad en `materia.json`; se usa para nombrar la actividad en los errores y los atributos de datos. |
+| `titulo` | texto | Título de la hoja. |
+| `idea` | texto | La idea explicada con palabras del curso. |
+| `dibujo` | HTML o SVG | Dibujo, tabla o esquema propio. Lleva texto alternativo (`role="img"` con `aria-label`, `aria-label` o `<caption>`) y no es decorativo. |
+| `regla` | texto o HTML | La regla en una frase. Admite `<sup>`, `<sub>` y marcado matemático sencillo. |
+| `ejemplo` | texto o HTML | Enunciado del ejemplo resuelto; no es uno de los ejercicios de la actividad. |
+| `pasos` | array de textos | Pasos del ejemplo resuelto; al menos uno, no vacío. |
+| `ojo` | texto o HTML | Error frecuente, bajo «¡Ojo!». |
+| `ahora` | texto o HTML | Indicación de qué hacer en la actividad, bajo «Ahora tú». |
+| `nota` | texto | Aclaración o concepto breve del post-it que queda a la vista durante la práctica. |
+| `rotuloEjemplo` | texto | Opcional. Sustituye a «Ejemplo resuelto» (por ejemplo, «Argumento analizado»). |
+
+| Función | Qué hace |
+| --- | --- |
+| `Apuntes.hoja(pagina)` | Devuelve el HTML de la hoja de cuaderno: dos columnas en escritorio y una en móvil, papel rayado, caja oscura de la regla, «¡Ojo!» inclinado, «Ahora tú» verde y el ejemplo paso a paso. |
+| `Apuntes.nota(pagina)` | Devuelve el HTML del post-it amarillo con la nota y el botón «Ver apuntes». |
+| `Apuntes.abrir(pagina, boton)` | Abre la hoja en el `<dialog>` común con `showModal()`. Guarda `boton` como origen del foco; cerrar con Escape o con el botón «×» devuelve el foco a ese botón. |
+| `Apuntes.cerrar()` | Cierra el diálogo común si está abierto y devuelve el foco. |
+| `Apuntes.colocarHoja(contenedor, pagina)` | Escribe `Apuntes.hoja(pagina)` en el elemento o selector indicado. |
+| `Apuntes.colocarNota(contenedor, pagina)` | Escribe `Apuntes.nota(pagina)` en el contenedor y enlaza su botón con `Apuntes.abrir`. |
+| `Apuntes.conectar(contenedor, obtener)` | Opcional. Escucha los clics en botones `[data-ver-apuntes]` dentro del contenedor y abre la página que devuelva `obtener(boton)` (o la página fija si se pasa directamente). |
+
+Así lo usa una materia histórica con `.escena-materia` y scripts propios, como Matemáticas B:
+
+```js
+// teoria.js de la materia: datos + llamada al componente común.
+function showNotes(i, practice) {
+  const pagina = paginas[lessons[i].id]
+  Apuntes.colocarHoja($('notes'), pagina)
+  Apuntes.colocarNota($('nota'), pagina)
+  $('notebook').open = !practice
+}
+```
+
+Y así lo usa una materia de la API con `Materia.iniciar(escenario, contexto)`:
+
+```js
+// experiencia.js de la materia: datos + llamada al componente común.
+Materia.iniciar = function (escenario, contexto) {
+  // ...
+  const mostrar = id => {
+    const pagina = paginas[id]
+    Apuntes.colocarHoja(escenario.querySelector('[data-zona="hoja"]'), pagina)
+    Apuntes.colocarNota(escenario.querySelector('[data-zona="nota"]'), pagina)
+  }
+  mostrar(contexto.actividades[0].id)
+}
+```
+
+El diálogo tiene nombre accesible, botón de cierre de 44 px, desplazamiento propio, respeta `prefers-reduced-motion` y no toca el estado del ejercicio, el progreso, el almacenamiento ni las pistas. El CSS del componente usa solo selectores con ámbito `.apuntes-`, los tokens del núcleo y su anillo de foco (`:focus-visible`); la materia no define `:focus` ni reestiliza estos elementos. La letra manuscrita (`--manuscrita`) se usa solo en el post-it. El post-it va en flujo, no se superpone al ejercicio en ningún tamaño y se muestra en Explorar y Practicar; en una actividad que oculte la ayuda a propósito (por ejemplo, un simulacro), la materia decide si ofrece el botón.
+
+Matemáticas B es la primera materia de 4.º ESO que usa el componente común. Las materias de 2.º ESO y Lengua y Matemáticas de 5.º de Primaria conservan de momento sus propias copias de la hoja (`teoria.js` y las clases `.teoria` y `.nota` de `sala.css`). Ciencias Sociales de 5.º de Primaria ya usa el componente común `Apuntes` con los datos de su `teoria.js`.
 
 ## Reglas técnicas
 
@@ -131,7 +209,7 @@ El núcleo deriva la clave de almacenamiento del progreso con `Progreso`: `camin
 | --- | --- |
 | Scripts clásicos | `<script src="…"></script>` sin `type="module"`, sin `import`/`export` y sin `await` de nivel superior. Debe funcionar abierto desde `file://`. |
 | Experiencia y navegación | La materia diseña su experiencia y su navegación interna dentro del escenario; puede usar `NavActividades` o no. No reestiliza el envoltorio ni sustituye el anillo de foco del núcleo. |
-| Orientación | Solo las actividades con `"apaisado": true` en `materia.json` piden pantalla horizontal; el núcleo muestra `AvisoGiro` y la materia no añade su propio aviso. Las materias de la API indican la actividad activa con `contexto.activar(id)`; las históricas la indican al llamar a `persistir(i)`. |
+| Orientación | Todo debe funcionar en vertical (desde 360 px de ancho) y en horizontal. `"apaisado": true` en `materia.json` queda para actividades imposibles en vertical; el núcleo muestra `AvisoGiro` y la materia no añade su propio aviso. Las materias de la API indican la actividad activa con `contexto.activar(id)`; las históricas la indican al llamar a `persistir(i)`. |
 | Sin red | Prohibidos CDN, fuentes externas, frameworks, analítica, píxeles de seguimiento y cookies. Los recursos propios viven en la carpeta o en el núcleo. |
 | Rutas relativas | Todas las rutas son relativas a la carpeta de la entrega. Nada de `/…` ni `http(s)://…` para recursos. La compilación versiona CSS y JS. |
 | Imágenes | En WebP; los gráficos pueden ser SVG en línea. Guía razonable: ilustraciones de hasta 1600 px de ancho y 200 KB por archivo; miniaturas de hasta 400 px y 60 KB. Todas necesitan texto alternativo. |
@@ -217,8 +295,9 @@ Si la materia aparecía en `proximas`, el recorrido deja de anunciarla en cuanto
 1. Ejecuta `npm test` y comprueba que pasa la suite, incluidas las pruebas del centro y de las materias.
 2. Ejecuta `npm run dev` y abre `/` o directamente `/4-eso/<materia>/<trimestre>/`. Revisa la entrega en escritorio y en móvil.
 3. Archivos: `cuerpo.html` solo tiene plantillas opcionales `data-actividad` y/o una plantilla `data-escenario`, y scripts propios, sin cromo del núcleo; `cabecera.html` solo tiene hojas propias; `materia.json` tiene los ids que el JS marca con `marcarAprobada` y toda plantilla `data-actividad` corresponde a uno de ellos, declara `apaisado` solo donde toca y no aparece en `entregas[].recursos`; todos los recursos declarados existen y no hay rutas externas.
-4. Navegación: el volver a la estantería es el mismo en todas las materias y es idéntico arriba y en el cierre; la navegación interna es la de la experiencia y vive dentro del escenario; si se usa `NavActividades`, la lista respeta el orden, la numeración y el «✓», y anterior y siguiente funcionan con teclado y foco visible.
-5. Progreso: el chip sube al aprobar una actividad con su id; `PanelCuaderno` ofrece «En este dispositivo · Guardar mi progreso», Recuperar y Borrar; el control «Sin conexión · Llevarme la materia para estudiar sin conexión» es distinto y descarga la entrega; borrar no afecta a otra materia.
-6. Pantalla: `AvisoGiro` aparece solo cuando la actividad activa declara `apaisado` (la materia de la API lo indica con `contexto.activar(id)`), no hay desbordamiento horizontal, las imágenes tienen texto alternativo, el contraste es suficiente, el anillo de foco es el del núcleo y con movimiento reducido no hay animaciones innecesarias.
-7. Consola y red: no hay errores, ni peticiones a otros dominios, ni cookies. Abre la compilación desde `file://` si la prueba lo permite.
-8. Licencias: los recursos no originales están registrados en [NOTICE](../NOTICE) con fuente, autoría y licencia, y las imágenes creadas con IA están indicadas.
+4. Apuntes: cada actividad tiene su hoja de teoría o su post-it mediante el componente común `Apuntes`, los ejemplos están recalculados y no repiten los ejercicios, y se consultan sin perder lo hecho.
+5. Navegación: el volver a la estantería es el mismo en todas las materias y es idéntico arriba y en el cierre; la navegación interna es la de la experiencia y vive dentro del escenario; si se usa `NavActividades`, la lista respeta el orden, la numeración y el «✓», y anterior y siguiente funcionan con teclado y foco visible.
+6. Progreso: el chip sube al aprobar una actividad con su id; `PanelCuaderno` ofrece «En este dispositivo · Guardar mi progreso», Recuperar y Borrar; el control «Sin conexión · Llevarme la materia para estudiar sin conexión» es distinto y descarga la entrega; borrar no afecta a otra materia.
+7. Pantalla: la actividad se usa entera en vertical; `AvisoGiro` aparece solo cuando la actividad activa declara `apaisado` (la materia de la API lo indica con `contexto.activar(id)`), no hay desbordamiento horizontal, las imágenes tienen texto alternativo, el contraste es suficiente, el anillo de foco es el del núcleo y con movimiento reducido no hay animaciones innecesarias.
+8. Consola y red: no hay errores, ni peticiones a otros dominios, ni cookies. Abre la compilación desde `file://` si la prueba lo permite.
+9. Licencias: los recursos no originales están registrados en [NOTICE](../NOTICE) con fuente, autoría y licencia, y las imágenes creadas con IA están indicadas.

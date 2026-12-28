@@ -90,7 +90,7 @@ async function comprobar(browser){
       return {nombres,urls:(await c.keys()).map(r=>r.url)}
     })
     assert.ok(cache.nombres.some(n=>/^caminodeclase-(?!materias$)/.test(n)),'caché del núcleo')
-    for(const sufijo of ['/index.html','/ayuda/index.html','/privacidad/index.html','/pasillo-anime.jpg','/aula-anime.jpg']){
+    for(const sufijo of ['/index.html','/ayuda/index.html','/privacidad/index.html','/vistas/pasillo-anime.jpg','/aulas/aula-anime.jpg']){
       assert.ok(cache.urls.some(u=>u.endsWith(sufijo)),'precarga: '+sufijo)
     }
     assert.ok(cache.urls.some(u=>/\/vistas\/Vista-0-0\.webp$/.test(u)),'precarga: vistas')

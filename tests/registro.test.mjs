@@ -16,7 +16,7 @@ function valorDe(fn,dato){
 }
 
 test('El núcleo no contiene datos de un centro concreto',()=>{
-  const archivos=['comun/materias.js','comun/compatibilidad.js','recorrido.js',
+  const archivos=['comun/materias.js','comun/compatibilidad.js','recorrido/recorrido.js',
     ...readdirSync('scripts').filter(nombre=>nombre.endsWith('.mjs')).map(nombre=>'scripts/'+nombre)]
   const datos=['4-eso','fisica','filosofia','matematicas','biologia',
     'caminodeclase:4-eso','camino.filosofia','Física','Filosofía','Matemáticas','Biología']

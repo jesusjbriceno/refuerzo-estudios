@@ -14,10 +14,13 @@ async function examen(){
   try { bank=await datosFilosofia('banco') }
   catch { shell.textContent='No se ha podido abrir el examen. Recarga la página.';return }
   if(!shell.isConnected)return
-  const notes=document.querySelector('#notes')
+  const apuntes=bloqueApuntes('examen')
+  if(apuntes)main.insertBefore(apuntes,shell)
+  const verApuntes=visible=>{if(apuntes)apuntes.hidden=!visible}
   const back=document.querySelector('.volver-experiencia')
   const salir=document.querySelector('.cabecera-materia .volver')
   function intro(){
+    verApuntes(true)
     shell.replaceChildren()
     element(shell,'small','FILOSOFÍA · PRIMER TRIMESTRE')
     element(shell,'h2','Ponte a prueba')
@@ -28,7 +31,7 @@ async function examen(){
   }
   function run(timed,repeat){
     shell.replaceChildren()
-    notes.hidden=timed
+    verApuntes(!timed)
     const end=Date.now()+3000000
     const clock=element(shell,'strong',timed?'50:00':'Entrenamiento')
     const tabs=element(shell,'nav','')
@@ -100,7 +103,7 @@ async function examen(){
     let timer
     function cleanup(){
       clearInterval(timer)
-      notes.hidden=false
+      verApuntes(true)
       window.removeEventListener('hashchange',cleanup)
       window.removeEventListener('beforeunload',warn)
       back?.removeEventListener('click',leave)
@@ -150,6 +153,7 @@ async function examen(){
         element(box,'p','Para comparar · '+model)
         rubric.forEach((text,j)=>{
           const item=element(box,'label','')
+          item.className='rubrica'
           const check=element(item,'input','')
           check.type='checkbox'
           check.disabled=!input.value.trim()

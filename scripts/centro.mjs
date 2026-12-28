@@ -21,4 +21,6 @@ const ruta=join(raiz,'centros',id,'centro.json')
 if(!existsSync(ruta))throw Error('No existe el centro «'+id+'»: falta '+relativa)
 export const idCentro=id
 export const dirCentro=join(raiz,'centros',id)
+// La galería de arte es opcional: solo existe si el centro la describe en arte.json.
+export const hayArte=existsSync(join(dirCentro,'arte.json'))
 export const centro=JSON.parse(readFileSync(ruta,'utf8'))

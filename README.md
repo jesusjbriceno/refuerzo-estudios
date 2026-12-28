@@ -8,8 +8,12 @@
 
 **Software libre y gratuito para aprender experimentando.** Un docente puede proyectar una simulación y pedir una predicción antes de mover el primer control. Un estudiante puede llevarse una copia y repetir la actividad en casa sin conexión. Queremos que la falta de equipamiento o de una cuenta en una plataforma educativa sea una barrera menos para practicar.
 
-**Un centro virtual de refuerzo de estudios.** Hoy incluye el primer trimestre de 4.º de ESO y está pensado para crecer con más cursos y materias. Elige una materia desde el aula o desde Accesos. La [Ayuda](src/pages/ayuda/index.astro) reúne las instrucciones, los contenidos y cómo crear tu propio centro a partir de un fork.
+**Un centro virtual de refuerzo de estudios.** Hoy incluye el primer trimestre de Lengua, Matemáticas y Ciencias Sociales de 5.º de Primaria y de varias materias de 2.º y 4.º de ESO, y está pensado para crecer con más cursos y materias. Elige una materia desde el aula o desde Accesos. La [Ayuda](src/pages/ayuda/index.astro) reúne las instrucciones, los contenidos y cómo crear tu propio centro a partir de un fork.
 
+- [Lengua de 5.º de Primaria](5-primaria/lengua/primer-trimestre/cuerpo.html) es una biblioteca con tres libros: tres lecturas y 18 talleres con apuntes sobre vocabulario, gramática, ortografía, comunicación y escritura.
+- [Matemáticas de 5.º de Primaria](5-primaria/matematicas/primer-trimestre/cuerpo.html) es un archipiélago con seis islas y un barco: 41 talleres, apuntes y misiones finales sobre numeración, operaciones, potencias, divisibilidad, geometría y decimales.
+- [Ciencias Sociales de 5.º de Primaria](5-primaria/sociales/primer-trimestre/cuerpo.html) es «Los guardianes del tiempo»: siete viajes por la Edad Media con sus reliquias, la ceca, los apuntes, un desafío final de 14 preguntas y un repaso libre en la torre.
+- [Matemáticas de 2.º ESO](2-eso/matematicas/primer-trimestre/cuerpo.html) reúne tres temas con apuntes y práctica: nueve máquinas de números enteros, diez estaciones de fracciones y decimales y siete de potencias y raíces. Se llega por la puerta del aula de 2.º ESO, en el pasillo de Secundaria.
 - [Física](4-eso/fisica/primer-trimestre/cuerpo.html) propone siete experimentos con predicciones, ejemplos y retos.
 - [Matemáticas B](4-eso/matematicas-b/primer-trimestre/cuerpo.html) ofrece seis talleres, práctica por niveles y un desafío final.
 - [Biología y Geología](4-eso/biologia/primer-trimestre/cuerpo.html) reúne ocho actividades de biología, desde la célula hasta la biotecnología.
@@ -30,9 +34,9 @@ git clone https://github.com/jesusjbriceno/refuerzo-estudios.git
 cd refuerzo-estudios
 ```
 
-Usa ↑ y ↓ para desplazarte y ← y → para girar 90°. Empiezas en la puerta del patio. Pulsa ↑ para entrar en Secundaria y ← para mirar hacia 4.º. [Modelo de Blender](instituto.blend) · [Guía del recorrido](docs/demo.md) · [Privacidad del despliegue](docs/privacidad.md)
+Usa ↑ y ↓ para desplazarte y ← y → para girar 90°. Empiezas en la puerta del patio. Pulsa ↑ para entrar en Secundaria y ← para mirar hacia 4.º. [Modelo de Blender](modelo/instituto.blend) · [Guía del recorrido](docs/demo.md) · [Privacidad del despliegue](docs/privacidad.md)
 
-La página de [Ayuda](src/pages/ayuda/index.astro) explica el recorrido, cómo estudiar, el progreso y cómo montar tu propio centro virtual.
+La galería [Arte de Camino de Clase](https://caminodeclase.es/arte/) reúne las ilustraciones por curso y asignatura. La página de [Ayuda](src/pages/ayuda/index.astro) explica el recorrido, cómo estudiar, el progreso y cómo montar tu propio centro virtual.
 
 Para estudiar sin conexión, descomprime el ZIP de la distribución y abre su index.html. Las páginas de las materias ya no se abren directamente desde sus fuentes: se compilan con Astro (ver [Desarrollo](#desarrollo)). Conserva la estructura de carpetas para que se carguen los recursos. Puedes pulsar **Accesos → 4.º de ESO → Física → Primer trimestre** para saltarte el recorrido. En móvil, gira el dispositivo en horizontal. Desde la lección, **Volver a la estantería** recupera la carpeta de Física.
 
@@ -94,28 +98,28 @@ Si una copia está dañada, **Guardar** te permite sustituirla tras pedir confir
 
 [Arquitectura y extensibilidad](docs/arquitectura.md) · [Versionado y releases](docs/releases.md) · [Seguridad](SECURITY.md)
 
-La compilación es incremental con Astro. `node scripts/distribuir.mjs --salida .compilado` copia y versiona los recursos y genera `sw.js`; Astro usa `.compilado` como `publicDir` y compila `src/`: la portada, la ayuda, la privacidad, los errores y cada materia con `src/layouts/Materia.astro` desde `src/pages/[...materia]/index.astro`; `node scripts/relativizar.mjs dist` reescribe las URL `/_astro/` de Astro a rutas relativas para que el ZIP funcione desde `file://`. Cada materia guarda su cuerpo en `4-eso/<materia>/<trimestre>/cuerpo.html` y su head propio en `cabecera.html`, sin marcadores ni cromo del centro; ninguna guarda un `index.html` de origen. `npm run dev` genera `.compilado` con datos de privacidad y arranca `astro dev` sirviendo `/`, `/ayuda/`, `/privacidad/` y las materias (consulta [la arquitectura](docs/arquitectura.md#compilación-con-astro-en-transición)). [ESQUEMA.md](ESQUEMA.md) describe la propuesta completa con Astro y MDX.
+La compilación es incremental con Astro. `node scripts/distribuir.mjs --salida .compilado` copia y versiona los recursos y genera `sw.js`; Astro usa `.compilado` como `publicDir` y compila `src/`: la portada, la ayuda, la privacidad, los errores y cada materia con `src/layouts/Materia.astro` desde `src/pages/[...materia]/index.astro`; `node scripts/relativizar.mjs dist` reescribe las URL `/_astro/` de Astro a rutas relativas para que el ZIP funcione desde `file://`. Cada materia guarda su cuerpo en `4-eso/<materia>/<trimestre>/cuerpo.html` y su head propio en `cabecera.html`, sin marcadores ni cromo del centro; ninguna guarda un `index.html` de origen. `npm run dev` genera `.compilado` con datos de privacidad y arranca `astro dev` sirviendo `/`, `/ayuda/`, `/privacidad/` y las materias (consulta [la arquitectura](docs/arquitectura.md#compilación-con-astro-en-transición)). [docs/esquema.md](docs/esquema.md) describe la propuesta completa con Astro y MDX.
 
-Para crear tu propio centro virtual, haz un fork y edita [centros/camino-de-clase/centro.json](centros/camino-de-clase/centro.json). El recorrido, el motor, las plantillas, el progreso y el empaquetado son el núcleo común; [docs/arquitectura.md](docs/arquitectura.md) separa el núcleo de lo que personaliza cada centro. Los cuatro archivos JSON que describen un centro (`centro`, `navegacion`, `interacciones` y `catalogo`) y su validación al compilar se explican en [Datos de un centro](docs/arquitectura.md#datos-de-un-centro).
+Para crear tu propio centro virtual, haz un fork y edita [centros/camino-de-clase/centro.json](centros/camino-de-clase/centro.json). El recorrido, el motor, las plantillas, el progreso y el empaquetado son el núcleo común; [docs/arquitectura.md](docs/arquitectura.md) separa el núcleo de lo que personaliza cada centro. La [colección de prompts](docs/prompts/README.md) ayuda a generar con IA el plano, las ilustraciones y las materias, y a auditar el resultado. Los cuatro archivos JSON que describen un centro (`centro`, `navegacion`, `interacciones` y `catalogo`) y su validación al compilar se explican en [Datos de un centro](docs/arquitectura.md#datos-de-un-centro).
 
 Para añadir una materia o cambiar su curso, trimestre, recursos y compatibilidad edita [centros/camino-de-clase/catalogo.json](centros/camino-de-clase/catalogo.json); para su puesto en el aula (nodo, rumbo, pin, acción y orden de la estantería) edita [centros/camino-de-clase/interacciones.json](centros/camino-de-clase/interacciones.json). [comun/materias.js](comun/materias.js) solo deriva el registro y no se toca. El contrato de una materia (archivos, manifiesto propuesto, qué pone el núcleo y cómo generarla con ChatGPT) está en [docs/materias.md](docs/materias.md).
 
 | Archivo | Responsabilidad |
 | --- | --- |
-| [src/pages/index.astro](src/pages/index.astro) e [instituto.css](instituto.css) | Portada y recorrido: escenarios, puntos interactivos, transiciones y acceso al aula. |
-| [motor.js](motor.js) | Valida el escenario con `preparar`, resuelve movimientos con `resolver` y elige las vistas con `seleccionar`. |
+| [src/pages/index.astro](src/pages/index.astro) e [recorrido/instituto.css](recorrido/instituto.css) | Portada y recorrido: escenarios, puntos interactivos, transiciones y acceso al aula. |
+| [recorrido/motor.js](recorrido/motor.js) | Valida el escenario con `preparar`, resuelve movimientos con `resolver` y elige las vistas con `seleccionar`. |
 | [Física · cuerpo.html](4-eso/fisica/primer-trimestre/cuerpo.html) | Cuerpo HTML de la página de Física, con las salas en `rooms`, los cálculos, la animación, los controles, los retos y el progreso. El layout `Materia.astro` añade la cabecera, el volver, los créditos y el pie. |
 | [lecciones.js](4-eso/fisica/primer-trimestre/lecciones.js) | Explicaciones, ejemplos resueltos y propuestas de experimentación. |
 | [arte.js](4-eso/fisica/primer-trimestre/arte.js) y [manga.css](4-eso/fisica/primer-trimestre/manga.css) | Fondos WebP, objetos SVG y presentación del cuaderno y el laboratorio. |
-| [catalogo.mjs](catalogo.mjs) y [plan.ejemplo.json](plan.ejemplo.json) | Prototipo de agrupación de temas por periodos y entregas. |
-| [centros/camino-de-clase/centro.json](centros/camino-de-clase/centro.json) | Identidad del centro virtual: nombre, dirección web, año, autoría y repositorio. Es lo que cambia un fork. |
+| [scripts/catalogo.mjs](scripts/catalogo.mjs) y [tests/plan.ejemplo.json](tests/plan.ejemplo.json) | Prototipo de agrupación de temas por periodos y entregas. |
+| [centros/camino-de-clase/centro.json](centros/camino-de-clase/centro.json) | Identidad del centro virtual: nombre, dirección web, año, autoría, repositorio, descripción, imágenes y textos opcionales de ayuda y privacidad. Es lo que cambia un fork. |
 | [centros/camino-de-clase/catalogo.json](centros/camino-de-clase/catalogo.json) e [interacciones.json](centros/camino-de-clase/interacciones.json) | Catálogo académico (cursos, periodos, materias, entregas y compatibilidad) y puestos espaciales (nodo, rumbo, pin, acción y orden de la estantería). |
 | [scripts/plantilla.mjs](scripts/plantilla.mjs) | Lee `centros/<id>/centro.json` (por defecto `camino-de-clase`) y genera el pie y las piezas de las materias; las páginas de Astro reutilizan sus piezas. En un fork añade el enlace al proyecto original. |
 | [src/layouts/Materia.astro](src/layouts/Materia.astro) y [src/pages/[...materia]/index.astro](src/pages/[...materia]/index.astro) | Layout y ruta dinámica de cada entrega: metadatos, scripts y estilos con hash, `#catalogo`, `#puestos`, volver, cierre y pie alrededor del cuerpo HTML de la materia. |
 | [src/pages/ayuda/index.astro](src/pages/ayuda/index.astro) y [src/layouts/Documento.astro](src/layouts/Documento.astro) | Ayuda e información: recorrido, estudio, contenidos y referencia curricular, progreso, creación de tu propio centro y licencias. |
 | [src/pages/privacidad/index.astro](src/pages/privacidad/index.astro) y [scripts/privacidad.mjs](scripts/privacidad.mjs) | Política de privacidad con los datos de `.env.prod` o del entorno; la compilación falla si faltan. |
 | [src/pages/[codigo].astro](src/pages/[codigo].astro) y [src/layouts/Error.astro](src/layouts/Error.astro) | Diez páginas de error genéricas con enlaces absolutos para Nginx. |
-| [mapa.py](mapa.py) | Genera el modelo de Blender y sus cámaras de referencia. El recorrido usa las ilustraciones WebP de `vistas/` y el aula ilustrada en JPG. |
+| [modelo/mapa.py](modelo/mapa.py) | Genera el modelo de Blender y sus cámaras de referencia. El recorrido usa las ilustraciones WebP de `vistas/` y el aula ilustrada en JPG. |
 
 ### Editar una lección o añadir una sala
 
@@ -150,7 +154,7 @@ Antes de enviar cambios:
 
 ## Docker
 
-Consulta la [guía de despliegue](DESPLIEGUE.md) para conocer el proceso de construcción y las comprobaciones del servicio.
+Consulta la [guía de despliegue](docs/despliegue.md) para conocer el proceso de construcción y las comprobaciones del servicio.
 
 Con Docker y Compose v2, ejecuta desde la raíz:
 

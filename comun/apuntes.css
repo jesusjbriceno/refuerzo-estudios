@@ -1,0 +1,196 @@
+/* Apuntes de teoría: hoja de cuaderno, post-it y diálogo común.
+   Todas las reglas van con ámbito .apuntes- para no tocar la experiencia de la materia.
+   Se dobla la clase en los elementos que las materias pueden alcanzar con selectores
+   amplios como «.escena-materia button» o «.escena-materia h2». */
+.apuntes-hoja.apuntes-hoja{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 26px;
+  padding:20px 22px 14px;color:var(--ink)!important;font:16px/1.5 var(--fuente)!important;
+  background:
+    repeating-linear-gradient(0deg,transparent 0 27px,#b7cbe226 27px 28px),
+    var(--papel-claro)!important;
+  border:3px solid var(--ink)!important;border-radius:var(--radio)!important;
+  box-shadow:4px 4px var(--ink)!important;overflow-wrap:anywhere;
+}
+.apuntes-hoja.apuntes-hoja *{box-sizing:border-box}
+.apuntes-hoja.apuntes-hoja .apuntes-izquierda,
+.apuntes-hoja.apuntes-hoja .apuntes-papel{min-width:0}
+.apuntes-hoja.apuntes-hoja .apuntes-papel{
+  border-left:2px dashed color-mix(in srgb,var(--ink) 30%,transparent);padding-left:24px;
+}
+.apuntes-hoja.apuntes-hoja .apuntes-titulo{
+  margin:0 0 8px;padding:0;font:italic 950 clamp(21px,2.35vw,29px)/1.14 var(--fuente)!important;
+  letter-spacing:-.03em;color:var(--ink)!important;background:none!important;border:0!important;
+  text-transform:none!important;
+}
+.apuntes-hoja.apuntes-hoja .apuntes-idea{
+  margin:0 0 12px;padding:0;font:16px/1.55 var(--fuente)!important;color:var(--ink)!important;
+  background:none!important;border:0!important;
+}
+.apuntes-hoja.apuntes-hoja .apuntes-dibujo{
+  margin:10px 0 14px;padding:10px;color:var(--ink)!important;background:#eef4fb!important;
+  border:2px solid color-mix(in srgb,var(--ink) 22%,transparent)!important;
+  border-radius:var(--radio);overflow-x:auto;font:600 14px/1.4 var(--fuente)!important;
+}
+.apuntes-hoja.apuntes-hoja .apuntes-regla{
+  margin:10px 0 0;padding:9px 12px;color:var(--sol)!important;background:var(--ink)!important;
+  border:2px solid var(--ink)!important;border-radius:var(--radio)!important;
+  font:700 18px/1.4 Georgia,serif!important;text-align:center;box-shadow:none!important;
+}
+.apuntes-hoja.apuntes-hoja .apuntes-rotulo{
+  display:inline-block;margin:0 0 4px;padding:4px 8px;color:var(--papel-claro)!important;
+  background:var(--ink)!important;border:0!important;border-radius:2px;
+  font:800 11px/1.2 var(--fuente)!important;letter-spacing:.08em;text-transform:uppercase;
+}
+.apuntes-hoja.apuntes-hoja .apuntes-ejemplo{
+  margin:8px 0 6px;padding:0;color:var(--ink)!important;background:none!important;
+  border:0!important;font:800 clamp(17px,1.8vw,21px)/1.3 var(--fuente)!important;
+  letter-spacing:-.01em;text-transform:none!important;
+}
+.apuntes-hoja.apuntes-hoja .apuntes-pasos{
+  margin:0 0 12px;padding:0 0 0 24px;color:var(--ink)!important;background:none!important;
+  border:0!important;list-style:decimal outside!important;
+  font:15px/1.55 var(--fuente)!important;
+}
+.apuntes-hoja.apuntes-hoja .apuntes-pasos li{
+  margin:4px 0;padding:0;color:var(--ink)!important;background:none!important;
+  border:0!important;font:inherit!important;
+}
+.apuntes-hoja.apuntes-hoja .apuntes-pasos li::marker{color:#8a1f3d;font-weight:800}
+.apuntes-hoja.apuntes-hoja .apuntes-ojo{
+  margin:14px 4px 4px;padding:10px 12px;color:var(--ink)!important;background:#ffd9d0!important;
+  border:0!important;border-left:5px solid #a62b4d!important;border-radius:2px;
+  box-shadow:2px 4px 7px #09143538!important;transform:rotate(-1deg)!important;
+  font:400 15px/1.45 var(--fuente)!important;text-align:left;text-transform:none!important;
+}
+.apuntes-hoja.apuntes-hoja .apuntes-ojo b{color:#6d142d!important;font-weight:900!important}
+.apuntes-hoja.apuntes-hoja .apuntes-ahora{
+  grid-column:1/-1;margin:14px 0 0;padding:10px 12px;color:var(--ink)!important;
+  background:#d8f5e8!important;border:2px solid var(--ink)!important;
+  border-radius:var(--radio);font:400 15px/1.45 var(--fuente)!important;
+  box-shadow:none!important;text-transform:none!important;
+}
+.apuntes-hoja.apuntes-hoja .apuntes-ahora b{color:var(--ink)!important;font-weight:900!important}
+.apuntes-hoja.apuntes-hoja b,
+.apuntes-hoja.apuntes-hoja strong{
+  display:inline!important;margin:0!important;padding:0!important;color:inherit!important;
+  background:none!important;border:0!important;text-decoration:none!important;
+  font:inherit!important;font-style:normal!important;font-weight:800!important;
+}
+.apuntes-hoja.apuntes-hoja table{width:100%;border-collapse:collapse;margin:0;background:none!important;color:var(--ink)!important}
+.apuntes-hoja.apuntes-hoja tr{border:0!important;background:none!important}
+.apuntes-hoja.apuntes-hoja th,
+.apuntes-hoja.apuntes-hoja td{
+  padding:5px 7px;text-align:left;vertical-align:middle;color:var(--ink)!important;
+  background:none!important;border:0!important;border-bottom:1px solid color-mix(in srgb,var(--ink) 24%,transparent)!important;
+  font:inherit!important;overflow-wrap:normal!important;word-break:normal!important;
+}
+.apuntes-hoja.apuntes-hoja th{font-weight:800!important}
+.apuntes-hoja.apuntes-hoja svg{display:block;width:100%;max-width:100%;height:auto;color:var(--ink)}
+.apuntes-hoja.apuntes-hoja .apuntes-pie{margin:6px 0 0;color:var(--ink)!important;font:600 13px/1.35 var(--fuente)!important}
+.apuntes-hoja.apuntes-hoja .apuntes-diagrama{
+  display:grid;gap:6px;justify-items:center;text-align:center;margin:0;
+  color:var(--ink)!important;font:600 14px/1.4 var(--fuente)!important;
+}
+.apuntes-hoja.apuntes-hoja .apuntes-fila{
+  display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin:0;
+}
+.apuntes-hoja.apuntes-hoja .apuntes-caja{
+  display:inline-block;padding:2px 7px;border:2px solid var(--foco);border-radius:3px;
+  background:var(--papel-claro);color:var(--ink);font-weight:800;
+}
+.apuntes-hoja.apuntes-hoja .apuntes-flecha{color:var(--foco)!important;font-size:1.15em;line-height:1}
+.apuntes-hoja.apuntes-hoja .apuntes-frac{
+  display:inline-grid;grid-template-columns:auto;justify-items:center;vertical-align:middle;
+  font:700 16px/1.35 var(--fuente)!important;color:var(--ink)!important;
+}
+.apuntes-hoja.apuntes-hoja .apuntes-num{border-bottom:2px solid var(--ink);padding:0 6px 2px}
+.apuntes-hoja.apuntes-hoja .apuntes-den{padding:2px 6px 0}
+.apuntes-hoja.apuntes-hoja .apuntes-tachado{
+  text-decoration:line-through;text-decoration-color:#a62b4d;text-decoration-thickness:2px;
+  color:#7a1833;
+}
+
+.apuntes-nota.apuntes-nota{
+  position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 18px;
+  margin:12px 0 16px;padding:10px 16px;
+  color:var(--ink)!important;background:#ffe88a!important;
+  border:2px solid var(--ink)!important;border-radius:2px;
+  box-shadow:3px 4px 0 #09143559!important;transform:rotate(-.4deg)!important;
+  font:400 17px/1.35 var(--manuscrita)!important;text-align:left;
+}
+.apuntes-nota.apuntes-nota .apuntes-nota-texto{
+  flex:1 1 220px;margin:0;padding:0;color:var(--ink)!important;background:none!important;border:0!important;
+  font:inherit!important;
+}
+.apuntes-nota.apuntes-nota .apuntes-ver{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px!important;
+  min-width:44px;padding:8px 14px!important;margin:0;color:var(--ink)!important;
+  background:var(--papel-claro)!important;border:2px solid var(--ink)!important;
+  border-radius:var(--radio)!important;box-shadow:2px 2px var(--ink)!important;
+  font:700 16px/1.2 var(--manuscrita)!important;letter-spacing:normal;text-transform:none;
+  cursor:pointer;transform:none!important;white-space:normal;text-decoration:none;
+}
+.apuntes-nota.apuntes-nota .apuntes-ver:hover{background:var(--sol-hover)!important}
+
+.apuntes-hoja.apuntes-hoja :focus-visible,
+.apuntes-nota.apuntes-nota :focus-visible,
+.apuntes-dialogo .apuntes-cerrar:focus-visible,
+.apuntes-dialogo .apuntes-dialogo-cuerpo:focus-visible{
+  outline:3px solid var(--foco)!important;outline-offset:3px!important;
+  box-shadow:0 0 0 4px var(--papel-alto)!important;
+}
+
+.apuntes-dialogo{
+  position:fixed;inset:0;margin:auto;width:min(1060px,calc(100vw - 24px));
+  max-width:calc(100vw - 24px);max-height:min(92vh,820px);max-height:min(92dvh,820px);
+  padding:0;color:var(--ink)!important;background:var(--papel-claro)!important;
+  border:3px solid var(--ink)!important;border-radius:var(--radio)!important;
+  box-shadow:6px 6px var(--ink)!important;overflow:hidden;
+  font:16px/1.45 var(--fuente)!important;
+}
+.apuntes-dialogo[open]{display:flex;flex-direction:column}
+.apuntes-dialogo::backdrop{background:#091435a6}
+.apuntes-dialogo .apuntes-dialogo-cabecera{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex:0 0 auto;
+  padding:8px 14px;border-bottom:2px solid var(--ink);
+  background:color-mix(in srgb,var(--mint) 14%,var(--papel-alto));
+}
+.apuntes-dialogo .apuntes-sello{
+  margin:0;color:var(--ink);font:italic 900 18px/1.2 var(--fuente);letter-spacing:-.02em;
+}
+.apuntes-dialogo .apuntes-cerrar{
+  flex:0 0 auto;display:grid;place-items:center;width:44px;height:44px;
+  min-width:44px!important;min-height:44px!important;padding:0;margin:0;
+  color:var(--ink)!important;background:var(--papel-claro)!important;
+  border:2px solid var(--ink)!important;border-radius:var(--radio)!important;
+  box-shadow:2px 2px var(--ink)!important;font:800 20px/1 var(--fuente)!important;
+  cursor:pointer;transform:none!important;text-transform:none;letter-spacing:normal;
+}
+.apuntes-dialogo .apuntes-cerrar:hover{background:var(--sol-hover)!important}
+.apuntes-dialogo .apuntes-dialogo-cuerpo{
+  flex:1 1 auto;min-height:0;padding:14px;overflow:auto;overscroll-behavior:contain;
+  background:var(--papel);
+}
+@media (max-width:760px){
+  .apuntes-hoja.apuntes-hoja{display:block;padding:16px 14px 12px}
+  .apuntes-hoja.apuntes-hoja .apuntes-papel{
+    border-left:0;border-top:2px dashed color-mix(in srgb,var(--ink) 30%,transparent);
+    padding-left:0;padding-top:14px;margin-top:14px;
+  }
+  .apuntes-hoja.apuntes-hoja .apuntes-dibujo{padding:8px;font-size:13px!important}
+  .apuntes-hoja.apuntes-hoja th,
+  .apuntes-hoja.apuntes-hoja td{padding:4px 4px}
+  .apuntes-dialogo{
+    width:calc(100vw - 12px);max-width:calc(100vw - 12px);
+    max-height:calc(100vh - 12px);max-height:calc(100dvh - 12px);
+  }
+  .apuntes-dialogo .apuntes-dialogo-cabecera{padding:6px 10px}
+  .apuntes-dialogo .apuntes-dialogo-cuerpo{padding:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  .apuntes-hoja.apuntes-hoja,
+  .apuntes-nota.apuntes-nota,
+  .apuntes-dialogo,
+  .apuntes-dialogo .apuntes-cerrar,
+  .apuntes-nota.apuntes-nota .apuntes-ver{transition:none!important;animation:none!important}
+}

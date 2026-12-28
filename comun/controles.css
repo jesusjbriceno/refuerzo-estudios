@@ -163,6 +163,8 @@ body > footer.pie-sitio{
   padding:4px;text-decoration:underline;text-underline-offset:3px;font:inherit
 }
 .pie-sitio .credits a:is(:hover,:focus-visible){color:#ffda00}
+/* Referencia discreta de lo publicado: más pequeña y tenue que los créditos. */
+.pie-sitio .version-sitio{margin-left:6px;font-size:11px;color:#a9b6cc;white-space:nowrap}
 footer .credits a,button:is(#save,#resume,#erase,#review),#menu button,#menu a,#menu summary{
   min-height:24px;min-width:24px;box-sizing:border-box;
 }
@@ -171,12 +173,14 @@ footer .credits a:focus-visible{outline:2px solid currentColor;outline-offset:2p
 
 @media (max-width:767px){
   body.pagina-materia{margin:8px auto 10px;width:calc(100% - 16px);min-height:calc(100svh - 18px);box-shadow:4px 4px var(--ink)}
+  /* La pestaña del cuaderno queda fija abajo: se reserva su hueco para no tapar el pie. */
+  body.pagina-materia > footer.pie-sitio{padding-bottom:54px}
   .cabecera-materia{padding:9px 10px;align-items:flex-start;gap:8px}
   .migas{font-size:10px;white-space:normal}
-  .nombre-materia{font-size:22px;white-space:normal}
+  .nombre-materia{font-size:clamp(17px,4.8vw,22px);white-space:normal;overflow-wrap:break-word;line-height:1.06}
   .volver{min-height:44px;padding:10px 12px;font-size:13px}
   .marco-materia{margin:8px 10px 10px 8px}
-  .escenario{padding:6px}
+  .escenario{padding:6px;overflow:clip} /* clip permite contenido fijo (sticky) dentro */
   .pestana-cuaderno{
     position:fixed;right:10px;bottom:10px;top:auto;width:auto;min-height:44px;min-width:44px;
     padding:10px 14px;writing-mode:horizontal-tb;text-orientation:mixed;
@@ -186,9 +190,9 @@ footer .credits a:focus-visible{outline:2px solid currentColor;outline-offset:2p
   .cierre-materia p{font-size:13px}
   .hoja-cuaderno{width:100%;border-left:0;border-top:3px solid var(--ink)}
   .cerrar-hoja{min-width:44px;min-height:44px}
-  .btn-cuaderno{min-height:44px;font-size:15px}
-  .btn-texto{min-height:44px}
-  .privacidad-cuaderno{min-height:44px}
+  #hoja-cuaderno .btn-cuaderno{min-height:44px;font-size:15px}
+  #hoja-cuaderno .btn-texto{min-height:44px}
+  #hoja-cuaderno .privacidad-cuaderno{min-height:44px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}

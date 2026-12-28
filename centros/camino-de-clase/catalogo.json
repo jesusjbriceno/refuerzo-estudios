@@ -1,6 +1,8 @@
 {
   "cursos": [
-    {"id": "4-eso", "nombre": "4.º de ESO"}
+    {"id": "4-eso", "nombre": "4.º de ESO"},
+    {"id": "2-eso", "nombre": "2.º de ESO"},
+    {"id": "5-primaria", "nombre": "5.º de Primaria"}
   ],
   "periodos": [
     {"id": "primer-trimestre", "nombre": "Primer trimestre", "abreviatura": "1.er T"},
@@ -15,6 +17,8 @@
       "marca": "Fís.",
       "descripcion": "Experimenta con siete simulaciones de Física y repasa los errores a tu ritmo.",
       "ayuda": "Siete experimentos: órbitas, movimiento, caída libre, fuerzas, polea, muelle y giro. Modelos ideales y tiempos de animación adaptados: algunas escalas de espacio y tiempo se ajustan a la pantalla, así que para calcular usa las magnitudes y unidades que indica el laboratorio.",
+      "ayudaTitulo": "Física",
+      "ayudaOrden": 5,
       "hash": "fisica",
       "logo": true,
       "plan": "4-eso/fisica/plan.json",
@@ -45,6 +49,8 @@
       "marca": "Mat.",
       "descripcion": "Explora seis talleres de matemáticas con teoría, práctica por niveles y un desafío final.",
       "ayuda": "Seis talleres con teoría, práctica por niveles y un desafío final. Referencia: Decreto 65/2022 de la Comunidad de Madrid, anexo II, Matemáticas B, bloques A y D, con una secuencia orientativa del centro.",
+      "ayudaTitulo": "Matemáticas B",
+      "ayudaOrden": 6,
       "hash": "mates",
       "plan": "4-eso/matematicas-b/plan.json",
       "compatibilidad": {"tipo": "niveles"},
@@ -62,6 +68,8 @@
       "marca": "Bio.",
       "descripcion": "Investiga la célula, el ADN y la herencia en ocho experimentos interactivos.",
       "ayuda": "Ocho actividades, desde la célula hasta la biotecnología. Referencia curricular pendiente de documentar.",
+      "ayudaTitulo": "Biología y Geología",
+      "ayudaOrden": 7,
       "hash": "bio",
       "entregas": [
         {
@@ -77,6 +85,8 @@
       "marca": "Fil.",
       "descripcion": "Viaja por las épocas, participa en el café filosófico y practica con un simulacro de examen.",
       "ayuda": "Línea del tiempo, café filosófico y simulacro de examen de 50 minutos con rúbrica. Diálogos ficticios con fines educativos.",
+      "ayudaTitulo": "Filosofía",
+      "ayudaOrden": 8,
       "hash": "filosofia",
       "compatibilidad": {
         "tipo": "lista",
@@ -100,12 +110,133 @@
       "marca": "Len.",
       "descripcion": "Identifica nueve firmas literarias, lee una carta en cuatro corrientes, forma y clasifica palabras en el taller y une hilos de significado.",
       "ayuda": "Cuatro actividades: la galería de nueve firmas, una carta en cuatro corrientes literarias, el taller de palabras y los hilos de significado. Los textos son pastiches originales «a la manera de» autores de los siglos XVIII y XIX, escritos con ayuda de IA con fines educativos.",
+      "ayudaTitulo": "Lengua",
+      "ayudaOrden": 9,
       "hash": "lengua",
       "entregas": [
         {
           "trimestre": "primer-trimestre",
           "datos": ["banco"],
           "recursos": ["lengua.css", "actividades.js", "banco.json", "autores.jpg"]
+        }
+      ]
+    },
+    {
+      "curso": "2-eso",
+      "id": "matematicas",
+      "nombre": "Matemáticas",
+      "marca": "Mat.",
+      "descripcion": "El primer trimestre en tres temas con apuntes y práctica: números enteros, fracciones y decimales, y potencias y raíces.",
+      "ayuda": "El primer trimestre en tres temas, que se eligen con las pestañas de arriba. Números enteros: nueve máquinas sobre operaciones, signos, divisibilidad y factores. Fracciones y decimales: diez estaciones en el obrador, el taller de geometría y el mercado. Potencias y raíces: siete estaciones en la central de energía. Cada actividad empieza con una hoja de apuntes que puedes repasar mientras practicas, y se supera con tres retos distintos sin pistas; Fichas y Criba, con su único reto. Se llega andando por el pasillo de Secundaria: la puerta de 2.º está una parada después de la de 1.º; al entrar, la estantería de Matemáticas está enfrente y un avance de aproximación y otro de acceso abren la materia. Referencia: Decreto 65/2022 de la Comunidad de Madrid, anexo II, Matemáticas de 2.º ESO, bloque A.",
+      "ayudaTitulo": "Matemáticas de 2.º ESO",
+      "ayudaOrden": 4,
+      "hash": "matematicas-2eso",
+      "compatibilidad": {
+        "tipo": "traslado",
+        "claves": ["caminodeclase:1-eso:matematicas:primer-trimestre:v2"]
+      },
+      "entregas": [
+        {
+          "trimestre": "primer-trimestre",
+          "recursos": [
+            "ascensor.css", "sala.css", "taller.css", "central.css", "adaptador.css",
+            "motor.js", "ascensor.js", "talleres.js", "produccion.js", "teoria.js", "sala.js",
+            "teoria-fracciones.js", "geometria.js", "mercado.js", "fracciones.js",
+            "teoria-potencias.js", "energia.js", "central.js", "temas.js", "adaptador.js",
+            "cabina.webp", "fabrica.webp", "mesa.webp", "signos.webp", "clasificacion.webp", "produccion.webp",
+            "obrador.webp", "geometria.webp", "mercado.webp", "central.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "curso": "5-primaria",
+      "id": "matematicas",
+      "nombre": "Matemáticas",
+      "marca": "Mat.",
+      "descripcion": "El primer trimestre en un archipiélago: seis islas con talleres, apuntes y misión final, y un barco para repasar.",
+      "ayuda": "Un archipiélago con seis islas y un barco: numeración, operaciones, potencias, divisibilidad, geometría y decimales. Cada isla tiene talleres, una hoja de apuntes que puedes abrir cuando quieras y una misión final. La isla se aprueba si completas la misión sin pistas ni soluciones; si las usas, puedes repetirla con otros números. El barco sirve para repasar y se aprueba con al menos 10 de 12 aciertos en el simulacro. Para llegar andando, entra en Primaria desde el vestíbulo y avanza hasta la puerta de 5.º. Referencia: Decreto 61/2022 de la Comunidad de Madrid, Matemáticas de Primaria; la correspondencia detallada está pendiente de revisión docente.",
+      "ayudaTitulo": "Matemáticas de 5.º de Primaria",
+      "ayudaOrden": 2,
+      "hash": "matematicas-5primaria",
+      "entregas": [
+        {
+          "trimestre": "primer-trimestre",
+          "recursos": [
+            "mapa.css", "reino.css", "mina.css", "volcan.css", "isla.css", "ciudad.css", "puerto.css",
+            "barco.css", "teoria.css", "archipielago.css", "adaptador.css", "mapa.js", "numeros.js",
+            "reino.js", "operaciones.js", "mina.js", "potencias.js", "cubos.js", "volcan.js",
+            "divisibilidad.js", "isla.js", "geometria.js", "cuerpos.js", "ciudad.js", "decimales.js",
+            "puerto.js", "travesia.js", "barco.js", "misiones.js", "teoria.js", "archipielago.js",
+            "adaptador.js", "atlas.webp", "barco.webp", "ciudad.webp", "gestos.webp", "mapa.webp",
+            "mina.webp", "puerto.webp", "reino.webp", "templo.webp", "volcan.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "curso": "5-primaria",
+      "id": "lengua",
+      "nombre": "Lengua",
+      "marca": "Len.",
+      "descripcion": "El primer trimestre en una biblioteca mágica: tres libros con lecturas y talleres, apuntes, repaso y una cámara secreta.",
+      "ayuda": "Una biblioteca con tres libros. Cada uno tiene una lectura y varios talleres de vocabulario, gramática, ortografía, comunicación y escritura, con sus apuntes. Un taller se supera al resolver todos sus retos; si fallas, tienes una pista y puedes volver a probar. La emisora y el diario se completan con una autoevaluación, así que conviene que una persona adulta lea o escuche el resultado. La grabación de voz es opcional y no sale de tu dispositivo. Descarga tus textos antes de salir, porque los borradores no se guardan. El repaso, el diccionario y la cámara secreta son de uso libre. La correspondencia con el currículo de la Comunidad de Madrid está pendiente de revisión docente.",
+      "ayudaTitulo": "Lengua de 5.º de Primaria",
+      "ayudaOrden": 1,
+      "hash": "lengua-5primaria",
+      "entregas": [
+        {
+          "trimestre": "primer-trimestre",
+          "recursos": [
+            "sala.css", "teoria.js", "libros.js", "lector.js", "talleres.js", "unidad1.js", "maquina.js",
+            "arte.js", "creacion.js", "pueblo.js", "mecanismos.js", "mecanismos-datos.js", "rutas.js",
+            "rutas-datos.js", "alquimia.js", "bosque-datos.js", "tiempo.js", "tiempo-datos.js",
+            "puente.js", "puente-datos.js", "laminas.js", "leyendas.js", "leyendas-datos.js",
+            "repaso-datos.js", "repaso.js", "camara.js", "sala.js", "alquimia.webp", "atlas.webp",
+            "biblioteca.webp", "bosque.webp", "camara.webp", "casa.webp", "central.webp", "cueva.webp",
+            "desvan.webp", "dibujo.webp", "emisora.webp", "fabrica.webp", "generador.webp", "gestos.webp",
+            "ingredientes.webp", "laboratorio.webp", "manana.webp", "mesa.webp", "mimo.webp",
+            "montana.webp", "objetos.webp", "observatorio.webp", "puente.webp", "recuerdos.webp",
+            "relojero.webp", "repaso.webp", "teatro.webp", "tiempo.webp", "tilo.webp", "vivero.webp",
+            "vocales.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "curso": "5-primaria",
+      "id": "sociales",
+      "nombre": "Ciencias Sociales",
+      "marca": "CSoc.",
+      "descripcion": "El primer trimestre en Los guardianes del tiempo: siete viajes por la Edad Media con reliquias, apuntes y un desafío final.",
+      "ayuda": "«Los guardianes del tiempo»: siete viajes por la Edad Media (Toledo, al-Ándalus, Córdoba, los reinos del norte, la villa, el Camino de Santiago y Mayrit) que recuperan siete reliquias en una torre. Cada viaje y el desafío final de 14 preguntas tienen sus apuntes; la ceca exige girar la moneda para ver sus dos caras y la torre incluye un repaso libre. Se llega desde la estantería de 5.º de Primaria, sobre el globo terráqueo, o con el enlace directo. Referencia: Ciencias Sociales de Primaria; la correspondencia con el currículo de la Comunidad de Madrid está pendiente de revisión docente.",
+      "ayudaTitulo": "Ciencias Sociales de 5.º de Primaria",
+      "ayudaOrden": 3,
+      "hash": "sociales-5primaria",
+      "entregas": [
+        {
+          "trimestre": "primer-trimestre",
+          "recursos": [
+            "atlas.css", "atlas.js", "camino.css", "camino.js", "canteria.css", "canteria.js",
+            "centinelas.css", "centinelas.js", "consejo.js", "cordoba.css", "cordoba.js", "cotidiana.js",
+            "datos.js", "etapas.js", "fronteras.css", "fronteras.js", "mapas.js", "mayrit.css",
+            "mayrit.js", "montaje.js", "paradoja.css", "paradoja.js", "reinos.css", "reinos.js",
+            "retos.js", "rutas.js", "soc5.css", "talleres.css", "talleres.js", "telar.css",
+            "telar.js", "teoria.js", "toledo.css", "toledo.js", "torre.css", "torre.js",
+            "vecinos.js", "vida.css", "vida.js", "villa.css", "villa.js", "soc5-abadesa.webp",
+            "soc5-aldea.webp", "soc5-alfonso.webp", "soc5-astrolabio.webp", "soc5-ayer.webp", "soc5-banos.webp", "soc5-biblioteca.webp",
+            "soc5-caballero.webp", "soc5-camara.webp", "soc5-campesina.webp", "soc5-casa.webp", "soc5-catolico.webp", "soc5-ceca.webp",
+            "soc5-chico.webp", "soc5-claustro.webp", "soc5-comida.webp", "soc5-consejo.webp", "soc5-corona.webp", "soc5-cronos-celebracion.webp",
+            "soc5-cronos-neutral.webp", "soc5-estrecho.webp", "soc5-excavar.webp", "soc5-fernando.webp", "soc5-fibula.webp", "soc5-forja.webp",
+            "soc5-gotic.webp", "soc5-granada.webp", "soc5-herrero.webp", "soc5-hogar.webp", "soc5-hoy.webp", "soc5-huerta.webp",
+            "soc5-isabel.webp", "soc5-jaime.webp", "soc5-leo-curiosidad.webp", "soc5-leo-duda.webp", "soc5-leovigildo.webp", "soc5-llave.webp",
+            "soc5-lucerna.webp", "soc5-lugar0.webp", "soc5-lugar1.webp", "soc5-lugar2.webp", "soc5-lugar3.webp", "soc5-lugar4.webp",
+            "soc5-lugar5.webp", "soc5-medina.webp", "soc5-mercader.webp", "soc5-mezquita.webp", "soc5-moneda.webp", "soc5-naveG.webp",
+            "soc5-naveR.webp", "soc5-noble.webp", "soc5-pelayo.webp", "soc5-peregrino.webp", "soc5-plaza.webp", "soc5-puerta.webp",
+            "soc5-recaredo.webp", "soc5-recesvinto.webp", "soc5-roman.webp", "soc5-sala.webp", "soc5-salon.webp", "soc5-sello.webp",
+            "soc5-taller.webp", "soc5-tejidos.webp", "soc5-toledo.webp", "soc5-torre.webp", "soc5-valle.webp", "soc5-vega-descubrimiento.webp",
+            "soc5-zoco.webp"
+          ]
         }
       ]
     }

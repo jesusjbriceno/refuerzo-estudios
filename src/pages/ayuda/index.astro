@@ -8,10 +8,12 @@ const {catalogo}=cargarCentro(dirCentro)
 const {alcance,referencia,bloqueosFutbol}=centro.ayuda??{}
 const cursos=new Map(catalogo.cursos.map(curso=>[curso.id,curso.nombre]))
 const variosCursos=new Set(catalogo.materias.map(m=>m.curso)).size>1
-const contenidos=catalogo.materias.map(m=>({
-  titulo:variosCursos?m.nombre+' · '+cursos.get(m.curso):m.nombre,
-  texto:m.ayuda??m.descripcion
-}))
+const contenidos=catalogo.materias.map((m,i)=>({
+  titulo:m.ayudaTitulo??(variosCursos?m.nombre+' · '+cursos.get(m.curso):m.nombre),
+  texto:m.ayuda??m.descripcion,
+  orden:m.ayudaOrden??i,
+  i
+})).sort((a,b)=>a.orden-b.orden||a.i-b.i)
 const canonica=new URL('ayuda/',centro.url).href
 ---
 <Documento titulo={'Ayuda · '+centro.nombre} descripcion={'Cómo usar '+centro.nombre+', qué contenidos incluye, su referencia curricular y cómo crear tu propio centro virtual a partir del proyecto.'} canonica={canonica}>
@@ -31,7 +33,7 @@ const canonica=new URL('ayuda/',centro.url).href
 <ul>
 <li>Usa <strong>↑</strong> y <strong>↓</strong> para avanzar y retroceder, y <strong>←</strong> y <strong>→</strong> para girar 90°. También puedes pulsar los botones de la pantalla o los puntos del escenario.</li>
 <li><strong>Accesos</strong> abre el cuaderno con todas las materias publicadas, para ir directamente sin recorrer el pasillo.</li>
-<li>En el móvil, gira la pantalla en horizontal.</li>
+<li>En el móvil puedes usarlo en vertical o en horizontal. En horizontal, la escena se ve más grande.</li>
 <li>Desde una materia, <strong>Volver a la estantería</strong> te devuelve al punto del aula de donde saliste.</li>
 </ul>
 
@@ -70,11 +72,12 @@ const canonica=new URL('ayuda/',centro.url).href
 <h2 id="tu-centro">Crea tu propio centro</h2>
 <p>{ORIGEN.nombre} es software libre: puedes hacer un fork y montar tu propio centro virtual con tus cursos y materias.</p>
 <ul>
-<li><strong>Identidad del centro:</strong> <code>{'centros/'+idCentro+'/centro.json'}</code> guarda el nombre, la dirección web, la autoría, el repositorio, la descripción, las imágenes y los textos propios de la ayuda y la privacidad.</li>
+<li><strong>Identidad del centro:</strong> <code>{'centros/'+idCentro+'/centro.json'}</code> guarda el nombre, la dirección web, la autoría, el repositorio, la descripción, las imágenes y los textos propios de la ayuda y la privacidad. El pie de todas las páginas se genera a partir de ese archivo.</li>
 <li><strong>Materias:</strong> <code>{'centros/'+idCentro+'/catalogo.json'}</code> declara qué materias hay, en qué curso y periodo; <code>interacciones.json</code> indica dónde aparecen en el aula.</li>
+<li><strong>Galería:</strong> <code>{'centros/'+idCentro+'/arte.json'}</code> elige las ilustraciones de la galería de arte. Es opcional.</li>
 <li><strong>Núcleo:</strong> el recorrido, las plantillas, el progreso y el empaquetado son comunes. Si los mejoras, considera proponer el cambio al proyecto original para que lo aprovechen todos los centros.</li>
 </ul>
-<p>Tu fork mostrará siempre un enlace «Basado en {ORIGEN.nombre}». La guía de arquitectura del repositorio explica cómo añadir una materia.</p>
+<p>Tu fork mostrará siempre un enlace «Basado en {ORIGEN.nombre}». La guía de arquitectura del repositorio explica cómo añadir una materia, y la <a href={centro.repositorio+'/blob/main/docs/prompts/README.md'}>colección de prompts</a> ayuda a crear el plano, las ilustraciones y las materias con IA.</p>
 
 <h2 id="colaborar">Colaborar</h2>
 <p>Si das clase, puedes proponer una actividad aunque no programes: nos interesa la pregunta que plantearías, el error habitual y cómo comprobar el resultado. Si desarrollas o diseñas, consulta las prioridades abiertas. Todo se coordina en el <a href={centro.repositorio}>repositorio del proyecto</a>.</p>

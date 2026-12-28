@@ -1,12 +1,12 @@
 {
   "actividades": [
-    {"id": "orbitas", "titulo": "Órbitas", "tipo": "Sala", "apaisado": true},
-    {"id": "movimiento", "titulo": "Movimiento", "tipo": "Sala", "apaisado": true},
-    {"id": "caida", "titulo": "Caída libre", "tipo": "Sala", "apaisado": true},
-    {"id": "fuerzas", "titulo": "Fuerzas", "tipo": "Sala", "apaisado": true},
-    {"id": "polea", "titulo": "Polea", "tipo": "Sala", "apaisado": true},
-    {"id": "muelle", "titulo": "Muelle", "tipo": "Sala", "apaisado": true},
-    {"id": "giro", "titulo": "Giro", "tipo": "Sala", "apaisado": true}
+    {"id": "orbitas", "titulo": "Órbitas", "tipo": "Sala"},
+    {"id": "movimiento", "titulo": "Movimiento", "tipo": "Sala"},
+    {"id": "caida", "titulo": "Caída libre", "tipo": "Sala"},
+    {"id": "fuerzas", "titulo": "Fuerzas", "tipo": "Sala"},
+    {"id": "polea", "titulo": "Polea", "tipo": "Sala"},
+    {"id": "muelle", "titulo": "Muelle", "tipo": "Sala"},
+    {"id": "giro", "titulo": "Giro", "tipo": "Sala"}
   ],
   "acento": "#17dfdc"
 }

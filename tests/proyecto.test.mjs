@@ -7,7 +7,7 @@ import registro from '../comun/materias.js'
 import {cuerpoMateria,versionLogo} from '../scripts/plantilla.mjs'
 
 const read = file => readFileSync(file, 'utf8')
-const {resolver, seleccionar, preparar} = runInNewContext(read('motor.js')+'\n;({resolver, seleccionar, preparar})',{URL})
+const {resolver, seleccionar, preparar} = runInNewContext(read('recorrido/motor.js')+'\n;({resolver, seleccionar, preparar})',{URL})
 const node = (y,salidas) => ({nombre:'Aula',xy:[0,y],salidas,vistas:{0:'n.jpg',90:'e.jpg',180:'s.jpg',270:'o.jpg'}})
 const escenario = () => ({version:1,titulo:'Prueba',inicio:{nodo:'a',rumbo:0},nodos:{a:node(0,{0:'b'}),b:node(1,{180:'a'})}})
 const base='https://example.org/aula/'
@@ -33,7 +33,7 @@ test('un escenario incompleto o incoherente falla antes de la visita',()=>{
 })
 
 test('los enlaces locales de las guías y las imágenes existen',()=>{
-  for(const file of ['README.md','README.en.md','CONTRIBUTING.md','ROADMAP.md','SECURITY.md','CODE_OF_CONDUCT.md','docs/arquitectura.md','docs/demo.md','docs/releases.md']){
+  for(const file of ['README.md','README.en.md','CONTRIBUTING.md','ROADMAP.md','SECURITY.md','CODE_OF_CONDUCT.md','docs/arquitectura.md','docs/demo.md','docs/prompts/README.md','docs/despliegue.md','docs/privacidad.md','docs/releases.md']){
     for(const [,link] of read(file).matchAll(/\]\(([^)#]+)(?:#[^)]*)?\)/g)){
       if(!link.includes('://')) assert.ok(existsSync(resolve(dirname(file),link)),file+' → '+link)
     }

@@ -2,9 +2,65 @@
 
 ## [No publicado]
 
-- Los textos y las imágenes propios de un centro salen de sus datos y no del núcleo: `centro.json` añade `descripcion` e `imagenes` (obligatorios), `ayuda` y `privacidad` (opcionales), y cada materia del catálogo puede llevar su texto `ayuda`. La ayuda lista las materias del catálogo y el aviso sobre los bloqueos en días de partido solo aparece si el centro lo activa. La atribución «Basado en Camino de Clase» se mantiene.
+- Los textos y las imágenes propios de un centro salen de sus datos y no del núcleo: `centro.json` añade `descripcion` e `imagenes` (obligatorios), `ayuda` y `privacidad` (opcionales), y cada materia del catálogo puede llevar su texto `ayuda`, con título y orden propios (`ayudaTitulo`, `ayudaOrden`). La ayuda lista las materias del catálogo y el aviso sobre los bloqueos en días de partido solo aparece si el centro lo activa. La atribución «Basado en Camino de Clase» se mantiene.
 - Las pruebas propias de este centro pasan a `tests/camino-de-clase/`; `npm test`, la integración continua y la imagen Docker aceptan otro centro con `CENTRO`.
-- La descripción de la portada incluye Lengua, y la ayuda y la privacidad usan los nombres actuales de los botones del cuaderno.
+- La ayuda y la privacidad usan los nombres actuales de los botones del cuaderno.
+
+## [0.13.0] - 2026-12-28
+
+- Nueva página «Arte de Camino de Clase», enlazada desde el pie: 127 ilustraciones del instituto y de las materias, por curso y asignatura, con su autoría y un visor que se maneja con teclado. Se puede guardar para verla sin conexión y funciona en el ZIP. Si una ilustración no carga, el visor lo explica y permite reintentarlo. Cada centro describe la suya en `centros/<id>/arte.json`, que es opcional.
+- Colección de prompts para crear un centro propio en `docs/prompts/`: centro y plano, ilustraciones, materia y auditoría.
+- La raíz del repositorio queda reservada a la configuración, las licencias y la marca. El recorrido pasa a `recorrido/`, los fondos de las aulas a `aulas/`, el modelo de Blender y `mapa.py` a `modelo/`, y las guías de esquema y despliegue a `docs/`. Se retiran cinco ficheros sin uso. Las direcciones de las páginas no cambian; sí las de esas imágenes, hojas y scripts, que se actualizan solas.
+
+## [0.12.0] - 2026-12-28
+
+- Nueva materia: Ciencias Sociales de 5.º de Primaria (primer trimestre), «Los guardianes del tiempo». Siete viajes por la Edad Media (Toledo, al-Ándalus, Córdoba, los reinos del norte, la villa, el Camino de Santiago y Mayrit) reúnen siete reliquias en una torre y un desafío final de 14 preguntas. Cada actividad tiene sus apuntes con el componente común `Apuntes` y la torre ofrece un repaso libre. Se abre desde la estantería de 5.º de Primaria, sobre el globo terráqueo, o con `#sociales-5primaria`. Las ilustraciones se crearon con ayuda de IA (ChatGPT).
+- La torre de Ciencias Sociales se usa entera en vertical desde 360 px: la ilustración queda arriba y los siete viajes y las zonas, en una lista con controles de 44 px. La ceca exige girar la moneda para ver las dos caras, y el foco de teclado y los apuntes comunes se comportan como en el resto de materias.
+- Al responder casi a la vez en dos pestañas de la misma materia, el progreso guardado conserva los dos aciertos. Antes, a veces una pestaña sobrescribía lo que acababa de guardar la otra o recuperaba un progreso recién borrado.
+- `contexto.aprobadas()` en la API de materias: devuelve las actividades superadas según el cuaderno, para que una materia pueda reflejar lo recuperado o borrado.
+
+## [0.11.0] - 2026-12-25
+
+- Las 33 actividades de 4.º ESO tienen apuntes completos: la idea, un dibujo o tabla, la regla, un ejemplo resuelto paso a paso, un error frecuente y qué hacer en la actividad. En Filosofía, el ejemplo es un argumento analizado. Una nota adhesiva queda a la vista mientras se practica y su botón «Ver apuntes» abre la hoja sin perder el ejercicio ni contar como pista.
+- Los apuntes son un componente común (`comun/apuntes.js`) disponible para todas las materias.
+- En 4.º ESO, con el móvil en vertical, los botones y deslizadores son más grandes, los textos de los dibujos se leen y «Hilos de significado» ya no parte palabras.
+- El sitio se usa con el móvil en vertical o en horizontal, sin avisos que obliguen a girarlo. En vertical, el recorrido muestra la escena entera arriba y, debajo, el lugar y los botones para avanzar, girar y retroceder. En Física de 4.º ESO, la escena queda a la vista mientras se mueven los controles.
+- Las vistas del pasillo mirando a Secundaria enseñan lo mismo desde cualquier parada: desde Primaria se ven al fondo la salida al patio y el pasillo de Bachillerato, y el cartel colgado indica «← PATIO» y «BACHILLERATO →» (también en el modelo de Blender). El mural de Bachillerato es siempre el de Ciencias. En el vestíbulo, la salida al patio ya no tiene una barandilla atravesada.
+- En sentido contrario, el reverso del cartel de Secundaria y el cartel de Primaria indican «← BACHILLERATO» y «PATIO →». La puerta que sigue a la de 2.º ESO vuelve a ser la de 3.º, y el mural de Primaria visto desde el patio es el del mar. En la parada de 1.º ESO, la flecha al patio señala la salida abierta y no una ventana.
+- El modo sin conexión guarda por separado cada versión de las vistas del recorrido, para no mostrar una antigua justo después de publicar. Quien ya tuviera el sitio guardado aún puede ver una vista antigua la primera vez que entre tras esta actualización.
+
+## [0.10.0] - 2026-12-25
+
+- Nueva materia: Lengua de 5.º de Primaria (primer trimestre), «La biblioteca de los mundos perdidos». Tres libros reúnen tres lecturas y 18 talleres de vocabulario, gramática, ortografía, comunicación y escritura, con una hoja de apuntes por actividad. La biblioteca añade espacios de repaso, un diccionario y una cámara secreta que no suman al progreso. Se abre desde la estantería de Lengua del aula de 5.º o con `#lengua-5primaria`.
+- El pie de todas las páginas muestra el número de versión publicado, tomado de `VERSION`. En el móvil, la pestaña «Cuaderno» ya no tapa el final del pie de las materias.
+- La hoja de ruta incluye la corrección de las incoherencias visuales del recorrido y la galería «Arte de Camino de Clase».
+
+## [0.9.1] - 2026-12-24
+
+- Matemáticas deja de estar en 1.º ESO y se traslada a 2.º ESO: la carpeta, el catálogo, la URL y el aula pasan a 2.º; la puerta de 1.º ESO del patio vuelve a estar cerrada y la de 2.º ESO entra en su aula.
+- El traslado conserva el progreso guardado y los enlaces compartidos: la clave antigua `caminodeclase:1-eso:matematicas:primer-trimestre:v2` se recupera y se guarda en la clave nueva de 2.º ESO, `#matematicas-1eso` aterriza en la estantería de 2.º, `#aula1` en su aula y Nginx redirige las URL antiguas de `/1-eso/matematicas/primer-trimestre/` a `/2-eso/matematicas/primer-trimestre/`.
+- En el aula de 2.º ESO se reutiliza la pared frontal y en las paredes laterales cambian tres estanterías: «Física y Química», «Tecnología» y «Valores Cívicos» sustituyen a «Biología y Geología», «Computación» y «Música», editadas con la misma ayuda de IA (Codex, OpenAI) que las ilustraciones anteriores.
+
+## [0.9.0] - 2026-12-24
+
+- Se abre el pasillo de Primaria: desde el vestíbulo se avanza una parada por curso, de 1.º a 5.º, con el mismo ritmo que en Secundaria. La barrera «SUELO MOJADO» desaparece de las cuatro vistas de acceso y del modelo de Blender. Las puertas de 1.º a 4.º siguen cerradas y 6.º se anuncia como «Próximamente».
+- Aula propia de 5.º de Primaria, con la estantería de Matemáticas en la pared del frente y las demás áreas del curso dibujadas y sin acceso. El enlace `#aula5p` lleva al aula y `#matematicas-5primaria`, a la estantería.
+- Nueva materia: Matemáticas de 5.º de Primaria (primer trimestre), «El archipiélago», con seis islas y un barco de repaso: 41 talleres sobre numeración, operaciones, potencias, divisibilidad, geometría y decimales. Cada isla tiene su hoja de apuntes y una misión final con tres variantes. La isla se aprueba al completar su misión sin pistas ni soluciones; el barco, con al menos 10 de 12 aciertos en el simulacro.
+
+## [0.8.0] - 2026-12-23
+
+- Aula propia de 1.º ESO: la puerta «1º» del patio (nodo `uno`, rumbo 90) deja de estar bloqueada y entra en el aula nueva, con la pared frontal de las estanterías de Lengua, Matemáticas e Inglés, la pared este (Geografía e Historia, Biología y Geología y Computación) y la oeste (Plástica, Música y Educación Física), dibujadas con IA y publicadas en WebP (`NOTICE`). «Salir del aula» vuelve al pasillo. Las materias sin lección se muestran sin pin y las paredes laterales sin acceso.
+- El puesto de Matemáticas de 1.º ESO pasa de la puerta a la estantería del aula nueva: el acceso queda en dos clics (aproximación y «Repaso de Matemáticas») como en 4.º, el fragmento `#matematicas-1eso` aterriza en la estantería y desaparece el bloqueo «Aula cerrada».
+- El núcleo del recorrido admite varias salas: la pared frontal de cada aula es el rumbo opuesto a la salida de su entrada que comunica con el pasillo, las materias de pared, los atajos y las reservas de estantería se limitan a la sala de su puesto y el cuaderno enlaza cada curso con el alias de su aula. El aula de 4.º se comporta igual y sus 48 poses anteriores no cambian salvo la puerta de 1.º.
+- Nueva materia: Matemáticas de 1.º ESO (primer trimestre), tema «La fábrica de números», con nueve máquinas en tres salas: el ascensor infinito, las fichas de signos, la máquina de signos, desactivar la bomba (orden de las operaciones), el detector de divisibilidad, la criba de Eratóstenes, el árbol de factores y los problemas de paquetes y engranajes. Es la primera materia del curso nuevo «1.º de ESO» y la primera con escenario libre sin plantillas de actividad: el componente `cdc-sala-enteros` monta la experiencia y un adaptador propio conecta los eventos `cdc-intento` con el progreso (`Materia.iniciar`). Sus seis ilustraciones son imágenes WebP creadas con IA (`NOTICE`).
+- El adaptador aplica la regla de dominio: una máquina se supera con tres retos `(nivel:índice)` distintos acertados sin pista; Fichas y Criba, con su único reto, y la máquina de signos puntúa al acertar la fase de magnitud. Un acierto con pista no cuenta y el marcador lo explica; los fallos no se marcan y un acierto conseguido nunca se pierde. Recuperar o borrar el progreso pone los recuentos parciales a cero y la sala guardada vuelve tras recargar.
+- Matemáticas de 1.º ESO incorpora el tema 3, «Potencias y raíces»: siete estaciones en la central de energía. Con él queda completo el primer trimestre, sin la evaluación final.
+- Matemáticas de 1.º ESO incorpora el tema 2, «Fracciones y decimales»: diez estaciones en el obrador, el taller de geometría y el mercado. Un selector permite cambiar de tema sin perder el reto en curso.
+- Cada máquina de Matemáticas de 1.º ESO tiene sus apuntes: una hoja de cuaderno con la idea, un dibujo o tabla, la regla y un ejemplo resuelto, y un post-it con la clave durante la práctica. El contrato de materias incluye los apuntes como norma para las entregas nuevas.
+- La compilación añade la prueba de navegador de la materia a la CI, junto a la de Lengua, y las pruebas fijas amplían sus listas de materias, acentos y retos.
+
+## [0.7.0] - 2026-12-22
+
 - El cartel de Secundaria cuelga en la cabecera del pasillo, visible desde el vestíbulo y al girar a la izquierda tras entrar desde el patio.
 - Se han redibujado once vistas a partir de las cámaras de Blender con el estilo de Secundaria. Las vistas de aproximación y del patio muestran los pasillos de Primaria y Bachillerato tras sus barreras. Se han ajustado las primeras puertas y los rodapiés del modelo de Blender.
 - El modelo editable del instituto (`instituto.blend`, generado con `mapa.py`) incluye las alas de Primaria (seis aulas: El mar, El bosque, Los planetas, Los inventos, El arte y La música) y de Bachillerato (Ciencias y Humanidades), con diez cámaras de revisión. Los accesos siguen cerrados en el vestíbulo y el recorrido de la web no cambia.

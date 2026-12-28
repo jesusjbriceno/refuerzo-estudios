@@ -15,7 +15,7 @@ const raiz=dirname(dirname(dirname(fileURLToPath(import.meta.url))))
 const registro=require('../../comun/materias.js')
 const compat=require('../../comun/compatibilidad.js')
 const {resolver,seleccionar,preparar}=runInNewContext(
-  readFileSync(join(raiz,'motor.js'),'utf8')+'\n;({resolver, seleccionar, preparar})',{URL})
+  readFileSync(join(raiz,'recorrido/motor.js'),'utf8')+'\n;({resolver, seleccionar, preparar})',{URL})
 
 const datos=cargarCentro(dirCentro)
 const {navegacion,interacciones,catalogo,planes}=datos
@@ -32,7 +32,7 @@ function errorDe(mutador){
 
 test('cargarCentro valida y carga el centro camino-de-clase',()=>{
   assert.equal(datos.centro.nombre,'Camino de Clase')
-  assert.equal(catalogo.materias.length,5)
+  assert.equal(catalogo.materias.length,9)
   assert.deepEqual(Object.keys(planes).sort(),['4-eso/fisica','4-eso/matematicas-b'])
   assert.equal(esquemaDatosCentro.safeParse(datos).success,true)
 })
@@ -50,7 +50,20 @@ test('aMotor reproduce el plano y el inicio de la caracterización',()=>{
 
 test('alias y puestos reproducen los enlaces directos',()=>{
   const enlaces={'(sin enlace)':navegacion.inicio.nodo+'-'+navegacion.inicio.rumbo}
-  for(const [fragmento,nodo] of Object.entries(navegacion.alias)) enlaces['#'+fragmento]=nodo+'-0'
+  // Un alias de aula aterriza en la pared frontal de la sala del nodo: el rumbo
+  // opuesto a la salida de la entrada que la comunica con el pasillo.
+  const rumboAlias=nodo=>{
+    const destino=navegacion.nodos.find(n=>n.id===nodo)
+    const sala=navegacion.salas.find(s=>s.id===destino?.sala)
+    if(!sala)return 0
+    const entrada=navegacion.nodos.find(n=>n.id===sala.entrada)
+    const fuera=Object.entries(entrada.salidas).find(([,salida])=>{
+      const otro=navegacion.nodos.find(n=>n.id===salida.a)
+      return !otro||otro.sala!==sala.id
+    })
+    return fuera?(Number(fuera[0])+180)%360:0
+  }
+  for(const [fragmento,nodo] of Object.entries(navegacion.alias)) enlaces['#'+fragmento]=nodo+'-'+rumboAlias(nodo)
   for(const m of catalogo.materias){
     const puesto=interacciones.puestos.find(p=>p.materia===m.curso+'/'+m.id)
     assert.ok(puesto,'puesto de '+m.id)
@@ -149,6 +162,78 @@ test('la compatibilidad del catálogo usa los adaptadores genéricos',()=>{
   assert.deepEqual(lista.claves,filosofia.claves)
   assert.equal(porId('matematicas-b').tipo,'niveles')
   assert.equal(typeof compat.niveles().normalizar,'function')
+  const matematicas2=catalogo.materias.find(m=>m.curso==='2-eso'&&m.id==='matematicas')
+  assert.deepEqual(matematicas2.compatibilidad,{
+    tipo:'traslado',claves:['caminodeclase:1-eso:matematicas:primer-trimestre:v2']
+  })
+  const traslado=compat.traslado(matematicas2.compatibilidad)
+  assert.deepEqual(traslado.claves,matematicas2.compatibilidad.claves)
+  const copia={last:'ascensor',results:{ascensor:true,fichas:false},practica:{}}
+  assert.deepEqual(traslado.migrar(copia),copia)
+})
+
+test('El aula de 2.º ESO es una sala propia con la puerta en dos',()=>{
+  assert.equal(navegacion.salas.length,3)
+  assert.deepEqual(navegacion.salas[1],{id:'aula2',nombre:'2.º ESO',entrada:'aula2',
+    fondos:{'0':'aulas/aula-2eso-oeste.webp','90':'aulas/aula-2eso.webp','180':'aulas/aula-2eso-este.webp','270':'aulas/aula-2eso.webp'}})
+  const entrada=navegacion.nodos.find(n=>n.id==='aula2')
+  assert.deepEqual(entrada.salidas['90'],{a:'estante2',etiqueta:'Ir a la estantería',atras:'Ir a la estantería'})
+  assert.deepEqual(entrada.salidas['270'],{a:'dos',etiqueta:'Salir del aula',atras:'Salir del aula'})
+  const estante=navegacion.nodos.find(n=>n.id==='estante2')
+  assert.equal(estante.estante,true)
+  assert.deepEqual(estante.salidas['270'],{a:'aula2',etiqueta:'Volver al aula',atras:'Volver al aula'})
+  const uno=navegacion.nodos.find(n=>n.id==='uno')
+  assert.deepEqual(uno.bloqueos,{'90':'1.º ESO · Aula cerrada'})
+  assert.equal(uno.salidas['90'],undefined)
+  const dos=navegacion.nodos.find(n=>n.id==='dos')
+  assert.equal(dos.bloqueos,undefined)
+  assert.deepEqual(dos.salidas['90'],{a:'aula2',etiqueta:'Entrar en 2.º ESO',atras:false})
+  assert.deepEqual(interacciones.puestos.find(p=>p.materia==='2-eso/matematicas'),
+    {materia:'2-eso/matematicas',nodo:'estante2',rumbo:90,pin:[50,51],accion:'mates2'})
+  assert.equal(navegacion.alias.aula2,'aula2')
+  assert.equal(navegacion.alias['matematicas-1eso'],'estante2')
+  assert.equal(navegacion.alias.aula1,'aula2','el enlace antiguo del aula de 1.º lleva a la de 2.º')
+  assert.equal(catalogo.cursos.find(c=>c.id==='1-eso'),undefined)
+  assert.deepEqual(catalogo.cursos.find(c=>c.id==='2-eso'),{id:'2-eso',nombre:'2.º de ESO'})
+  assert.equal(catalogo.materias.find(m=>m.curso==='2-eso'&&m.id==='matematicas').hash,'matematicas-2eso')
+})
+
+test('Primaria avanza una parada por curso y solo 5.º abre su aula',()=>{
+  const nodo=id=>navegacion.nodos.find(n=>n.id===id)
+  const paradas=['primaria','prim2','prim3','prim4','prim5']
+  assert.equal(nodo('0').salidas['180'].a,'primaria')
+  paradas.forEach((id,i)=>{
+    const n=nodo(id)
+    assert.deepEqual(n.xy,[0,-1-i],id+' posición')
+    assert.equal(new Set(Object.values(n.vistas)).size,4,id+' tiene una vista por rumbo')
+    assert.equal(n.salidas['0'].a,i?paradas[i-1]:'0',id+' vuelve')
+    if(i<4){
+      assert.equal(n.salidas['180'].a,paradas[i+1],id+' avanza')
+      assert.deepEqual(n.bloqueos,{'90':(i+1)+'.º de Primaria · Aula cerrada'})
+      assert.equal(n.salidas['90'],undefined)
+    }
+  })
+  assert.deepEqual(nodo('prim5').bloqueos,{'180':'6.º de Primaria · Próximamente'})
+  assert.deepEqual(nodo('prim5').salidas['90'],{a:'aula5p',etiqueta:'Entrar en 5.º de Primaria',atras:false})
+  assert.deepEqual(navegacion.salas[2],{id:'aula5p',nombre:'5.º de Primaria',entrada:'aula5p',
+    fondos:{'0':'aulas/aula-5primaria-oeste.webp','90':'aulas/aula-5primaria.webp','180':'aulas/aula-5primaria-este.webp','270':'aulas/aula-5primaria.webp'}})
+  assert.equal(nodo('aula5p').salidas['270'].a,'prim5')
+  assert.equal(nodo('estante5p').estante,true)
+  assert.deepEqual(interacciones.puestos.find(p=>p.materia==='5-primaria/matematicas'),
+    {materia:'5-primaria/matematicas',nodo:'estante5p',rumbo:90,pin:[50,51],accion:'mates5p'})
+  assert.deepEqual(interacciones.puestos.find(p=>p.materia==='5-primaria/lengua'),
+    {materia:'5-primaria/lengua',nodo:'estante5p',rumbo:90,pin:[24,51],accion:'lengua5p'})
+  assert.deepEqual(interacciones.puestos.find(p=>p.materia==='5-primaria/sociales'),
+    {materia:'5-primaria/sociales',nodo:'estante5p',rumbo:90,pin:[44,11],accion:'sociales5p'})
+  assert.equal(nodo('estante5p').nombre,'Estantería · Lengua, Matemáticas y Sociales')
+})
+
+test('La estantería reserva su pin en la vista frontal de su sala',()=>{
+  const msg=errorDe(d=>{
+    d.interacciones.proximas.push({id:'ingles',nombre:'Inglés',pin:[52,51]})
+  })
+  assert.match(msg,/demasiado próximos en 2-0: Física y Inglés/)
+  assert.match(msg,/demasiado próximos en aula2-90: Matemáticas y Inglés/)
 })
 
 test('próximas, pines y etiquetas de salida llegan al plano del recorrido',()=>{
@@ -169,7 +254,7 @@ test('próximas, pines y etiquetas de salida llegan al plano del recorrido',()=>
   assert.deepEqual(plano.salas,navegacion.salas)
   assert.deepEqual(plano.alias,navegacion.alias)
   assert.deepEqual(interacciones.puestos.map(p=>p.atajo),[
-    undefined,undefined,undefined,[92,50],[8,50]
+    undefined,undefined,undefined,[92,50],[8,50],undefined,undefined,undefined,undefined
   ])
 })
 

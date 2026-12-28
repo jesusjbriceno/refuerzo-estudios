@@ -113,6 +113,8 @@
         retos.responder(id,aprobada)
         persistir(retos.ids.indexOf(id))
       },
+      // Ids superados según el cuaderno, en el orden de materia.json. Es una copia.
+      aprobadas(){return retos.ids.filter(id=>retos.has(id))},
       activar(id){
         if(!retos.ids.includes(id))throw Error('Actividad desconocida en materia.json: '+id)
         persistir.activar(id)

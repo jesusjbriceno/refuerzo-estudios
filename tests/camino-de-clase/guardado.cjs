@@ -67,8 +67,7 @@ async function guardarEn(browser,raiz,id){
   const url=pathToFileURL(join(raiz,'dist','4-eso',id,'primer-trimestre','index.html')).href
   await page.goto(url)
   await page.waitForSelector('.escena-materia')
-  if(id!=='filosofia')await actividad(page,id)
-  else await actividad(page,id)
+  await actividad(page,id)
   const datos=await guardar(page,async p=>{
     if(id==='filosofia'){
       await p.click('#notes')
@@ -96,7 +95,11 @@ async function run(){
       despues[id]=await guardarEn(browser,process.cwd(),id)
       const clave='caminodeclase:4-eso:'+id+':primer-trimestre:v2'
       assert.deepEqual(Object.keys(despues[id]),[clave],id+' clave')
-      assert.deepEqual(despues[id],antes[id],id+' valor guardado')
+      // Lo único añadido desde entonces son las marcas de edición simultánea.
+      const {sello,visto,...resto}=JSON.parse(despues[id][clave])
+      assert.match(sello,/^[a-z0-9]+$/,id+' sello')
+      assert.equal(Object.values(visto).filter(Number.isSafeInteger).length,1,id+' visto')
+      assert.equal(JSON.stringify(resto),antes[id][clave],id+' valor guardado')
       console.log('OK · '+id+':',clave,despues[id][clave])
     }
   }finally{

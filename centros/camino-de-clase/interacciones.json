@@ -41,6 +41,34 @@
       "accion": "filo",
       "pared": "Filosofía",
       "atajo": [8, 50]
+    },
+    {
+      "materia": "2-eso/matematicas",
+      "nodo": "estante2",
+      "rumbo": 90,
+      "pin": [50, 51],
+      "accion": "mates2"
+    },
+    {
+      "materia": "5-primaria/matematicas",
+      "nodo": "estante5p",
+      "rumbo": 90,
+      "pin": [50, 51],
+      "accion": "mates5p"
+    },
+    {
+      "materia": "5-primaria/lengua",
+      "nodo": "estante5p",
+      "rumbo": 90,
+      "pin": [24, 51],
+      "accion": "lengua5p"
+    },
+    {
+      "materia": "5-primaria/sociales",
+      "nodo": "estante5p",
+      "rumbo": 90,
+      "pin": [44, 11],
+      "accion": "sociales5p"
     }
   ],
   "proximas": [],

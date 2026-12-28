@@ -4,6 +4,7 @@ import {existsSync,mkdtempSync,readFileSync,readdirSync,rmSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {dirname,join} from 'node:path'
 import {execFileSync} from 'node:child_process'
+import vm from 'node:vm'
 import {construirInventario,generarSw} from '../scripts/distribuir.mjs'
 import registro from '../comun/materias.js'
 import {dirCentro} from '../scripts/centro.mjs'
@@ -49,11 +50,11 @@ test('distribuir genera sw.js con inventario completo y nombre estable',()=>{
     const inventario=JSON.parse(encontrado[1])
     assert.match(inventario.version,/^[0-9a-f]{12,}$/)
     const nucleo=new Set(inventario.nucleo)
-    for(const ruta of ['index.html','ayuda/index.html','privacidad/index.html','logo.webp','favicon.svg','pasillo-anime.jpg','comun/fuentes/Kalam-Regular.ttf'])
+    for(const ruta of ['index.html','ayuda/index.html','privacidad/index.html','logo.webp','favicon.svg','vistas/pasillo-anime.jpg','comun/fuentes/Kalam-Regular.ttf'])
       assert.ok(nucleo.has(ruta),'núcleo: '+ruta)
     assert.ok(existsSync(join(destino,'comun/fuentes/Kalam-Regular.ttf')),'fuente Kalam en el núcleo')
     assert.ok(existsSync(join(destino,'comun/fuentes/OFL.txt')),'licencia de la fuente')
-    for(const base of ['instituto.css','movil.css','recorrido.js','motor.js','comun/controles.css','comun/sinconexion.js','comun/documento.css']){
+    for(const base of ['recorrido/instituto.css','comun/movil.css','recorrido/recorrido.js','recorrido/motor.js','comun/controles.css','comun/apuntes.css','comun/apuntes.js','comun/sinconexion.js','comun/documento.css']){
       const ext=base.endsWith('.css')?'.css':'.js'
       const patron=new RegExp('^'+escapar(base.slice(0,-ext.length))+'\\.([0-9a-f]{12})\\'+ext+'$')
       const entrada=inventario.nucleo.find(ruta=>patron.test(ruta))
@@ -63,14 +64,17 @@ test('distribuir genera sw.js con inventario completo y nombre estable',()=>{
     for(const vista of readdirSync('vistas').filter(nombre=>nombre.endsWith('.webp')))
       assert.ok(nucleo.has('vistas/'+vista),'núcleo: vistas/'+vista)
     const {navegacion}=cargarCentro(dirCentro)
+    const conVersion=navegacion.nodos.flatMap(nodo=>Object.values(nodo.vistas??{})).filter(url=>url.includes('?v='))
+    assert.ok(conVersion.length>0,'hay vistas con versión')
+    assert.deepEqual(inventario.versiones,Object.fromEntries(conVersion.map(url=>url.split('?v='))),'versión de cada vista')
     for(const sala of navegacion.salas)
       for(const fondo of new Set(Object.values(sala.fondos)))
         assert.ok(nucleo.has(fondo),'núcleo: '+fondo)
     for(const ruta of inventario.nucleo){
-      if(['index.html','ayuda/index.html','privacidad/index.html'].includes(ruta))continue // las genera Astro después de distribuir
+      if(['index.html','ayuda/index.html','arte/index.html','privacidad/index.html'].includes(ruta))continue // las genera Astro después de distribuir
       assert.ok(existsSync(join(destino,ruta)),'núcleo existente: '+ruta)
     }
-    assert.deepEqual(Object.keys(inventario.materias).sort(),registro.entregas.map(m=>m.href).sort())
+    assert.deepEqual(Object.keys(inventario.materias).sort(),['arte/index.html',...registro.entregas.map(m=>m.href)].sort())
     for(const m of registro.entregas){
       const lista=inventario.materias[m.href]
       assert.ok(lista.includes(m.href),m.href+' contiene su página')
@@ -94,4 +98,60 @@ test('generarSw exige el marcador del inventario en la plantilla',()=>{
   assert.throws(()=>generarSw("self.addEventListener('install',()=>{})",{version:'x',nucleo:[],materias:{}}),/marcador/)
   const sw=generarSw('const INVENTARIO = /*__INVENTARIO__*/null;',{version:'abc',nucleo:['index.html'],materias:{}})
   assert.equal(sw,'const INVENTARIO = {"version":"abc","nucleo":["index.html"],"materias":{}};')
+})
+
+// Ejecuta la plantilla con una caché y una red simuladas.
+function trabajador({guardadas,red}){
+  const base='https://ejemplo.test/'
+  const cache=new Map(Object.entries(guardadas).map(([ruta,texto])=>[base+ruta,texto]))
+  const pedidas=[],escuchas={},pendientes=[]
+  const almacen={
+    match:async clave=>cache.has(clave)?new Response(cache.get(clave)):undefined,
+    put:async(clave,respuesta)=>{cache.set(clave,await respuesta.text())}
+  }
+  const nombre='caminodeclase-abc'
+  const inventario={version:'abc',nucleo:[],materias:{},versiones:{'vistas/a.webp':'1'}}
+  vm.runInNewContext(generarSw(readFileSync('scripts/sw.template.js','utf8'),inventario),{
+    self:{registration:{scope:base},location:{origin:'https://ejemplo.test'},addEventListener:(tipo,fn)=>{escuchas[tipo]=fn}},
+    caches:{has:async n=>n===nombre,open:async()=>almacen},
+    fetch:async peticion=>{pedidas.push(peticion.url);if(red===null)throw Error('sin red');return new Response(red.texto,{status:red.estado??200})},
+    URL,Response,AbortController,setTimeout,clearTimeout
+  })
+  return {
+    pedidas,
+    async pedir(ruta){
+      let respuesta
+      escuchas.fetch({request:new Request(base+ruta),respondWith:r=>{respuesta=r},waitUntil:p=>pendientes.push(p)})
+      const texto=await (await respuesta).text()
+      await Promise.all(pendientes)
+      return texto
+    }
+  }
+}
+
+test('el service worker no sirve una vista guardada si la página pide otra versión',async()=>{
+  const guardadas={'vistas/a.webp':'antigua'}
+  const nueva=trabajador({guardadas,red:{texto:'nueva'}})
+  assert.equal(await nueva.pedir('vistas/a.webp?v=2'),'nueva')
+  assert.deepEqual(nueva.pedidas,['https://ejemplo.test/vistas/a.webp?v=2'])
+  // Cada versión se guarda aparte: repetir no vuelve a la red y la página anterior,
+  // aún abierta en otra pestaña, conserva su vista.
+  assert.equal(await nueva.pedir('vistas/a.webp?v=2'),'nueva')
+  assert.equal(await nueva.pedir('vistas/a.webp?v=1'),'antigua')
+  assert.equal(nueva.pedidas.length,1)
+})
+
+test('sin red o con un error del servidor, sirve la vista guardada aunque sea de otra versión',async()=>{
+  const guardadas={'vistas/a.webp':'antigua'}
+  assert.equal(await trabajador({guardadas,red:null}).pedir('vistas/a.webp?v=2'),'antigua')
+  assert.equal(await trabajador({guardadas,red:{texto:'fallo',estado:500}}).pedir('vistas/a.webp?v=2'),'antigua')
+})
+
+test('la misma versión, o un recurso sin versión, sale de la caché',async()=>{
+  const guardadas={'vistas/a.webp':'guardada','logo.webp':'logo'}
+  const sw=trabajador({guardadas,red:null})
+  assert.equal(await sw.pedir('vistas/a.webp?v=1'),'guardada')
+  assert.equal(await sw.pedir('logo.webp'),'logo')
+  // El logo lleva «?v=» pero no es una vista: no espera a la red.
+  assert.equal(await trabajador({guardadas,red:{texto:'nuevo'}}).pedir('logo.webp?v=a59e78d5'),'logo')
 })

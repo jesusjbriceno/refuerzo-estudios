@@ -35,12 +35,17 @@ class CambioExterno extends Error {}
 
 // Aplicar solo cambios propios desde la última lectura. Si ambas pestañas
 // avanzaron en el mismo reto, prevalece el acierto o el nivel más alto.
+const igual=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
 function combinar(base,local,remoto){
-  if(local===base)return remoto
-  if(remoto===base||local===remoto)return local
+  if(igual(local,base))return remoto
+  if(igual(remoto,base))return local
   if(typeof local==='number')return Math.max(local,remoto??0)
   return local||remoto
 }
+// Los cruces entre pestañas duran milisegundos: tras un minuto un cambio propio ya no se repone.
+// Las marcas de las copias se conservan más tiempo, para no confundir una olvidada con una que falta.
+const VIGENCIA=60000
+const azar=()=>Math.random().toString(36).slice(2,10)
 class Progreso {
   constructor({curso,id,trimestre,adaptador={}},retos,almacen){
     if(!curso||!id||!trimestre)throw Error('Entrega sin identificar')
@@ -52,6 +57,10 @@ class Progreso {
     this.activo=false
     this.last=retos.ids[0]
     this.practica={}
+    this.pestana=azar()
+    this.turno=0
+    this.cambios=[]
+    this.visto={}
   }
   get storage(){return this.almacen??globalThis.localStorage}
   leer(){
@@ -72,33 +81,94 @@ class Progreso {
     this.retos.cargar(dato.results)
     this.last=this.retos.ids.includes(dato.last)?dato.last:this.retos.ids[0]
     this.practica=structuredClone(dato.practica)
+    this.cambios=[] // La copia elegida se acepta tal cual.
     this.base=dato
+    this.borrado=false
     this.activo=true
   }
   datos(){
     return {results:Object.fromEntries(this.retos.resultados),last:this.last,
       practica:this.adaptador.normalizar?.(this.practica,this.retos.ids)??{}}
   }
+  // `localStorage` llega tarde a las demás pestañas, incluso con el turno de Web Locks: una puede
+  // guardar sin ver lo último de otra. `visto` anota hasta qué turno de cada pestaña incluye la
+  // copia, y cada pestaña repone solo sus cambios que falten. `sello` cambia en cada sustitución
+  // deliberada, que se respeta.
   guardar(){
-    const datos=this.datos()
-    if(this.activo){
-      const remoto=this.leer()
-      if(!remoto){
+    const datos=this.datos(),{activo,cambios}=this
+    let copia={...datos,sello:azar()},turno=this.siguiente()
+    this.cambios=activo?[...cambios]:[]
+    if(activo){
+      copia=this.leer()
+      if(!copia){
         this.activo=false
         throw new CambioExterno()
       }
+      turno=this.siguiente(copia)
+      if(copia.sello!==this.base.sello)this.cambios=[]
       for(const id of this.retos.ids){
-        const valor=combinar(this.base.results[id],datos.results[id],remoto.results[id])
-        if(valor===undefined)delete datos.results[id]
-        else datos.results[id]=valor
-        for(const campo of Object.keys(datos.practica[id]??{})){
-          datos.practica[id][campo]=combinar(this.base.practica[id]?.[campo],
-            datos.practica[id][campo],remoto.practica[id]?.[campo])
-        }
+        this.anotar(turno,this.base.results[id],datos.results[id],id)
+        for(const campo of Object.keys(datos.practica[id]??{}))
+          this.anotar(turno,this.base.practica[id]?.[campo],datos.practica[id][campo],id,campo)
       }
+      this.aplicar(copia,this.novedad(copia)?copia.visto[this.pestana]??0:this.turno)
+      copia.last=datos.last
     }
-    this.storage.setItem(this.clave,JSON.stringify(datos))
-    this.recuperar(datos)
+    try{this.escribir(copia,turno)}catch(e){
+      // Lo que no se guardó se vuelve a comparar en el próximo intento.
+      this.cambios=cambios
+      throw e
+    }
+    const propios=this.cambios
+    this.recuperar(copia)
+    this.cambios=propios
+  }
+  // Siempre por encima de lo visto, aunque el reloj del equipo se atrase.
+  siguiente(copia){
+    return Math.max(Date.now(),1+Math.max(0,...Object.values({...this.visto,...copia?.visto})))
+  }
+  anotar(turno,antes,ahora,id,campo){
+    if(!igual(antes,ahora))this.cambios.push({turno,antes,ahora,id,campo})
+  }
+  aplicar(copia,desde){
+    let falta=false
+    const limite=this.siguiente(copia)-VIGENCIA
+    this.cambios=this.cambios.filter(c=>c.turno>limite)
+    for(const {turno,antes,ahora,id,campo} of this.cambios)if(turno>desde){
+      const destino=campo===undefined?copia.results:copia.practica[id]??={}
+      const valor=combinar(antes,ahora,destino[campo??id])
+      if(igual(valor,destino[campo??id]))continue
+      if(valor===undefined)delete destino[campo??id]
+      else destino[campo??id]=valor
+      falta=true
+    }
+    return falta
+  }
+  novedad(copia){
+    return Object.entries(copia.visto??{}).some(([quien,turno])=>turno>(this.visto[quien]??0))
+  }
+  escribir(copia,turno){
+    copia.visto=Object.fromEntries(Object.entries({...copia.visto,[this.pestana]:turno})
+      .filter(([,visto])=>visto>turno-5*VIGENCIA))
+    this.storage.setItem(this.clave,JSON.stringify(copia))
+    this.turno=turno
+    Object.assign(this.visto,copia.visto)
+  }
+  // Tras un aviso de otra pestaña. Solo toca el almacenamiento, no la sesión abierta.
+  reponer(){
+    const copia=this.activo||this.borrado?this.leer():null
+    if(!copia||copia.sello!==this.base?.sello)return
+    if(!this.novedad(copia)){
+      // Sin nada nuevo y sin lo último de aquí: alguien restauró una copia anterior.
+      if(this.borrado||(copia.visto?.[this.pestana]??0)<this.turno){
+        this.cambios=[]
+        this.borrado=false
+      }
+      return
+    }
+    if(this.borrado)return this.borrar()
+    if(this.aplicar(copia,copia.visto[this.pestana]??0))this.escribir(copia,this.siguiente(copia))
+    else Object.assign(this.visto,copia.visto)
   }
   visitar(id){
     this.last=id
@@ -106,6 +176,11 @@ class Progreso {
   }
   borrar(){
     this.activo=false
+    this.borrado=true
+    try{
+      const copia=this.leer()
+      if(copia)Object.assign(this.visto,(this.base=copia).visto)
+    }catch{} // Una copia ilegible también se borra.
     // Elimina primero las claves antiguas para que no reaparezcan tras un error.
     for(const clave of [...this.claves].reverse())this.storage.removeItem(clave)
   }

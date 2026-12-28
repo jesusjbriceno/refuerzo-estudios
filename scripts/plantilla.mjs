@@ -1,19 +1,23 @@
 import {createHash} from 'node:crypto'
 import {readFileSync} from 'node:fs'
 import {basename,dirname,join,normalize} from 'node:path'
-import {centro} from './centro.mjs'
+import {centro,hayArte} from './centro.mjs'
+import {rutaArte} from './arte.mjs'
 import {cargarMateria,validarPlantillas} from './esquemas.mjs'
 
 // Núcleo: el proyecto del que parte cualquier centro. Cada fork cambia centros/<id>/centro.json, no esto.
 export const ORIGEN={nombre:'Camino de Clase',repositorio:'https://github.com/jesusjbriceno/refuerzo-estudios'}
 export {centro}
 const logo=readFileSync('logo.webp')
+// Versión publicada: la misma que comprueba distribuir.mjs contra la etiqueta.
+const version=readFileSync('VERSION','utf8').trim()
 export const versionLogo=createHash('sha1').update('blob '+logo.length+'\0').update(logo).digest('hex').slice(0,8)
 const enlace=(url,texto)=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+texto+'</a>'
-export function pieSitio(base,datos=centro){
+export function pieSitio(base,datos=centro,arte=hayArte){
   const creditos=[
     enlace(datos.autoria.url,datos.autoria.nombre),
     enlace(base+'ayuda/index.html','Ayuda'),
+    ...arte?[enlace(base+rutaArte,'Arte de '+datos.nombre)]:[],
     enlace(base+'privacidad/index.html','Privacidad'),
     enlace(datos.repositorio,'GitHub'),
     enlace(base+'LICENSE','Apache 2.0'),
@@ -21,7 +25,7 @@ export function pieSitio(base,datos=centro){
     ...datos.repositorio===ORIGEN.repositorio?[]:[enlace(ORIGEN.repositorio,'Basado en '+ORIGEN.nombre)]
   ].join(' · ')
   return `<footer class="pie-sitio">
-<small class="credits">© ${datos.anio} ${creditos}</small>
+<small class="credits">© ${datos.anio} ${creditos} <span class="version-sitio">v${version}</span></small>
 </footer>`
 }
 
@@ -57,7 +61,7 @@ function pestanaCuaderno(materia){
   return `<button type="button" class="pestana-cuaderno" aria-label="Cuaderno 0/${total}: abrir la hoja con el progreso y las acciones de guardado">Cuaderno 0/${total}</button>`
 }
 
-export const avisoGiroSitio=`<aside class="giro"><div><strong>Gira el móvil</strong><p>Para explorar ${centro.nombre}, coloca la pantalla en horizontal.</p></div></aside>`
+const avisoGiroSitio=`<aside class="giro"><div><strong>Gira el móvil</strong><p>Para explorar ${centro.nombre}, coloca la pantalla en horizontal.</p></div></aside>`
 
 function avisoGiro(materia){
   return materia.actividades.some(a=>a.apaisado)?avisoGiroSitio+'\n':''

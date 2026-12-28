@@ -34,6 +34,108 @@ Materia.iniciar = function (escenario, contexto) {
   // nombre (la plantilla habla de «al menos seis» de los fragmentos del banco).
   const UMBRAL_CARTA = 6
   const salas = { plumas, carta, taller, hilos }
+  const paginasApuntes = {
+    plumas: {
+      id: 'plumas',
+      titulo: '¿Cómo se sitúa una obra en su época?',
+      idea: 'Una corriente literaria reúne obras de una misma época que comparten temas, géneros y forma de escribir. Los autores reaccionan a lo que viene antes: frente a la razón de los neoclásicos, los románticos defienden el sentimiento; frente al sentimiento, los realistas observan la vida diaria.',
+      dibujo: '<table class="apuntes-tabla" aria-label="Tabla de corrientes literarias: Neoclasicismo, siglo XVIII, razón y enseñanza; Romanticismo, primera mitad del siglo XIX, libertad y sentimientos; Romanticismo tardío, segunda mitad del siglo XIX, intimidad y leyenda; Realismo, segunda mitad del siglo XIX, retrato de la sociedad; Naturalismo, finales del siglo XIX, medio y herencia.">'+
+        '<thead><tr><th scope="col">Corriente</th><th scope="col">En qué fijarte</th></tr></thead>'+
+        '<tbody><tr><td>Neoclasicismo</td><td>Siglo XVIII · razón y enseñanza</td></tr>'+
+        '<tr><td>Romanticismo</td><td>Primera mitad del XIX · libertad y sentimientos</td></tr>'+
+        '<tr><td>Romanticismo tardío</td><td>Segunda mitad del XIX · intimidad y leyenda</td></tr>'+
+        '<tr><td>Realismo</td><td>Segunda mitad del XIX · retrato de la sociedad</td></tr>'+
+        '<tr><td>Naturalismo</td><td>Finales del XIX · medio y herencia</td></tr></tbody></table>'+
+        '<p class="apuntes-pie">Una corriente se reconoce por el conjunto de temas, géneros y estilo.</p>',
+      regla: 'Una obra se adscribe a una corriente literaria por sus temas, sus géneros y su estilo, no por un único dato aislado.',
+      ejemplo: 'Clasifica este texto: «Un tratado del siglo XVIII sostiene que las leyes deben buscar la utilidad de la sociedad y no apoyarse solo en la tradición».',
+      pasos: [
+        'Fíjate primero en la época: siglo XVIII.',
+        'Busca el tema y la intención: confía en la razón y propone mejorar la sociedad con la utilidad.',
+        'El estilo sobrio y el deseo de enseñar encajan con el Neoclasicismo.'
+      ],
+      ojo: 'No confundas Realismo con Naturalismo: los dos observan la sociedad, pero el Naturalismo insiste en cómo el medio y la herencia condicionan la conducta.',
+      ahora: 'Abre las fichas y compara época, género y tema. En «¿Quién firma?», lee la pista y elige la firma que encaja; si fallas, puedes repetir.',
+      nota: 'Mira el tema, el género y el estilo antes de elegir autor o corriente.'
+    },
+    carta: {
+      id: 'carta',
+      titulo: '¿Cómo se distingue cada corriente en un texto?',
+      idea: 'Un mismo asunto cambia según quién lo escribe. Un neoclásico sacaría de él una enseñanza; un romántico, una emoción; un realista describiría a las personas y su dinero, y un naturalista buscaría la causa en el ambiente o en la familia.',
+      dibujo: '<table class="apuntes-tabla" aria-label="Tabla para distinguir corrientes: Neoclasicismo, siglo XVIII, razón y enseñanza; Romanticismo, siglo XIX, sentimientos y libertad; Realismo, segunda mitad del siglo XIX, retrato social con narrador que observa; Naturalismo, finales del siglo XIX, medio y herencia que explican la conducta.">'+
+        '<thead><tr><th scope="col">Corriente</th><th scope="col">Pistas en el fragmento</th></tr></thead>'+
+        '<tbody><tr><td>Neoclasicismo</td><td>Siglo XVIII · razón y enseñanza</td></tr>'+
+        '<tr><td>Romanticismo</td><td>Siglo XIX · sentimientos y libertad</td></tr>'+
+        '<tr><td>Realismo</td><td>Segunda mitad del XIX · retrato social</td></tr>'+
+        '<tr><td>Naturalismo</td><td>Finales del XIX · medio y herencia</td></tr></tbody></table>'+
+        '<p class="apuntes-pie">El narrador y el tema pesan más que una palabra suelta.</p>',
+      regla: 'Para clasificar un fragmento, busca la voz que narra, el tema y el estilo, y comprueba que todas las pistas encajan en la misma corriente.',
+      ejemplo: 'Clasifica este fragmento: «Don Evaristo contó las monedas, anotó la cifra en su libreta y miró de reojo el abrigo gastado de su cuñado. En aquella casa de comerciantes, hasta el sitio en la mesa dependía del dinero de cada invitado».',
+      pasos: [
+        'Mira la voz: alguien de fuera cuenta la escena en tercera persona y se fija en detalles cotidianos, como la libreta o el abrigo gastado.',
+        'Fíjate en el tema: el dinero decide cómo se trata a cada persona. Es un retrato de la sociedad.',
+        'La descripción minuciosa y la mirada crítica encajan con el Realismo. No es Naturalismo, porque nada explica la conducta por la herencia o el medio.'
+      ],
+      ojo: 'Una tormenta o una fecha antigua no bastan para reconocer una corriente: mira el conjunto de la voz, el tema y el estilo.',
+      ahora: 'Lee primero las épocas y fíjate en la pista de cada una. En la ronda, subraya una pista del fragmento y elige la corriente que explique todo el texto.',
+      nota: 'Fíjate en quién cuenta la historia y en qué destaca el texto antes de elegir corriente.'
+    },
+    taller: {
+      id: 'taller',
+      titulo: '¿Cómo se forman las palabras?',
+      idea: 'Las palabras están hechas de piezas. La raíz aporta el significado común de una familia. La flexión indica género, número u otros rasgos gramaticales. El prefijo va delante de la base y el sufijo, detrás. Una palabra simple no lleva prefijos ni sufijos derivativos. La derivada añade prefijo o sufijo a una base. La compuesta une dos bases. La parasintética añade a la vez prefijo y sufijo sin que exista un paso intermedio válido.',
+      dibujo: '<svg viewBox="0 0 320 178" role="img" aria-label="La palabra infelicidad se construye en dos pasos: a la raíz feliz se le añade el prefijo in- y sale infeliz; después se añade el sufijo -idad y sale infelicidad. En el segundo paso, la z se escribe c.">'+
+        '<g font-size="15" font-weight="700" text-anchor="middle" fill="#091435">'+
+        '<rect x="112" y="6" width="96" height="32" rx="4" fill="#ffda00" stroke="#091435" stroke-width="2"/><text x="160" y="27">feliz</text>'+
+        '<text x="262" y="27">raíz</text>'+
+        '<path d="M160 40v14m-6-6 6 8 6-8" fill="none" stroke="#091435" stroke-width="2"/>'+
+        '<rect x="70" y="62" width="42" height="32" rx="4" fill="#9cc7e8" stroke="#091435" stroke-width="2"/><text x="91" y="83">in-</text>'+
+        '<rect x="112" y="62" width="96" height="32" rx="4" fill="#ffda00" stroke="#091435" stroke-width="2"/><text x="160" y="83">feliz</text>'+
+        '<text x="262" y="83">+ prefijo</text>'+
+        '<path d="M160 96v14m-6-6 6 8 6-8" fill="none" stroke="#091435" stroke-width="2"/>'+
+        '<rect x="70" y="118" width="82" height="32" rx="4" fill="#ffda00" stroke="#091435" stroke-width="2"/><text x="111" y="139">infelic-</text>'+
+        '<rect x="152" y="118" width="56" height="32" rx="4" fill="#ffc2d1" stroke="#091435" stroke-width="2"/><text x="180" y="139">-idad</text>'+
+        '<text x="262" y="139">+ sufijo</text>'+
+        '<text x="160" y="172">Cada paso da una palabra que existe</text></g></svg>',
+      regla: 'Según sus piezas, una palabra es simple, derivada, compuesta o parasintética; mira qué piezas se añaden y si existe un paso intermedio.',
+      ejemplo: 'Clasifica la palabra «infelicidad».',
+      pasos: [
+        'Localiza la raíz: feliz. Comparte familia con «felizmente» y «felicitar».',
+        'Separa los afijos: in- va delante y niega; -idad va detrás y forma un nombre. La z pasa a c al escribirla.',
+        'Quita una pieza cada vez: sin -idad queda «infeliz» y sin in- queda «felicidad». Las dos existen, así que es derivada, no parasintética.'
+      ],
+      ojo: 'Que una palabra tenga prefijo y sufijo no basta para llamarla parasintética: quita primero uno y después el otro y comprueba si queda una palabra de la misma familia que se use.',
+      ahora: 'En el taller, forma la palabra con las piezas y compruébala. Después clasifícala; si tiene prefijo o sufijo retirable, pruébalo antes de decidir.',
+      nota: 'Separa raíz, prefijo y sufijo; si dudas, prueba a quitar una pieza cada vez para ver si la palabra intermedia existe.'
+    },
+    hilos: {
+      id: 'hilos',
+      titulo: '¿Qué relación hay entre dos palabras?',
+      idea: 'Dos palabras pueden parecerse, oponerse, pertenecer al mismo ámbito o coincidir solo en la forma. Otras veces, una palabra toma el sentido de otra: por un parecido, por una relación o para suavizar lo que se dice. Cada caso tiene un nombre, y la tabla te da la pista para reconocerlo.',
+      dibujo: '<table class="apuntes-tabla" aria-label="Tabla de relaciones entre palabras: sinonimia, sentido parecido; antonimia, sentido opuesto; campo semántico, palabras del mismo ámbito; hiperónimo, palabra general que incluye a otras; hipónimo, palabra concreta incluida; cohipónimos, comparten el mismo hiperónimo; polisemia, varios sentidos relacionados; homonimia, palabras distintas que coinciden en la forma o el sonido; metáfora, por parecido; metonimia, por cercanía, como el plato por la comida; eufemismo, suaviza una expresión; determinante, acompaña al nombre; pronombre, puede sustituirlo; locución, grupo que funciona como una sola unidad.">'+
+        '<thead><tr><th scope="col">Relación</th><th scope="col">Pista</th></tr></thead>'+
+        '<tbody><tr><td>Sinonimia / Antonimia</td><td>Sentido parecido / sentido opuesto</td></tr>'+
+        '<tr><td>Campo semántico</td><td>Palabras del mismo ámbito</td></tr>'+
+        '<tr><td>Hiperónimo / Hipónimo</td><td>Palabra general / palabra incluida</td></tr>'+
+        '<tr><td>Cohipónimos</td><td>Comparten el mismo hiperónimo</td></tr>'+
+        '<tr><td>Polisemia / Homonimia</td><td>Una palabra con varios sentidos relacionados / palabras distintas de igual forma o sonido</td></tr>'+
+        '<tr><td>Metáfora / Metonimia</td><td>Por parecido / por cercanía, como el plato por la comida</td></tr>'+
+        '<tr><td>Eufemismo</td><td>Suaviza una expresión</td></tr>'+
+        '<tr><td>Determinante / Pronombre</td><td>Acompaña al nombre / puede sustituirlo</td></tr>'+
+        '<tr><td>Locución</td><td>Grupo de palabras con una sola función</td></tr></tbody></table>'+
+        '<p class="apuntes-pie">Las homógrafas se escriben igual; las homófonas suenan igual aunque se escriban distinto.</p>',
+      regla: 'Dos palabras se relacionan por su significado, su forma o su función: elige la etiqueta que describa exactamente esa relación.',
+      ejemplo: 'Clasifica la relación de la expresión «Sus manos eran de hielo».',
+      pasos: [
+        'Lee la expresión de forma literal: las manos no están hechas de hielo; es un uso figurado.',
+        'Busca qué comparten: las manos están tan frías que se parecen al hielo.',
+        'Ese parecido crea una metáfora, no una metonimia.'
+      ],
+      ojo: 'No confundas polisemia con homonimia: en la polisemia los sentidos están relacionados; en la homonimia las palabras son distintas y solo coinciden en la forma o en el sonido.',
+      ahora: 'En cada caso, elige primero un ejemplo de la izquierda y después su concepto. Lee la razón que aparece al unir y pide pista solo si la necesitas.',
+      nota: 'Antes de unir, decide si las palabras comparten significado, si una incluye a la otra o si solo se parecen por su forma o su sonido.'
+    }
+  }
   const menu = escenario.querySelector('.lengua-salas')
   const espacios = escenario.querySelector('.lengua-espacios')
   const montadas = new Map()
@@ -50,6 +152,8 @@ Materia.iniciar = function (escenario, contexto) {
         contexto.anunciar('Actividad superada: ' + contexto.actividades.find(a => a.id === id).titulo)
       })
     }
+    Apuntes.colocarHoja(escenario.querySelector('[data-zona="hoja"]'), paginasApuntes[id])
+    Apuntes.colocarNota(escenario.querySelector('[data-zona="nota"]'), paginasApuntes[id])
     for (const boton of menu.children) {
       if (boton.dataset.sala === id) boton.setAttribute('aria-current','true')
       else boton.removeAttribute('aria-current')
@@ -427,7 +531,6 @@ Materia.iniciar = function (escenario, contexto) {
     function cargar() {
       const caso = casos[ronda]
       porId('titulo').textContent = caso.nombre
-      porId('teoria').textContent = caso.teoria
       porId('marcador').textContent = 'CASO '+(ronda+1)+' / '+casos.length
       estado.textContent = 'Cada conexión sin pistas ni errores suma un punto.'
       avanzar.hidden = true

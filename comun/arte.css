@@ -1,0 +1,36 @@
+/* Galería «Arte de …»: amplía el documento de texto a una pared de cuadros. */
+.arte header,.arte main{max-width:1240px}
+.arte-intro{max-width:760px}
+.arte section{margin-top:44px}
+.arte section h2{font-size:clamp(21px,3vw,27px);margin:0;scroll-margin-top:20px}
+.arte-componente{margin:2px 0 0;font-style:italic}
+.arte-obras{list-style:none;margin:16px 0 10px;padding:0;display:grid;grid-template-columns:repeat(12,1fr);gap:22px 18px;align-items:start}
+.obra{grid-column:span 4;min-width:0}
+.obra.retrato{grid-column:span 2}
+.obra.panorama{grid-column:1/-1}
+.obra a{display:block;color:inherit;text-decoration:none}
+.obra img{box-sizing:border-box;display:block;width:100%;height:auto;border:6px solid var(--papel);box-shadow:4px 4px 0 var(--ink)}
+.obra a:hover img{border-color:var(--sol)}
+.obra a:focus-visible{outline:3px solid var(--sol);outline-offset:5px}
+.obra-titulo{display:block;margin-top:9px;font-size:15px;font-weight:650;line-height:1.3;color:#fff8e6}
+.arte-licencia{margin-top:44px;padding-top:14px;border-top:1px solid #ffffff26}
+.arte-guardar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:16px}
+.arte-guardar .guardar-materia,.visor button{min-height:44px;padding:8px 16px;border:2px solid var(--ink);border-radius:4px;background:var(--papel);color:var(--ink);font:700 15px/1.3 system-ui;cursor:pointer}
+.arte-guardar .guardar-materia[hidden]{display:none}
+.arte-guardar .guardar-materia:hover,.visor button:hover{background:var(--sol-hover)}
+.arte-guardar .guardar-materia:focus-visible,.visor button:focus-visible{outline:3px solid var(--sol);outline-offset:3px}
+.arte-guardar .estado-guardado{flex-basis:auto;color:#dfe9ee}
+
+/* Visor a pantalla completa */
+.visor{box-sizing:border-box;width:min(1320px,96vw);max-width:none;max-height:96dvh;margin:auto;padding:12px;border:3px solid var(--papel);background:#0b161d;color:#fff8e6}
+.visor[open]{display:flex;flex-direction:column;gap:12px}
+.visor::backdrop{background:#050b10e0}
+.visor h2{margin:0;font-size:18px;color:inherit}
+.visor img{display:block;flex:0 1 auto;min-height:0;max-width:100%;max-height:calc(96dvh - 170px);margin:auto;object-fit:contain}
+.visor [hidden]{display:none}
+.visor-fallo{margin:auto;padding:32px 12px;text-align:center}
+.visor-fallo p{max-width:44ch;margin:0 auto 16px;color:inherit}
+.visor-barra{display:flex;align-items:center;justify-content:space-between;gap:12px}
+
+@media(max-width:899px){.obra{grid-column:span 6}.obra.retrato{grid-column:span 3}}
+@media(max-width:559px){.obra{grid-column:1/-1}.obra.retrato{grid-column:span 6}.visor button{padding:8px 11px}}

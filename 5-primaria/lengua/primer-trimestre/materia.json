@@ -1,0 +1,110 @@
+{
+  "actividades": [
+    {
+      "id": "manana",
+      "titulo": "El último tejado",
+      "tipo": "Lectura"
+    },
+    {
+      "id": "recuerdos",
+      "titulo": "El billete de ida",
+      "tipo": "Lectura"
+    },
+    {
+      "id": "bosque",
+      "titulo": "El eco de la fuente",
+      "tipo": "Lectura"
+    },
+    {
+      "id": "predicciones",
+      "titulo": "La máquina de las predicciones",
+      "tipo": "Taller"
+    },
+    {
+      "id": "palabras-gemelas",
+      "titulo": "El laboratorio de las palabras gemelas",
+      "tipo": "Taller"
+    },
+    {
+      "id": "enunciados",
+      "titulo": "La central de comunicaciones",
+      "tipo": "Taller"
+    },
+    {
+      "id": "interjecciones",
+      "titulo": "El teatro de las emociones",
+      "tipo": "Taller"
+    },
+    {
+      "id": "silaba-tonica",
+      "titulo": "El generador de sílabas",
+      "tipo": "Taller"
+    },
+    {
+      "id": "comic",
+      "titulo": "El taller del dibujante",
+      "tipo": "Taller"
+    },
+    {
+      "id": "radio",
+      "titulo": "La emisora del mañana",
+      "tipo": "Taller"
+    },
+    {
+      "id": "comunicacion",
+      "titulo": "El teatro sin palabras",
+      "tipo": "Taller"
+    },
+    {
+      "id": "diario",
+      "titulo": "El diario del desván",
+      "tipo": "Taller"
+    },
+    {
+      "id": "verbos",
+      "titulo": "El relojero del tiempo",
+      "tipo": "Taller"
+    },
+    {
+      "id": "formacion-palabras",
+      "titulo": "La fábrica de palabras",
+      "tipo": "Taller"
+    },
+    {
+      "id": "acentuacion",
+      "titulo": "La montaña de las tildes",
+      "tipo": "Taller"
+    },
+    {
+      "id": "cuento-novela",
+      "titulo": "La casa de las mil historias",
+      "tipo": "Taller"
+    },
+    {
+      "id": "instrucciones",
+      "titulo": "El taller del alquimista",
+      "tipo": "Taller"
+    },
+    {
+      "id": "formas-verbales",
+      "titulo": "El árbol del tiempo",
+      "tipo": "Taller"
+    },
+    {
+      "id": "formacion-verbos",
+      "titulo": "El vivero de los verbos",
+      "tipo": "Taller"
+    },
+    {
+      "id": "encuentros-vocalicos",
+      "titulo": "El puente de las vocales",
+      "tipo": "Taller"
+    },
+    {
+      "id": "leyendas",
+      "titulo": "La cueva de las leyendas",
+      "tipo": "Taller"
+    }
+  ],
+  "acento": "#8fd9b6"
+}

@@ -12,6 +12,7 @@ const MATERIA='4-eso/biologia'
 function crearCentro(tmp){
   const base=join(tmp,'centros',ID)
   cpSync(join(tmp,'centros/camino-de-clase'),base,{recursive:true})
+  rmSync(join(base,'arte.json'),{force:true})
   const editar=(nombre,cambio)=>{
     const ruta=join(base,nombre),datos=JSON.parse(readFileSync(ruta,'utf8'))
     cambio(datos)
@@ -22,7 +23,7 @@ function crearCentro(tmp){
     autoria:{nombre:'IES Ejemplo',url:'https://ies.example.org'},
     repositorio:'https://github.com/ejemplo/aula',
     descripcion:'Un centro de prueba con una materia.',
-    imagenes:{portada:'aula-anime.jpg',materia:'pasillo-anime.jpg'}
+    imagenes:{portada:'aulas/aula-anime.jpg',materia:'vistas/pasillo-anime.jpg'}
   }))
   editar('navegacion.json',n=>{n.titulo='Aula Ejemplo'})
   editar('catalogo.json',c=>{
@@ -58,11 +59,10 @@ test('Un centro propio se compila sin textos del centro original en el núcleo',
   await t.test('la portada y las materias usan la descripción y las imágenes del centro',()=>{
     assert.ok(portada.includes('<meta name="description" content="Un centro de prueba con una materia.">'))
     assert.ok(portada.includes('content="Un centro de prueba con una materia."'))
-    assert.ok(portada.includes('content="https://aula.example.org/aula-anime.jpg"'))
-    assert.ok(portada.includes('Para explorar Aula Ejemplo, coloca la pantalla'))
-    assert.ok(materia.includes('content="https://aula.example.org/pasillo-anime.jpg"'))
-    assert.ok(leer('404.html').includes('url(/aula-anime.jpg)'))
-    for(const imagen of ['aula-anime.jpg','pasillo-anime.jpg'])assert.ok(sw.includes('"'+imagen+'"'),imagen)
+    assert.ok(portada.includes('content="https://aula.example.org/aulas/aula-anime.jpg"'))
+    assert.ok(materia.includes('content="https://aula.example.org/vistas/pasillo-anime.jpg"'))
+    assert.ok(leer('404.html').includes('url(/aulas/aula-anime.jpg)'))
+    for(const imagen of ['aulas/aula-anime.jpg','vistas/pasillo-anime.jpg'])assert.ok(sw.includes('"'+imagen+'"'),imagen)
   })
   await t.test('la ayuda lista solo sus materias y omite lo que el centro no declara',()=>{
     const contenidos=ayuda.slice(ayuda.indexOf('id="contenidos"'),ayuda.indexOf('id="progreso"'))

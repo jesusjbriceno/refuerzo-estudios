@@ -110,11 +110,11 @@ function fractions(n,d){
   const common=d===2?-n:n, other=-common, bottom=n+1
   $('mission').textContent='Cancela el factor común'
   game.innerHTML='<p>x² − '+n*n+'</p><hr>'+(d?'('+factor(common)+')('+factor(bottom)+')':factor(common))
-  hint('Usa la diferencia de cuadrados. Después toca un factor de cada fila o arrastra uno sobre el otro.')
+  hint('Usa la diferencia de cuadrados. En pantalla táctil, toca un factor de una fila y después el mismo de la otra; con ratón también puedes arrastrarlo.')
   action($('actions'),'Descomponer el numerador',()=>{
     $('actions').replaceChildren()
     game.replaceChildren()
-    message('Une dos factores iguales de filas distintas. Puedes tocarlos o arrastrarlos.')
+    message('Une dos factores iguales de filas distintas. En pantalla táctil, toca un factor y después su pareja; con ratón también puedes arrastrar uno sobre el otro.')
     let selected
     function choose(b){
       if(solved)return

@@ -26,6 +26,8 @@ npx --prefix tests playwright install chromium
 PRIVACIDAD_RESPONSABLE=Demo PRIVACIDAD_NIF=X PRIVACIDAD_DOMICILIO=X PRIVACIDAD_EMAIL=a@example.org npm run build
 node tests/camino-de-clase/navegador.cjs --dist
 node tests/camino-de-clase/biologia.cjs --dist
+node tests/camino-de-clase/lengua.cjs --dist
+node tests/camino-de-clase/matematicas-2eso.cjs --dist
 node tests/camino-de-clase/sinconexion.cjs --dist
 node tests/camino-de-clase/compatibilidad.cjs
 ```

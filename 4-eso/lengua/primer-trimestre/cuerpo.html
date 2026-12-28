@@ -1,6 +1,11 @@
 <template data-escenario>
   <div class="lengua">
     <nav class="lengua-salas" aria-label="Espacios de Lengua"></nav>
+    <div id="nota" data-zona="nota"></div>
+    <details id="notebook">
+      <summary>Apuntes de teoría</summary>
+      <div id="notes" data-zona="hoja"></div>
+    </details>
     <div class="lengua-espacios"></div>
   </div>
 </template>
@@ -41,20 +46,6 @@
 <button id="siguiente" hidden>Siguiente reto →</button>
 </aside>
 </section>
-<details open><summary>Guía de piezas</summary>
-<div class="leyenda">
-<p><b class="raiz">Raíz</b> Aporta el significado común a una familia, como <strong>flor</strong> en florista y florero.</p>
-<p><b class="flex">Flexión</b> Indica género, número u otros rasgos gramaticales. Una palabra simple puede llevarla.</p>
-<p><b class="pre">Prefijo</b> Va delante de la base. En rehacer, re- indica repetición.</p>
-<p><b class="suf">Sufijo</b> Va detrás. Puede expresar tamaño o valoración, como en casita, casona y casucha.</p>
-</div>
-</details>
-<details><summary>¿Simple, derivada, compuesta o parasintética?</summary>
-<p><strong>Simple.</strong> Tiene una raíz sin afijos derivativos. El plural de pan sigue siendo una palabra simple.</p>
-<p><strong>Derivada.</strong> Añade un prefijo o un sufijo a una base. Puede acumular ambos en pasos sucesivos.</p>
-<p><strong>Compuesta.</strong> Combina bases. Pueden escribirse juntas, como en sacapuntas, o separadas, como en ojo de buey.</p>
-<p><strong>Parasintética.</strong> En los ejemplos de este taller se añaden a la vez un prefijo y un sufijo. Prueba a retirar cada uno por separado. ¿Existe una palabra intermedia con sentido en esa familia?</p>
-</details>
 </template>
 <template data-actividad="hilos">
 <p class="lengua-meta">Resuelve las quince conexiones de los cinco casos.</p>
@@ -67,7 +58,6 @@
 <div id="conceptos" role="group" aria-label="Conceptos"></div>
 </div>
 <div class="acciones"><p role="status" id="respuesta"></p><button id="pista-hilos">Pedir pista</button><button id="avanzar" hidden>Otro caso →</button></div>
-<details open><summary>Claves del caso</summary><p id="teoria"></p></details>
 <details id="libreta"><summary>Mis conexiones</summary><ol id="lista"></ol></details>
 </template>
 <script src="actividades.js"></script>

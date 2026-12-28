@@ -45,7 +45,15 @@ jobs:
             node tests/camino-de-clase/biologia.cjs --dist
             node tests/camino-de-clase/compatibilidad.cjs
             node tests/camino-de-clase/acceso.cjs
+            node tests/camino-de-clase/vertical.cjs
+            node tests/camino-de-clase/apuntes.cjs
             node tests/camino-de-clase/lengua.cjs
+            node tests/camino-de-clase/matematicas-2eso.cjs
+            node tests/camino-de-clase/matematicas-2eso-temas.cjs
+            node tests/camino-de-clase/matematicas-5primaria.cjs
+            node tests/camino-de-clase/lengua-5primaria.cjs
+            node tests/camino-de-clase/sociales-5primaria.cjs
+            node tests/camino-de-clase/arte.cjs
           fi
       - name: Validar el sitio servido
         run: |
@@ -62,12 +70,14 @@ jobs:
           materias=$(node -p "require('./comun/materias.js').entregas.map(m=>'/'+require('node:path').posix.dirname(m.href)+'/').join(' ')")
           imagenes=$(node -p "require('./comun/materias.js').entregas.flatMap(m=>m.recursos.filter(r=>/\.(webp|jpg)$/.test(r)).slice(0,1).map(r=>'/'+require('node:path').posix.dirname(m.href)+'/'+r)).join(' ')")
           fuentes=$(node -p "require('./comun/materias.js').entregas.flatMap(m=>['cuerpo.html','cabecera.html','materia.json'].map(f=>require('node:path').posix.dirname(m.href)+'/'+f)).join(' ')")
-          for ruta in / $materias /ayuda/ /privacidad/ /LICENSE /NOTICE /LICENSE-CONTENT.md $imagenes; do
+          rutas="/ $materias /ayuda/ /privacidad/ /LICENSE /NOTICE /LICENSE-CONTENT.md $imagenes"
+          if [ -f "centros/$CENTRO/arte.json" ]; then rutas="/arte/ $rutas"; fi
+          for ruta in $rutas; do
             curl -fsS "$base$ruta" -o /dev/null
           done
           aviso=$(curl -fsS "$base/privacidad/")
           if grep -q '{{' <<< "$aviso"; then exit 1; fi
-          for ruta in Dockerfile DESPLIEGUE.privado.md tests/foco.cjs docs/img/aula.jpg .git/config src/pages/privacidad/index.astro $fuentes; do
+          for ruta in Dockerfile docs/despliegue.md modelo/mapa.py tests/camino-de-clase/navegador.cjs tests/foco.cjs docs/img/aula.jpg .git/config src/pages/privacidad/index.astro $fuentes; do
             test "$(curl -sS -o /dev/null -w '%{http_code}' "$base/$ruta")" = 404
           done
       - name: Preparar la distribución estática

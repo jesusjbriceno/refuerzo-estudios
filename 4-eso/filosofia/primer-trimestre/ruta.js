@@ -30,6 +30,11 @@ function ruta({done,complete,home,mesas}) {
     }
     tick()
     element(tablet,'h1','Filosofía en el tiempo')
+    const dock=element(tablet,'div','')
+    dock.className='dock'
+    const essay=element(dock,'a','Reflexión')
+    essay.href='#reflexion'
+    element(dock,'a','Practicar examen →').href='#examen'
     const line=element(tablet,'nav','')
     line.className='timeline'
     line.setAttribute('aria-label','Elige una época o un caso actual')
@@ -41,17 +46,13 @@ function ruta({done,complete,home,mesas}) {
       picture(link,stop)
       element(link,'b',stop.titulo+'\u00a0→')
     }
-    const dock=element(tablet,'div','')
-    dock.className='dock'
-    element(dock,'button','Mi cuaderno',()=>document.querySelector('#notes').click())
-    const essay=element(dock,'a','Reflexión')
-    essay.href='#reflexion'
-    element(dock,'a','Practicar examen →').href='#examen'
     focusPage()
   }
   function page(stop,label){
     main.replaceChildren()
     volverLinea()
+    const apuntes=stop.inicio?bloqueApuntes(stop.inicio):null
+    if(apuntes)main.append(apuntes)
     const card=element(main,'article','')
     picture(card,stop)
     const panel=element(card,'div','')
@@ -77,6 +78,7 @@ function ruta({done,complete,home,mesas}) {
       element(panel,'p','Autoevaluación · Marca lo que has incluido.')
       for(const item of criteria){
         const check=element(panel,'label','')
+        check.className='rubrica'
         element(check,'input','').type='checkbox'
         check.append(' '+item)
       }
@@ -129,7 +131,7 @@ function ruta({done,complete,home,mesas}) {
     if(id==='examen'){volverLinea();return examen()}
     if(id==='cafe')return home()
     if(stop)return challenge(stop)
-    const panel=page({imagen:1,titulo:'¿Más ciencia, más justicia?'},'REFLEXIÓN · 2 PUNTOS')
+    const panel=page({inicio:'examen',imagen:1,titulo:'¿Más ciencia, más justicia?'},'REFLEXIÓN · 2 PUNTOS')
     write(panel,'¿El progreso científico y tecnológico nos convierte necesariamente en una sociedad más justa? Escribe de 8 a 12 líneas en tu cuaderno o ensaya aquí.',[
       'Tesis clara (0,50)','Dos razones distintas y explicadas (0,75)','Objeción y respuesta (0,50)','Expresión filosófica (0,25)'
     ],'Una posible objeción es que los avances médicos salvan vidas. ¿Basta con disponer de un tratamiento si solo algunos pueden acceder a él?',()=>location.hash='inicio')
