@@ -15,7 +15,7 @@ const raiz=dirname(dirname(fileURLToPath(import.meta.url)))
 const registro=require('../comun/materias.js')
 const compat=require('../comun/compatibilidad.js')
 const {resolver,seleccionar,preparar}=runInNewContext(
-  readFileSync(join(raiz,'motor.js'),'utf8')+'\n;({resolver, seleccionar, preparar})',{URL})
+  readFileSync(join(raiz,'recorrido/motor.js'),'utf8')+'\n;({resolver, seleccionar, preparar})',{URL})
 
 const datos=cargarCentro(dirCentro)
 const {navegacion,interacciones,catalogo,planes}=datos
@@ -175,7 +175,7 @@ test('la compatibilidad del catálogo usa los adaptadores genéricos',()=>{
 test('El aula de 2.º ESO es una sala propia con la puerta en dos',()=>{
   assert.equal(navegacion.salas.length,3)
   assert.deepEqual(navegacion.salas[1],{id:'aula2',nombre:'2.º ESO',entrada:'aula2',
-    fondos:{'0':'aula-2eso-oeste.webp','90':'aula-2eso.webp','180':'aula-2eso-este.webp','270':'aula-2eso.webp'}})
+    fondos:{'0':'aulas/aula-2eso-oeste.webp','90':'aulas/aula-2eso.webp','180':'aulas/aula-2eso-este.webp','270':'aulas/aula-2eso.webp'}})
   const entrada=navegacion.nodos.find(n=>n.id==='aula2')
   assert.deepEqual(entrada.salidas['90'],{a:'estante2',etiqueta:'Ir a la estantería',atras:'Ir a la estantería'})
   assert.deepEqual(entrada.salidas['270'],{a:'dos',etiqueta:'Salir del aula',atras:'Salir del aula'})
@@ -216,7 +216,7 @@ test('Primaria avanza una parada por curso y solo 5.º abre su aula',()=>{
   assert.deepEqual(nodo('prim5').bloqueos,{'180':'6.º de Primaria · Próximamente'})
   assert.deepEqual(nodo('prim5').salidas['90'],{a:'aula5p',etiqueta:'Entrar en 5.º de Primaria',atras:false})
   assert.deepEqual(navegacion.salas[2],{id:'aula5p',nombre:'5.º de Primaria',entrada:'aula5p',
-    fondos:{'0':'aula-5primaria-oeste.webp','90':'aula-5primaria.webp','180':'aula-5primaria-este.webp','270':'aula-5primaria.webp'}})
+    fondos:{'0':'aulas/aula-5primaria-oeste.webp','90':'aulas/aula-5primaria.webp','180':'aulas/aula-5primaria-este.webp','270':'aulas/aula-5primaria.webp'}})
   assert.equal(nodo('aula5p').salidas['270'].a,'prim5')
   assert.equal(nodo('estante5p').estante,true)
   assert.deepEqual(interacciones.puestos.find(p=>p.materia==='5-primaria/matematicas'),

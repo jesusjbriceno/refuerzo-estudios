@@ -73,10 +73,10 @@ const {entregas}=registro
 const files=[
   ...entregas.flatMap(m=>m.recursos.map(name=>join(dirname(m.href),name))),
   'comun/documento.css',
-  'comun/controles.css','comun/apuntes.css','comun/compatibilidad.js','comun/materias.js','comun/progreso.js','comun/cuaderno.js','comun/materia.js','comun/apuntes.js','comun/sinconexion.js',
+  'comun/controles.css','comun/movil.css','comun/apuntes.css','comun/compatibilidad.js','comun/materias.js','comun/progreso.js','comun/cuaderno.js','comun/materia.js','comun/apuntes.js','comun/sinconexion.js',
   'comun/fuentes/Kalam-Regular.ttf','comun/fuentes/OFL.txt',
-  ...vistasPlano,'recorrido.js','instituto.css','logo.webp','favicon.svg','movil.css','motor.js',
-  'pasillo-anime.jpg',
+  ...vistasPlano,'recorrido/recorrido.js','recorrido/instituto.css','recorrido/motor.js','logo.webp','favicon.svg',
+  'vistas/pasillo-anime.jpg',
   'LICENSE','LICENSE-CONTENT.md','NOTICE','VERSION'
 ]
 for(const file of files)mkdirSync(join(destino,dirname(file)),{recursive:true})
@@ -99,12 +99,12 @@ const comunAssets=files.filter(f=>/^comun\/.*\.(css|js)$/.test(aPosix(normalize(
 const fuentesCss=[...readFileSync('comun/controles.css','utf8').matchAll(/url\(["']?([^"')]+)["']?\)/g)]
   .map(([,ruta])=>normalize(join('comun',ruta))).filter(ruta=>!/^[a-z]+:/i.test(ruta))
 const nucleo=unicos([
-  'index.html','recorrido.js','motor.js',
+  'index.html','recorrido/recorrido.js','recorrido/motor.js',
   ...comunAssets,
-  'instituto.css','movil.css','logo.webp','favicon.svg',
+  'recorrido/instituto.css','logo.webp','favicon.svg',
   ...fuentesCss,
   ...vistasPlano,
-  'pasillo-anime.jpg',
+  'vistas/pasillo-anime.jpg',
   'ayuda/index.html','privacidad/index.html'
 ].map(salidaDe))
 const materiasInventario=Object.fromEntries(entregas.map(m=>[

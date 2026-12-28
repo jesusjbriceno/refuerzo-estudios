@@ -298,7 +298,7 @@ for name,x,y in [('0',0,.8),('uno',0,3.9),('dos',0,7.15),('1',0,10.4),('salida',
   b.ops.object.camera_add(location=(x,y,1.57),rotation=(math.pi/2,0,-math.radians(h)))
   cam=b.context.object;cam.name=f'Vista-{name}-{h}';cam.data.lens=17
 s.camera=b.data.objects['Vista-0-0']
-b.ops.wm.save_as_mainfile(filepath=str(Path('instituto.blend').resolve()),compress=True)
+b.ops.wm.save_as_mainfile(filepath=str(Path(__file__).resolve().with_name('instituto.blend')),compress=True)
 for cam in list(s.objects):
  if cam.type!='CAMERA':continue
  if '--' in sys.argv and cam.name not in sys.argv[sys.argv.index('--')+1:]:continue

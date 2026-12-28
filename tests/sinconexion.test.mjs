@@ -50,11 +50,11 @@ test('distribuir genera sw.js con inventario completo y nombre estable',()=>{
     const inventario=JSON.parse(encontrado[1])
     assert.match(inventario.version,/^[0-9a-f]{12,}$/)
     const nucleo=new Set(inventario.nucleo)
-    for(const ruta of ['index.html','ayuda/index.html','privacidad/index.html','logo.webp','favicon.svg','pasillo-anime.jpg','comun/fuentes/Kalam-Regular.ttf'])
+    for(const ruta of ['index.html','ayuda/index.html','privacidad/index.html','logo.webp','favicon.svg','vistas/pasillo-anime.jpg','comun/fuentes/Kalam-Regular.ttf'])
       assert.ok(nucleo.has(ruta),'núcleo: '+ruta)
     assert.ok(existsSync(join(destino,'comun/fuentes/Kalam-Regular.ttf')),'fuente Kalam en el núcleo')
     assert.ok(existsSync(join(destino,'comun/fuentes/OFL.txt')),'licencia de la fuente')
-    for(const base of ['instituto.css','movil.css','recorrido.js','motor.js','comun/controles.css','comun/apuntes.css','comun/apuntes.js','comun/sinconexion.js','comun/documento.css']){
+    for(const base of ['recorrido/instituto.css','comun/movil.css','recorrido/recorrido.js','recorrido/motor.js','comun/controles.css','comun/apuntes.css','comun/apuntes.js','comun/sinconexion.js','comun/documento.css']){
       const ext=base.endsWith('.css')?'.css':'.js'
       const patron=new RegExp('^'+escapar(base.slice(0,-ext.length))+'\\.([0-9a-f]{12})\\'+ext+'$')
       const entrada=inventario.nucleo.find(ruta=>patron.test(ruta))

@@ -2,6 +2,8 @@
 
 ## [No publicado]
 
+- La raíz del repositorio queda reservada a la configuración, las licencias y la marca. El recorrido pasa a `recorrido/`, los fondos de las aulas a `aulas/`, el modelo de Blender y `mapa.py` a `modelo/`, y las guías de esquema y despliegue a `docs/`. Se retiran cinco ficheros sin uso. Las direcciones de las páginas no cambian; sí las de esas imágenes, hojas y scripts, que se actualizan solas.
+
 ## [0.12.0] - 2026-12-28
 
 - Nueva materia: Ciencias Sociales de 5.º de Primaria (primer trimestre), «Los guardianes del tiempo». Siete viajes por la Edad Media (Toledo, al-Ándalus, Córdoba, los reinos del norte, la villa, el Camino de Santiago y Mayrit) reúnen siete reliquias en una torre y un desafío final de 14 preguntas. Cada actividad tiene sus apuntes con el componente común `Apuntes` y la torre ofrece un repaso libre. Se abre desde la estantería de 5.º de Primaria, sobre el globo terráqueo, o con `#sociales-5primaria`. Las ilustraciones se crearon con ayuda de IA (ChatGPT).

@@ -23,9 +23,9 @@ const descripcion='Recorre un instituto ilustrado y estudia Matemáticas, Físic
 <meta property="og:description" content={descripcion}>
 <meta property="og:type" content="website">
 <meta property="og:url" content={centro.url}>
-<meta property="og:image" content={centro.url+'pasillo-anime.jpg'}>
+<meta property="og:image" content={centro.url+'vistas/pasillo-anime.jpg'}>
 <link rel="stylesheet" href={recurso('comun/controles.css')}>
-<link rel="stylesheet" href={recurso('instituto.css')}>
+<link rel="stylesheet" href={recurso('recorrido/instituto.css')}>
 </head>
 <body>
 <div class="recorrido">
@@ -51,10 +51,10 @@ const descripcion='Recorre un instituto ilustrado y estudia Matemáticas, Físic
 <Fragment set:html={pieSitio('')} />
 <Fragment set:html={bloquesCatalogo(datosCentro)} />
 <Fragment set:html={bloquePlano(plano)} />
-<script is:inline src={recurso('motor.js')}></script>
+<script is:inline src={recurso('recorrido/motor.js')}></script>
 <script is:inline src={recurso('comun/compatibilidad.js')}></script>
 <script is:inline src={recurso('comun/materias.js')}></script>
-<script is:inline src={recurso('recorrido.js')}></script>
+<script is:inline src={recurso('recorrido/recorrido.js')}></script>
 <script is:inline src={recurso('comun/sinconexion.js')} data-base=""></script>
 </body>
 </html>

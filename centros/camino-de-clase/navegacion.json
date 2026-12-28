@@ -9,10 +9,10 @@
       "nombre": "4.º ESO",
       "entrada": "2",
       "fondos": {
-        "0": "aula-anime.jpg",
-        "90": "aula-ciencias.webp",
-        "180": "aula-anime.jpg",
-        "270": "aula-filosofia.jpg"
+        "0": "aulas/aula-anime.jpg",
+        "90": "aulas/aula-ciencias.webp",
+        "180": "aulas/aula-anime.jpg",
+        "270": "aulas/aula-filosofia.jpg"
       }
     },
     {
@@ -20,10 +20,10 @@
       "nombre": "2.º ESO",
       "entrada": "aula2",
       "fondos": {
-        "0": "aula-2eso-oeste.webp",
-        "90": "aula-2eso.webp",
-        "180": "aula-2eso-este.webp",
-        "270": "aula-2eso.webp"
+        "0": "aulas/aula-2eso-oeste.webp",
+        "90": "aulas/aula-2eso.webp",
+        "180": "aulas/aula-2eso-este.webp",
+        "270": "aulas/aula-2eso.webp"
       }
     },
     {
@@ -31,10 +31,10 @@
       "nombre": "5.º de Primaria",
       "entrada": "aula5p",
       "fondos": {
-        "0": "aula-5primaria-oeste.webp",
-        "90": "aula-5primaria.webp",
-        "180": "aula-5primaria-este.webp",
-        "270": "aula-5primaria.webp"
+        "0": "aulas/aula-5primaria-oeste.webp",
+        "90": "aulas/aula-5primaria.webp",
+        "180": "aulas/aula-5primaria-este.webp",
+        "270": "aulas/aula-5primaria.webp"
       }
     }
   ],

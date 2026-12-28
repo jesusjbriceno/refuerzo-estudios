@@ -39,10 +39,10 @@ const cuerpoFinal=cuerpoMateria(m,cuerpo,{materia})
 <meta property="og:description" content={m.descripcion}>
 <meta property="og:type" content="website">
 <meta property="og:url" content={url}>
-<meta property="og:image" content={centro.url+'aula-anime.jpg'}>
+<meta property="og:image" content={centro.url+'aulas/aula-anime.jpg'}>
 <link rel="stylesheet" href={recurso('comun/controles.css')}>
 <link rel="stylesheet" href={recurso('comun/apuntes.css')}>
-{avisoGiro&&<link rel="stylesheet" href={base+nombreRecurso('movil.css')}>}
+{avisoGiro&&<link rel="stylesheet" href={recurso('comun/movil.css')}>}
 <Fragment set:html={bloquesCatalogo(datosCentro)} />
 <script is:inline src={recurso('comun/compatibilidad.js')}></script>
 <script is:inline src={recurso('comun/materias.js')} data-entrega={m.href}></script>

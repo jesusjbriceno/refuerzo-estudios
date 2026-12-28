@@ -18,7 +18,10 @@ Thumbs.db
 *.privado.*
 *.local.*
 
-/referencias-blender/
+/modelo/referencias-blender/
+
+# Python
+__pycache__/
 
 # Carpeta local
 .local/*

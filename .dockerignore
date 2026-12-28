@@ -18,6 +18,4 @@ tests
 **/*.privado.*
 **/*.local.*
 
-*.blend
-
-referencias-blender
+modelo

@@ -34,7 +34,7 @@ git clone https://github.com/jesusjbriceno/refuerzo-estudios.git
 cd refuerzo-estudios
 ```
 
-Usa ↑ y ↓ para desplazarte y ← y → para girar 90°. Empiezas en la puerta del patio. Pulsa ↑ para entrar en Secundaria y ← para mirar hacia 4.º. [Modelo de Blender](instituto.blend) · [Guía del recorrido](docs/demo.md) · [Privacidad del despliegue](docs/privacidad.md)
+Usa ↑ y ↓ para desplazarte y ← y → para girar 90°. Empiezas en la puerta del patio. Pulsa ↑ para entrar en Secundaria y ← para mirar hacia 4.º. [Modelo de Blender](modelo/instituto.blend) · [Guía del recorrido](docs/demo.md) · [Privacidad del despliegue](docs/privacidad.md)
 
 La página de [Ayuda](src/pages/ayuda/index.astro) explica el recorrido, cómo estudiar, el progreso y cómo montar tu propio centro virtual.
 
@@ -98,7 +98,7 @@ Si una copia está dañada, **Guardar** te permite sustituirla tras pedir confir
 
 [Arquitectura y extensibilidad](docs/arquitectura.md) · [Versionado y releases](docs/releases.md) · [Seguridad](SECURITY.md)
 
-La compilación es incremental con Astro. `node scripts/distribuir.mjs --salida .compilado` copia y versiona los recursos y genera `sw.js`; Astro usa `.compilado` como `publicDir` y compila `src/`: la portada, la ayuda, la privacidad, los errores y cada materia con `src/layouts/Materia.astro` desde `src/pages/[...materia]/index.astro`; `node scripts/relativizar.mjs dist` reescribe las URL `/_astro/` de Astro a rutas relativas para que el ZIP funcione desde `file://`. Cada materia guarda su cuerpo en `4-eso/<materia>/<trimestre>/cuerpo.html` y su head propio en `cabecera.html`, sin marcadores ni cromo del centro; ninguna guarda un `index.html` de origen. `npm run dev` genera `.compilado` con datos de privacidad y arranca `astro dev` sirviendo `/`, `/ayuda/`, `/privacidad/` y las materias (consulta [la arquitectura](docs/arquitectura.md#compilación-con-astro-en-transición)). [ESQUEMA.md](ESQUEMA.md) describe la propuesta completa con Astro y MDX.
+La compilación es incremental con Astro. `node scripts/distribuir.mjs --salida .compilado` copia y versiona los recursos y genera `sw.js`; Astro usa `.compilado` como `publicDir` y compila `src/`: la portada, la ayuda, la privacidad, los errores y cada materia con `src/layouts/Materia.astro` desde `src/pages/[...materia]/index.astro`; `node scripts/relativizar.mjs dist` reescribe las URL `/_astro/` de Astro a rutas relativas para que el ZIP funcione desde `file://`. Cada materia guarda su cuerpo en `4-eso/<materia>/<trimestre>/cuerpo.html` y su head propio en `cabecera.html`, sin marcadores ni cromo del centro; ninguna guarda un `index.html` de origen. `npm run dev` genera `.compilado` con datos de privacidad y arranca `astro dev` sirviendo `/`, `/ayuda/`, `/privacidad/` y las materias (consulta [la arquitectura](docs/arquitectura.md#compilación-con-astro-en-transición)). [docs/esquema.md](docs/esquema.md) describe la propuesta completa con Astro y MDX.
 
 Para crear tu propio centro virtual, haz un fork y edita [centros/camino-de-clase/centro.json](centros/camino-de-clase/centro.json). El recorrido, el motor, las plantillas, el progreso y el empaquetado son el núcleo común; [docs/arquitectura.md](docs/arquitectura.md) separa el núcleo de lo que personaliza cada centro. Los cuatro archivos JSON que describen un centro (`centro`, `navegacion`, `interacciones` y `catalogo`) y su validación al compilar se explican en [Datos de un centro](docs/arquitectura.md#datos-de-un-centro).
 
@@ -106,12 +106,12 @@ Para añadir una materia o cambiar su curso, trimestre, recursos y compatibilida
 
 | Archivo | Responsabilidad |
 | --- | --- |
-| [src/pages/index.astro](src/pages/index.astro) e [instituto.css](instituto.css) | Portada y recorrido: escenarios, puntos interactivos, transiciones y acceso al aula. |
-| [motor.js](motor.js) | Valida el escenario con `preparar`, resuelve movimientos con `resolver` y elige las vistas con `seleccionar`. |
+| [src/pages/index.astro](src/pages/index.astro) e [recorrido/instituto.css](recorrido/instituto.css) | Portada y recorrido: escenarios, puntos interactivos, transiciones y acceso al aula. |
+| [recorrido/motor.js](recorrido/motor.js) | Valida el escenario con `preparar`, resuelve movimientos con `resolver` y elige las vistas con `seleccionar`. |
 | [Física · cuerpo.html](4-eso/fisica/primer-trimestre/cuerpo.html) | Cuerpo HTML de la página de Física, con las salas en `rooms`, los cálculos, la animación, los controles, los retos y el progreso. El layout `Materia.astro` añade la cabecera, el volver, los créditos y el pie. |
 | [lecciones.js](4-eso/fisica/primer-trimestre/lecciones.js) | Explicaciones, ejemplos resueltos y propuestas de experimentación. |
 | [arte.js](4-eso/fisica/primer-trimestre/arte.js) y [manga.css](4-eso/fisica/primer-trimestre/manga.css) | Fondos WebP, objetos SVG y presentación del cuaderno y el laboratorio. |
-| [catalogo.mjs](catalogo.mjs) y [plan.ejemplo.json](plan.ejemplo.json) | Prototipo de agrupación de temas por periodos y entregas. |
+| [scripts/catalogo.mjs](scripts/catalogo.mjs) y [tests/plan.ejemplo.json](tests/plan.ejemplo.json) | Prototipo de agrupación de temas por periodos y entregas. |
 | [centros/camino-de-clase/centro.json](centros/camino-de-clase/centro.json) | Identidad del centro virtual: nombre, dirección web, año, autoría y repositorio. Es lo que cambia un fork. |
 | [centros/camino-de-clase/catalogo.json](centros/camino-de-clase/catalogo.json) e [interacciones.json](centros/camino-de-clase/interacciones.json) | Catálogo académico (cursos, periodos, materias, entregas y compatibilidad) y puestos espaciales (nodo, rumbo, pin, acción y orden de la estantería). |
 | [scripts/plantilla.mjs](scripts/plantilla.mjs) | Lee `centros/<id>/centro.json` (por defecto `camino-de-clase`) y genera el pie y las piezas de las materias; las páginas de Astro reutilizan sus piezas. En un fork añade el enlace al proyecto original. |
@@ -119,7 +119,7 @@ Para añadir una materia o cambiar su curso, trimestre, recursos y compatibilida
 | [src/pages/ayuda/index.astro](src/pages/ayuda/index.astro) y [src/layouts/Documento.astro](src/layouts/Documento.astro) | Ayuda e información: recorrido, estudio, contenidos y referencia curricular, progreso, creación de tu propio centro y licencias. |
 | [src/pages/privacidad/index.astro](src/pages/privacidad/index.astro) y [scripts/privacidad.mjs](scripts/privacidad.mjs) | Política de privacidad con los datos de `.env.prod` o del entorno; la compilación falla si faltan. |
 | [src/pages/[codigo].astro](src/pages/[codigo].astro) y [src/layouts/Error.astro](src/layouts/Error.astro) | Diez páginas de error genéricas con enlaces absolutos para Nginx. |
-| [mapa.py](mapa.py) | Genera el modelo de Blender y sus cámaras de referencia. El recorrido usa las ilustraciones WebP de `vistas/` y el aula ilustrada en JPG. |
+| [modelo/mapa.py](modelo/mapa.py) | Genera el modelo de Blender y sus cámaras de referencia. El recorrido usa las ilustraciones WebP de `vistas/` y el aula ilustrada en JPG. |
 
 ### Editar una lección o añadir una sala
 
@@ -140,7 +140,7 @@ npm ci
 npm test
 ```
 
-`npm test` ejecuta `node --test catalogo.test.mjs "tests/*.test.mjs"`.
+`npm test` ejecuta `node --test "tests/*.test.mjs"`.
 
 La suite comprueba catálogo, navegación, enlaces, créditos, diálogos y banco de examen. La [prueba en Chrome](tests/navegador.cjs) recorre las siete salas, comprueba los resultados iniciales y los extremos de los controles y verifica el repaso y el borrado. También abre el café y el examen sin conexión, y compara el plano, los enlaces directos y lo que muestra cada posición del recorrido con [una referencia](tests/recorrido.esperado.json). La [prueba de Biología](tests/biologia.cjs) recorre las ocho actividades en dos tamaños de pantalla. La [prueba sin conexión](tests/sinconexion.cjs) sirve `dist` en local, guarda Física, simula una red caída o colgada y comprueba que lo visitado y lo guardado siguen abriéndose sin conexión. Consulta [cómo ejecutarla y actualizar las capturas](CONTRIBUTING.md). El [flujo de integración](.github/workflows/ci.yml) instala dependencias, compila con `npm ci && npm run build`, añade la comprobación de la imagen Docker y prepara un ZIP del sitio. La prueba de navegador también abre la ayuda desde `file://` y comprueba sus estilos y enlaces.
 
@@ -154,7 +154,7 @@ Antes de enviar cambios:
 
 ## Docker
 
-Consulta la [guía de despliegue](DESPLIEGUE.md) para conocer el proceso de construcción y las comprobaciones del servicio.
+Consulta la [guía de despliegue](docs/despliegue.md) para conocer el proceso de construcción y las comprobaciones del servicio.
 
 Con Docker y Compose v2, ejecuta desde la raíz:
 

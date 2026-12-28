@@ -18,7 +18,7 @@ test('bloquePlano escapa < para incrustarlo como JSON',async()=>{
 })
 
 test('El núcleo del recorrido no guarda datos del centro',()=>{
-  const fuente=readFileSync('recorrido.js','utf8')
+  const fuente=readFileSync('recorrido/recorrido.js','utf8')
   for(const texto of ["'salida'","'patio'","'uno'","'Puerta del patio'","'Entrar en'",'#pasillo','#aula','aula.entrada','cursoAula','cursoCorto','validarPines'])
     assert.ok(!fuente.includes(texto),'recorrido.js contiene '+texto)
 })

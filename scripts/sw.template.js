@@ -196,7 +196,7 @@ function normalizarHref(href) {
 }
 
 const compartidosMateria = INVENTARIO.nucleo.filter(ruta =>
-  /^(?:comun\/|favicon\.svg$|logo\.webp$|movil\.[0-9a-f]{12}\.css$)/.test(ruta));
+  /^(?:comun\/|favicon\.svg$|logo\.webp$)/.test(ruta));
 
 async function estadoMateria(href, responder) {
   const clave = normalizarHref(href);
