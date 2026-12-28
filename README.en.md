@@ -29,7 +29,7 @@ Open [the hallway](http://127.0.0.1:8000/) or [the physics lab](http://127.0.0.1
 
 ## Try a lesson
 
-Move with ↑ and ↓ and turn with ← and →. Start at the courtyard entrance. Press ↑ to enter the hallway and ← to face the fourth-year classroom. **Accesos → 4.º de ESO → Física → Primer trimestre** skips the hallway. Rotate phones to landscape. Use **Volver a la estantería** to return to the shelf. Select **Movimiento**, then **Experimentar**. A car travelling at 72 km/h brakes at −4 m/s². Predict when it stops, then use **Cámara lenta** for quarter speed or **Paso** to step through the animation. The triangular area under the velocity graph gives 50 m in 5 s.
+Move with ↑ and ↓ and turn with ← and →. Start at the courtyard entrance. Press ↑ to enter the hallway and ← to face the fourth-year classroom. **Accesos → 4.º de ESO → Física → Primer trimestre** skips the hallway. Phones work in portrait or landscape. Use **Volver a la estantería** to return to the shelf. Select **Movimiento**, then **Experimentar**. A car travelling at 72 km/h brakes at −4 m/s². Predict when it stops, then use **Cámara lenta** for quarter speed or **Paso** to step through the animation. The triangular area under the velocity graph gives 50 m in 5 s.
 
 ![Orbit simulation showing altitude, speed and orbital period](docs/img/orbita.jpg)
 
@@ -45,12 +45,12 @@ Teachers can [suggest an activity](https://github.com/jesusjbriceno/refuerzo-est
 
 Subject pages are plain HTML bodies compiled by Astro: each subject keeps `cuerpo.html` (body) and `cabecera.html` (its own head styles), and `src/layouts/Materia.astro` adds metadata, common scripts, the back link, credits and footer; no subject keeps a source `index.html`. `npm run dev` generates `.compilado` and runs `astro dev`, serving `/`, `/ayuda/`, `/privacidad/` and the subjects; see [the architecture guide](docs/arquitectura.md) (in Spanish).
 
-To build your own centre from a fork, start with the [prompt collection](docs/prompts/README.md) (in Spanish).
+To build your own centre from a fork, follow [Create a centre from scratch](docs/crear-un-centro.md): add `centros/<id>/` and build with `CENTRO=<id>`. The [prompt collection](docs/prompts/README.md) helps generate its data, artwork and subjects. Both are in Spanish.
 
 Run `npm ci` and `npm test` with Node 24. The optional Playwright suite checks navigation, all four subjects, offline exam loading, saved progress and mobile layout. See [conduct](CODE_OF_CONDUCT.md), [security reporting](SECURITY.md) and [changes](CHANGELOG.md).
 
 ## Attribution
 
-The site identity lives in [centros/camino-de-clase/centro.json](centros/camino-de-clase/centro.json): name, URL, year, author, repository, description, cover and subject images, and optional help and privacy texts. Edit it in a fork to change the footer, page metadata, help and privacy. Forks also show a “Basado en Camino de Clase” link to the original repository. The original site does not show it. To add a subject, follow [the architecture guide](docs/arquitectura.md) (in Spanish), which separates the shared core from what each centre customises.
+The site identity lives in [centros/camino-de-clase/centro.json](centros/camino-de-clase/centro.json): name, URL, year, author, repository, description, cover and subject images, and optional help and privacy texts. A fork creates its own `centros/<id>/centro.json` and builds with `CENTRO=<id>`; it sets the footer, page metadata, help and privacy. Forks also show a “Basado en Camino de Clase” link to the original repository. The original site does not show it. To add a subject, follow [the architecture guide](docs/arquitectura.md) (in Spanish), which separates the shared core from what each centre customises.
 
 [Camino de Clase — Refuerzo Estudios](https://github.com/jesusjbriceno/refuerzo-estudios) © 2026 Jesús Briceño. Code is licensed under [Apache 2.0](LICENSE). Keep applicable [NOTICE](NOTICE) credits and mark changed files when redistributing. Educational material and illustrations are covered by [CC BY 4.0](LICENSE-CONTENT.md) to the extent rights are held. Credit the author, link to the source where reasonably practicable, include the licence and indicate changes. Some artwork was created with AI assistance.
