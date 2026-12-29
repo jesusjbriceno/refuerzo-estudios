@@ -190,8 +190,10 @@ Puedes crear un fork, modificar el proyecto y distribuir tu versión, incluso co
 | Código de la web, simuladores, herramientas y configuración | [Apache 2.0](LICENSE) | Incluye la licencia, marca los archivos modificados y conserva los avisos aplicables de [NOTICE](NOTICE) según la sección 4. |
 | Lecciones, ejercicios, soluciones e ilustraciones | [CC BY 4.0](LICENSE-CONTENT.md) | Reconoce la autoría, enlaza a la fuente cuando sea razonablemente posible, indica la licencia y señala los cambios. |
 
+El arte y la definición de las actividades se han generado con inteligencia artificial, bajo la dirección del autor; consulta [el uso de IA](LICENSE-CONTENT.md#uso-de-inteligencia-artificial).
+
 **Crédito sugerido**
 
-> [Camino de Clase — Refuerzo Estudios](https://github.com/jesusjbriceno/refuerzo-estudios) · © 2026 Jesús Briceño. Código bajo [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) y contenidos bajo [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+> [Camino de Clase — Refuerzo Estudios](https://github.com/jesusjbriceno/refuerzo-estudios) · © 2026 Jesús J. Briceño Moya. Código bajo [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) y contenidos bajo [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 En archivos que combinan código y material didáctico, cada licencia se aplica a su parte. Consulta el [alcance y ejemplo de atribución](LICENSE-CONTENT.md) antes de adaptar una lección.
