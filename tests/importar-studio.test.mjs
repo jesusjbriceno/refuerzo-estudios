@@ -4,6 +4,7 @@ import {createHash} from 'node:crypto'
 import {chmodSync, closeSync, existsSync, ftruncateSync, mkdirSync, openSync, readFileSync, readdirSync, rmSync, writeFileSync} from 'node:fs'
 import {join} from 'node:path'
 import {spawnSync} from 'node:child_process'
+import {convertirEscenario, LIMITE_AVISO, medidasImagen} from '../scripts/importar-studio.mjs'
 import {copiarProyecto, construir, ENV_PRIVACIDAD, entorno} from './compilacion.mjs'
 
 // Imágenes mínimas válidas, horizontales, incrustadas en base64.
@@ -166,6 +167,59 @@ test('Avisa cuántas cartelas e imágenes intermedias se omiten y no las importa
   assert.doesNotMatch(texto,/"intermedias"|"cartelas"/)
   const imagenes=readdirSync(join(tmp,'vistas')).filter(n=>n.startsWith(ID+'-'))
   assert.equal(imagenes.length,12)
+})
+
+// Solo la cabecera, que es lo que se lee para conocer las medidas.
+const cabecera={
+  png:(ancho,alto)=>{const b=Buffer.alloc(33);Buffer.from([0x89,0x50,0x4e,0x47,0x0d,0x0a,0x1a,0x0a]).copy(b);b.writeUInt32BE(13,8);b.write('IHDR',12);b.writeUInt32BE(ancho,16);b.writeUInt32BE(alto,20);return b},
+  // Con un segmento APP0 delante, como las fotos reales.
+  jpeg:(ancho,alto)=>{const b=Buffer.from([0xff,0xd8,0xff,0xe0,0,4,0,0,0xff,0xc0,0,11,8,0,0,0,0,1,1,0x11,0]);b.writeUInt16BE(alto,13);b.writeUInt16BE(ancho,15);return b},
+  vp8:(ancho,alto)=>{const b=Buffer.alloc(30);b.write('RIFF',0);b.write('WEBPVP8 ',8);b.writeUInt16LE(ancho,26);b.writeUInt16LE(alto,28);return b},
+  vp8l:(ancho,alto)=>{const b=Buffer.alloc(30);b.write('RIFF',0);b.write('WEBPVP8L',8);b[20]=0x2f;b.writeUInt32LE((ancho-1)|((alto-1)<<14),21);return b},
+  vp8x:(ancho,alto)=>{const b=Buffer.alloc(30);b.write('RIFF',0);b.write('WEBPVP8X',8);b.writeUIntLE(ancho-1,24,3);b.writeUIntLE(alto-1,27,3);return b}
+}
+
+test('Lee las medidas de JPEG, PNG y las tres variantes de WebP, y no falla con cabeceras cortadas',()=>{
+  for(const [tipo,crear] of Object.entries(cabecera)){
+    const bytes=crear(828,466)
+    assert.deepEqual(medidasImagen(bytes),{ancho:828,alto:466},tipo)
+    for(let n=0;n<bytes.length;n++)assert.doesNotThrow(()=>medidasImagen(bytes.subarray(0,n)),tipo+' '+n)
+  }
+  for(const clave of ['png','webp','jpeg']){
+    const {ancho,alto}=medidasImagen(Buffer.from(IMAGENES[clave].split(',')[1],'base64'))
+    assert.ok(ancho>alto,clave)
+  }
+})
+
+test('Avisa de las imágenes pesadas o no horizontales y las importa igualmente',t=>{
+  const tmp=preparar(t)
+  const datos=escenario()
+  const incrustar=bytes=>'data:image/png;base64,'+bytes.toString('base64')
+  const pesada=Buffer.concat([cabecera.png(1600,900),Buffer.alloc(LIMITE_AVISO+1-33)])
+  const justa=Buffer.concat([cabecera.png(1600,900),Buffer.alloc(LIMITE_AVISO-33)])
+  datos.nodos.p1.vistas['0']=incrustar(pesada)
+  datos.nodos.p1.vistas['90']=incrustar(justa)
+  datos.nodos.p2.vistas['180']=incrustar(cabecera.png(362,362))
+  datos.nodos.p3.vistas['0']=incrustar(cabecera.png(450,800))
+  const r=ejecutar(tmp,[escribirEscenario(tmp,datos),'--centro',ID])
+  assert.equal(r.status,0,r.stderr)
+  assert.equal(r.stderr,'')
+  const avisos=r.stdout.split('\n').filter(l=>l.startsWith('Aviso:'))
+  assert.deepEqual(avisos,[
+    'Aviso: 1 imagen pesa más de 500 KB: p1/0 (501 KB). Se recomiendan unos 120–270 KB.',
+    'Aviso: 2 imágenes no son horizontales: p2/180 (362 × 362), p3/0 (450 × 800). Se recomienda 16:9.'
+  ])
+  assert.deepEqual(readFileSync(join(tmp,'vistas/'+ID+'-p1-0.png')),pesada)
+})
+
+test('Sin imágenes que revisar no hay avisos, y una lista larga se resume',()=>{
+  assert.deepEqual(convertirEscenario(escenario(),ID).avisos,[])
+  const datos=escenario()
+  for(const nodo of Object.values(datos.nodos))for(const rumbo of RUMBOS)
+    nodo.vistas[rumbo]='data:image/png;base64,'+cabecera.png(10,10).toString('base64')
+  const [aviso,...resto]=convertirEscenario(datos,ID).avisos
+  assert.deepEqual(resto,[])
+  assert.match(aviso,/^Aviso: 12 imágenes no son horizontales: p1\/0 \(10 × 10\), .* y 2 más\. Se recomienda 16:9\.$/)
 })
 
 test('Rechaza JSON inválido, borradores de Studio y versiones distintas de 1',t=>{

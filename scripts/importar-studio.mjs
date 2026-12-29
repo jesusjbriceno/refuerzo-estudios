@@ -5,6 +5,8 @@ import {validarCentro} from './esquemas.mjs'
 
 export const LIMITE_ARCHIVO=256*1024*1024
 export const LIMITE_IMAGEN=16_000_000
+// Por encima, la imagen se importa con un aviso: las del recorrido pesan unos 120–270 KB.
+export const LIMITE_AVISO=500*1024
 export const LIMITE_PARADAS=2000
 export const LIMITE_ID=60
 
@@ -106,6 +108,49 @@ function analizarImagen(valor,descripcion){
   return {extension:formato.extension,contenido}
 }
 
+// Lee ancho y alto de la cabecera, sin descodificar; undefined si no los encuentra.
+export function medidasImagen(b){
+  const medidas=(ancho,alto)=>ancho&&alto?{ancho,alto}:undefined
+  if(FORMATOS.png.coincide(b))
+    return b.length>=24?medidas(b.readUInt32BE(16),b.readUInt32BE(20)):undefined
+  if(FORMATOS.webp.coincide(b)){
+    const variante=b.subarray(12,16).toString('latin1')
+    if(variante==='VP8X'&&b.length>=30)return medidas(b.readUIntLE(24,3)+1,b.readUIntLE(27,3)+1)
+    if(variante==='VP8 '&&b.length>=30)return medidas(b.readUInt16LE(26)&0x3fff,b.readUInt16LE(28)&0x3fff)
+    if(variante==='VP8L'&&b.length>=25){
+      const bits=b.readUInt32LE(21)
+      return medidas((bits&0x3fff)+1,((bits>>>14)&0x3fff)+1)
+    }
+    return undefined
+  }
+  if(!FORMATOS.jpeg.coincide(b))return undefined
+  for(let i=2;i+9<=b.length&&b[i]===0xff;){
+    const marca=b[i+1]
+    if(marca===0xff){i++;continue} // Relleno entre segmentos.
+    // SOF0 a SOF15, salvo DHT, JPG y DAC, que comparten rango.
+    if(marca>=0xc0&&marca<=0xcf&&![0xc4,0xc8,0xcc].includes(marca))
+      return medidas(b.readUInt16BE(i+7),b.readUInt16BE(i+5))
+    i+=2+b.readUInt16BE(i+2)
+  }
+  return undefined
+}
+
+const enumerar=lista=>lista.slice(0,10).join(', ')+(lista.length>10?' y '+(lista.length-10)+' más':'')
+
+function peso(bytes){
+  const kb=Math.ceil(bytes/1024)
+  return kb<1024?kb+' KB':(bytes/1024/1024).toFixed(1).replace('.',',')+' MB'
+}
+
+function redactarAvisos(pesadas,noHorizontales){
+  const avisos=[]
+  if(pesadas.length)
+    avisos.push('Aviso: '+plural(pesadas.length,'imagen pesa','imágenes pesan')+' más de 500 KB: '+enumerar(pesadas)+'. Se recomiendan unos 120–270 KB.')
+  if(noHorizontales.length)
+    avisos.push('Aviso: '+plural(noHorizontales.length,'imagen no es horizontal','imágenes no son horizontales')+': '+enumerar(noHorizontales)+'. Se recomienda 16:9.')
+  return avisos
+}
+
 export function convertirEscenario(escenario,idCentro){
   validarIdCentro(idCentro)
   if(!esObjeto(escenario))throw Error('El escenario debe ser un objeto JSON')
@@ -196,6 +241,7 @@ export function convertirEscenario(escenario,idCentro){
   }
 
   const archivos=[]
+  const pesadas=[],noHorizontales=[]
   const nodosSalida=[]
   for(const nodo of nodos.values()){
     const vistas={}
@@ -204,6 +250,10 @@ export function convertirEscenario(escenario,idCentro){
       const ruta='vistas/'+idCentro+'-'+nodo.id+'-'+rumbo+'.'+extension
       vistas[rumbo]=ruta
       archivos.push({ruta,contenido})
+      if(contenido.length>LIMITE_AVISO)pesadas.push(nodo.id+'/'+rumbo+' ('+peso(contenido.length)+')')
+      const medidas=medidasImagen(contenido)
+      if(medidas&&medidas.ancho<=medidas.alto)
+        noHorizontales.push(nodo.id+'/'+rumbo+' ('+medidas.ancho+' × '+medidas.alto+')')
     }
     nodosSalida.push({id:nodo.id,nombre:nodo.nombre,xy:nodo.xy,vistas,salidas:nodo.salidas})
   }
@@ -227,7 +277,8 @@ export function convertirEscenario(escenario,idCentro){
     navegacion:validada,
     archivos,
     cartelas:escenario.cartelas?.length??0,
-    intermedias:totalIntermedias
+    intermedias:totalIntermedias,
+    avisos:redactarAvisos(pesadas,noHorizontales)
   }
 }
 
@@ -310,6 +361,7 @@ function main(){
     ]
     if(conversion.cartelas||conversion.intermedias)
       lineas.push('Omitidas: '+plural(conversion.cartelas,'cartela','cartelas')+' y '+plural(conversion.intermedias,'imagen intermedia','imágenes intermedias')+' (el recorrido no las muestra).')
+    lineas.push(...conversion.avisos)
     lineas.push('Falta por escribir a mano en centros/'+centro+'/: centro.json, interacciones.json y catalogo.json; las salas (aulas), las etiquetas de las salidas, los puestos y las imágenes de aula en aulas/.')
     console.log(lineas.join('\n'))
   }catch(error){

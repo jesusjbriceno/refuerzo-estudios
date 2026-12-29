@@ -162,7 +162,7 @@ La orden rechaza, explicando el motivo y sin escribir nada:
 - Imágenes que no vayan incrustadas en JPG, PNG o WebP, o que pasen de unos 12 MB. Un escenario capturado desde Blender guarda las imágenes aparte: móntalo antes en Studio.
 - Archivos de más de 256 MB o con más de 2000 paradas.
 
-Las cartelas y las imágenes a mitad de giro no se importan, porque este recorrido no las muestra. La orden dice cuántas omite. Las fotos se copian tal cual: revisa su peso con las [reglas del paso 6](#6-crea-tus-imágenes).
+Las cartelas y las imágenes a mitad de giro no se importan, porque este recorrido no las muestra. La orden dice cuántas omite. Las fotos se copian tal cual. Si alguna pesa más de 500 KB o no es horizontal, la orden avisa y la importa igualmente: corrígela con las [reglas del paso 6](#6-crea-tus-imágenes).
 
 ## 6. Crea tus imágenes
 
