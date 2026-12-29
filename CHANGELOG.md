@@ -2,12 +2,15 @@
 
 ## [No publicado]
 
+## [0.14.0] - 2026-12-29
+
+- Nueva guía `docs/crear-un-centro.md`: del fork a la publicación, con la referencia de los campos del recorrido, las imágenes, la integración continua, Docker y la privacidad. La Ayuda, el README y los prompts la enlazan, y se corrigen las instrucciones que pedían editar Camino de Clase.
+- `npm run importar-studio -- <escenario.json> --centro <id>` convierte un recorrido exportado de Invisible Engine Studio en `navegacion.json` y una imagen por vista. No sobrescribe archivos, rechaza lo que no puede convertir y avisa de lo que omite.
+- **Si ya tienes un fork,** añade `descripcion` e `imagenes` (`portada` y `materia`) a su `centro.json`: son obligatorios y sin ellos no se compila.
 - Los textos y las imágenes propios de un centro salen de sus datos y no del núcleo: `centro.json` añade `descripcion` e `imagenes` (obligatorios), `ayuda` y `privacidad` (opcionales), y cada materia del catálogo puede llevar su texto `ayuda`, con título y orden propios (`ayudaTitulo`, `ayudaOrden`). La ayuda lista las materias del catálogo y el aviso sobre los bloqueos en días de partido solo aparece si el centro lo activa. La atribución «Basado en Camino de Clase» se mantiene.
 - Las pruebas propias de este centro pasan a `tests/camino-de-clase/`; `npm test`, la integración continua y la imagen Docker aceptan otro centro con `CENTRO`.
-- Nueva guía `docs/crear-un-centro.md`: del fork a la publicación, con la referencia de los campos del recorrido, las imágenes, la integración continua, Docker y la privacidad. La Ayuda, el README y los prompts la enlazan, y se corrigen las instrucciones que pedían editar Camino de Clase.
 - El ejemplo de `docs/prompts/centro.md` incluye su materia y se compila tal cual. Si falta un archivo que nombran los datos del centro, la compilación enumera todos los que faltan y dónde se declaran.
 - Las pruebas del núcleo ya no dependen de las vistas ni de la redirección de Camino de Clase, y admiten `?v=` en los fondos de las aulas.
-- `npm run importar-studio -- <escenario.json> --centro <id>` convierte un recorrido exportado de Invisible Engine Studio en `navegacion.json` y una imagen por vista. No sobrescribe archivos, rechaza lo que no puede convertir y avisa de lo que omite.
 - La licencia de contenidos, los avisos y los README explican el uso de inteligencia artificial en todo el proyecto, y la autoría aparece con el nombre completo en la licencia, los avisos, los README y los créditos de la galería.
 - La ayuda y la privacidad usan los nombres actuales de los botones del cuaderno.
 
