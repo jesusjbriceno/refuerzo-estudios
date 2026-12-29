@@ -23,7 +23,7 @@
 
 El sitio funciona en el navegador con HTML, CSS, JavaScript y SVG. Puedes usarlo sin cuenta y sin instalar dependencias.
 
-[Empezar](#empezar) · [Laboratorios](#laboratorios) · [Desarrollo](#desarrollo) · [Pruebas](#pruebas) · [Docker](#docker) · [Contribuir](#contribuir)
+[Empezar](#empezar) · [Crear tu centro](docs/crear-un-centro.md) · [Laboratorios](#laboratorios) · [Desarrollo](#desarrollo) · [Pruebas](#pruebas) · [Docker](#docker) · [Contribuir](#contribuir)
 
 ## Empezar
 
@@ -38,7 +38,7 @@ Usa ↑ y ↓ para desplazarte y ← y → para girar 90°. Empiezas en la puert
 
 La galería [Arte de Camino de Clase](https://caminodeclase.es/arte/) reúne las ilustraciones por curso y asignatura. La página de [Ayuda](src/pages/ayuda/index.astro) explica el recorrido, cómo estudiar, el progreso y cómo montar tu propio centro virtual.
 
-Para estudiar sin conexión, descomprime el ZIP de la distribución y abre su index.html. Las páginas de las materias ya no se abren directamente desde sus fuentes: se compilan con Astro (ver [Desarrollo](#desarrollo)). Conserva la estructura de carpetas para que se carguen los recursos. Puedes pulsar **Accesos → 4.º de ESO → Física → Primer trimestre** para saltarte el recorrido. En móvil, gira el dispositivo en horizontal. Desde la lección, **Volver a la estantería** recupera la carpeta de Física.
+Para estudiar sin conexión, descomprime el ZIP de la distribución y abre su index.html. Las páginas de las materias ya no se abren directamente desde sus fuentes: se compilan con Astro (ver [Desarrollo](#desarrollo)). Conserva la estructura de carpetas para que se carguen los recursos. Puedes pulsar **Accesos → 4.º de ESO → Física → Primer trimestre** para saltarte el recorrido. En móvil puedes usarlo en vertical o en horizontal. Desde la lección, **Volver a la estantería** recupera la carpeta de Física.
 
 Para probar el guardado con un origen estable y ver el aviso local, compila con Node 24 y sirve únicamente `dist` con Python 3. Copia `.env.example` a `.env.prod` y completa los datos de privacidad; después ejecuta desde la raíz:
 
@@ -48,7 +48,7 @@ npm run build
 python -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
 
-La compilación crea `dist` y `.compilado` (ambos ignorados por Git). Si repites la compilación, borra antes `.compilado` para que la distribución parta de un directorio vacío.
+La compilación crea `dist` y `.compilado` (ambos ignorados por Git).
 
 En Windows también puedes usar `py -m http.server 8000 --bind 127.0.0.1 --directory dist`. Abre el [instituto](http://127.0.0.1:8000/) o entra directamente en [Física del primer trimestre](http://127.0.0.1:8000/4-eso/fisica/primer-trimestre/). Detén el servidor con `Ctrl+C`.
 
@@ -100,9 +100,9 @@ Si una copia está dañada, **Guardar** te permite sustituirla tras pedir confir
 
 La compilación es incremental con Astro. `node scripts/distribuir.mjs --salida .compilado` copia y versiona los recursos y genera `sw.js`; Astro usa `.compilado` como `publicDir` y compila `src/`: la portada, la ayuda, la privacidad, los errores y cada materia con `src/layouts/Materia.astro` desde `src/pages/[...materia]/index.astro`; `node scripts/relativizar.mjs dist` reescribe las URL `/_astro/` de Astro a rutas relativas para que el ZIP funcione desde `file://`. Cada materia guarda su cuerpo en `4-eso/<materia>/<trimestre>/cuerpo.html` y su head propio en `cabecera.html`, sin marcadores ni cromo del centro; ninguna guarda un `index.html` de origen. `npm run dev` genera `.compilado` con datos de privacidad y arranca `astro dev` sirviendo `/`, `/ayuda/`, `/privacidad/` y las materias (consulta [la arquitectura](docs/arquitectura.md#compilación-con-astro-en-transición)). [docs/esquema.md](docs/esquema.md) describe la propuesta completa con Astro y MDX.
 
-Para crear tu propio centro virtual, haz un fork y edita [centros/camino-de-clase/centro.json](centros/camino-de-clase/centro.json). El recorrido, el motor, las plantillas, el progreso y el empaquetado son el núcleo común; [docs/arquitectura.md](docs/arquitectura.md) separa el núcleo de lo que personaliza cada centro. La [colección de prompts](docs/prompts/README.md) ayuda a generar con IA el plano, las ilustraciones y las materias, y a auditar el resultado. Los cuatro archivos JSON que describen un centro (`centro`, `navegacion`, `interacciones` y `catalogo`) y su validación al compilar se explican en [Datos de un centro](docs/arquitectura.md#datos-de-un-centro).
+Para crear tu propio centro virtual, sigue [Crear un centro desde cero](docs/crear-un-centro.md): haz un fork, crea `centros/<id>/` y compila con `CENTRO=<id>`. No edites `centros/camino-de-clase/`, que las pruebas usan como referencia. El recorrido, el motor, las plantillas, el progreso y el empaquetado son el núcleo común; [docs/arquitectura.md](docs/arquitectura.md) separa el núcleo de lo que personaliza cada centro. La [colección de prompts](docs/prompts/README.md) ayuda a generar con IA el plano, las ilustraciones y las materias, y a auditar el resultado. Los cuatro archivos JSON que describen un centro (`centro`, `navegacion`, `interacciones` y `catalogo`) y su validación al compilar se explican en [Datos de un centro](docs/arquitectura.md#datos-de-un-centro).
 
-Para añadir una materia o cambiar su curso, trimestre, recursos y compatibilidad edita [centros/camino-de-clase/catalogo.json](centros/camino-de-clase/catalogo.json); para su puesto en el aula (nodo, rumbo, pin, acción y orden de la estantería) edita [centros/camino-de-clase/interacciones.json](centros/camino-de-clase/interacciones.json). [comun/materias.js](comun/materias.js) solo deriva el registro y no se toca. El contrato de una materia (archivos, manifiesto propuesto, qué pone el núcleo y cómo generarla con ChatGPT) está en [docs/materias.md](docs/materias.md).
+En Camino de Clase, para añadir una materia o cambiar su curso, trimestre, recursos y compatibilidad edita [centros/camino-de-clase/catalogo.json](centros/camino-de-clase/catalogo.json); para su puesto en el aula (nodo, rumbo, pin, acción y orden de la estantería) edita [centros/camino-de-clase/interacciones.json](centros/camino-de-clase/interacciones.json). [comun/materias.js](comun/materias.js) solo deriva el registro y no se toca. El contrato de una materia (archivos, manifiesto propuesto, qué pone el núcleo y cómo generarla con ChatGPT) está en [docs/materias.md](docs/materias.md).
 
 | Archivo | Responsabilidad |
 | --- | --- |
@@ -112,7 +112,7 @@ Para añadir una materia o cambiar su curso, trimestre, recursos y compatibilida
 | [lecciones.js](4-eso/fisica/primer-trimestre/lecciones.js) | Explicaciones, ejemplos resueltos y propuestas de experimentación. |
 | [arte.js](4-eso/fisica/primer-trimestre/arte.js) y [manga.css](4-eso/fisica/primer-trimestre/manga.css) | Fondos WebP, objetos SVG y presentación del cuaderno y el laboratorio. |
 | [scripts/catalogo.mjs](scripts/catalogo.mjs) y [tests/plan.ejemplo.json](tests/plan.ejemplo.json) | Prototipo de agrupación de temas por periodos y entregas. |
-| [centros/camino-de-clase/centro.json](centros/camino-de-clase/centro.json) | Identidad del centro virtual: nombre, dirección web, año, autoría, repositorio, descripción, imágenes y textos opcionales de ayuda y privacidad. Es lo que cambia un fork. |
+| [centros/camino-de-clase/centro.json](centros/camino-de-clase/centro.json) | Identidad del centro virtual: nombre, dirección web, año, autoría, repositorio, descripción, imágenes y textos opcionales de ayuda y privacidad. Un fork crea el suyo en `centros/<id>/`. |
 | [centros/camino-de-clase/catalogo.json](centros/camino-de-clase/catalogo.json) e [interacciones.json](centros/camino-de-clase/interacciones.json) | Catálogo académico (cursos, periodos, materias, entregas y compatibilidad) y puestos espaciales (nodo, rumbo, pin, acción y orden de la estantería). |
 | [scripts/plantilla.mjs](scripts/plantilla.mjs) | Lee `centros/<id>/centro.json` (por defecto `camino-de-clase`) y genera el pie y las piezas de las materias; las páginas de Astro reutilizan sus piezas. En un fork añade el enlace al proyecto original. |
 | [src/layouts/Materia.astro](src/layouts/Materia.astro) y [src/pages/[...materia]/index.astro](src/pages/[...materia]/index.astro) | Layout y ruta dinámica de cada entrega: metadatos, scripts y estilos con hash, `#catalogo`, `#puestos`, volver, cierre y pie alrededor del cuerpo HTML de la materia. |
@@ -162,6 +162,8 @@ Con Docker y Compose v2, ejecuta desde la raíz:
 docker compose --env-file .env.prod up --build -d
 docker compose ps
 ```
+
+Para publicar otro centro, añade `CENTRO=<id>` a `.env.prod`; sin esa variable se compila Camino de Clase.
 
 Abre [Camino de Clase en el puerto 3014](http://localhost:3014/) y comprueba que [la ruta de salud](http://localhost:3014/salud) devuelve `ok`. Para detener el servicio, ejecuta `docker compose down`.
 

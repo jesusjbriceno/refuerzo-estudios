@@ -15,7 +15,7 @@ Los campos entre `<>` son tuyos. Los prompts describen el estilo con palabras, a
 | Escena de una materia | 16:9 | hasta 1600 px de ancho | hasta 200 KB |
 | Lámina de nueve retratos | 1:1, en 3 × 3 | 1200 × 1200 px | hasta 350 KB |
 
-Publica en WebP. Guarda los originales fuera del repositorio.
+Publica en WebP, que pesa menos; el recorrido también admite JPG y PNG. Guarda los originales fuera del repositorio.
 
 ## Estilo
 

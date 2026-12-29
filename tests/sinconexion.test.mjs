@@ -7,7 +7,7 @@ import {execFileSync} from 'node:child_process'
 import vm from 'node:vm'
 import {construirInventario,generarSw} from '../scripts/distribuir.mjs'
 import registro from '../comun/materias.js'
-import {dirCentro} from '../scripts/centro.mjs'
+import {centro,dirCentro} from '../scripts/centro.mjs'
 import {cargarCentro} from '../scripts/esquemas.mjs'
 
 const escapar=texto=>texto.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')
@@ -50,7 +50,7 @@ test('distribuir genera sw.js con inventario completo y nombre estable',()=>{
     const inventario=JSON.parse(encontrado[1])
     assert.match(inventario.version,/^[0-9a-f]{12,}$/)
     const nucleo=new Set(inventario.nucleo)
-    for(const ruta of ['index.html','ayuda/index.html','privacidad/index.html','logo.webp','favicon.svg','vistas/pasillo-anime.jpg','comun/fuentes/Kalam-Regular.ttf'])
+    for(const ruta of ['index.html','ayuda/index.html','privacidad/index.html','logo.webp','favicon.svg',...Object.values(centro.imagenes),'comun/fuentes/Kalam-Regular.ttf'])
       assert.ok(nucleo.has(ruta),'núcleo: '+ruta)
     assert.ok(existsSync(join(destino,'comun/fuentes/Kalam-Regular.ttf')),'fuente Kalam en el núcleo')
     assert.ok(existsSync(join(destino,'comun/fuentes/OFL.txt')),'licencia de la fuente')
@@ -65,11 +65,14 @@ test('distribuir genera sw.js con inventario completo y nombre estable',()=>{
     for(const nodo of navegacion.nodos)
       for(const url of [...Object.values(nodo.vistas??{}),...Object.values(nodo.intermedias??{})])
         assert.ok(nucleo.has(url.split('?')[0]),'núcleo: '+url)
-    const conVersion=navegacion.nodos.flatMap(nodo=>Object.values(nodo.vistas??{})).filter(url=>url.includes('?v='))
-    assert.deepEqual(inventario.versiones,Object.fromEntries(conVersion.map(url=>url.split('?v='))),'versión de cada vista')
+    const conVersion=[
+      ...navegacion.nodos.flatMap(nodo=>[...Object.values(nodo.vistas??{}),...Object.values(nodo.intermedias??{})]),
+      ...navegacion.salas.flatMap(sala=>Object.values(sala.fondos))
+    ].filter(url=>url.includes('?v='))
+    assert.deepEqual(inventario.versiones,Object.fromEntries(conVersion.map(url=>url.split('?v='))),'versión de cada imagen del plano')
     for(const sala of navegacion.salas)
       for(const fondo of new Set(Object.values(sala.fondos)))
-        assert.ok(nucleo.has(fondo),'núcleo: '+fondo)
+        assert.ok(nucleo.has(fondo.split('?')[0]),'núcleo: '+fondo)
     for(const ruta of inventario.nucleo){
       if(['index.html','ayuda/index.html','arte/index.html','privacidad/index.html'].includes(ruta))continue // las genera Astro después de distribuir
       assert.ok(existsSync(join(destino,ruta)),'núcleo existente: '+ruta)

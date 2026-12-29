@@ -13,6 +13,8 @@ El orden importa: el plano dice qué vistas hay que dibujar y el catálogo, qué
 
 ## Antes de empezar
 
+[Crear un centro desde cero](../crear-un-centro.md) explica el proceso completo, del fork a la publicación, y todos los campos del recorrido. Estos prompts ayudan en sus pasos 2, 3 y 6.
+
 1. Haz un fork, clónalo y crea una rama. Necesitas Node 24.
 2. Elige un identificador para tu centro, en minúsculas y con guiones, y crea `centros/<id>/`. Conserva `centros/camino-de-clase/` y sus materias: varias pruebas las usan como referencia.
 3. Compila siempre con `CENTRO=<id>`. Antes, prepara los datos de [privacidad](../privacidad.md).
@@ -28,5 +30,8 @@ El orden importa: el plano dice qué vistas hay que dibujar y el catálogo, qué
 
 La descripción de la portada, las imágenes (`centro.imagenes`), los textos de la ayuda y la privacidad (`centro.ayuda` y `centro.privacidad`), y la ayuda de cada materia viven en `centros/<id>/centro.json` y `catalogo.json`. Estos elementos siguen en el código y se cambian a mano en un fork:
 
-- El texto del aviso de giro (`scripts/plantilla.mjs`) y los avisos de falta de conexión (`scripts/sw.template.js`).
+- Los avisos de falta de conexión (`scripts/sw.template.js`). El aviso de giro y la página sin conexión ya usan el nombre de tu centro.
 - El logotipo (`logo.webp`) y el icono (`favicon.svg`).
+- La redirección de Matemáticas (`deploy/nginx.conf`), propia de Camino de Clase.
+
+La lista completa, con lo que conviene no tocar, está en [Cambia la marca](../crear-un-centro.md#7-cambia-la-marca).
