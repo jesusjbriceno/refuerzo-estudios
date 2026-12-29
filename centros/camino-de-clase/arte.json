@@ -9,7 +9,7 @@
       "id": "centro",
       "titulo": "El instituto",
       "componente": "El recorrido",
-      "creditos": "Ilustraciones de Jesús Briceño creadas con ayuda de IA (ChatGPT). En las del pasillo de Primaria y las aulas de 5.º de Primaria y 2.º de ESO también se usó Codex (OpenAI).",
+      "creditos": "Ilustraciones de Jesús J. Briceño Moya creadas con ayuda de IA (ChatGPT). En las del pasillo de Primaria y las aulas de 5.º de Primaria y 2.º de ESO también se usó Codex (OpenAI).",
       "obras": [
         {"archivo": "vistas/pasillo-anime.jpg", "titulo": "El pasillo de Secundaria", "alt": "Pasillo de instituto al atardecer con la puerta amarilla de 4.º de ESO al fondo, taquillas verdes y plantas"},
         {"archivo": "vistas/Vista-salida-270.webp", "titulo": "El patio", "alt": "Pista de baloncesto con dos bancos de madera, árboles y un muro cubierto de hiedra"},
@@ -33,7 +33,7 @@
       "id": "lengua-5primaria",
       "materia": "5-primaria/lengua",
       "componente": "La biblioteca de los mundos perdidos",
-      "creditos": "Ilustraciones de Jesús Briceño creadas con ayuda de IA (ChatGPT).",
+      "creditos": "Ilustraciones de Jesús J. Briceño Moya creadas con ayuda de IA (ChatGPT).",
       "obras": [
         {"archivo": "biblioteca.webp", "titulo": "La biblioteca", "alt": "Tres libros grandes sobre atriles en una biblioteca de noche, con páginas que vuelan"},
         {"archivo": "manana.webp", "titulo": "El libro del mañana", "alt": "Azotea con macetas en flor frente a una ciudad blanca con cascadas y un tren elevado"},
@@ -66,7 +66,7 @@
       "id": "matematicas-5primaria",
       "materia": "5-primaria/matematicas",
       "componente": "El archipiélago",
-      "creditos": "Ilustraciones de Jesús Briceño creadas con ayuda de IA (ChatGPT).",
+      "creditos": "Ilustraciones de Jesús J. Briceño Moya creadas con ayuda de IA (ChatGPT).",
       "obras": [
         {"archivo": "mapa.webp", "titulo": "El archipiélago", "alt": "Mapa con seis islas y un velero en el centro: castillo, mina, volcán, templo, ciudad y puerto"},
         {"archivo": "reino.webp", "titulo": "El reino", "alt": "Ciudad de torres blancas y tejados azules vista desde un balcón con un libro abierto"},
@@ -82,7 +82,7 @@
       "id": "sociales-5primaria",
       "materia": "5-primaria/sociales",
       "componente": "Los guardianes del tiempo",
-      "creditos": "Ilustraciones de Jesús Briceño creadas con ayuda de IA (ChatGPT). Los retratos y los lugares son recreaciones artísticas.",
+      "creditos": "Ilustraciones de Jesús J. Briceño Moya creadas con ayuda de IA (ChatGPT). Los retratos y los lugares son recreaciones artísticas.",
       "obras": [
         {"archivo": "soc5-torre.webp", "titulo": "La torre del tiempo", "alt": "Sala con un gran reloj solar dorado, un mapa de la península, globos terráqueos y estanterías"},
         {"archivo": "soc5-excavar.webp", "titulo": "La excavación", "alt": "Yacimiento arqueológico con cuadrículas de cuerda, herramientas y muros antiguos"},
@@ -146,7 +146,7 @@
       "id": "matematicas-2eso",
       "materia": "2-eso/matematicas",
       "componente": "La fábrica de números",
-      "creditos": "Ilustraciones de Jesús Briceño creadas con ayuda de IA (ChatGPT).",
+      "creditos": "Ilustraciones de Jesús J. Briceño Moya creadas con ayuda de IA (ChatGPT).",
       "obras": [
         {"archivo": "fabrica.webp", "titulo": "La fábrica", "alt": "Nave de fábrica con un ascensor amarillo, una mesa de fichas y una máquina roja de multiplicar y dividir"},
         {"archivo": "cabina.webp", "titulo": "El ascensor", "alt": "Interior amarillo de un ascensor con un pequeño robot flotando ante las puertas"},
@@ -164,7 +164,7 @@
       "id": "fisica-4eso",
       "materia": "4-eso/fisica",
       "componente": "El laboratorio",
-      "creditos": "Ilustraciones de Jesús Briceño creadas con ayuda de IA (ChatGPT).",
+      "creditos": "Ilustraciones de Jesús J. Briceño Moya creadas con ayuda de IA (ChatGPT).",
       "obras": [
         {"archivo": "escena-0.webp", "titulo": "El espacio", "alt": "Nebulosa azul y violeta con una estrella brillante"},
         {"archivo": "escena-1.webp", "titulo": "El circuito", "alt": "Pista de carreras al atardecer junto a una bahía, con un castillo y una montaña nevada"},
@@ -179,7 +179,7 @@
       "id": "filosofia-4eso",
       "materia": "4-eso/filosofia",
       "componente": "El café filosófico",
-      "creditos": "Ilustraciones de Jesús Briceño creadas con ayuda de IA (ChatGPT). Los retratos son recreaciones artísticas.",
+      "creditos": "Ilustraciones de Jesús J. Briceño Moya creadas con ayuda de IA (ChatGPT). Los retratos son recreaciones artísticas.",
       "obras": [
         {"archivo": "0.jpg", "titulo": "El café", "alt": "Café de época con mesas de mármol, sillas verdes, plantas y una biblioteca"},
         {"archivo": "epocas.jpg", "titulo": "Cuatro épocas", "alt": "Cuatro viñetas: pensadores griegos, un estudioso ante una tormenta, una persona que examina su móvil con una lupa y una asamblea en clase"},
@@ -191,7 +191,7 @@
       "id": "lengua-4eso",
       "materia": "4-eso/lengua",
       "componente": "Nueve plumas",
-      "creditos": "Ilustraciones de Jesús Briceño creadas con ayuda de IA (ChatGPT). Los retratos son recreaciones artísticas.",
+      "creditos": "Ilustraciones de Jesús J. Briceño Moya creadas con ayuda de IA (ChatGPT). Los retratos son recreaciones artísticas.",
       "obras": [
         {"archivo": "autores.jpg", "titulo": "Nueve plumas", "alt": "Lámina con los retratos de Moratín, Espronceda, Bécquer, Rosalía de Castro, Larra, Zorrilla, Galdós, Pardo Bazán y Clarín"}
       ]
