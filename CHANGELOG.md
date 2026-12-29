@@ -2,6 +2,8 @@
 
 ## [No publicado]
 
+- `npm run importar-studio` avisa de las imágenes que pesan más de 500 KB o no son horizontales, y las importa igualmente.
+
 ## [0.14.0] - 2026-12-29
 
 - Nueva guía `docs/crear-un-centro.md`: del fork a la publicación, con la referencia de los campos del recorrido, las imágenes, la integración continua, Docker y la privacidad. La Ayuda, el README y los prompts la enlazan, y se corrigen las instrucciones que pedían editar Camino de Clase.
