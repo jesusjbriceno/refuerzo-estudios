@@ -7,6 +7,7 @@
 - Nueva guía `docs/crear-un-centro.md`: del fork a la publicación, con la referencia de los campos del recorrido, las imágenes, la integración continua, Docker y la privacidad. La Ayuda, el README y los prompts la enlazan, y se corrigen las instrucciones que pedían editar Camino de Clase.
 - El ejemplo de `docs/prompts/centro.md` incluye su materia y se compila tal cual. Si falta un archivo que nombran los datos del centro, la compilación enumera todos los que faltan y dónde se declaran.
 - Las pruebas del núcleo ya no dependen de las vistas ni de la redirección de Camino de Clase, y admiten `?v=` en los fondos de las aulas.
+- `npm run importar-studio -- <escenario.json> --centro <id>` convierte un recorrido exportado de Invisible Engine Studio en `navegacion.json` y una imagen por vista. No sobrescribe archivos, rechaza lo que no puede convertir y avisa de lo que omite.
 - La ayuda y la privacidad usan los nombres actuales de los botones del cuaderno.
 
 ## [0.13.0] - 2026-12-28

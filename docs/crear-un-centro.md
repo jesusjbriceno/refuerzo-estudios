@@ -134,7 +134,35 @@ La [referencia](#referencia-del-recorrido) detalla todos los campos.
 
 El motor de este recorrido tiene un proyecto hermano, [Invisible Engine](https://github.com/jesusjbriceno/invisible-engine), dedicado solo a visitar espacios con imágenes. Su editor, [Studio](https://engine.universo-invisible.es/studio/), permite colocar posiciones, unirlas y probar el paseo en el navegador sin instalar nada. Sirve para ensayar la distribución y las fotos antes de escribir los datos.
 
-**Su exportación no se puede usar aquí directamente.** `escenario.json` y `navegacion.json` tienen formatos distintos: hay que pasar las paradas a mano y guardar cada imagen como archivo.
+También puedes traerte ese recorrido:
+
+1. En Studio, pulsa **Exportar escenario** y guarda `escenario.json` en la raíz del repositorio. Un borrador guardado no sirve.
+2. Si ya tienes `centros/valle-verde/navegacion.json`, el del ejemplo, bórralo o cámbiale el nombre: la orden no sobrescribe nada.
+3. Ejecuta:
+
+   ```sh
+   npm run importar-studio -- escenario.json --centro valle-verde
+   ```
+
+4. Borra `escenario.json`: lleva dentro todas las imágenes y no hace falta subirlo.
+
+Obtienes `centros/<id>/navegacion.json`, con las paradas y sus pasos, y una imagen por vista en `vistas/<id>-<parada>-<rumbo>`. El resto se escribe a mano:
+
+| Qué | Dónde |
+| --- | --- |
+| Identidad y catálogo | `centro.json` y `catalogo.json`. En `centro.json`, `imagenes` tiene que nombrar archivos que existan |
+| Aulas y estanterías | `navegacion.json`: todas las paradas llegan como pasillo, con `salas` vacía. Sigue [Conectar un aula con el pasillo](#conectar-un-aula-con-el-pasillo) |
+| Textos de los botones, zonas y pasos cerrados | `etiqueta`, `atras`, `zona` y `bloqueos` en `navegacion.json` |
+| Lugar de cada materia | `interacciones.json`: los puestos del ejemplo nombran paradas que ya no existen |
+
+La orden rechaza, explicando el motivo y sin escribir nada:
+
+- Escenarios que no sean de la versión 1, como los 3D.
+- Paradas sin sus cuatro vistas, aunque Studio permita exportarlas.
+- Imágenes que no vayan incrustadas en JPG, PNG o WebP, o que pasen de unos 12 MB. Un escenario capturado desde Blender guarda las imágenes aparte: móntalo antes en Studio.
+- Archivos de más de 256 MB o con más de 2000 paradas.
+
+Las cartelas y las imágenes a mitad de giro no se importan, porque este recorrido no las muestra. La orden dice cuántas omite. Las fotos se copian tal cual: revisa su peso con las [reglas del paso 6](#6-crea-tus-imágenes).
 
 ## 6. Crea tus imágenes
 
@@ -152,7 +180,9 @@ Puedes conseguirlas de varias formas:
 
 - **Ilustraciones con IA:** los [prompts de ilustraciones](prompts/ilustraciones.md) explican cómo mantener la coherencia entre vistas.
 - **Fotos propias:** desde un punto fijo de cada parada, una por rumbo. Sin personas y con permiso del lugar.
-- **Un modelo 3D propio:** una cámara por parada y rumbo, a la altura de los ojos. Invisible Engine puede [capturar un recorrido desde Blender](https://github.com/jesusjbriceno/invisible-engine/blob/main/docs/captura-blender.md); aprovecha las imágenes y escribe aparte `navegacion.json`.
+- **Un modelo 3D propio:** una cámara por parada y rumbo, a la altura de los ojos. Invisible Engine puede [capturar un recorrido desde Blender](https://github.com/jesusjbriceno/invisible-engine/blob/main/docs/captura-blender.md).
+
+Con fotos o capturas, puedes montar el recorrido en Studio e [importarlo](#invisible-engine) con sus imágenes.
 
 `modelo/mapa.py` no sirve para tu edificio: genera el instituto de Camino de Clase, con sus pasillos, rótulos y cámaras escritos en el código. El [modelo](demo.md) sí es útil como referencia de altura y lente.
 
