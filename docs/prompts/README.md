@@ -19,6 +19,8 @@ El orden importa: el plano dice qué vistas hay que dibujar y el catálogo, qué
 2. Elige un identificador para tu centro, en minúsculas y con guiones, y crea `centros/<id>/`. Conserva `centros/camino-de-clase/` y sus materias: varias pruebas las usan como referencia.
 3. Compila siempre con `CENTRO=<id>`. Antes, prepara los datos de [privacidad](../privacidad.md).
 
+Si dibujas el recorrido con [Invisible Engine Studio](https://engine.universo-invisible.es/studio/), exporta `escenario.json` y pásalo a `centros/<id>/navegacion.json` y `vistas/` con `npm run importar-studio -- escenario.json --centro <id>`. La [guía](../crear-un-centro.md#invisible-engine) explica qué importa y qué queda por escribir a mano.
+
 ## Reglas comunes
 
 - **Revisa lo que recibes.** Un asistente puede equivocarse en un dato, una solución o una licencia. Quien publica responde del contenido.
